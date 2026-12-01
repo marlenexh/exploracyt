@@ -7,6 +7,7 @@ import 'package:video_player/video_player.dart';
 import '../../../data/enlaces_videos.dart';
 import '../../videos/video_youtube.dart';
 
+import '../../ciencia/control_dispositivo.dart';
 import 'aventura.dart';
 import 'componentes.dart';
 import 'comunes.dart';
@@ -264,7 +265,7 @@ class _PantallaCuerpoHumanoState extends State<PantallaCuerpoHumano> {
             width: 186,
             child: _PistaToca(
               _partesVistas.length < _partes.length
-                  ? 'Toca cada “¿?” para descubrir las partes de tu cuerpo. Llevas ${_partesVistas.length} de ${_partes.length}.'
+                  ? 'Toca cada parte de tu cuerpo para ver su información. Llevas ${_partesVistas.length} de ${_partes.length}.'
                   : '¡Descubriste todas las partes! Revisa las pestañas de arriba.',
             ),
           ),
@@ -682,7 +683,7 @@ class _PantallaCirculatorioExplicacionState
             width: 240,
             child: _PistaToca(
               _descubiertas.length < 3
-                  ? 'Toca cada “¿?” junto al corazón para descubrir sus partes (${_descubiertas.length} de 3).'
+                  ? 'Toca cada parte junto al corazón para ver su información (${_descubiertas.length} de 3).'
                   : '¡Muy bien! Ahora mira la pestaña “En la vida diaria” para sentir tu pulso.',
             ),
           ),
@@ -791,7 +792,7 @@ class _PantallaCirculatorioExplicacionState
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Text(
-              '🔍 Toca las pestañas de arriba y los “¿?”.',
+              '🔍 Toca las pestañas de arriba y cada parte.',
               style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
             ),
           ),
@@ -917,7 +918,7 @@ class _PantallaVasosSanguineosState extends State<PantallaVasosSanguineos> {
 
   static const _textoZati =
       'El corazón y los vasos sanguíneos forman un circuito por donde viaja la sangre.\n\n'
-      'Mira los 4 pasos de la derecha y toca cada “¿?” para descubrir las partes.';
+      'Mira los 4 pasos de la derecha y toca cada parte para ver su información.';
 
   // (parte, color, texto)
   static const _pasos = [
@@ -2128,7 +2129,7 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
                       style: TextStyle(fontWeight: FontWeight.w700)),
                   TextSpan(
                     text:
-                        'en un solo día tu corazón late unas 100,000 veces y bombea más de 7,000 litros de sangre. ¡Eso llenaría unas 35 tinas de baño!',
+                        'en un solo día tu corazón late unas 100,000 veces y bombea más de 7,000 litros de sangre. ¡Eso llenaría unos 350 garrafones de agua!',
                   ),
                 ],
               ),
@@ -2315,6 +2316,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
 
   static const _etapas = [
     'Pregunta',
+    'Simula',
     'En reposo',
     '¡Muévete!',
     'Después',
@@ -2340,6 +2342,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
 
   static const _textosZati = [
     'Los científicos empiezan con una pregunta y una hipótesis: lo que creen que pasará. ¿Qué crees tú?',
+    'Mira cómo late el corazón al dormir, estar sentado, caminar y correr. Toca cada actividad y compara.',
     'Siéntate tranquilo un minuto. Pon dos dedos en tu muñeca o en tu cuello y cuenta tus latidos.',
     '¡Ahora a moverte! Salta en tu lugar o haz sentadillas durante 30 segundos.',
     '¡Rápido! Mide tu pulso justo después de moverte, antes de que baje.',
@@ -2362,7 +2365,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
       setState(() => _segMover--);
       if (_segMover <= 0) {
         t.cancel();
-        setState(() => _etapa = 3);
+        setState(() => _etapa = 4);
       }
     });
   }
@@ -2452,12 +2455,14 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
           ],
         );
       case 1:
+        return _SimFrecuencia(onListo: () => setState(() => _etapa = 2));
+      case 2:
         return _medir(
             valor: _reposo,
             onValor: (v) => setState(() => _reposo = v),
             ejemplo: 84,
             color: const Color(0xFF00A6FB));
-      case 2:
+      case 3:
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -2486,19 +2491,19 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
             TextButton(
               onPressed: () {
                 _timer?.cancel();
-                setState(() => _etapa = 3);
+                setState(() => _etapa = 4);
               },
               child: const Text('Ya me moví, continuar'),
             ),
           ],
         );
-      case 3:
+      case 4:
         return _medir(
             valor: _despues,
             onValor: (v) => setState(() => _despues = v),
             ejemplo: 128,
             color: const Color(0xFFFF6B3D));
-      case 4:
+      case 5:
         final r = _reposo ?? 0, d = _despues ?? 0;
         final (min, max) = _rango;
         final enRango = r >= min && r <= max;
@@ -2550,7 +2555,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                       texto: 'Sacar conclusión',
                       icono: Icons.arrow_forward_rounded,
                       color: const Color(0xFF2DB84C),
-                      onTap: () => setState(() => _etapa = 5)),
+                      onTap: () => setState(() => _etapa = 6)),
                 ],
               ),
             ),
@@ -2616,7 +2621,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
 
   @override
   Widget build(BuildContext context) {
-    final acerto = _etapa == 5 && _respuesta == _pregunta.correcta;
+    final acerto = _etapa == 6 && _respuesta == _pregunta.correcta;
     return Escenario(
       velo: 0.2,
       colorVelo: ColoresJuego.circulatorio,
@@ -2653,7 +2658,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                       '${i + 1}. ${_etapas[i]}',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                           color:
                               i == _etapa ? Colors.white : ColoresJuego.texto),
@@ -2711,6 +2716,156 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
       ],
     );
   }
+}
+
+/// Simulación: cómo late el corazón en distintas actividades.
+class _SimFrecuencia extends StatefulWidget {
+  const _SimFrecuencia({required this.onListo});
+  final VoidCallback onListo;
+  @override
+  State<_SimFrecuencia> createState() => _SimFrecuenciaState();
+}
+
+class _SimFrecuenciaState extends State<_SimFrecuencia> {
+  int _sel = 1;
+  final _vistas = <int>{1};
+
+  // (ícono, actividad, latidos por minuto, explicación)
+  static const _act = [
+    (Icons.bedtime_rounded, 'Dormir', 70, 'Tu cuerpo descansa: el corazón late despacio.'),
+    (Icons.event_seat_rounded, 'Sentado', 85, 'En reposo, tu corazón late a un ritmo tranquilo.'),
+    (Icons.directions_walk_rounded, 'Caminar', 105, 'Tus piernas piden más oxígeno: el corazón acelera un poco.'),
+    (Icons.directions_run_rounded, 'Correr', 150, '¡Tus músculos trabajan mucho! El corazón late muy rápido para llevarles oxígeno.'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final (icono, nombre, lpm, texto) = _act[_sel];
+    final periodo = 60 / lpm;
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        for (var i = 0; i < _act.length; i++)
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Parpadeo(
+                activo: !_vistas.contains(i),
+                child: Rebote(
+                  onTap: () => setState(() {
+                    _sel = i;
+                    _vistas.add(i);
+                  }),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    decoration: BoxDecoration(
+                      color: i == _sel ? ColoresJuego.circulatorio : Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: ColoresJuego.circulatorio, width: 2),
+                    ),
+                    child: Column(children: [
+                      Icon(_act[i].$1, color: i == _sel ? Colors.white : ColoresJuego.circulatorio),
+                      Text(_act[i].$2,
+                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: i == _sel ? Colors.white : ColoresJuego.texto)),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]),
+      const SizedBox(height: 8),
+      SizedBox(
+        height: 120,
+        child: Reloj(builder: (_, t) {
+          final fase = (t / periodo) % 1;
+          final latido = math.pow(math.max(0, math.cos(fase * math.pi * 2)), 8).toDouble();
+          final salto = _sel >= 2 ? (math.sin(t * math.pi * 2 / periodo)).abs() * (_sel == 3 ? 18 : 8) : 0.0;
+          return Row(children: [
+            SizedBox(
+              width: 90,
+              child: Transform.translate(
+                offset: Offset(0, -salto),
+                child: Icon(icono, size: 70, color: const Color(0xFFFF6B3D)),
+              ),
+            ),
+            SizedBox(
+              width: 90,
+              child: Transform.scale(
+                scale: 1 + 0.25 * latido,
+                child: const Icon(Icons.favorite_rounded, size: 64, color: ColoresJuego.circulatorio),
+              ),
+            ),
+            Expanded(child: CustomPaint(size: Size.infinite, painter: _PintorElectro(t, periodo))),
+          ]);
+        }),
+      ),
+      Text('$nombre: ≈ $lpm latidos por minuto', textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: ColoresJuego.circulatorio)),
+      Text(texto, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5)),
+      const SizedBox(height: 6),
+      // Comparación de lo que ya se vio
+      SizedBox(
+        height: 54,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          for (var i = 0; i < _act.length; i++)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 400),
+                    height: _vistas.contains(i) ? 34 * _act[i].$3 / 150 : 2,
+                    color: _vistas.contains(i) ? ColoresJuego.circulatorio.withValues(alpha: 0.4 + 0.6 * _act[i].$3 / 150) : Colors.black12,
+                  ),
+                  Text(_vistas.contains(i) ? '${_act[i].$3}' : '?', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+                ]),
+              ),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 6),
+      if (_vistas.length >= _act.length)
+        Align(
+          alignment: Alignment.centerRight,
+          child: BotonJuego(texto: 'Ahora mide tu pulso', icono: Icons.arrow_forward_rounded, color: const Color(0xFF2DB84C), onTap: widget.onListo),
+        )
+      else
+        Text('Toca las ${_act.length - _vistas.length} actividades que faltan para comparar.',
+            textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, color: moradoBanner)),
+    ]);
+  }
+}
+
+/// Línea del electrocardiograma que avanza al ritmo del corazón.
+class _PintorElectro extends CustomPainter {
+  _PintorElectro(this.t, this.periodo);
+  final double t, periodo;
+
+  @override
+  void paint(Canvas c, Size s) {
+    c.drawRRect(RRect.fromRectAndRadius(Offset.zero & s, const Radius.circular(12)), Paint()..color = const Color(0xFF102027));
+    final camino = Path();
+    const pxPorSeg = 110.0;
+    for (var x = 0.0; x <= s.width; x += 2) {
+      final tiempo = t - (s.width - x) / pxPorSeg;
+      final f = (tiempo / periodo) % 1;
+      var y = 0.0;
+      if (f > 0.10 && f < 0.14) y = -0.12;
+      if (f >= 0.18 && f < 0.20) y = 0.15;
+      if (f >= 0.20 && f < 0.23) y = -0.75;
+      if (f >= 0.23 && f < 0.26) y = 0.3;
+      if (f > 0.40 && f < 0.50) y = -0.18;
+      final p = Offset(x, s.height * (0.58 + y * 0.45));
+      x == 0 ? camino.moveTo(p.dx, p.dy) : camino.lineTo(p.dx, p.dy);
+    }
+    c.drawPath(camino, Paint()
+      ..color = const Color(0xFF69F0AE)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5);
+  }
+
+  @override
+  bool shouldRepaint(_PintorElectro old) => true;
 }
 
 class _PintorComparar extends CustomPainter {
@@ -3521,8 +3676,8 @@ const accionesCorazon = [
       'El exceso de azúcar, sal y grasa puede dañar los vasos sanguíneos con el tiempo.'),
   Accion(Icons.weekend_rounded, 'Pasar horas sentado frente a pantallas', false,
       'Moverse poco debilita el corazón. ¡Haz pausas activas!'),
-  Accion(Icons.smoking_rooms_rounded, 'Respirar humo de cigarro', false,
-      'El humo daña los vasos sanguíneos y hace trabajar de más al corazón.'),
+  Accion(Icons.videogame_asset_rounded, 'Desvelarse jugando videojuegos', false,
+      'Dormir poco cansa al corazón: en la noche necesita latir más despacio para descansar.'),
   Accion(Icons.local_drink_rounded, 'Tomar refrescos todos los días', false,
       'Tienen mucha azúcar. Es mejor tomar agua.'),
 ];
@@ -3543,9 +3698,11 @@ class _PistaToca extends StatelessWidget {
             boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 3))],
           ),
           child: Row(children: [
-            const Text('👆', style: TextStyle(fontSize: 30)),
+            Parpadeo(child: Icon(esTactil() ? Icons.touch_app_rounded : Icons.mouse_rounded, size: 32, color: const Color(0xFFFFA000))),
             const SizedBox(width: 8),
-            Expanded(child: Text(texto, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.2, color: ColoresJuego.texto))),
+            Expanded(
+                child: Text(!esTactil() && texto.startsWith('Toca ') ? 'Haz clic en ${texto.substring(5)}' : texto,
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.2, color: ColoresJuego.texto))),
           ]),
         ),
       );

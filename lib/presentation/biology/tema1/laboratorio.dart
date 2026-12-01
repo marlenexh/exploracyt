@@ -4,7 +4,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../ciencia/control_dispositivo.dart';
 import 'animaciones_tour.dart';
+import 'contenido.dart' show AnimTour;
 import 'comunes.dart';
 import 'progreso.dart';
 
@@ -54,8 +56,7 @@ class PantallaLaboratorio extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const BurbujaCora(
-            texto:
-                'Los científicos usan el método científico: hacen una pregunta, proponen una hipótesis, experimentan y sacan conclusiones. ¡Ponte la bata!',
+            texto: 'Los científicos usan el método científico: hacen una pregunta, proponen una hipótesis, experimentan y sacan conclusiones. ¡Ponte la bata!',
             emocion: EmocionCora.pensando,
           ),
           const SizedBox(height: 16),
@@ -98,8 +99,7 @@ class _Etapa extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: color, width: 3),
           boxShadow: [
-            BoxShadow(
-                color: oscurecer(color, 0.25), offset: const Offset(0, 6)),
+            BoxShadow(color: oscurecer(color, 0.25), offset: const Offset(0, 6)),
           ],
         ),
         child: Column(
@@ -227,16 +227,14 @@ class _LabPulsoState extends State<LabPulso> {
   }
 
   Future<void> _terminar() async {
-    final estrellas =
-        1 + (_registros.length >= 4 ? 1 : 0) + (_pulsoReal != null ? 1 : 0);
+    final estrellas = 1 + (_registros.length >= 4 ? 1 : 0) + (_pulsoReal != null ? 1 : 0);
     await otorgarEstrellas(
       context,
       actividad: Actividades.labPulso,
       estrellas: estrellas,
       titulo: '¡Experimento completado!',
-      mensaje: estrellas == 3
-          ? 'Mediste muchas actividades y también tu propio pulso.'
-          : 'Tip: mide al menos 4 actividades y tu pulso real para ganar 3 estrellas.',
+      mensaje:
+          estrellas == 3 ? 'Mediste muchas actividades y también tu propio pulso.' : 'Tip: mide al menos 4 actividades y tu pulso real para ganar 3 estrellas.',
     );
     if (mounted) Navigator.of(context).pop();
   }
@@ -288,9 +286,7 @@ class _LabPulsoState extends State<LabPulso> {
                           avatar: Icon(_acts[i].$2, size: 18),
                           label: Text(_acts[i].$1),
                           selected: i == _act,
-                          onSelected: _medicion > 0
-                              ? null
-                              : (_) => setState(() => _act = i),
+                          onSelected: _medicion > 0 ? null : (_) => setState(() => _act = i),
                         ),
                     ],
                   ),
@@ -328,9 +324,7 @@ class _LabPulsoState extends State<LabPulso> {
                       onPressed: _medir,
                       icon: const Icon(Icons.timer_rounded),
                       label: Text(
-                        _registros.containsKey(_act)
-                            ? 'Medir otra vez'
-                            : 'Medir pulso: ${a.$1}',
+                        _registros.containsKey(_act) ? 'Medir otra vez' : 'Medir pulso: ${a.$1}',
                       ),
                     ),
                   if (_registros.containsKey(_act))
@@ -356,8 +350,7 @@ class _LabPulsoState extends State<LabPulso> {
                   painter: _PintorBarras(
                     [
                       for (var i = 0; i < _acts.length; i++)
-                        if (_registros.containsKey(i))
-                          (_acts[i].$1, _registros[i]!.toDouble()),
+                        if (_registros.containsKey(i)) (_acts[i].$1, _registros[i]!.toDouble()),
                     ],
                     _color,
                     180,
@@ -374,11 +367,8 @@ class _LabPulsoState extends State<LabPulso> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   BurbujaCora(
-                    emocion: _hipotesis == 0
-                        ? EmocionCora.feliz
-                        : EmocionCora.pensando,
-                    texto:
-                        '${_hipotesis == 0 ? '¡Tu hipótesis era correcta! ' : 'Tu hipótesis no se cumplió, ¡y así también aprenden los científicos! '}'
+                    emocion: _hipotesis == 0 ? EmocionCora.feliz : EmocionCora.pensando,
+                    texto: '${_hipotesis == 0 ? '¡Tu hipótesis era correcta! ' : 'Tu hipótesis no se cumplió, ¡y así también aprenden los científicos! '}'
                         'Mientras más se mueven tus músculos, más oxígeno necesitan. Por eso el corazón late más rápido y también respiras más veces por minuto.',
                   ),
                 ],
@@ -413,8 +403,7 @@ class _LabPulsoState extends State<LabPulso> {
                           key: ValueKey(_toques),
                           tween: Tween(begin: 1.25, end: 1),
                           duration: const Duration(milliseconds: 250),
-                          builder: (_, v, child) =>
-                              Transform.scale(scale: v, child: child),
+                          builder: (_, v, child) => Transform.scale(scale: v, child: child),
                           child: const Icon(
                             Icons.favorite_rounded,
                             size: 110,
@@ -463,13 +452,8 @@ class _LabPulsoState extends State<LabPulso> {
 }
 
 double _ecg(double fase) {
-  double g(double c, double w, double a) =>
-      a * math.exp(-math.pow((fase - c) / w, 2));
-  return g(0.1, 0.03, 0.12) -
-      g(0.19, 0.008, 0.15) +
-      g(0.21, 0.012, 1.0) -
-      g(0.235, 0.01, 0.25) +
-      g(0.45, 0.05, 0.25);
+  double g(double c, double w, double a) => a * math.exp(-math.pow((fase - c) / w, 2));
+  return g(0.1, 0.03, 0.12) - g(0.19, 0.008, 0.15) + g(0.21, 0.012, 1.0) - g(0.235, 0.01, 0.25) + g(0.45, 0.05, 0.25);
 }
 
 class _PintorMonitor extends CustomPainter {
@@ -608,16 +592,14 @@ class _LabPulmonState extends State<LabPulmon> {
   Future<void> _terminar() async {
     final estrellas = math.max(
       1,
-      (_tiroCompleto ? 1 : 0) +
-          (_correctas == 4 ? 2 : (_correctas >= 2 ? 1 : 0)),
+      (_tiroCompleto ? 1 : 0) + (_correctas == 4 ? 2 : (_correctas >= 2 ? 1 : 0)),
     );
     await otorgarEstrellas(
       context,
       actividad: Actividades.labPulmon,
       estrellas: estrellas,
       titulo: '¡Modelo construido!',
-      mensaje:
-          'Cuando el diafragma baja, aumenta el espacio en el pecho, baja la presión y el aire entra a los pulmones.',
+      mensaje: 'Cuando el diafragma baja, aumenta el espacio en el pecho, baja la presión y el aire entra a los pulmones.',
     );
     if (mounted) Navigator.of(context).pop();
   }
@@ -703,11 +685,7 @@ class _LabPulmonState extends State<LabPulmon> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: !_revisado
-                                    ? Colors.black26
-                                    : (_relacion[i] == i
-                                        ? ColoresJuego.correcto
-                                        : ColoresJuego.incorrecto),
+                                color: !_revisado ? Colors.black26 : (_relacion[i] == i ? ColoresJuego.correcto : ColoresJuego.incorrecto),
                                 width: _revisado ? 2 : 1,
                               ),
                             ),
@@ -737,9 +715,7 @@ class _LabPulmonState extends State<LabPulmon> {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: _relacion.length < 4
-                            ? null
-                            : () => setState(() => _revisado = true),
+                        onPressed: _relacion.length < 4 ? null : () => setState(() => _revisado = true),
                         child: const Text('Revisar'),
                       ),
                     ),
@@ -908,16 +884,12 @@ class _LabMicroscopioState extends State<LabMicroscopio> {
     _TipoCelula.bacteria: 'Bacteria',
   };
 
-  Map<_TipoCelula, int> _metas(int m) => m == 0
-      ? {_TipoCelula.blanco: 2, _TipoCelula.plaqueta: 3}
-      : {_TipoCelula.blanco: 2, _TipoCelula.bacteria: 3};
+  Map<_TipoCelula, int> _metas(int m) => m == 0 ? {_TipoCelula.blanco: 2, _TipoCelula.plaqueta: 3} : {_TipoCelula.blanco: 2, _TipoCelula.bacteria: 3};
 
   List<_CelulaMicro> _generar(int m) {
     final rnd = math.Random(10 + m);
     final lista = <_CelulaMicro>[];
-    bool libre(Offset p, double r) =>
-        p.distance + r < 0.95 &&
-        lista.every((c) => (c.pos - p).distance > c.r + r + 0.01);
+    bool libre(Offset p, double r) => p.distance + r < 0.95 && lista.every((c) => (c.pos - p).distance > c.r + r + 0.01);
     void agregar(_TipoCelula t, int n, double r) {
       var intentos = 0;
       while (n > 0 && intentos < 2000) {
@@ -938,17 +910,14 @@ class _LabMicroscopioState extends State<LabMicroscopio> {
   }
 
   bool _completa(int m) => _metas(m).entries.every(
-        (e) =>
-            _muestras[m].where((c) => c.tipo == e.key && c.encontrada).length >=
-            e.value,
+        (e) => _muestras[m].where((c) => c.tipo == e.key && c.encontrada).length >= e.value,
       );
 
   void _tocar(Offset local, double diametro) {
     final nitidez = (_enfoque - _enfoqueIdeal).abs();
     if (nitidez > 0.08) {
       setState(
-        () => _mensaje =
-            '¡Está borroso! Mueve el enfoque hasta que se vea nítido.',
+        () => _mensaje = '¡Está borroso! Mueve el enfoque hasta que se vea nítido.',
       );
       return;
     }
@@ -974,8 +943,7 @@ class _LabMicroscopioState extends State<LabMicroscopio> {
       actividad: Actividades.labMicroscopio,
       estrellas: estrellas,
       titulo: '¡Gran observación!',
-      mensaje:
-          'En la sangre infectada hay más glóbulos blancos trabajando y aparecen bacterias. '
+      mensaje: 'En la sangre infectada hay más glóbulos blancos trabajando y aparecen bacterias. '
           '¡Por eso los médicos analizan la sangre para saber si hay una infección!',
     );
     if (mounted) Navigator.of(context).pop();
@@ -1138,9 +1106,7 @@ class _LabMicroscopioState extends State<LabMicroscopio> {
             onPressed: _completa(0) || _completa(1) ? _terminar : null,
             icon: const Icon(Icons.check),
             label: Text(
-              _completa(0) && _completa(1)
-                  ? 'Terminar'
-                  : 'Terminar (completa al menos una muestra)',
+              _completa(0) && _completa(1) ? 'Terminar' : 'Terminar (completa al menos una muestra)',
             ),
           ),
         ],
@@ -1160,8 +1126,7 @@ class _PintorMicroscopio extends CustomPainter {
     final k = s.width / 2 * zoom;
     c.drawRect(Offset.zero & s, relleno(const Color(0xFFFFF3E0)));
     for (final cel in celulas) {
-      final p =
-          centro + cel.pos * k + Offset(math.sin(t * 0.5 + cel.ang) * 1.5, 0);
+      final p = centro + cel.pos * k + Offset(math.sin(t * 0.5 + cel.ang) * 1.5, 0);
       final r = cel.r * k;
       switch (cel.tipo) {
         case _TipoCelula.rojo:
@@ -1196,27 +1161,22 @@ class LabVacunas extends StatefulWidget {
   State<LabVacunas> createState() => _LabVacunasState();
 }
 
-class _LabVacunasState extends State<LabVacunas>
-    with SingleTickerProviderStateMixin {
+class _LabVacunasState extends State<LabVacunas> with SingleTickerProviderStateMixin {
   static const _color = ColoresJuego.inmune;
+  bool _vioComo = false;
   int? _prediccion;
   bool _conVacuna = false;
   final Set<bool> _corridas = {};
-  late final AnimationController _anim =
-      AnimationController(vsync: this, duration: const Duration(seconds: 7))
-        ..addListener(() => setState(() {}))
-        ..addStatusListener((s) {
-          if (s == AnimationStatus.completed) {
-            setState(() => _corridas.add(_conVacuna));
-          }
-        });
+  late final AnimationController _anim = AnimationController(vsync: this, duration: const Duration(seconds: 7))
+    ..addListener(() => setState(() {}))
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed) {
+        setState(() => _corridas.add(_conVacuna));
+      }
+    });
 
-  static double germenes(bool vac, double d) => vac
-      ? 22 * math.exp(-math.pow((d - 2.5) / 1.3, 2))
-      : 95 * math.exp(-math.pow((d - 6) / 2.3, 2));
-  static double anticuerpos(bool vac, double d) => vac
-      ? 30 + 70 / (1 + math.exp(-(d - 1.8) * 2.2))
-      : 90 / (1 + math.exp(-(d - 7.5) * 1.2));
+  static double germenes(bool vac, double d) => vac ? 22 * math.exp(-math.pow((d - 2.5) / 1.3, 2)) : 95 * math.exp(-math.pow((d - 6) / 2.3, 2));
+  static double anticuerpos(bool vac, double d) => vac ? 30 + 70 / (1 + math.exp(-(d - 1.8) * 2.2)) : 90 / (1 + math.exp(-(d - 7.5) * 1.2));
 
   @override
   void dispose() {
@@ -1231,8 +1191,7 @@ class _LabVacunasState extends State<LabVacunas>
       actividad: Actividades.labVacunas,
       estrellas: estrellas,
       titulo: '¡Experimento completado!',
-      mensaje:
-          'Con la vacuna, el cuerpo ya tenía “memoria”: produjo anticuerpos rápido y los microbios nunca llegaron a enfermarlo.',
+      mensaje: 'Con la vacuna, el cuerpo ya tenía “memoria”: produjo anticuerpos rápido y los microbios nunca llegaron a enfermarlo.',
     );
     if (mounted) Navigator.of(context).pop();
   }
@@ -1249,31 +1208,65 @@ class _LabVacunasState extends State<LabVacunas>
         children: [
           _Etapa(
             numero: 1,
-            titulo: 'Hipótesis',
+            titulo: '¿Cómo funciona una vacuna?',
             color: _color,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text(
-                  'Dos personas se encuentran con el mismo virus. Una está vacunada y la otra no. ¿Quién crees que se enfermará menos?',
-                ),
+                    '1. La vacuna trae un microbio debilitado. 2. Tus defensas lo estudian y fabrican anticuerpos. 3. Si llega el microbio real, ¡ya saben cómo vencerlo!'),
                 const SizedBox(height: 8),
-                _opciones(
-                  [
-                    'La persona sin vacuna',
-                    'La persona vacunada',
-                    'Las dos igual',
-                  ],
-                  _prediccion,
-                  _color,
-                  (i) => setState(() => _prediccion = i),
+                SizedBox(
+                  height: 190,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: ColoredBox(color: const Color(0xFFEDE7F6), child: construirAnimacion(AnimTour.vacuna)),
+                  ),
                 ),
+                if (!_vioComo) ...[
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Parpadeo(
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(backgroundColor: _color),
+                        onPressed: () => setState(() => _vioComo = true),
+                        icon: const Icon(Icons.check_rounded),
+                        label: const Text('¡Entendido! Hagamos el experimento'),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-          if (_prediccion != null)
+          if (_vioComo)
             _Etapa(
               numero: 2,
+              titulo: 'Hipótesis',
+              color: _color,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Dos personas se encuentran con el mismo virus. Una está vacunada y la otra no. ¿Quién crees que se enfermará menos?',
+                  ),
+                  const SizedBox(height: 8),
+                  _opciones(
+                    [
+                      'La persona sin vacuna',
+                      'La persona vacunada',
+                      'Las dos igual',
+                    ],
+                    _prediccion,
+                    _color,
+                    (i) => setState(() => _prediccion = i),
+                  ),
+                ],
+              ),
+            ),
+          if (_vioComo && _prediccion != null)
+            _Etapa(
+              numero: 3,
               titulo: 'Simulación de 14 días',
               color: _color,
               child: Column(
@@ -1301,8 +1294,7 @@ class _LabVacunasState extends State<LabVacunas>
                     children: [
                       CoraMascota(
                         tam: 64,
-                        emocion:
-                            enfermo ? EmocionCora.triste : EmocionCora.feliz,
+                        emocion: enfermo ? EmocionCora.triste : EmocionCora.feliz,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -1317,8 +1309,22 @@ class _LabVacunasState extends State<LabVacunas>
                     ],
                   ),
                   const SizedBox(height: 8),
+                  // Lo que pasa dentro de la sangre, día por día.
                   SizedBox(
-                    height: 220,
+                    height: 150,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Reloj(
+                        builder: (_, t) => CustomPaint(
+                          size: Size.infinite,
+                          painter: _PintorBatalla(t, g, anticuerpos(_conVacuna, dia), _conVacuna),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 200,
                     child: CustomPaint(
                       painter: _PintorGrafica(_conVacuna, _anim.value),
                     ),
@@ -1333,13 +1339,21 @@ class _LabVacunasState extends State<LabVacunas>
                     ],
                   ),
                   const SizedBox(height: 8),
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(backgroundColor: _color),
-                    onPressed:
-                        _anim.isAnimating ? null : () => _anim.forward(from: 0),
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text('Simular ${_conVacuna ? 'CON' : 'SIN'} vacuna'),
+                  Parpadeo(
+                    activo: !_anim.isAnimating && !_corridas.contains(_conVacuna),
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(backgroundColor: _color),
+                      onPressed: _anim.isAnimating ? null : () => _anim.forward(from: 0),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text('Simular ${_conVacuna ? 'CON' : 'SIN'} vacuna'),
+                    ),
                   ),
+                  if (_corridas.length == 1 && !_anim.isAnimating)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text('Ahora cambia a “${_corridas.contains(true) ? 'Sin vacuna' : 'Con vacuna'}” y simula otra vez para comparar.',
+                          textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, color: _color)),
+                    ),
                   const SizedBox(height: 4),
                   Text(
                     'Simulaciones hechas: ${_corridas.length}/2',
@@ -1350,15 +1364,14 @@ class _LabVacunasState extends State<LabVacunas>
             ),
           if (_corridas.length == 2)
             _Etapa(
-              numero: 3,
+              numero: 4,
               titulo: 'Conclusión',
               color: _color,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   BurbujaCora(
-                    texto:
-                        '${_prediccion == 1 ? '¡Acertaste! ' : 'Tu predicción fue diferente, ¡pero ahora ya sabes la respuesta! '}'
+                    texto: '${_prediccion == 1 ? '¡Acertaste! ' : 'Tu predicción fue diferente, ¡pero ahora ya sabes la respuesta! '}'
                         'Sin vacuna, el cuerpo tarda casi una semana en fabricar anticuerpos y el virus se multiplica mucho. '
                         'Con vacuna, los anticuerpos aparecen en uno o dos días.',
                   ),
@@ -1377,6 +1390,43 @@ class _LabVacunasState extends State<LabVacunas>
       ),
     );
   }
+}
+
+/// Dentro de la sangre: virus (verdes) y anticuerpos (morados) según el día.
+class _PintorBatalla extends CustomPainter {
+  _PintorBatalla(this.t, this.virus, this.anticuerpos, this.vacuna);
+  final double t, virus, anticuerpos;
+  final bool vacuna;
+
+  @override
+  void paint(Canvas c, Size s) {
+    // Vaso sanguíneo
+    c.drawRect(Offset.zero & s, relleno(const Color(0xFFFFCDD2)));
+    c.drawRect(Rect.fromLTWH(0, s.height * 0.12, s.width, s.height * 0.76), relleno(const Color(0xFFE57373)));
+    final azar = math.Random(3);
+    // Glóbulos rojos que fluyen
+    for (var i = 0; i < 10; i++) {
+      final x = (azar.nextDouble() * s.width + t * 40) % (s.width + 40) - 20;
+      dibujarGloboRojo(c, Offset(x, s.height * (0.2 + azar.nextDouble() * 0.6)), 9);
+    }
+    final nVirus = (virus / 6).round();
+    final nAnti = (anticuerpos / 8).round();
+    for (var i = 0; i < nVirus; i++) {
+      final x = (azar.nextDouble() * s.width + t * 25 * (i.isEven ? 1 : -1)) % s.width;
+      final y = s.height * (0.2 + azar.nextDouble() * 0.6) + math.sin(t * 2 + i) * 6;
+      dibujarVirus(c, Offset(x, y), 10, t + i);
+    }
+    for (var i = 0; i < nAnti; i++) {
+      final x = (azar.nextDouble() * s.width - t * 35) % s.width;
+      final y = s.height * (0.2 + azar.nextDouble() * 0.6) + math.cos(t * 3 + i) * 5;
+      dibujarAnticuerpo(c, Offset(x, y), 14, t * 2 + i);
+    }
+    textoEn(c, vacuna ? '💉 Con vacuna' : 'Sin vacuna', Offset(s.width * 0.12, s.height * 0.07), tam: 12, color: Colors.white, fondo: ColoresJuego.inmune);
+    textoEn(c, '🦠 $nVirus   🛡️ $nAnti', Offset(s.width * 0.84, s.height * 0.07), tam: 12, color: Colors.white, fondo: const Color(0xAA000000));
+  }
+
+  @override
+  bool shouldRepaint(_PintorBatalla old) => true;
 }
 
 class _Leyenda extends StatelessWidget {

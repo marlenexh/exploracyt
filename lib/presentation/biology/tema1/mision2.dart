@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../ciencia/control_dispositivo.dart';
 import 'aventura.dart';
 import 'comunes.dart';
 import 'componentes.dart';
@@ -566,7 +567,11 @@ class _PintorIntercambio extends CustomPainter {
 // ===========================================================================
 
 class PantallaComoCambiaRespiracion extends StatefulWidget {
-  const PantallaComoCambiaRespiracion({super.key});
+  const PantallaComoCambiaRespiracion({super.key, this.alTerminar});
+
+  /// Dentro del laboratorio: en lugar de terminar el paso, sigue al
+  /// siguiente experimento.
+  final VoidCallback? alTerminar;
   @override
   State<PantallaComoCambiaRespiracion> createState() =>
       _PantallaComoCambiaRespiracionState();
@@ -625,8 +630,10 @@ class _PantallaComoCambiaRespiracionState
       colorVelo: _azul,
       children: [
         const BotonVolverEscena(),
-        const Positioned(
-            left: 64, top: 14, child: EtiquetaSeccion('4. Tu respiración')),
+        Positioned(
+            left: 64,
+            top: 14,
+            child: EtiquetaSeccion(widget.alTerminar == null ? '4. Tu respiración' : 'Laboratorio · Observa')),
         const Positioned(
             left: 320,
             top: 4,
@@ -763,7 +770,8 @@ class _PantallaComoCambiaRespiracionState
           left: 680,
           top: 422,
           child: BotonSiguiente(
-            onTap: () => terminarPaso(
+            texto: widget.alTerminar == null ? 'Siguiente' : 'Al experimento',
+            onTap: widget.alTerminar ?? () => terminarPaso(
               context,
               actividad: Actividades.m2Respiracion,
               estrellas:
@@ -1273,7 +1281,16 @@ class PantallaLabRespiracion extends StatefulWidget {
 }
 
 class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
-  int _etapa = 0; // 0 recorrido, 1 simulación, 2 comparar
+  // -2 pregunta e hipótesis, -1 observa situaciones,
+  // 0 recorrido, 1 simulación, 2 comparar
+  int _etapa = -2;
+  int? _hipotesis;
+
+  static const _hipotesisOpciones = [
+    (Icons.directions_run_rounded, 'Respiro más rápido cuando mi cuerpo se mueve más.'),
+    (Icons.drag_handle_rounded, 'Respiro igual, haga lo que haga.'),
+    (Icons.bedtime_rounded, 'Respiro más lento cuando corro.'),
+  ];
   int _erroresRecorrido = 0;
   // Simulación
   bool _inhalando = false;
@@ -1342,8 +1359,94 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
     });
   }
 
+  Widget _pantallaHipotesis() => Escenario(
+        velo: 0.15,
+        colorVelo: _azul,
+        children: [
+          const BotonVolverEscena(),
+          const Positioned(left: 64, top: 14, child: EtiquetaSeccion('Laboratorio')),
+          const Positioned(left: 300, top: 4, child: BannerTitulo('Pregunta e hipótesis', tam: 22)),
+          const Positioned(
+            left: 0,
+            top: 62,
+            child: ZatiConGlobo(
+              texto: 'Los científicos empiezan con una pregunta y proponen una hipótesis: una respuesta que después comprueban con experimentos.',
+              tamZati: 160,
+              anchoGlobo: 236,
+              altoGlobo: 170,
+              tamLetra: 14,
+              globoArriba: true,
+            ),
+          ),
+          Positioned(
+            left: 260,
+            top: 64,
+            width: 594,
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), border: Border.all(color: _azul, width: 4)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                const Row(children: [
+                  Icon(Icons.help_rounded, color: _azul, size: 30),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text('Pregunta: ¿tu respiración cambia según lo que haces?',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: _azul)),
+                  ),
+                ]),
+                const SizedBox(height: 10),
+                const Text('Elige tu hipótesis (lo que crees que pasa):', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 6),
+                for (var i = 0; i < _hipotesisOpciones.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Parpadeo(
+                      activo: _hipotesis == null,
+                      periodo: const Duration(milliseconds: 1300),
+                      child: Rebote(
+                        onTap: () => setState(() => _hipotesis = i),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                          decoration: BoxDecoration(
+                            color: _hipotesis == i ? _azul : const Color(0xFFEAF4FF),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: _azul, width: 2),
+                          ),
+                          child: Row(children: [
+                            Icon(_hipotesisOpciones[i].$1, color: _hipotesis == i ? Colors.white : _azul),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(_hipotesisOpciones[i].$2,
+                                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: _hipotesis == i ? Colors.white : ColoresJuego.texto)),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ),
+              ]),
+            ),
+          ),
+          if (_hipotesis == null)
+            const Positioned(
+              left: 260,
+              top: 426,
+              child: IndicacionControl(accion: AccionControl.tocar, extra: 'una hipótesis.', color: _azul, tam: 13),
+            ),
+          if (_hipotesis != null)
+            Positioned(
+              left: 680,
+              top: 422,
+              child: BotonSiguiente(texto: 'A observar', onTap: () => setState(() => _etapa = -1)),
+            ),
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
+    if (_etapa == -2) return _pantallaHipotesis();
+    if (_etapa == -1) return PantallaComoCambiaRespiracion(alTerminar: () => setState(() => _etapa = 0));
     final hijos = <Widget>[];
     final titulos = [
       '1. Arma el recorrido',
@@ -1717,6 +1820,19 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
                             color: acerto
                                 ? ColoresJuego.correcto
                                 : ColoresJuego.incorrecto)),
+                  // Conclusión: ¿se comprobó la hipótesis?
+                  if (acerto && _hipotesis != null)
+                    Container(
+                      margin: const EdgeInsets.only(top: 6),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          color: _hipotesis == 0 ? const Color(0xFFE8F5E9) : const Color(0xFFFFF3E0), borderRadius: BorderRadius.circular(12)),
+                      child: Text(
+                          _hipotesis == 0
+                              ? '🔬 Conclusión: tu hipótesis se comprobó. Respiras más rápido cuando te mueves.'
+                              : '🔬 Conclusión: tu hipótesis no se comprobó, ¡y está bien! Los experimentos muestran que respiras más rápido cuando te mueves.',
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                    ),
                 ],
               ),
             ),

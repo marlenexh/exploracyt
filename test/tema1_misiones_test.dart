@@ -137,6 +137,13 @@ void main() {
       await tester
           .pumpWidget(_envolver(const PantallaLabRespiracion(), progreso: p));
       await _cuadros(tester, 6);
+      // 0. Pregunta, hipótesis y observación de situaciones
+      await tester.tap(find.text('Respiro más rápido cuando mi cuerpo se mueve más.'));
+      await _cuadros(tester, 3);
+      await tester.tap(find.byTooltip('A observar'));
+      await _cuadros(tester, 6);
+      await tester.tap(find.byTooltip('Al experimento'));
+      await _cuadros(tester, 6);
       // 1. Arma el recorrido (los recuadros están numerados en orden)
       for (final x in [
         'Nariz',
@@ -375,7 +382,7 @@ void main() {
       expect(find.text('Misión 1'), findsOneWidget);
       await tester.tap(find.text('Misión 1'));
       await _cuadros(tester, 20);
-      expect(find.text('¿Qué es el cuerpo humano?'), findsWidgets);
+      expect(find.byType(PantallaCuerpoHumano), findsOneWidget);
       // Abre y cierra una ventana dentro del juego girado
       await tester.tap(find.byTooltip('Siguiente'));
       await _cuadros(tester, 10);

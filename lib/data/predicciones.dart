@@ -17,10 +17,14 @@ class Prediccion {
 /// Predicciones por id de paso (simulaciones y experimentos de todos los mundos).
 const predicciones = <String, Prediccion>{
   // ---------------- Biología ----------------
-  't2_m1_micro': Prediccion(
+  't2_m2_micro': Prediccion(
       'Si miras un pedacito de piel de cebolla con un microscopio, ¿qué crees que verás?',
       ['Muchas celditas pegadas, como ladrillos', 'Nada: por dentro está vacía', 'Animalitos nadando'],
       'Todos los seres vivos están hechos de células. En la cebolla se ven como ladrillitos acomodados uno junto a otro.'),
+  't2_m2_clas': Prediccion(
+      '¿Qué crees que tiene la célula de una planta que NO tiene la de un animal?',
+      ['Una pared dura y partes verdes', 'Un núcleo', 'Nada: son iguales'],
+      'La célula vegetal tiene pared celular y cloroplastos verdes. Las dos tienen núcleo, membrana y citoplasma.'),
   't3_m2_plato': Prediccion(
       '¿Qué crees que debe tener un plato de comida saludable?',
       ['Verduras, frutas, cereales y un poco de proteína', 'Solo carne', 'Solo pan y dulces'],

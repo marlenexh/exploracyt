@@ -12,6 +12,7 @@ import '../tema1/escenario.dart';
 import '../tema1/pantalla_recorrido.dart' show BotonOpcion, EstadoOpcion;
 import 'motor.dart';
 import '../../ciencia/barajar.dart';
+import '../../ciencia/control_dispositivo.dart';
 
 /// Actividades genéricas, todas sobre el lienzo fijo de [Escenario].
 
@@ -160,7 +161,10 @@ class _PantallaClasificarState extends State<PantallaClasificar> with SingleTick
 
   @override
   Widget build(BuildContext context) {
-    final pendientes = [for (final i in _orden) if (!_colocados.containsKey(i)) i];
+    final pendientes = [
+      for (final i in _orden)
+        if (!_colocados.containsKey(i)) i
+    ];
     final listo = pendientes.isEmpty;
     final n = widget.grupos.length;
     final ancho = (606 - (n - 1) * 8) / n;
@@ -177,11 +181,11 @@ class _PantallaClasificarState extends State<PantallaClasificar> with SingleTick
           height: 150,
           child: Container(
             padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(20), border: Border.all(color: widget.color, width: 2.5)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(20), border: Border.all(color: widget.color, width: 2.5)),
             child: listo
                 ? Center(
-                    child: Text('¡Clasificaste todo! 🎉',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: oscurecer(widget.color, 0.1))),
+                    child: Text('¡Clasificaste todo! 🎉', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: oscurecer(widget.color, 0.1))),
                   )
                 : SingleChildScrollView(
                     child: Wrap(
@@ -190,7 +194,8 @@ class _PantallaClasificarState extends State<PantallaClasificar> with SingleTick
                       alignment: WrapAlignment.center,
                       children: [
                         for (final i in pendientes)
-                          _arrastrable<int>(i, FichaBio(emoji: widget.items[i].emoji, texto: widget.items[i].texto, color: widget.color, ancho: 140), ancho: 140),
+                          _arrastrable<int>(i, FichaBio(emoji: widget.items[i].emoji, texto: widget.items[i].texto, color: widget.color, ancho: 140),
+                              ancho: 140),
                       ],
                     ),
                   ),
@@ -242,7 +247,10 @@ class _PantallaClasificarState extends State<PantallaClasificar> with SingleTick
 
   Widget _caja(int g, bool activa) {
     final grupo = widget.grupos[g];
-    final dentro = [for (final e in _colocados.entries) if (e.value == g) e.key];
+    final dentro = [
+      for (final e in _colocados.entries)
+        if (e.value == g) e.key
+    ];
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: const EdgeInsets.all(6),
@@ -328,8 +336,7 @@ class _PantallaOrdenarState extends State<PantallaOrdenar> {
     final cols = n <= 4 ? n : (n / 2).ceil();
     final ancho = 606 / cols;
     return [
-      for (var i = 0; i < n; i++)
-        Offset(244 + (i % cols) * ancho + (ancho - 132) / 2, 72 + (i ~/ cols) * 120.0),
+      for (var i = 0; i < n; i++) Offset(244 + (i % cols) * ancho + (ancho - 132) / 2, 72 + (i ~/ cols) * 120.0),
     ];
   }
 
@@ -366,7 +373,10 @@ class _PantallaOrdenarState extends State<PantallaOrdenar> {
   @override
   Widget build(BuildContext context) {
     final pos = _posiciones;
-    final pendientes = [for (final i in _orden) if (!_ranuras.contains(i)) i];
+    final pendientes = [
+      for (final i in _orden)
+        if (!_ranuras.contains(i)) i
+    ];
     return Escenario(
       velo: 0.12,
       colorVelo: widget.color,
@@ -433,7 +443,8 @@ class _PantallaOrdenarState extends State<PantallaOrdenar> {
           height: 96,
           child: Container(
             padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(18), border: Border.all(color: widget.color, width: 2)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.92), borderRadius: BorderRadius.circular(18), border: Border.all(color: widget.color, width: 2)),
             child: SingleChildScrollView(
               child: Wrap(
                 spacing: 6,
@@ -776,14 +787,17 @@ class _JuegoAtraparState extends State<JuegoAtrapar> with SingleTickerProviderSt
   int _puntos = 0, _vidas = 5;
   bool _jugando = false, _terminado = false;
   String? _ultimoAviso;
+  final _flechas = FlechasTeclado();
 
   @override
   void dispose() {
+    _flechas.desactivar();
     _ticker.dispose();
     super.dispose();
   }
 
   void _comenzar() {
+    _flechas.activar();
     setState(() {
       _caen.clear();
       _mensajes.clear();
@@ -808,6 +822,8 @@ class _JuegoAtraparState extends State<JuegoAtrapar> with SingleTickerProviderSt
     _ultimo = ahora;
     if (!_jugando) return;
     _t += dt;
+    final dir = _flechas.direccion.dx;
+    if (dir != 0) _mover(_x + dir * 420 * dt);
     final dificultad = 1 + 1.1 * _t / widget.duracion;
     _proxima -= dt;
     if (_proxima <= 0) {
@@ -842,6 +858,7 @@ class _JuegoAtraparState extends State<JuegoAtrapar> with SingleTickerProviderSt
       _jugando = false;
       _terminado = true;
       _ticker.stop();
+      _flechas.desactivar();
       final estrellas = _vidas <= 0 ? (_puntos >= 10 ? 1 : 0) : (_puntos >= 28 ? 3 : (_puntos >= 16 ? 2 : 1));
       if (estrellas > 0) {
         terminarPaso(context,
@@ -867,16 +884,32 @@ class _JuegoAtraparState extends State<JuegoAtrapar> with SingleTickerProviderSt
       children: [
         Positioned.fromRect(
           rect: area,
-          child: GestureDetector(
-            onPanStart: (d) => _mover(d.localPosition.dx + area.left),
-            onPanUpdate: (d) => _mover(d.localPosition.dx + area.left),
-            onTapDown: (d) => _mover(d.localPosition.dx + area.left),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(26),
-              child: CustomPaint(size: area.size, painter: _PintorAtrapar(_t, _x, _caen, _mensajes, widget.recolector, widget.color)),
+          child: MouseRegion(
+            onHover: (d) => _mover(d.localPosition.dx + area.left),
+            child: GestureDetector(
+              onPanStart: (d) => _mover(d.localPosition.dx + area.left),
+              onPanUpdate: (d) => _mover(d.localPosition.dx + area.left),
+              onTapDown: (d) => _mover(d.localPosition.dx + area.left),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(26),
+                child: CustomPaint(size: area.size, painter: _PintorAtrapar(_t, _x, _caen, _mensajes, widget.recolector, widget.color)),
+              ),
             ),
           ),
         ),
+        // La indicación se queda visible mientras se juega.
+        if (_jugando)
+          Positioned(
+            left: 70,
+            right: 70,
+            bottom: 14,
+            child: IgnorePointer(
+              child: Center(
+                child: IndicacionControl(
+                    accion: AccionControl.mover, color: oscurecer(widget.color, 0.2), extra: 'Atrapa lo bueno y esquiva lo demás.', tam: 13.5),
+              ),
+            ),
+          ),
         const Positioned(left: 64, top: 14, child: EtiquetaSeccion('Juego')),
         Positioned(
           left: 260,
@@ -886,7 +919,8 @@ class _JuegoAtraparState extends State<JuegoAtrapar> with SingleTickerProviderSt
             decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(20)),
             child: Row(
               children: [
-                for (var v = 0; v < 5; v++) Icon(v < _vidas ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: ColoresJuego.circulatorio, size: 20),
+                for (var v = 0; v < 5; v++)
+                  Icon(v < _vidas ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: ColoresJuego.circulatorio, size: 20),
                 const SizedBox(width: 12),
                 Text('⏱ ${math.max(0, widget.duracion - _t).ceil()} s', style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(width: 12),
@@ -932,10 +966,13 @@ class _JuegoAtraparState extends State<JuegoAtrapar> with SingleTickerProviderSt
                             const Text('Atrapa: ', style: TextStyle(fontWeight: FontWeight.w700)),
                             for (final c in widget.cosas.where((c) => c.buena).take(6)) Emoji(c.emoji, tam: 20),
                           ]),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 8),
+                          IndicacionControl(accion: AccionControl.mover, color: oscurecer(widget.color, 0.2), tam: 13),
+                          const SizedBox(height: 10),
                           Tooltip(
                             message: 'Jugar',
-                            child: BotonJuego(texto: _terminado ? 'Jugar otra vez' : '¡A jugar!', icono: Icons.play_arrow_rounded, color: widget.color, onTap: _comenzar),
+                            child: BotonJuego(
+                                texto: _terminado ? 'Jugar otra vez' : '¡A jugar!', icono: Icons.play_arrow_rounded, color: widget.color, onTap: _comenzar),
                           ),
                         ],
                       ),
@@ -965,8 +1002,8 @@ class _PintorAtrapar extends CustomPainter {
     c.drawRect(
         r,
         Paint()
-          ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [aclarar(color, 0.75), aclarar(color, 0.92)])
-              .createShader(r));
+          ..shader =
+              LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [aclarar(color, 0.75), aclarar(color, 0.92)]).createShader(r));
     for (var i = 0; i < 4; i++) {
       final cx = ((i * 230 + t * 18) % (s.width + 200)) - 100;
       for (final d in const [Offset(0, 0), Offset(30, -10), Offset(60, 0)]) {
@@ -1227,7 +1264,8 @@ class _PantallaSituacionBioState extends State<PantallaSituacionBio> {
                         if (_elegida != null && !acerto)
                           const Text('🤔 Piensa en lo que aprendiste e inténtalo otra vez.',
                               style: TextStyle(fontWeight: FontWeight.w600, color: ColoresJuego.incorrecto)),
-                        if (acerto) Text('✅ ${e.explicacion}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: ColoresJuego.correcto)),
+                        if (acerto)
+                          Text('✅ ${e.explicacion}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: ColoresJuego.correcto)),
                       ],
                     ),
                   ),

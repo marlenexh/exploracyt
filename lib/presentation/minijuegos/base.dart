@@ -6,7 +6,10 @@ import 'package:flame/effects.dart';
 import 'package:flame/game.dart';
 import 'package:flame/particles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+
+import '../ciencia/control_dispositivo.dart';
 
 import '../biology/tema1/componentes.dart' show terminarPaso;
 import '../biology/tema1/comunes.dart';
@@ -196,7 +199,20 @@ class PantallaMiniJuego<M extends ModeloJuego> extends StatefulWidget {
     this.alArrastrar,
     this.alSoltar,
     this.onTerminar,
+    this.control = AccionControl.tocar,
+    this.flechas = false,
+    this.meta,
   });
+
+  /// Cómo se juega: se muestra una indicación según el aparato (dedo o mouse).
+  final AccionControl control;
+
+  /// Si es true, en computadora también se mueve con las flechas del teclado
+  /// (mueven un puntero que se entrega a [alArrastrar]).
+  final bool flechas;
+
+  /// Qué hay que lograr, en pocas palabras (se queda visible al jugar).
+  final String? meta;
   final String actividad, titulo, seccion;
   final Color color;
   final M Function() crearModelo;
@@ -215,14 +231,45 @@ class PantallaMiniJuego<M extends ModeloJuego> extends StatefulWidget {
   State<PantallaMiniJuego<M>> createState() => PantallaMiniJuegoState<M>();
 }
 
-class PantallaMiniJuegoState<M extends ModeloJuego> extends State<PantallaMiniJuego<M>> {
+class PantallaMiniJuegoState<M extends ModeloJuego> extends State<PantallaMiniJuego<M>> with SingleTickerProviderStateMixin {
   late final M modelo = widget.crearModelo();
   late final JuegoFlame<M> juego = JuegoFlame<M>(modelo, widget.capas);
   bool _entregado = false;
+  final _teclas = FlechasTeclado();
+  late final Ticker _reloj = createTicker(_conFlechas);
+  Duration _antes = Duration.zero;
+  Offset _puntero = const Offset(anchoJuego / 2, altoJuego / 2);
 
   void jugar() {
     HapticFeedback.lightImpact();
     modelo.empezar();
+    if (widget.flechas && widget.alArrastrar != null) {
+      _teclas.activar();
+      _antes = Duration.zero;
+      if (!_reloj.isActive) _reloj.start();
+    }
+  }
+
+  void _conFlechas(Duration d) {
+    final dt = ((d - _antes).inMicroseconds / 1e6).clamp(0.0, 0.05);
+    _antes = d;
+    if (!modelo.jugando) return;
+    final dir = _teclas.direccion;
+    if (dir == Offset.zero) return;
+    _puntero = Offset((_puntero.dx + dir.dx * 300 * dt).clamp(0, anchoJuego), (_puntero.dy + dir.dy * 300 * dt).clamp(0, altoJuego));
+    widget.alArrastrar!(modelo, _puntero);
+  }
+
+  void _arrastrar(M m, Offset p) {
+    _puntero = p;
+    widget.alArrastrar?.call(m, p);
+  }
+
+  @override
+  void dispose() {
+    _teclas.desactivar();
+    _reloj.dispose();
+    super.dispose();
   }
 
   void terminar() {
@@ -279,16 +326,36 @@ class PantallaMiniJuegoState<M extends ModeloJuego> extends State<PantallaMiniJu
                         key: const ValueKey('area_minijuego'),
                         behavior: HitTestBehavior.translucent,
                         onTapDown: (d) => widget.alTocar?.call(m, d.localPosition),
-                        onPanStart: (d) => widget.alArrastrar?.call(m, d.localPosition),
-                        onPanUpdate: (d) => widget.alArrastrar?.call(m, d.localPosition),
+                        onPanStart: (d) => _arrastrar(m, d.localPosition),
+                        onPanUpdate: (d) => _arrastrar(m, d.localPosition),
                         onPanEnd: (_) => widget.alSoltar?.call(m),
                       ),
                     ),
                     if (!m.jugando && !m.terminado)
                       Center(
-                        child: Tooltip(
-                          message: '¡Jugar!',
-                          child: BotonJuego(texto: '¡Jugar!', icono: Icons.play_arrow_rounded, color: const Color(0xFF2DB84C), onTap: jugar),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          IndicacionControl(accion: widget.control, flechas: widget.flechas, color: oscurecer(widget.color, 0.15), extra: widget.meta),
+                          const SizedBox(height: 12),
+                          Tooltip(
+                            message: '¡Jugar!',
+                            child: BotonJuego(texto: '¡Jugar!', icono: Icons.play_arrow_rounded, color: const Color(0xFF2DB84C), onTap: jugar),
+                          ),
+                        ]),
+                      ),
+                    // La indicación se queda visible mientras se juega.
+                    if (m.jugando)
+                      Positioned(
+                        left: 8,
+                        right: 8,
+                        bottom: 6,
+                        child: IgnorePointer(
+                          child: Center(
+                            child: Opacity(
+                              opacity: 0.92,
+                              child: IndicacionControl(
+                                  accion: widget.control, flechas: widget.flechas, color: oscurecer(widget.color, 0.15), extra: widget.meta, tam: 12),
+                            ),
+                          ),
                         ),
                       ),
                     if (m.terminado)

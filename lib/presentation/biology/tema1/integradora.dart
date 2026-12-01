@@ -6,6 +6,7 @@ import 'aventura.dart';
 import 'comunes.dart';
 import 'componentes.dart';
 import 'escenario.dart';
+import 'escenas_excursion.dart';
 import 'misiones.dart' show ConfiguracionJuego;
 import 'pantalla_recorrido.dart' show BotonOpcion, EstadoOpcion;
 import 'progreso.dart';
@@ -184,12 +185,27 @@ class _PantallaSituacionIntegradoraState
           left: 0,
           top: 62,
           child: ZatiConGlobo(
-            texto: '${e.titulo}\n\n${e.narracion}',
-            tamZati: 165,
-            anchoGlobo: 236,
-            altoGlobo: 200,
+            texto: e.narracion,
+            tamZati: 0.1,
+            anchoGlobo: 238,
+            altoGlobo: 168,
             tamLetra: 14.5,
             globoArriba: true,
+          ),
+        ),
+        // La situación narrada, animada.
+        Positioned(
+          left: 6,
+          top: 244,
+          width: 234,
+          height: 170,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: const Color(0xFF8B5CF6), width: 3),
+            ),
+            child: EscenaExcursionAnimada(
+                key: ValueKey('excursion$_i'), indice: _i, resuelta: acerto),
           ),
         ),
         Positioned(
@@ -207,20 +223,11 @@ class _PantallaSituacionIntegradoraState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Text('Escena ${_i + 1} de ${escenasExcursion.length}',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF8B5CF6))),
-                    const Spacer(),
-                    for (final ic in e.iconos)
-                      Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: Icon(ic,
-                              size: 30, color: const Color(0xFF6A3FC8))),
-                  ],
-                ),
+                Text('Escena ${_i + 1} de ${escenasExcursion.length}: ${e.titulo}',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF8B5CF6))),
+
                 const SizedBox(height: 4),
                 Text(e.pregunta,
                     style: const TextStyle(
@@ -448,13 +455,13 @@ class PantallaInsigniaFinal extends StatelessWidget {
                 ),
               const SizedBox(height: 10),
               Tooltip(
-                message: 'Volver a las misiones',
+                message: 'Ir al menú de los temas',
                 child: BotonJuego(
                   texto: '¡Terminar!',
                   icono: Icons.emoji_events_rounded,
                   color: const Color(0xFFFF8A00),
                   grande: true,
-                  onTap: () => Navigator.of(context).maybePop(),
+                  onTap: () => irAlMenuDeTemas(context),
                 ),
               ),
             ],
@@ -462,6 +469,46 @@ class PantallaInsigniaFinal extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// La insignia del Tema 1 tal como se gana: medalla con listones y rayos.
+/// Si todavía no se gana, se ve en gris con un candado.
+class MedallaTema1 extends StatelessWidget {
+  const MedallaTema1({super.key, this.tam = 230, this.ganada = true});
+  final double tam;
+  final bool ganada;
+
+  @override
+  Widget build(BuildContext context) {
+    final medalla = SizedBox(
+      width: tam,
+      height: tam,
+      child: Stack(alignment: Alignment.center, children: [
+        Movimiento(
+          tipo: TipoMovimiento.girar,
+          intensidad: ganada ? 0.3 : 0,
+          child: SizedBox(width: tam, height: tam, child: const CustomPaint(painter: _PintorRayos())),
+        ),
+        SizedBox(width: tam * 0.74, height: tam * 0.87, child: const CustomPaint(painter: _PintorMedalla())),
+      ]),
+    );
+    if (ganada) return medalla;
+    return Stack(alignment: Alignment.center, children: [
+      Opacity(
+        opacity: 0.45,
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.matrix([
+            0.33, 0.33, 0.33, 0, 0, //
+            0.33, 0.33, 0.33, 0, 0, //
+            0.33, 0.33, 0.33, 0, 0, //
+            0, 0, 0, 1, 0,
+          ]),
+          child: medalla,
+        ),
+      ),
+      Icon(Icons.lock_rounded, size: tam * 0.25, color: const Color(0xFF6D6A80)),
+    ]);
   }
 }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ciencia/glosario_chips.dart';
 import '../biology/tema1/aventura.dart' show BannerTitulo;
 import '../biology/tema1/comunes.dart';
 import '../biology/tema1/escenario.dart';
@@ -27,9 +28,12 @@ Widget encabezadoEle(String seccion, String titulo, Color color) => Positioned(
 
 /// Globo de Zati con el mensaje del momento (Zati pequeño a la izquierda).
 class GloboZatiEle extends StatelessWidget {
-  const GloboZatiEle(this.texto, {super.key, this.tam = 13.5});
+  const GloboZatiEle(this.texto, {super.key, this.tam = 13.5, this.palabras = true});
   final String texto;
   final double tam;
+
+  /// Muestra los cuadritos de “Palabras difíciles” del texto.
+  final bool palabras;
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.fromLTRB(6, 6, 10, 6),
@@ -46,10 +50,14 @@ class GloboZatiEle extends StatelessWidget {
             const SizedBox(width: 4),
             Expanded(
               child: SingleChildScrollView(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
-                  child: Text(texto, key: ValueKey(texto), style: TextStyle(fontSize: tam, height: 1.2, color: ColoresJuego.texto)),
-                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    child: Text(texto, key: ValueKey(texto), style: TextStyle(fontSize: tam, height: 1.2, color: ColoresJuego.texto)),
+                  ),
+                  if (palabras)
+                    Padding(padding: const EdgeInsets.only(top: 4), child: ChipsGlosario(texto: texto, color: const Color(0xFF7C4DFF), compacto: true)),
+                ]),
               ),
             ),
           ],

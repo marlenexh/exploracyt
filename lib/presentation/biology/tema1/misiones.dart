@@ -97,11 +97,6 @@ final misionesTema1 = <Mision>[
         'El sistema circulatorio de la Estación dejó de funcionar. ¡Vamos a descubrir cómo trabajan el corazón y la sangre para repararlo!',
     mensajeFinal: '¡El sistema circulatorio de la Estación vuelve a latir!',
     pasos: [
-      _v(
-          '¿Qué es el cuerpo humano?',
-          TipoPaso.explicacion,
-          Actividades.tourIntro,
-          () => PantallaRecorrido(capitulo: _cap(Actividades.tourIntro))),
       _p('El cuerpo humano y sus sistemas', TipoPaso.explicacion,
           Actividades.m1Cuerpo, () => const PantallaCuerpoHumano()),
       _p(
@@ -148,11 +143,6 @@ final misionesTema1 = <Mision>[
               PantallaRecorrido(capitulo: _cap(Actividades.tourRespiratorio))),
       _p('El intercambio de gases', TipoPaso.explicacion,
           Actividades.m2Intercambio, () => const PantallaIntercambioGases()),
-      _p(
-          '¿Cómo cambia tu respiración?',
-          TipoPaso.explicacion,
-          Actividades.m2Respiracion,
-          () => const PantallaComoCambiaRespiracion()),
       _p('El ambiente también influye', TipoPaso.explicacion,
           Actividades.m2Ambiente, () => const PantallaAmbienteRespiracion()),
       _p(
@@ -230,6 +220,8 @@ final misionesTema1 = <Mision>[
         '¡Último desafío! Resuelve una situación usando lo que sabes de los tres sistemas.',
     mensajeFinal: '¡Todos los sistemas trabajan en equipo otra vez!',
     pasos: [
+      _v('Tu cuerpo, un gran equipo', TipoPaso.explicacion, Actividades.tourIntro,
+          () => PantallaRecorrido(capitulo: _cap(Actividades.tourIntro))),
       _v('El cuerpo completo en 3D', TipoPaso.sim3d, Actividades.simCuerpo,
           () => const PantallaSimulacion3D(inicial: 2, soloModelo: true)),
       _p('La excursión al cerro', TipoPaso.reto, Actividades.intSituacion,
@@ -246,7 +238,7 @@ bool misionDesbloqueada(ProgresoJuego p, int indice) =>
     indice == 0 || misionesTema1[indice - 1].completa(p);
 
 /// Al entrar a una misión nueva se abre directamente su primera explicación
-/// (en la Misión 1: "¿Qué es el cuerpo humano?"); al terminarla se muestran
+/// (en la Misión 1: "El cuerpo humano y sus sistemas"); al terminarla se muestran
 /// los pasos de la misión.
 Future<void> abrirMision(BuildContext context, Mision m) async {
   final p = ProgresoScope.read(context);

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../ciencia/control_dispositivo.dart';
 import 'comunes.dart';
 import 'contenido.dart';
 import 'escenas_3d.dart';
@@ -249,13 +250,33 @@ class _PantallaSimulacion3DState extends State<PantallaSimulacion3D>
                 ],
               ),
             ),
+            // Qué hay que hacer (parpadea hasta descubrir todas las partes).
+            Positioned(
+              left: 8,
+              right: 8,
+              top: 8,
+              child: IgnorePointer(
+                child: Center(
+                  child: descubiertos >= m.objetivos.length
+                      ? const _Etiqueta('¡Descubriste todas las partes! ✅')
+                      : IndicacionControl(
+                          accion: AccionControl.tocar,
+                          color: ColoresJuego.sim3d,
+                          tam: 13,
+                          extra: 'cada parte del modelo para descubrirla: llevas $descubiertos de ${m.objetivos.length}.',
+                        ),
+                ),
+              ),
+            ),
             Positioned(
               left: 0,
               right: 0,
               bottom: 6,
               child: Center(
                 child: _Etiqueta(
-                  'Arrastra para girar · pellizca para acercar · toca una parte',
+                  esTactil()
+                      ? 'Arrastra tu dedo para girar · pellizca para acercar · toca una parte'
+                      : 'Arrastra con el mouse para girar · usa + y − para acercar · haz clic en una parte',
                 ),
               ),
             ),

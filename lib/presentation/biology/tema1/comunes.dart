@@ -108,6 +108,14 @@ ThemeData temaJuego() {
   );
 }
 
+/// Cierra todas las pantallas del juego del tema y regresa al menú de los
+/// temas del mundo (se usa al terminar todas las misiones y ver la insignia).
+void irAlMenuDeTemas(BuildContext context) {
+  final nav = Navigator.of(context);
+  nav.popUntil((r) => r is! RutaJuego);
+  if (nav.canPop()) nav.pop();
+}
+
 /// Abre una pantalla del juego conservando el tema, el progreso y la
 /// configuración, con una transición divertida y el fondo del bosque.
 Future<T?> abrirPantalla<T>(
