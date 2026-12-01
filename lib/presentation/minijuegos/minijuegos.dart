@@ -9,6 +9,7 @@ import 'juego_globulo.dart';
 import 'juego_lanzamiento.dart';
 import '../ciencia/control_dispositivo.dart';
 import 'juego_moleculas.dart';
+import 'juego_plataforma_celulas.dart';
 import 'juego_plataformas.dart';
 
 /// Los mini-juegos de acción (hechos con Flame), uno por mundo, y la aventura
@@ -96,6 +97,73 @@ Widget juegoPlataformas(String actividad, {Color color = const Color(0xFF1E88E5)
         Tooltip(message: 'Ejecutar', child: ChipEle(texto: '▶ Ejecutar', activo: true, color: const Color(0xFF2DB84C), onTap: m.ejecutar)),
       ]),
     );
+
+Widget juegoPlataformaCelulas(String actividad, {Color color = const Color(0xFF7E57C2)}) => PantallaMiniJuego<ModeloPlataformaCelulas>(
+      actividad: actividad,
+      titulo: 'Zati en el mundo de las células',
+      color: color,
+      crearModelo: ModeloPlataformaCelulas.new,
+      capas: capasPlataformaCelulas,
+      aprendizaje: 'Los seres unicelulares tienen una sola célula (bacteria, ameba); los pluricelulares tienen muchísimas (perro, árbol).',
+      control: AccionControl.correr,
+      meta: 'Junta los seres correctos y llega a la meta.',
+      alTeclas: (m, d) => m.flechas(d),
+      indicacionArriba: true,
+      controles: (context, m) => Row(children: [
+        _BotonSostener(icono: Icons.arrow_back_rounded, texto: 'Izquierda', alCambiar: (v) => m.izq = v),
+        const SizedBox(width: 8),
+        _BotonSostener(icono: Icons.arrow_forward_rounded, texto: 'Derecha', alCambiar: (v) => m.der = v),
+        const Spacer(),
+        _BotonSostener(
+            icono: Icons.arrow_upward_rounded,
+            texto: 'Saltar',
+            alCambiar: (v) {
+              if (v) m.saltar();
+            },
+            color: const Color(0xFFFF7043)),
+      ]),
+    );
+
+/// Botón que funciona mientras se mantiene presionado (correr, saltar).
+class _BotonSostener extends StatefulWidget {
+  const _BotonSostener({required this.icono, required this.texto, required this.alCambiar, this.color = const Color(0xFF7E57C2)});
+  final IconData icono;
+  final String texto;
+  final ValueChanged<bool> alCambiar;
+  final Color color;
+  @override
+  State<_BotonSostener> createState() => _BotonSostenerState();
+}
+
+class _BotonSostenerState extends State<_BotonSostener> {
+  bool _abajo = false;
+  void _poner(bool v) {
+    if (v == _abajo) return;
+    setState(() => _abajo = v);
+    widget.alCambiar(v);
+  }
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: widget.texto,
+        child: Listener(
+          onPointerDown: (_) => _poner(true),
+          onPointerUp: (_) => _poner(false),
+          onPointerCancel: (_) => _poner(false),
+          child: Container(
+            width: 70,
+            height: 52,
+            decoration: BoxDecoration(
+              color: _abajo ? Colors.white : widget.color,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 6, offset: Offset(0, 3))],
+            ),
+            child: Icon(widget.icono, size: 32, color: _abajo ? widget.color : Colors.white),
+          ),
+        ),
+      );
+}
 
 /// La aventura final (desde la pantalla de la Brújula).
 Widget juegoAventuraFinal({required void Function(ModeloAventura m) onTerminar}) => PantallaMiniJuego<ModeloAventura>(

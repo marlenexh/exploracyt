@@ -202,7 +202,18 @@ class PantallaMiniJuego<M extends ModeloJuego> extends StatefulWidget {
     this.control = AccionControl.tocar,
     this.flechas = false,
     this.meta,
+    this.alTeclas,
+    this.indicacionArriba = false,
   });
+
+  /// Si es true, la indicación que se ve al jugar va arriba (para no tapar
+  /// el suelo en juegos de plataformas).
+  final bool indicacionArriba;
+
+  /// Si no es null, recibe en cada cuadro la dirección de las flechas del
+  /// teclado (arriba también con la barra espaciadora), aunque no se presione
+  /// nada (dirección cero). Sirve para juegos de correr y saltar.
+  final void Function(M m, Offset direccion)? alTeclas;
 
   /// Cómo se juega: se muestra una indicación según el aparato (dedo o mouse).
   final AccionControl control;
@@ -243,7 +254,7 @@ class PantallaMiniJuegoState<M extends ModeloJuego> extends State<PantallaMiniJu
   void jugar() {
     HapticFeedback.lightImpact();
     modelo.empezar();
-    if (widget.flechas && widget.alArrastrar != null) {
+    if ((widget.flechas && widget.alArrastrar != null) || widget.alTeclas != null) {
       _teclas.activar();
       _antes = Duration.zero;
       if (!_reloj.isActive) _reloj.start();
@@ -255,6 +266,10 @@ class PantallaMiniJuegoState<M extends ModeloJuego> extends State<PantallaMiniJu
     _antes = d;
     if (!modelo.jugando) return;
     final dir = _teclas.direccion;
+    if (widget.alTeclas != null) {
+      widget.alTeclas!(modelo, dir);
+      return;
+    }
     if (dir == Offset.zero) return;
     _puntero = Offset((_puntero.dx + dir.dx * 300 * dt).clamp(0, anchoJuego), (_puntero.dy + dir.dy * 300 * dt).clamp(0, altoJuego));
     widget.alArrastrar!(modelo, _puntero);
@@ -347,7 +362,8 @@ class PantallaMiniJuegoState<M extends ModeloJuego> extends State<PantallaMiniJu
                       Positioned(
                         left: 8,
                         right: 8,
-                        bottom: 6,
+                        bottom: widget.indicacionArriba ? null : 6,
+                        top: widget.indicacionArriba ? 6 : null,
                         child: IgnorePointer(
                           child: Center(
                             child: Opacity(
