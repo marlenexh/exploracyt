@@ -210,7 +210,9 @@ void main() {
       expect(tester.takeException(), isNull);
       hechas++;
     }
-    // Tema 2 · Misión 2: la clasificación se hace ahora en 3D (SimCelulas3D).
-    expect(hechas, 17);
+    // Tema 2: la clasificación de la M2 se hace en 3D (SimCelulas3D); en la M3
+    // la clasificación va después de los ejemplos y el ordenamiento se
+    // cambió por el laboratorio con microscopio.
+    expect(hechas, 15);
   });
 }

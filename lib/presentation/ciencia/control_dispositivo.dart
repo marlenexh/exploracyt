@@ -22,6 +22,9 @@ enum AccionControl {
 
   /// Tocar o hacer clic en algo.
   tocar,
+
+  /// Correr y saltar (juego de plataformas).
+  correr,
 }
 
 /// Texto corto de cómo se controla, adaptado al aparato. Si hay [extra]
@@ -33,6 +36,8 @@ String textoControl(AccionControl accion, {bool flechas = true, String? extra}) 
       tactil ? 'Arrastra tu dedo para moverte.' : (flechas ? 'Muévete con las flechas del teclado o con el mouse.' : 'Muévete arrastrando con el mouse.'),
     AccionControl.arrastrar => tactil ? 'Arrastra con tu dedo cada pieza a su lugar.' : 'Arrastra con el mouse cada pieza a su lugar.',
     AccionControl.tocar => tactil ? 'Toca con tu dedo' : (extra == null ? 'Haz clic con el mouse' : 'Haz clic con el mouse en'),
+    AccionControl.correr =>
+      tactil ? 'Usa los botones ◀ ▶ para correr y ⤒ para saltar.' : 'Corre con las flechas ◀ ▶ y salta con la flecha ▲ o la barra espaciadora.',
   };
   if (accion == AccionControl.tocar) return extra == null ? '$base.' : '$base $extra';
   return extra == null ? base : '$base $extra';
@@ -101,10 +106,13 @@ class IndicacionControl extends StatelessWidget {
   Widget build(BuildContext context) {
     final tactil = esTactil();
     final iconos = tactil
-        ? [Icon(accion == AccionControl.tocar ? Icons.touch_app_rounded : Icons.swipe_rounded, color: Colors.white, size: tam + 6)]
+        ? [
+            Icon(accion == AccionControl.tocar || accion == AccionControl.correr ? Icons.touch_app_rounded : Icons.swipe_rounded,
+                color: Colors.white, size: tam + 6)
+          ]
         : [
-            if (accion == AccionControl.mover && flechas) Icon(Icons.keyboard_rounded, color: Colors.white, size: tam + 6),
-            Icon(Icons.mouse_rounded, color: Colors.white, size: tam + 6),
+            if ((accion == AccionControl.mover && flechas) || accion == AccionControl.correr) Icon(Icons.keyboard_rounded, color: Colors.white, size: tam + 6),
+            if (accion != AccionControl.correr) Icon(Icons.mouse_rounded, color: Colors.white, size: tam + 6),
           ];
     return Semantics(
       liveRegion: true,
@@ -157,6 +165,7 @@ class FlechasTeclado {
     LogicalKeyboardKey.arrowRight,
     LogicalKeyboardKey.arrowUp,
     LogicalKeyboardKey.arrowDown,
+    LogicalKeyboardKey.space,
   };
 
   bool _alTecla(KeyEvent e) {
@@ -173,7 +182,7 @@ class FlechasTeclado {
     var x = 0.0, y = 0.0;
     if (_presionadas.contains(LogicalKeyboardKey.arrowLeft)) x -= 1;
     if (_presionadas.contains(LogicalKeyboardKey.arrowRight)) x += 1;
-    if (_presionadas.contains(LogicalKeyboardKey.arrowUp)) y -= 1;
+    if (_presionadas.contains(LogicalKeyboardKey.arrowUp) || _presionadas.contains(LogicalKeyboardKey.space)) y -= 1;
     if (_presionadas.contains(LogicalKeyboardKey.arrowDown)) y += 1;
     return Offset(x, y);
   }

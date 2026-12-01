@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../minijuegos/juego_celula_viva.dart' show JuegoCelulaViva;
+import '../../minijuegos/minijuegos.dart' show juegoPlataformaCelulas;
 import 'fabrica.dart';
 import 'celulas_3d.dart';
+import 'ejemplos_unipluri.dart';
 import 'ilustraciones.dart';
 import 'intro_celula_tejido.dart';
 import 'juegos_celulas.dart';
+import 'lab_unipluri.dart';
 import 'motor.dart';
 import 'paneles_celula.dart';
+import 'paneles_unipluri.dart';
 import 'simulaciones.dart';
 
 /// Tema 2 · El mundo de las células.
@@ -326,50 +331,35 @@ final tema2 = TemaBio(
                     3: {'bacteria'},
                   },
                   mensajeFinal: '¡Ya sabes qué son los seres unicelulares y pluricelulares!',
+                  panel: (pestana) => PanelUniPluri(pestana: pestana),
                 )),
         PasoBio(
             '¿Una o muchas?',
             TipoPasoBio.juego,
             't2_m3_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Una o muchas células?',
+            (a) => EjemplosUniPluri(
                   color: _c3,
-                  instruccion: 'Arrastra cada ser vivo al grupo correcto.',
-                  grupos: const [GrupoClasificar('Unicelulares', '🦠', Color(0xFF8E24AA)), GrupoClasificar('Pluricelulares', '🌳', _c2)],
-                  items: const [
-                    ItemClasificar('🦠', 'Bacteria', 0, 'Las bacterias tienen una sola célula.'),
-                    ItemClasificar('🫧', 'Ameba', 0, 'La ameba es una sola célula que cambia de forma.'),
-                    ItemClasificar('🔵', 'Paramecio', 0, 'El paramecio nada con sus pelitos (cilios).'),
-                    ItemClasificar('🍞', 'Levadura del pan', 0, 'La levadura es un hongo de una sola célula.'),
-                    ItemClasificar('🐶', 'Perro', 1, 'Los animales tienen muchísimas células.'),
-                    ItemClasificar('🌻', 'Girasol', 1, 'Las plantas son pluricelulares.'),
-                    ItemClasificar('🍄', 'Hongo de sombrero', 1, 'Este hongo tiene muchas células.'),
-                    ItemClasificar('🧒', 'Niño', 1, 'Tu cuerpo tiene unos 30 billones de células.'),
-                  ],
-                  mensajeFinal: 'Hay seres vivos de una sola célula y otros de muchísimas.',
+                  juego: clasificar(
+                    a,
+                    seccion: '2. Clasifica',
+                    titulo: '¿Una o muchas células?',
+                    color: _c3,
+                    instruccion: 'Ahora analiza otros seres vivos. Arrastra cada uno al grupo correcto.',
+                    grupos: const [GrupoClasificar('Unicelulares', '🦠', Color(0xFF8E24AA)), GrupoClasificar('Pluricelulares', '🌳', _c2)],
+                    items: const [
+                      ItemClasificar('🟢', 'Euglena', 0, 'La euglena es una sola célula verde que nada en el agua.'),
+                      ItemClasificar('🥛', 'Bacteria del yogur', 0, 'Las bacterias son unicelulares.'),
+                      ItemClasificar('💠', 'Diatomea', 0, 'Es un alga diminuta de una sola célula con una cubierta de vidrio.'),
+                      ItemClasificar('🧫', 'Bacteria de la tos', 0, 'Aunque cause enfermedades, sigue siendo una sola célula.'),
+                      ItemClasificar('🪱', 'Lombriz', 1, 'La lombriz tiene muchísimas células.'),
+                      ItemClasificar('🐟', 'Pez', 1, 'Los animales son pluricelulares.'),
+                      ItemClasificar('🌹', 'Rosal', 1, 'Las plantas tienen muchas células.'),
+                      ItemClasificar('🐸', 'Rana', 1, 'La rana tiene tejidos y órganos: es pluricelular.'),
+                    ],
+                    mensajeFinal: 'Hay seres vivos de una sola célula y otros de muchísimas.',
+                  ),
                 )),
-        PasoBio(
-            'De la célula al organismo',
-            TipoPasoBio.laboratorio,
-            't2_m3_ord',
-            (a) => ordenar(
-                  a,
-                  seccion: '3. Organización',
-                  titulo: 'De la célula al organismo',
-                  color: _c3,
-                  instruccion: 'Ordena los niveles de organización, del más pequeño al más grande.',
-                  pasos: const [
-                    ('🔵', 'Célula'),
-                    ('🧩', 'Tejido'),
-                    ('❤️', 'Órgano'),
-                    ('🫀', 'Sistema'),
-                    ('🧒', 'Organismo'),
-                  ],
-                  explicacion: 'Las células forman tejidos, los tejidos órganos, los órganos sistemas, y los sistemas forman al organismo.',
-                  mensajeFinal: '¡Todo empieza con una célula!',
-                )),
+        PasoBio('Laboratorio: una o muchas células', TipoPasoBio.laboratorio, 't2_m3_lab', (a) => LabUniPluri(actividad: a, color: _c3)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -379,6 +369,7 @@ final tema2 = TemaBio(
                 titulo: 'Video: la importancia de las células',
                 tema: 'por qué las células son importantes',
                 siguiente: '¡Último reto de la misión!')),
+        PasoBio('Zati en el mundo de las células', TipoPasoBio.juego, 't2_m3_juego', (a) => juegoPlataformaCelulas(a, color: _c3)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -403,7 +394,8 @@ final tema2 = TemaBio(
                           Accion(Icons.wash_rounded, 'Lavarse las manos', true, 'Evita que bacterias dañinas entren a tu cuerpo.'),
                           Accion(Icons.wb_sunny_rounded, 'Asolearse mucho sin protección', false,
                               'El exceso de sol daña las células de la piel. Usa sombrero o bloqueador.'),
-                          Accion(Icons.smoking_rooms_rounded, 'Respirar humo de cigarro', false, 'El humo daña las células de los pulmones.'),
+                          Accion(Icons.no_food_rounded, 'Saltarse el desayuno todos los días', false,
+                              'Tus células se quedan sin la energía que necesitan para trabajar.'),
                           Accion(Icons.fastfood_rounded, 'Comer solo comida chatarra', false, 'No les da a tus células lo que necesitan.'),
                           Accion(Icons.bloodtype_rounded, 'No limpiar una herida', false, 'Pueden entrar bacterias. Lávala con agua y jabón.'),
                         ],
@@ -426,9 +418,10 @@ final tema2 = TemaBio(
       subtitulo: 'La feria de ciencias',
       emoji: '🏆',
       color: Color(0xFFFF8A00),
-      intro: '¡Último desafío! Ayuda a Mateo a preparar su proyecto sobre células para la feria de ciencias.',
+      intro: '¡Último desafío! Primero mantén vivas una célula animal y una vegetal; después ayuda a Mateo con su proyecto de la feria de ciencias.',
       mensajeFinal: '¡Resolviste el misterio de las muestras!',
       pasos: [
+        PasoBio('¡Mantén viva tu célula!', TipoPasoBio.juego, 't2_int_celula', (a) => JuegoCelulaViva(actividad: a)),
         PasoBio(
             'La feria de ciencias',
             TipoPasoBio.reto,
