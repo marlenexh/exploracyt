@@ -232,11 +232,13 @@ const ilUniPluri = Ilustracion(_uniPluri, {
 // ---------------------------------------------------------------------------
 
 const _nutrientes = [
-  ('carbohidratos', '🍞', Color(0xFFFFB74D), 0.5, 0.12),
-  ('proteinas', '🥚', Color(0xFFE57373), 0.88, 0.38),
-  ('grasas', '🥑', Color(0xFF9CCC65), 0.76, 0.86),
-  ('vitaminas', '🍎', Color(0xFFBA68C8), 0.24, 0.86),
-  ('agua', '💧', Color(0xFF4FC3F7), 0.12, 0.38),
+  ('carbohidratos', '🍞', Color(0xFFFFB74D), 0.5, 0.1),
+  ('proteinas', '🥚', Color(0xFFE57373), 0.86, 0.27),
+  ('grasas', '🥑', Color(0xFF9CCC65), 0.88, 0.62),
+  ('minerales', '🥛', Color(0xFF90A4AE), 0.68, 0.9),
+  ('vitaminas', '🍎', Color(0xFFBA68C8), 0.32, 0.9),
+  ('fibra', '🌾', Color(0xFF8D6E63), 0.12, 0.62),
+  ('agua', '💧', Color(0xFF4FC3F7), 0.14, 0.27),
 ];
 
 void _nutrientesDibujo(Canvas c, Rect r, double t, String? sel) {
@@ -245,7 +247,7 @@ void _nutrientesDibujo(Canvas c, Rect r, double t, String? sel) {
     final (_, e, col, x, y) = _nutrientes[i];
     final q = _p(r, x, y);
     c.drawLine(centro, q, linea(col.withValues(alpha: 0.6), 4));
-    final u = (t * 0.4 + i / 5) % 1;
+    final u = (t * 0.4 + i / _nutrientes.length) % 1;
     c.drawCircle(Offset.lerp(q, centro, u)!, 4, Paint()..color = col);
     final rr = r.width * 0.12 * (1 + 0.04 * math.sin(t * 2 + i));
     c.drawCircle(q, rr, Paint()..color = Colors.white);
@@ -258,11 +260,13 @@ void _nutrientesDibujo(Canvas c, Rect r, double t, String? sel) {
 }
 
 const ilNutrientes = Ilustracion(_nutrientesDibujo, {
-  'carbohidratos': Offset(0.5, 0.12),
-  'proteinas': Offset(0.88, 0.38),
-  'grasas': Offset(0.76, 0.86),
-  'vitaminas': Offset(0.24, 0.86),
-  'agua': Offset(0.12, 0.38),
+  'carbohidratos': Offset(0.5, 0.1),
+  'proteinas': Offset(0.86, 0.27),
+  'grasas': Offset(0.88, 0.62),
+  'minerales': Offset(0.68, 0.9),
+  'vitaminas': Offset(0.32, 0.9),
+  'fibra': Offset(0.12, 0.62),
+  'agua': Offset(0.14, 0.27),
 });
 
 /// Plato del Bien Comer: (id, nombre, color, ángulo inicial, ángulo, emojis).

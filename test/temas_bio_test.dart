@@ -212,7 +212,9 @@ void main() {
     }
     // Tema 2: la clasificación de la M2 se hace en 3D (SimCelulas3D); en la M3
     // la clasificación va después de los ejemplos y el ordenamiento se
-    // cambió por el laboratorio con microscopio.
-    expect(hechas, 15);
+    // cambió por el laboratorio con microscopio. En el Tema 3, la clasificación
+    // de la M2 es ahora una búsqueda del tesoro, el orden del día de la M3 es
+    // “Elige tu aventura” y la situación de la integradora es el reto de chef.
+    expect(hechas, 12);
   });
 }

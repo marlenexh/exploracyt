@@ -4,6 +4,7 @@ import '../electronica/comun.dart' show ChipEle;
 import 'base.dart';
 import 'juego_aventura_final.dart';
 import 'juego_electron.dart';
+import 'juego_escaner_nutricional.dart';
 import 'juego_etiquetas.dart';
 import 'juego_globulo.dart';
 import 'juego_lanzamiento.dart';
@@ -25,7 +26,7 @@ Widget juegoLanzamiento(String actividad, {Color color = const Color(0xFF6A1B9A)
       alArrastrar: (m, p) => m.apuntar(p),
       alSoltar: (m) => m.soltar(),
       control: AccionControl.arrastrar,
-      meta: 'Jala hacia atrás, apunta y suelta.',
+      meta: 'hacia atrás para apuntar y suelta para lanzar.',
     );
 
 Widget juegoGlobulo(String actividad, {Color color = const Color(0xFFC62828)}) => PantallaMiniJuego<ModeloGlobulo>(
@@ -164,6 +165,22 @@ class _BotonSostenerState extends State<_BotonSostener> {
         ),
       );
 }
+
+Widget juegoEscanerNutricional(String actividad, {Color color = const Color(0xFFFF8A00)}) => PantallaMiniJuego<ModeloEscaner>(
+      actividad: actividad,
+      titulo: 'El escáner nutricional',
+      seccion: 'Laboratorio',
+      color: color,
+      crearModelo: ModeloEscaner.new,
+      capas: capasEscaner,
+      aprendizaje: 'Cada alimento tiene varios nutrientes y cada nutriente tiene una función: por eso hay que comer variado.',
+      control: AccionControl.arrastrar,
+      meta: 'los alimentos al escáner (o tócalos). Descubre los 7 nutrientes con al menos 8 alimentos.',
+      alTocar: (m, p) => m.tocarAlimento(p),
+      alArrastrar: (m, p) => m.tomar(p),
+      alSoltar: (m) => m.soltar(),
+      indicacionArriba: true,
+    );
 
 /// La aventura final (desde la pantalla de la Brújula).
 Widget juegoAventuraFinal({required void Function(ModeloAventura m) onTerminar}) => PantallaMiniJuego<ModeloAventura>(

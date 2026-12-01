@@ -11,7 +11,7 @@ import 'pasos.dart';
 export '../tema1/componentes.dart' show Accion, GrupoTarjetas, TarjetaInfo, PanelPuntos;
 export '../tema1/contenido.dart' show PreguntaQuiz;
 export 'ilustraciones.dart' show Parte;
-export 'pasos.dart' show GrupoClasificar, ItemClasificar, CosaQueCae, EscenaBio;
+export 'pasos.dart' show GrupoClasificar, ItemClasificar, CosaQueCae, EscenaBio, FaseMini;
 
 /// Funciones para crear las pantallas de un tema con poco código.
 
