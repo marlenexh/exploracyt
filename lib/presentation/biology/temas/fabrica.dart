@@ -33,6 +33,7 @@ Widget explicacion(
   Map<int, Set<String>> resaltar = const {},
   required String mensajeFinal,
   Widget Function(int pestana)? panel,
+  Widget Function(VoidCallback seguir)? introduccion,
 }) {
   final r = panel == null ? rectExplicacion : rectExplicacionPanel;
   return PantallaExplicacion(
@@ -46,6 +47,7 @@ Widget explicacion(
     etiquetas: etiquetasPara(il, r, izquierda, derecha, xDerecha: panel == null ? 660 : 500),
     mensajeFinal: mensajeFinal,
     panel: panel,
+    introduccion: introduccion,
   );
 }
 

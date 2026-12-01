@@ -239,6 +239,15 @@ class _AnimNiveles extends StatefulWidget {
   State<_AnimNiveles> createState() => _AnimNivelesState();
 }
 
+/// Solo los dos primeros niveles: la célula y el tejido (Tema 2).
+/// [nivel] 0 = célula, 1 = tejido.
+class AnimacionCelulaTejido extends StatelessWidget {
+  const AnimacionCelulaTejido({super.key, required this.nivel});
+  final int nivel;
+  @override
+  Widget build(BuildContext context) => Animado((t) => CustomPaint(painter: _PintorNiveles(t, nivel.clamp(0, 1), 1, total: 2)));
+}
+
 class _AnimNivelesState extends State<_AnimNiveles> {
   int _nivel = 0;
   double _inicio = 0;
@@ -266,10 +275,11 @@ class _AnimNivelesState extends State<_AnimNiveles> {
 }
 
 class _PintorNiveles extends CustomPainter {
-  _PintorNiveles(this.t, this.nivel, this.entrada);
+  _PintorNiveles(this.t, this.nivel, this.entrada, {this.total = 5});
   final double t;
   final int nivel;
   final double entrada;
+  final int total;
   static const nombres = ['Célula', 'Tejido', 'Órgano', 'Sistema', 'Organismo'];
 
   @override
@@ -363,8 +373,9 @@ class _PintorNiveles extends CustomPainter {
     }
     c.restore();
     // Fila inferior de niveles
-    for (var i = 0; i < 5; i++) {
-      final p = _f(s, 0.1 + i * 0.2, 0.89);
+    final paso = 1 / total;
+    for (var i = 0; i < total; i++) {
+      final p = _f(s, paso / 2 + i * paso, 0.89);
       final activo = i == nivel;
       c.drawCircle(
         p,
@@ -383,10 +394,10 @@ class _PintorNiveles extends CustomPainter {
         tam: s.height * 0.05,
         color: activo ? Colors.white : ColoresJuego.intro,
       );
-      if (i < 4) {
+      if (i < total - 1) {
         c.drawLine(
           p + Offset(s.height * 0.07, 0),
-          _f(s, 0.3 + i * 0.2, 0.89) - Offset(s.height * 0.07, 0),
+          _f(s, paso * 1.5 + i * paso, 0.89) - Offset(s.height * 0.07, 0),
           linea(ColoresJuego.intro.withValues(alpha: 0.4), 2),
         );
       }

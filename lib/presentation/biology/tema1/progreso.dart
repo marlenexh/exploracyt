@@ -124,15 +124,15 @@ class Actividades {
   /// Actividades que se juegan en las misiones (cuentan para las estrellas).
   static const todas = [
     // Misión 1
-    tourIntro, m1Cuerpo, m1Circulatorio, m1Vasos, m1Viaje, m1Video, m1Sim3d,
+    m1Cuerpo, m1Circulatorio, m1Vasos, m1Viaje, m1Video, m1Sim3d,
     m1Lab, m1Juego, m1Mini, //
     // Misión 2
-    m2Explicacion, tourRespiratorio, m2Intercambio, m2Respiracion, m2Ambiente,
+    m2Explicacion, tourRespiratorio, m2Intercambio, m2Ambiente,
     m2Video, simPulmones, m2Lab, m2Juego, m2Mini, //
     // Misión 3
     m3Explicacion, m3Partes, tourInmune, m3Habitos, m3Video, simInmune,
     labMicroscopio, labVacunas, retoDefensa, m3Flame, m3Mini, //
     // Actividad integradora
-    simCuerpo, intSituacion, retoArma, retoQuiz,
+    tourIntro, simCuerpo, intSituacion, retoArma, retoQuiz,
   ];
 }

@@ -82,6 +82,30 @@ class PantallaRetos extends StatelessWidget {
 // Reto 1: Supercerebro (quiz)
 // ===========================================================================
 
+/// Animación que acompaña a cada pregunta del Supercerebro.
+AnimTour animacionDePregunta(PreguntaQuiz q) {
+  final t = q.pregunta.toLowerCase();
+  bool hay(List<String> ps) => ps.any(t.contains);
+  if (hay(['vacuna'])) return AnimTour.vacuna;
+  if (hay(['linfocito', 'anticuerpo'])) return AnimTour.anticuerpos;
+  if (hay(['fagocito', 'defienden', 'fiebre'])) return AnimTour.fagocito;
+  if (hay(['barrera', 'hábito', 'infecci'])) return AnimTour.barreras;
+  if (hay(['bolsitas', 'alvéolo', 'gas'])) return AnimTour.alveolo;
+  if (hay(['músculo', 'diafragma'])) return AnimTour.diafragma;
+  if (hay(['nariz', 'tubo', 'cuerdas', 'daña más', 'aire'])) return AnimTour.viaAire;
+  if (hay(['órganos que trabajan', 'sistema recibe'])) return AnimTour.sistemasEquipo;
+  if (hay(['heridas', 'células de la sangre', 'delgados'])) return AnimTour.sangre;
+  if (hay(['vasos', 'arteria', 'lado del corazón'])) return AnimTour.circuito;
+  if (hay(['dónde está el corazón'])) return AnimTour.organos;
+  if (hay(['corazón', 'cavidades', 'late'])) return AnimTour.corazon;
+  return switch (q.tema) {
+    'respiratorio' => AnimTour.viaAire,
+    'inmune' => AnimTour.fagocito,
+    'circulatorio' => AnimTour.circuito,
+    _ => AnimTour.sistemasEquipo,
+  };
+}
+
 class RetoQuiz extends StatefulWidget {
   const RetoQuiz({super.key});
   @override
@@ -238,6 +262,18 @@ class _RetoQuizState extends State<RetoQuiz> {
                       color: Colors.white,
                       fontSize: 21,
                       fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                // Una animación para cada pregunta (ayuda a recordar).
+                SizedBox(
+                  height: 170,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: ColoredBox(
+                      color: aclarar(temaColor, 0.85),
+                      child: KeyedSubtree(key: ValueKey('anim$_i'), child: construirAnimacion(animacionDePregunta(q))),
                     ),
                   ),
                 ),

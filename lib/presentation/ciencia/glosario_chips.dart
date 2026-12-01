@@ -5,9 +5,12 @@ import '../biology/tema1/escenario.dart' show ventanaZati;
 
 /// “📖 Palabras difíciles” del texto: al tocar una, Zati la explica.
 class ChipsGlosario extends StatelessWidget {
-  const ChipsGlosario({super.key, required this.texto, required this.color});
+  const ChipsGlosario({super.key, required this.texto, required this.color, this.compacto = false});
   final String texto;
   final Color color;
+
+  /// Versión pequeña (dentro del globo de Zati).
+  final bool compacto;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +20,7 @@ class ChipsGlosario extends StatelessWidget {
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
         decoration: BoxDecoration(color: const Color(0xEE3E2723), borderRadius: BorderRadius.circular(10)),
-        child: const Text('📖 Palabras difíciles', style: TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w800)),
+        child: Text(compacto ? '📖 Toca:' : '📖 Palabras difíciles', style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w800)),
       ),
       for (final p in palabras)
         Tooltip(
@@ -29,8 +32,8 @@ class ChipsGlosario extends StatelessWidget {
               customBorder: const StadiumBorder(),
               onTap: () => ventanaZati(context, titulo: '${p.emoji} ${p.palabra}', texto: p.significado, color: color),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                child: Text('${p.emoji} ${p.palabra}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: color)),
+                padding: EdgeInsets.symmetric(horizontal: compacto ? 6 : 8, vertical: compacto ? 2 : 3),
+                child: Text('${p.emoji} ${p.palabra}', style: TextStyle(fontSize: compacto ? 11.5 : 12.5, fontWeight: FontWeight.w800, color: color)),
               ),
             ),
           ),

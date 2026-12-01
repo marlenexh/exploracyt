@@ -6,7 +6,7 @@ import 'comunes.dart';
 import 'escenario.dart' show Escenario;
 import 'estilo_mundo.dart';
 import 'contenido.dart';
-import 'integradora.dart' show PantallaInsigniaFinal;
+import 'integradora.dart' show MedallaTema1, PantallaInsigniaFinal;
 import 'misiones.dart';
 import 'progreso.dart';
 
@@ -1461,19 +1461,72 @@ class PantallaLogrosAventura extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(14),
                 children: [
-                  Center(
-                    child: GloboTexto(
-                      colita: false,
-                      child: Text(
-                        '⭐ ${p.totalEstrellas} de ${p.estrellasPosibles} estrellas',
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                        ),
+                  // Dos recuadros grandes: la insignia (tal como se gana) y
+                  // las estrellas obtenidas.
+                  LayoutBuilder(builder: (context, c) {
+                    final ancho = c.maxWidth >= 620 ? (c.maxWidth - 14) / 2 : c.maxWidth;
+                    final ganada = misionesTema1.every((m) => m.completa(p));
+                    Widget recuadro(Widget hijo, Color borde) => Container(
+                          width: ancho,
+                          height: 330,
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(26),
+                            border: Border.all(color: borde, width: 4),
+                            boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 10, offset: Offset(0, 4))],
+                          ),
+                          child: hijo,
+                        );
+                    return Wrap(spacing: 14, runSpacing: 14, children: [
+                      recuadro(
+                        Column(children: [
+                          Expanded(child: FittedBox(child: MedallaTema1(ganada: ganada))),
+                          Text(ganada ? 'Explorador del Cuerpo Humano' : 'Insignia por ganar',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: ganada ? const Color(0xFFE67E00) : Colors.black45)),
+                          Text(ganada ? '¡La ganaste al completar el Tema 1!' : 'Completa las 4 misiones para ganarla.',
+                              textAlign: TextAlign.center, style: const TextStyle(fontSize: 14)),
+                        ]),
+                        const Color(0xFFFFC107),
                       ),
-                    ),
+                      recuadro(
+                        Column(children: [
+                          const Text('Mis estrellas', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Color(0xFF6A3FC8))),
+                          const SizedBox(height: 8),
+                          Expanded(
+                            child: FittedBox(
+                              child: Column(children: [
+                                const Icon(Icons.star_rounded, size: 120, color: Color(0xFFFFC107)),
+                                Text('${p.totalEstrellas} de ${p.estrellasPosibles}',
+                                    style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: Color(0xFFE67E00))),
+                              ]),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          for (final m in misionesTema1)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Row(children: [
+                                SizedBox(width: 150, child: Text(m.titulo, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13))),
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: LinearProgressIndicator(value: m.avance(p), minHeight: 9, color: m.color, backgroundColor: const Color(0xFFEDE7F6)),
+                                  ),
+                                ),
+                              ]),
+                            ),
+                        ]),
+                        const Color(0xFF8B5CF6),
+                      ),
+                    ]);
+                  }),
+                  const SizedBox(height: 16),
+                  const Center(
+                    child: GloboTexto(colita: false, child: Text('Medallas del juego', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   Wrap(
                     spacing: 12,
                     runSpacing: 12,

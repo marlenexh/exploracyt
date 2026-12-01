@@ -832,13 +832,13 @@ class PantallaInsigniaBio extends StatelessWidget {
                 ),
               const SizedBox(height: 6),
               Tooltip(
-                message: 'Volver a las misiones',
+                message: 'Ir al menú de los temas',
                 child: BotonJuego(
                   texto: '¡Terminar!',
                   icono: Icons.emoji_events_rounded,
                   color: const Color(0xFFFF8A00),
                   grande: true,
-                  onTap: () => Navigator.of(context).maybePop(),
+                  onTap: () => irAlMenuDeTemas(context),
                 ),
               ),
             ],

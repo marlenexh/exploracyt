@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../ciencia/control_dispositivo.dart';
+import '../../ciencia/glosario_chips.dart';
 import 'aventura.dart';
 import 'comunes.dart';
 
@@ -185,8 +187,8 @@ class EtiquetaParte extends StatelessWidget {
   final VoidCallback? onTap;
   final double ancho;
 
-  /// Si es true, solo se ve el ícono y “¿?”: el nombre se descubre al tocarla
-  /// (así hay menos texto en pantalla y el alumno explora).
+  /// Si es true, todavía no se ha visto su información: se muestra el nombre
+  /// con una manita que parpadea para invitar a tocarla.
   final bool oculta;
 
   @override
@@ -197,27 +199,36 @@ class EtiquetaParte extends StatelessWidget {
         label: 'Descubre: $titulo',
         child: Rebote(
           onTap: onTap,
-          child: Movimiento(
-            tipo: TipoMovimiento.latir,
-            child: Container(
-              width: ancho,
-              padding: const EdgeInsets.fromLTRB(6, 6, 8, 6),
-              decoration: BoxDecoration(
-                color: aclarar(color, 0.88),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: color, width: 2.5),
-                boxShadow: [BoxShadow(color: oscurecer(color, 0.3).withValues(alpha: 0.6), offset: const Offset(0, 3))],
-              ),
-              child: Row(children: [
-                if (icono != null) ...[
-                  SizedBox(width: 30, height: 30, child: icono),
-                  const SizedBox(width: 5),
-                ],
-                Expanded(
-                  child: Text('¿? 👆', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: oscurecer(color, 0.15))),
-                ),
-              ]),
+          child: Container(
+            width: ancho,
+            padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: color, width: 2.5),
+              boxShadow: [BoxShadow(color: oscurecer(color, 0.3).withValues(alpha: 0.6), offset: const Offset(0, 3))],
             ),
+            child: Row(children: [
+              if (icono != null) ...[
+                SizedBox(width: 30, height: 30, child: icono),
+                const SizedBox(width: 5),
+              ],
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(titulo,
+                      maxLines: 1, softWrap: false, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: oscurecer(color, 0.1), height: 1.1)),
+                ),
+              ),
+              Parpadeo(
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                  child: const Icon(Icons.touch_app_rounded, color: Colors.white, size: 16),
+                ),
+              ),
+            ]),
           ),
         ),
       );
@@ -238,8 +249,7 @@ class EtiquetaParte extends StatelessWidget {
             color: oscurecer(color, 0.3).withValues(alpha: 0.6),
             offset: const Offset(0, 3),
           ),
-          if (resaltar)
-            BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 14),
+          if (resaltar) BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 14),
         ],
       ),
       child: Row(
@@ -300,8 +310,7 @@ class Conectores extends StatelessWidget {
   Widget build(BuildContext context) => Positioned.fill(
         child: IgnorePointer(
           child: Reloj(
-            builder: (_, t) =>
-                CustomPaint(painter: _PintorConectores(lineas, animar ? t : 0)),
+            builder: (_, t) => CustomPaint(painter: _PintorConectores(lineas, animar ? t : 0)),
           ),
         ),
       );
@@ -355,8 +364,12 @@ class ZatiConGlobo extends StatefulWidget {
     this.tamLetra = 15.5,
     this.emocion = EmocionCora.feliz,
     this.globoArriba = false,
+    this.palabras = true,
   });
   final String texto;
+
+  /// Muestra los cuadritos de “Palabras difíciles” del texto.
+  final bool palabras;
   final double tamZati;
   final double anchoGlobo;
   final double? altoGlobo;
@@ -373,6 +386,8 @@ class ZatiConGlobo extends StatefulWidget {
 /// Divide un texto largo en partes cortas (1 o 2 oraciones) para que los
 /// niños lean poco a poco.
 List<String> partesDeTexto(String texto, {int maximo = 135}) {
+  // Si el texto es corto (una o dos oraciones breves), se muestra completo.
+  if (texto.trim().length <= 170 && !texto.contains(RegExp(r'\n\s*\n'))) return [texto.trim()];
   final partes = <String>[];
   for (final parrafo in texto.split(RegExp(r'\n\s*\n'))) {
     final oraciones = parrafo.trim().split(RegExp(r'(?<=[.!?…])\s+(?=[¡¿A-ZÁÉÍÓÚÑ0-9“"(])'));
@@ -429,7 +444,8 @@ class _ZatiConGloboState extends State<ZatiConGlobo> {
       ),
       alCambiar: _hablar,
     );
-    // Si el texto es largo, se lee por partes con el botón ▶.
+    // Si el texto es largo, se lee por partes: “Toca para seguir” parpadea.
+    final ultima = _pagina >= _partes.length - 1;
     final boton = _partes.length < 2
         ? null
         : Align(
@@ -438,22 +454,38 @@ class _ZatiConGloboState extends State<ZatiConGlobo> {
               message: 'Seguir leyendo',
               child: Rebote(
                 onTap: _siguiente,
-                child: Container(
-                  margin: const EdgeInsets.only(top: 4),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  decoration: BoxDecoration(color: moradoBanner, borderRadius: BorderRadius.circular(12)),
-                  child: Text(
-                    _pagina < _partes.length - 1 ? '▶ ${_pagina + 1}/${_partes.length}' : '↺ ${_pagina + 1}/${_partes.length}',
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12.5),
+                child: Parpadeo(
+                  activo: !ultima,
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(color: moradoBanner, borderRadius: BorderRadius.circular(12)),
+                    child: Text(
+                      ultima ? '↺ Leer otra vez' : '👆 Toca para seguir ${_pagina + 1}/${_partes.length}',
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 12.5),
+                    ),
                   ),
                 ),
               ),
             ),
           );
+    // Palabras difíciles de lo que se está leyendo: al tocarlas, se explican.
+    final palabras = widget.palabras ? ChipsGlosario(texto: _partes[_pagina], color: moradoBanner, compacto: true) : null;
     final contenido = widget.altoGlobo == null
-        ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [texto, if (boton != null) boton])
+        ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            texto,
+            if (palabras != null) Padding(padding: const EdgeInsets.only(top: 4), child: palabras),
+            if (boton != null) boton,
+          ])
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Expanded(child: SingleChildScrollView(child: texto)),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  texto,
+                  if (palabras != null) Padding(padding: const EdgeInsets.only(top: 4), child: palabras),
+                ]),
+              ),
+            ),
             if (boton != null) boton,
           ]);
     final globo = SizedBox(
@@ -521,9 +553,7 @@ class PuntosAvance extends StatelessWidget {
             height: i == actual ? 16 : 11,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: i == actual
-                  ? Colors.white
-                  : Colors.white.withValues(alpha: 0.6),
+              color: i == actual ? Colors.white : Colors.white.withValues(alpha: 0.6),
               border: Border.all(color: moradoBanner, width: 2.5),
             ),
           ),
@@ -561,9 +591,7 @@ class BotonSiguiente extends StatelessWidget {
         onTap: onTap,
       ),
     );
-    return latir && onTap != null
-        ? Movimiento(tipo: TipoMovimiento.latir, intensidad: 0.25, child: b)
-        : b;
+    return latir && onTap != null ? Movimiento(tipo: TipoMovimiento.latir, intensidad: 0.25, child: b) : b;
   }
 }
 
@@ -601,8 +629,7 @@ class PanelInfo extends StatelessWidget {
             color: oscurecer(color, 0.35).withValues(alpha: 0.7),
             offset: const Offset(0, 5),
           ),
-          if (resaltar)
-            BoxShadow(color: color.withValues(alpha: 0.55), blurRadius: 18),
+          if (resaltar) BoxShadow(color: color.withValues(alpha: 0.55), blurRadius: 18),
         ],
       ),
       clipBehavior: Clip.antiAlias,

@@ -116,7 +116,7 @@ class ModeloMoleculas extends ModeloJuego {
   @override
   String get mensaje {
     if (terminado) return '¡Química pura! Los átomos se unen para formar moléculas: dos hidrógenos y un oxígeno forman el agua (H₂O).';
-    if (!jugando) return 'Mueve el matraz 🧪 con el dedo y atrapa los átomos que caen. ¡Solo los que necesita la molécula!';
+    if (!jugando) return 'Mueve el matraz 🧪 y atrapa los átomos que caen. ¡Solo los que necesita la molécula!';
     final m = molecula;
     return 'Arma ${m.emoji} ${m.formula} (${m.nombre}): necesita ${[for (final e in m.receta.entries) '${e.value} de ${e.key.nombre}'].join(' y ')}.';
   }

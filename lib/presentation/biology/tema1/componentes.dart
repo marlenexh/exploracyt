@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'aventura.dart';
 import 'comunes.dart';
 import 'escenario.dart';
-import '../../ciencia/glosario_chips.dart';
 import '../../../data/imagenes_tarjetas.dart';
 
 /// Piezas reutilizables para las pantallas de las misiones (todas sobre el
@@ -288,7 +287,11 @@ class PantallaExplicacion extends StatefulWidget {
     this.panel,
     this.resaltar = const {},
     this.conPestanas = true,
+    this.introduccion,
   });
+
+  /// Escena que se muestra antes de la explicación (recibe cómo continuar).
+  final Widget Function(VoidCallback seguir)? introduccion;
   final String actividad;
   final String seccion;
   final String titulo;
@@ -320,6 +323,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
   final _vistas = <int>{0};
   final _partes = <String>{};
   String? _ultima;
+  late bool _intro = widget.introduccion != null;
 
   void _irA(int i) => setState(() {
         _pestana = i.clamp(0, 3);
@@ -417,13 +421,6 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
             globoArriba: true,
           ),
         ),
-        // Palabras difíciles del texto, explicadas por Zati.
-        Positioned(
-          left: 4,
-          top: 438,
-          width: 292,
-          child: ChipsGlosario(texto: widget.textos[_pestana], color: widget.color),
-        ),
         if (conPanel)
           Positioned(
               left: 650,
@@ -457,6 +454,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
             ),
           ),
         ),
+        if (_intro) Positioned.fill(child: widget.introduccion!(() => setState(() => _intro = false))),
       ],
     );
   }

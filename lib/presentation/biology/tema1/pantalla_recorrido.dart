@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../ciencia/control_dispositivo.dart';
+import '../../ciencia/glosario_chips.dart';
 import 'animaciones_tour.dart';
 import 'aventura.dart';
 import 'comunes.dart';
@@ -21,16 +23,14 @@ class PantallaCapitulos extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const BurbujaCora(
-            texto:
-                '¡Hola! Soy Zati, tu guía. ¡Acompáñame a conocer el cuerpo humano por dentro!',
+            texto: '¡Hola! Soy Zati, tu guía. ¡Acompáñame a conocer el cuerpo humano por dentro!',
           ),
           const SizedBox(height: 16),
           for (var i = 0; i < capitulosTour.length; i++) ...[
             TarjetaActividad(
               indice: i,
               titulo: 'Capítulo ${i + 1}: ${capitulosTour[i].titulo}',
-              subtitulo:
-                  '${capitulosTour[i].subtitulo} · ${capitulosTour[i].escenas.length} escenas',
+              subtitulo: '${capitulosTour[i].subtitulo} · ${capitulosTour[i].escenas.length} escenas',
               icono: capitulosTour[i].icono,
               color: capitulosTour[i].color,
               estrellas: progreso.estrellasDe(capitulosTour[i].id),
@@ -183,8 +183,7 @@ class _PantallaRecorridoState extends State<PantallaRecorrido> {
                         columnas: horizontal ? 2 : 1,
                         onElegir: (i) {
                           setState(() {
-                            if (!_intentadas.contains(indice) &&
-                                i == pregunta.correcta) {
+                            if (!_intentadas.contains(indice) && i == pregunta.correcta) {
                               _correctaPrimerIntento.add(indice);
                             }
                             _intentadas.add(indice);
@@ -225,8 +224,7 @@ class _PantallaRecorridoState extends State<PantallaRecorrido> {
   }
 
   Future<void> _siguiente() async {
-    if (escena.pregunta != null &&
-        _respuesta[_escena] != escena.pregunta!.correcta) {
+    if (escena.pregunta != null && _respuesta[_escena] != escena.pregunta!.correcta) {
       if (!await _preguntar() || !mounted) return;
     }
     if (_escena < cap.escenas.length - 1) {
@@ -342,15 +340,22 @@ class _PantallaRecorridoState extends State<PantallaRecorrido> {
                   Flexible(
                     child: GloboTexto(
                       child: SingleChildScrollView(
-                        child: TextoMaquina(
-                          e.narracion,
-                          key: ValueKey('${cap.id}-$_escena'),
-                          estilo: TextStyle(
-                            fontSize: horizontal ? 16 : 17,
-                            height: 1.32,
-                            color: ColoresJuego.texto,
-                          ),
-                          alCambiar: _hablar,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            TextoMaquina(
+                              e.narracion,
+                              key: ValueKey('${cap.id}-$_escena'),
+                              estilo: TextStyle(
+                                fontSize: horizontal ? 16 : 17,
+                                height: 1.32,
+                                color: ColoresJuego.texto,
+                              ),
+                              alCambiar: _hablar,
+                            ),
+                            const SizedBox(height: 6),
+                            ChipsGlosario(texto: e.narracion, color: cap.color, compacto: true),
+                          ],
                         ),
                       ),
                     ),
@@ -361,20 +366,23 @@ class _PantallaRecorridoState extends State<PantallaRecorrido> {
                     runSpacing: 6,
                     children: [
                       if (e.puntos.isNotEmpty)
-                        _Pastilla(
-                          icono: vistos >= e.puntos.length
-                              ? Icons.check_circle_rounded
-                              : Icons.touch_app_rounded,
-                          texto: 'Descubre $vistos/${e.puntos.length}',
-                          color: vistos >= e.puntos.length
-                              ? ColoresJuego.correcto
-                              : cap.color,
+                        Parpadeo(
+                          activo: vistos < e.puntos.length,
+                          child: _Pastilla(
+                            icono: vistos >= e.puntos.length ? Icons.check_circle_rounded : Icons.touch_app_rounded,
+                            texto: vistos >= e.puntos.length
+                                ? '¡Descubriste todo!'
+                                : '${esTactil() ? 'Toca' : 'Haz clic en'} los puntos brillantes $vistos/${e.puntos.length}',
+                            color: vistos >= e.puntos.length ? ColoresJuego.correcto : cap.color,
+                          ),
                         ),
                       if (e.instruccion != null && e.puntos.isEmpty)
-                        _Pastilla(
-                          icono: Icons.touch_app_rounded,
-                          texto: e.instruccion!,
-                          color: cap.color,
+                        Parpadeo(
+                          child: _Pastilla(
+                            icono: Icons.touch_app_rounded,
+                            texto: e.instruccion!,
+                            color: cap.color,
+                          ),
                         ),
                       if (e.sabiasQue != null)
                         Rebote(
@@ -395,12 +403,8 @@ class _PantallaRecorridoState extends State<PantallaRecorrido> {
                         ),
                       if (e.pregunta != null)
                         _Pastilla(
-                          icono: _respuesta[_escena] == e.pregunta!.correcta
-                              ? Icons.verified_rounded
-                              : Icons.psychology_alt_rounded,
-                          texto: _respuesta[_escena] == e.pregunta!.correcta
-                              ? '¡Pregunta lograda!'
-                              : 'Hay una pregunta',
+                          icono: _respuesta[_escena] == e.pregunta!.correcta ? Icons.verified_rounded : Icons.psychology_alt_rounded,
+                          texto: _respuesta[_escena] == e.pregunta!.correcta ? '¡Pregunta lograda!' : 'Hay una pregunta',
                           color: const Color(0xFF8B5CF6),
                         ),
                     ],
@@ -436,11 +440,7 @@ class _PantallaRecorridoState extends State<PantallaRecorrido> {
               height: i == _escena ? 18 : 12,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: i == _escena
-                    ? Colors.white
-                    : (i < _escena
-                        ? aclarar(moradoBanner, 0.3)
-                        : Colors.white.withValues(alpha: 0.6)),
+                color: i == _escena ? Colors.white : (i < _escena ? aclarar(moradoBanner, 0.3) : Colors.white.withValues(alpha: 0.6)),
                 border: Border.all(color: moradoBanner, width: 2.5),
               ),
             ),
@@ -528,8 +528,7 @@ class _Pastilla extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: color, width: 2),
           boxShadow: [
-            BoxShadow(
-                color: oscurecer(color, 0.25), offset: const Offset(0, 2)),
+            BoxShadow(color: oscurecer(color, 0.25), offset: const Offset(0, 2)),
           ],
         ),
         child: Row(
@@ -567,8 +566,7 @@ class _PuntoBrillante extends StatefulWidget {
   State<_PuntoBrillante> createState() => _PuntoBrillanteState();
 }
 
-class _PuntoBrillanteState extends State<_PuntoBrillante>
-    with SingleTickerProviderStateMixin {
+class _PuntoBrillanteState extends State<_PuntoBrillante> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
@@ -649,12 +647,8 @@ class _PreguntaRapida extends StatelessWidget {
         letra: 'ABCD'[posicion],
         texto: pregunta.opciones[i],
         estado: elegida == i
-            ? (i == pregunta.correcta
-                ? EstadoOpcion.correcta
-                : EstadoOpcion.incorrecta)
-            : (acerto && i == pregunta.correcta
-                ? EstadoOpcion.correcta
-                : EstadoOpcion.normal),
+            ? (i == pregunta.correcta ? EstadoOpcion.correcta : EstadoOpcion.incorrecta)
+            : (acerto && i == pregunta.correcta ? EstadoOpcion.correcta : EstadoOpcion.normal),
         onTap: acerto ? null : () => onElegir(i),
       );
 
@@ -758,13 +752,9 @@ class _PreguntaRapida extends StatelessWidget {
                         duration: const Duration(milliseconds: 250),
                         child: Text(
                           key: ValueKey(elegida),
-                          acerto
-                              ? '✅ ¡Correcto! ${pregunta.explicacion}'
-                              : '🤔 Casi… ¡inténtalo otra vez!',
+                          acerto ? '✅ ¡Correcto! ${pregunta.explicacion}' : '🤔 Casi… ¡inténtalo otra vez!',
                           style: TextStyle(
-                            color: acerto
-                                ? ColoresJuego.correcto
-                                : ColoresJuego.incorrecto,
+                            color: acerto ? ColoresJuego.correcto : ColoresJuego.incorrecto,
                             fontWeight: FontWeight.w600,
                             fontSize: 16,
                           ),
@@ -822,15 +812,11 @@ class BotonOpcion extends StatelessWidget {
       duration: const Duration(milliseconds: 500),
       builder: (_, v, child) => Transform.translate(
         offset: Offset(
-          estado == EstadoOpcion.incorrecta
-              ? math.sin(v * math.pi * 6) * 8 * (1 - v)
-              : 0,
+          estado == EstadoOpcion.incorrecta ? math.sin(v * math.pi * 6) * 8 * (1 - v) : 0,
           0,
         ),
         child: Transform.scale(
-          scale: estado == EstadoOpcion.correcta
-              ? 1 + 0.06 * math.sin(v * math.pi)
-              : 1,
+          scale: estado == EstadoOpcion.correcta ? 1 + 0.06 * math.sin(v * math.pi) : 1,
           child: child,
         ),
       ),
@@ -870,9 +856,7 @@ class BotonOpcion extends StatelessWidget {
                         ),
                       )
                     : Icon(
-                        estado == EstadoOpcion.correcta
-                            ? Icons.check_rounded
-                            : Icons.close_rounded,
+                        estado == EstadoOpcion.correcta ? Icons.check_rounded : Icons.close_rounded,
                         color: base,
                         size: 26,
                       ),

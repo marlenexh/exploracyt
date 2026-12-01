@@ -303,45 +303,15 @@ const _cResp = Color(0xFF00A6FB);
 const _cInm = Color(0xFF8B5CF6);
 
 const capitulosTour = <CapituloTour>[
+  // Actividad integradora: antes de resolver la situación, cómo trabajan
+  // juntos los órganos y los sistemas.
   CapituloTour(
     id: Actividades.tourIntro,
-    titulo: 'El cuerpo humano',
-    subtitulo: 'Un gran equipo',
+    titulo: 'Tu cuerpo, un gran equipo',
+    subtitulo: 'Órganos y sistemas que trabajan juntos',
     color: _cIntro,
     icono: Icons.accessibility_new_rounded,
     escenas: [
-      EscenaTour(
-        titulo: '¿Qué es el cuerpo humano?',
-        narracion:
-            'Nuestro cuerpo está formado por muchos órganos que trabajan juntos en sistemas.\n\nHoy conoceremos tres de ellos: el circulatorio, el respiratorio y el inmunológico.',
-        anim: AnimTour.queEsCuerpo,
-        instruccion: 'Toca cada sistema para conocerlo.',
-        puntos: [
-          PuntoInteres(
-            'Sistema circulatorio',
-            'El corazón bombea la sangre por arterias y venas para llevar oxígeno y nutrientes a todo el cuerpo.',
-            Offset(0.955, 0.12),
-          ),
-          PuntoInteres(
-            'Sistema respiratorio',
-            'La nariz, la tráquea y los pulmones toman el oxígeno del aire y sacan el dióxido de carbono.',
-            Offset(0.955, 0.42),
-          ),
-          PuntoInteres(
-            'Sistema inmunológico',
-            'Los glóbulos blancos, los ganglios y los anticuerpos defienden al cuerpo de los microbios.',
-            Offset(0.955, 0.72),
-          ),
-        ],
-      ),
-      EscenaTour(
-        titulo: 'De la célula al organismo',
-        narracion:
-            'Tu cuerpo está hecho de billones de células. Muchas células iguales forman un tejido; varios tejidos forman un órgano; los órganos que trabajan juntos forman un sistema, y todos los sistemas forman tu organismo.',
-        anim: AnimTour.niveles,
-        instruccion: 'Toca la animación para avanzar de nivel.',
-        sabiasQue: 'Tu cuerpo tiene alrededor de 30 billones de células.',
-      ),
       EscenaTour(
         titulo: 'Los órganos principales',
         narracion:
@@ -406,12 +376,29 @@ const capitulosTour = <CapituloTour>[
         ),
       ),
       EscenaTour(
-        titulo: '¡A restaurar la Estación!',
+        titulo: '¿Cómo se complementan?',
         narracion:
-            'En la Estación del Cuerpo Humano se apagaron tres sistemas. ¡Cada misión que completes encenderá uno!\n\nEmpezaremos por el sistema circulatorio: ¡el corazón en acción!',
-        anim: AnimTour.estacion,
-        sabiasQue:
-            'Los científicos también investigan paso a paso: observan, preguntan y experimentan.',
+            'Cada sistema necesita a los otros. Cuando corres, respiras más rápido para tomar más oxígeno, tu corazón late más fuerte para repartirlo y tus defensas cuidan cualquier raspón.',
+        anim: AnimTour.queEsCuerpo,
+        instruccion: 'Toca cada sistema para ver cómo ayuda a los demás.',
+        puntos: [
+          PuntoInteres(
+            'Circulatorio',
+            'Lleva el oxígeno de los pulmones a todo el cuerpo y transporta a los glóbulos blancos a donde hacen falta.',
+            Offset(0.955, 0.12),
+          ),
+          PuntoInteres(
+            'Respiratorio',
+            'Toma el oxígeno que la sangre reparte y saca el dióxido de carbono que la sangre trae de regreso.',
+            Offset(0.955, 0.42),
+          ),
+          PuntoInteres(
+            'Inmunológico',
+            'Protege a los pulmones y a la sangre de los microbios para que todos sigan trabajando.',
+            Offset(0.955, 0.72),
+          ),
+        ],
+        sabiasQue: 'Si un sistema falla, los demás lo sienten: por eso cuidar uno es cuidar a todos.',
       ),
     ],
   ),

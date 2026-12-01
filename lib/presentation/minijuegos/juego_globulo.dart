@@ -48,10 +48,11 @@ class ModeloGlobulo extends ModeloJuego {
     // Aparecen virus (y a veces anticuerpos) por la derecha
     _aparecer -= dt;
     if (_aparecer <= 0) {
-      final rapido = 55 + math.min(tiempo, 40) * 2.2;
+      // Empieza lento y acelera poco a poco.
+      final rapido = 32 + math.min(tiempo, 60) * 1.1;
       final escudo = azar.nextDouble() < 0.12;
-      bichos.add(Bicho(Offset(anchoJuego + 20, 80 + azar.nextDouble() * 190), rapido + azar.nextDouble() * 30, anticuerpo: escudo));
-      _aparecer = math.max(0.55, 1.4 - tiempo * 0.015);
+      bichos.add(Bicho(Offset(anchoJuego + 20, 80 + azar.nextDouble() * 190), rapido + azar.nextDouble() * 15, anticuerpo: escudo));
+      _aparecer = math.max(0.8, 2.3 - tiempo * 0.02);
     }
     for (final b in [...bichos]) {
       b.pos = Offset(b.pos.dx - b.vel * dt, b.pos.dy + math.sin(tiempo * 3 + b.vel) * 20 * dt);
@@ -94,7 +95,7 @@ class ModeloGlobulo extends ModeloJuego {
           : 'Pasaron demasiados virus y el cuerpo se enfermó. ¡Inténtalo otra vez!';
     }
     if (!jugando) {
-      return 'Eres un glóbulo blanco 🛡️. Arrastra el dedo para moverte y atrapa los virus 🦠 antes de que pasen. ¡Toca los anticuerpos para crecer!';
+      return 'Eres un glóbulo blanco 🛡️. Muévete y atrapa los virus 🦠 antes de que pasen. ¡Toca los anticuerpos para crecer!';
     }
     return poder > 0 ? '¡Los anticuerpos te ayudan! Ahora atrapas virus más fácilmente.' : 'Atrapa los virus 🦠. Si pasan 5, el cuerpo se enferma.';
   }

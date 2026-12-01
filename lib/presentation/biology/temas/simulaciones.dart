@@ -99,16 +99,41 @@ class _PreguntaPanelState extends State<PreguntaPanel> {
 // ===========================================================================
 
 class _Muestra {
-  const _Muestra(this.nombre, this.emoji, this.tipo, this.descripcion, this.enfoque);
+  const _Muestra(this.nombre, this.emoji, this.tipo, this.descripcion, this.enfoque, {this.dibujo = -1, this.grupo = 0});
   final String nombre, emoji, tipo, descripcion;
   final double enfoque;
+
+  /// Qué dibujo usa (por defecto, su posición en la lista de la Misión 1).
+  final int dibujo;
+
+  /// 0 sin grupo · 1 célula animal · 2 célula vegetal.
+  final int grupo;
 }
 
-const _muestras = [
+/// Laboratorio de la Misión 2: muestras de células animales y vegetales.
+const _muestrasM2 = [
+  _Muestra('Mejilla', '👄', 'Células animales', 'Células planas y redondeadas, cada una con su núcleo. No tienen pared celular: por eso su forma es irregular.',
+      0.62,
+      dibujo: 0, grupo: 1),
+  _Muestra('Sangre', '🩸', 'Células animales',
+      'Se ven muchísimos glóbulos rojos con forma de dona aplastada y, de vez en cuando, un glóbulo blanco con núcleo.', 0.45,
+      dibujo: 4, grupo: 1),
+  _Muestra('Músculo', '💪', 'Células animales', 'Las células del músculo son largas como hilos y tienen rayitas. Se encogen para que te muevas.', 0.7,
+      dibujo: 5, grupo: 1),
+  _Muestra('Piel de cebolla', '🧅', 'Células vegetales', 'Células rectangulares, una junto a otra como ladrillos. Tienen pared celular y un núcleo.', 0.35,
+      dibujo: 1, grupo: 2),
+  _Muestra('Hoja de elodea', '🌿', 'Células vegetales con cloroplastos',
+      'Tienen muchos puntitos verdes: los cloroplastos, donde la planta fabrica su alimento con la luz del sol.', 0.78,
+      dibujo: 2, grupo: 2),
+  _Muestra('Tomate', '🍅', 'Células vegetales', 'Las células del tomate son grandes y redondeadas, con pared celular y una vacuola enorme llena de jugo.', 0.55,
+      dibujo: 6, grupo: 2),
+];
+
+const _muestrasM1 = [
   _Muestra('Mejilla', '👄', 'Células animales',
       'Raspando suavemente el interior de la mejilla se ven células planas y redondeadas, cada una con su núcleo. No tienen pared celular.', 0.62),
-  _Muestra('Piel de cebolla', '🧅', 'Células vegetales',
-      'Se ven células rectangulares, una junto a otra como ladrillos. Tienen pared celular y un núcleo.', 0.35),
+  _Muestra(
+      'Piel de cebolla', '🧅', 'Células vegetales', 'Se ven células rectangulares, una junto a otra como ladrillos. Tienen pared celular y un núcleo.', 0.35),
   _Muestra('Hoja de elodea', '🌿', 'Células vegetales con cloroplastos',
       'Las células tienen muchos puntitos verdes: son los cloroplastos, donde la planta fabrica su alimento con la luz del sol.', 0.78),
   _Muestra('Agua de charco', '💧', 'Seres unicelulares',
@@ -116,8 +141,12 @@ const _muestras = [
 ];
 
 class SimMicroscopioCelulas extends StatefulWidget {
-  const SimMicroscopioCelulas({super.key, required this.actividad});
+  const SimMicroscopioCelulas({super.key, required this.actividad, this.animalVegetal = false});
   final String actividad;
+
+  /// true: laboratorio de la Misión 2, con muestras animales y vegetales
+  /// para elegir.
+  final bool animalVegetal;
   @override
   State<SimMicroscopioCelulas> createState() => _SimMicroscopioCelulasState();
 }
@@ -127,7 +156,9 @@ class _SimMicroscopioCelulasState extends State<SimMicroscopioCelulas> {
   double _enfoque = 0.1;
   int _aumento = 0;
   final _observadas = <int>{};
+  int _grupo = 1;
 
+  List<_Muestra> get _muestras => widget.animalVegetal ? _muestrasM2 : _muestrasM1;
   bool get _nitido => (_enfoque - _muestras[_m].enfoque).abs() < 0.07;
 
   void _revisar() {
@@ -166,7 +197,7 @@ class _SimMicroscopioCelulasState extends State<SimMicroscopioCelulas> {
             child: ClipOval(
               child: ImageFiltered(
                 imageFilter: ui.ImageFilter.blur(sigmaX: borroso, sigmaY: borroso),
-                child: Reloj(builder: (_, t) => CustomPaint(painter: _PintorMuestra(_m, t, zoom), size: Size.infinite)),
+                child: Reloj(builder: (_, t) => CustomPaint(painter: _PintorMuestra(m.dibujo >= 0 ? m.dibujo : _m, t, zoom), size: Size.infinite)),
               ),
             ),
           ),
@@ -217,33 +248,57 @@ class _SimMicroscopioCelulasState extends State<SimMicroscopioCelulas> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (var i = 0; i < _muestras.length; i++)
+              if (widget.animalVegetal)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
-                  child: Rebote(
-                    onTap: () => setState(() {
-                      _m = i;
-                      _enfoque = 0.1;
-                      _aumento = 0;
-                    }),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: i == _m ? aclarar(color, 0.75) : Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: i == _m ? color : Colors.black12, width: 2.5),
+                  child: Row(children: [
+                    for (final (g, nombre, ic) in const [(1, 'Animales', Icons.pets_rounded), (2, 'Vegetales', Icons.eco_rounded)])
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          child: ChoiceChip(
+                            avatar: Icon(ic, size: 18),
+                            label: Text(nombre),
+                            selected: _grupo == g,
+                            onSelected: (_) => setState(() {
+                              _grupo = g;
+                              _m = _muestras.indexWhere((x) => x.grupo == g);
+                              _enfoque = 0.1;
+                              _aumento = 0;
+                            }),
+                          ),
+                        ),
                       ),
-                      child: Row(
-                        children: [
-                          Emoji(_muestras[i].emoji, tam: 26),
-                          const SizedBox(width: 8),
-                          Expanded(child: Text(_muestras[i].nombre, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
-                          if (_observadas.contains(i)) const Icon(Icons.check_circle_rounded, color: ColoresJuego.correcto),
-                        ],
+                  ]),
+                ),
+              for (var i = 0; i < _muestras.length; i++)
+                if (!widget.animalVegetal || _muestras[i].grupo == _grupo)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Rebote(
+                      onTap: () => setState(() {
+                        _m = i;
+                        _enfoque = 0.1;
+                        _aumento = 0;
+                      }),
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: i == _m ? aclarar(color, 0.75) : Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: i == _m ? color : Colors.black12, width: 2.5),
+                        ),
+                        child: Row(
+                          children: [
+                            Emoji(_muestras[i].emoji, tam: 26),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text(_muestras[i].nombre, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
+                            if (_observadas.contains(i)) const Icon(Icons.check_circle_rounded, color: ColoresJuego.correcto),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
               const SizedBox(height: 4),
               _texto('Muestras observadas: ${_observadas.length}/${_muestras.length}'),
             ],
@@ -259,7 +314,9 @@ class _SimMicroscopioCelulasState extends State<SimMicroscopioCelulas> {
                 actividad: widget.actividad,
                 estrellas: 3,
                 titulo: '¡Gran observador!',
-                mensaje: 'Observaste células animales, vegetales y seres unicelulares. ¡Todos los seres vivos están hechos de células!',
+                mensaje: widget.animalVegetal
+                    ? 'Observaste células animales y vegetales. Las vegetales tienen pared celular; algunas, cloroplastos verdes.'
+                    : 'Observaste células animales, vegetales y seres unicelulares. ¡Todos los seres vivos están hechos de células!',
               ),
             ),
           ),
@@ -313,6 +370,40 @@ class _PintorMuestra extends CustomPainter {
             }
           }
         }
+      case 4: // Sangre
+        c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFFFEBEE));
+        for (var i = 0; i < 40; i++) {
+          final p = Offset(rnd.nextDouble() * s.width, rnd.nextDouble() * s.height);
+          c.drawCircle(p, 11, Paint()..color = const Color(0xFFE57373));
+          c.drawCircle(p, 5, Paint()..color = const Color(0xFFEF9A9A));
+        }
+        for (var i = 0; i < 2; i++) {
+          final p = Offset(rnd.nextDouble() * s.width, rnd.nextDouble() * s.height);
+          c.drawCircle(p, 17, Paint()..color = const Color(0xFFE1F5FE));
+          c.drawCircle(p + const Offset(-4, 2), 6, Paint()..color = const Color(0xFF7E57C2));
+          c.drawCircle(p + const Offset(5, -3), 5, Paint()..color = const Color(0xFF7E57C2));
+        }
+      case 5: // Músculo
+        c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFFCE4EC));
+        for (var y = 0.0; y < s.height; y += 30) {
+          final r = RRect.fromRectAndRadius(Rect.fromLTWH(-20, y + 3, s.width + 40, 24), const Radius.circular(12));
+          c.drawRRect(r, Paint()..color = const Color(0xFFF48FB1));
+          for (var x = -20.0; x < s.width + 20; x += 9) {
+            c.drawLine(Offset(x, y + 6), Offset(x, y + 24), linea(const Color(0xFFC2185B), 1.2));
+          }
+          c.drawOval(Rect.fromCenter(center: Offset(rnd.nextDouble() * s.width, y + 15), width: 16, height: 8), Paint()..color = const Color(0xFF6A1B9A));
+        }
+      case 6: // Tomate
+        c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFFFF3E0));
+        for (var y = -1; y < s.height / 44 + 1; y++) {
+          for (var x = -1; x < s.width / 50 + 1; x++) {
+            final centro = Offset(x * 50.0 + (y.isOdd ? 25 : 0), y * 44.0);
+            c.drawCircle(centro, 23, Paint()..color = const Color(0xFFFFAB91));
+            c.drawCircle(centro, 23, linea(const Color(0xFFD84315), 2.5));
+            c.drawCircle(centro, 16, Paint()..color = const Color(0xFFFFCCBC).withValues(alpha: 0.8));
+            c.drawCircle(centro + Offset(rnd.nextDouble() * 8 - 4, 14), 3, Paint()..color = const Color(0xFF8D6E63));
+          }
+        }
       default:
         for (var i = 0; i < 5; i++) {
           final p = Offset((rnd.nextDouble() * s.width + t * (12 + i * 5)) % s.width, rnd.nextDouble() * s.height);
@@ -322,7 +413,8 @@ class _PintorMuestra extends CustomPainter {
           c.drawOval(const Rect.fromLTWH(-20, -8, 40, 16), Paint()..color = const Color(0xFFA5D6A7));
           for (var k = 0; k < 14; k++) {
             final a = k / 14 * 2 * math.pi;
-            c.drawLine(Offset(math.cos(a) * 20, math.sin(a) * 8), Offset(math.cos(a) * 24, math.sin(a) * 11 + math.sin(t * 10 + k) * 1.5), linea(const Color(0xFF43A047), 0.8));
+            c.drawLine(Offset(math.cos(a) * 20, math.sin(a) * 8), Offset(math.cos(a) * 24, math.sin(a) * 11 + math.sin(t * 10 + k) * 1.5),
+                linea(const Color(0xFF43A047), 0.8));
           }
           c.drawCircle(const Offset(4, 0), 3, Paint()..color = const Color(0xFF2E7D32));
           c.restore();
@@ -431,7 +523,10 @@ class _SimArmaPlatoState extends State<SimArmaPlato> {
   Widget build(BuildContext context) {
     final c = _conteo;
     const color = Color(0xFF43A047);
-    final libres = [for (var i = 0; i < alimentosPlato.length; i++) if (!_enPlato.contains(i)) i];
+    final libres = [
+      for (var i = 0; i < alimentosPlato.length; i++)
+        if (!_enPlato.contains(i)) i
+    ];
     return Escenario(
       velo: 0.12,
       colorVelo: color,
@@ -445,7 +540,8 @@ class _SimArmaPlatoState extends State<SimArmaPlato> {
           height: 404,
           child: Container(
             padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.93), borderRadius: BorderRadius.circular(20), border: Border.all(color: color, width: 2.5)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.93), borderRadius: BorderRadius.circular(20), border: Border.all(color: color, width: 2.5)),
             child: SingleChildScrollView(
               child: Wrap(
                 spacing: 4,
@@ -456,19 +552,23 @@ class _SimArmaPlatoState extends State<SimArmaPlato> {
                     Draggable<int>(
                       data: i,
                       dragAnchorStrategy: pointerDragAnchorStrategy,
-                      feedback: Material(color: Colors.transparent, child: Transform.translate(offset: const Offset(-26, -26), child: Emoji(alimentosPlato[i].emoji, tam: 44))),
+                      feedback: Material(
+                          color: Colors.transparent,
+                          child: Transform.translate(offset: const Offset(-26, -26), child: Emoji(alimentosPlato[i].emoji, tam: 44))),
                       childWhenDragging: const SizedBox(width: 72, height: 64),
                       child: Tooltip(
                         message: alimentosPlato[i].nombre,
                         child: Container(
                           width: 72,
                           height: 64,
-                          decoration: BoxDecoration(color: const Color(0xFFFFF8E6), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.black12)),
+                          decoration:
+                              BoxDecoration(color: const Color(0xFFFFF8E6), borderRadius: BorderRadius.circular(14), border: Border.all(color: Colors.black12)),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Emoji(alimentosPlato[i].emoji, tam: 26),
-                              Text(alimentosPlato[i].nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
+                              Text(alimentosPlato[i].nombre,
+                                  maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
                             ],
                           ),
                         ),
@@ -522,7 +622,8 @@ class _SimArmaPlatoState extends State<SimArmaPlato> {
                   message: 'Servir agua',
                   child: Container(
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF29B6F6), width: 3)),
+                    decoration: BoxDecoration(
+                        color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF29B6F6), width: 3)),
                     child: Column(children: [
                       const Emoji('🫗', tam: 40),
                       const Text('Toca para servir agua', textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
@@ -670,7 +771,8 @@ class _LabAzucarState extends State<LabAzucar> with SingleTickerProviderStateMix
                 if (_hipotesis != null)
                   Align(
                     alignment: Alignment.centerRight,
-                    child: BotonJuego(texto: '¡A medir!', icono: Icons.science_rounded, color: const Color(0xFF2DB84C), onTap: () => setState(() => _etapa = 1)),
+                    child:
+                        BotonJuego(texto: '¡A medir!', icono: Icons.science_rounded, color: const Color(0xFF2DB84C), onTap: () => setState(() => _etapa = 1)),
                   ),
               ],
             ),
@@ -740,10 +842,12 @@ class _LabAzucarState extends State<LabAzucar> with SingleTickerProviderStateMix
                           Container(
                             width: 30,
                             height: 30,
-                            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(5), border: Border.all(color: const Color(0xFFBDBDBD), width: 2)),
+                            decoration: BoxDecoration(
+                                color: Colors.white, borderRadius: BorderRadius.circular(5), border: Border.all(color: const Color(0xFFBDBDBD), width: 2)),
                             child: const Center(child: Text('🧂', style: TextStyle(fontSize: 14))),
                           ),
-                        if (_vertir.value == 1 && b.$3 == 0) const Text('¡Sin azúcar! 💧', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xFF29B6F6))),
+                        if (_vertir.value == 1 && b.$3 == 0)
+                          const Text('¡Sin azúcar! 💧', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xFF29B6F6))),
                       ],
                     ),
                   ),
@@ -759,7 +863,8 @@ class _LabAzucarState extends State<LabAzucar> with SingleTickerProviderStateMix
           Positioned(
             left: 680,
             top: 420,
-            child: BotonJuego(texto: 'Ver conclusión', icono: Icons.arrow_forward_rounded, color: const Color(0xFF2DB84C), onTap: () => setState(() => _etapa = 2)),
+            child: BotonJuego(
+                texto: 'Ver conclusión', icono: Icons.arrow_forward_rounded, color: const Color(0xFF2DB84C), onTap: () => setState(() => _etapa = 2)),
           ),
       ]);
     } else {
@@ -782,7 +887,9 @@ class _LabAzucarState extends State<LabAzucar> with SingleTickerProviderStateMix
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        _hipotesis == 0 ? '✅ ¡Tu hipótesis era correcta! El refresco tiene más azúcar.' : '🔎 Tu hipótesis era otra, pero los datos muestran que el refresco tiene más azúcar.',
+                        _hipotesis == 0
+                            ? '✅ ¡Tu hipótesis era correcta! El refresco tiene más azúcar.'
+                            : '🔎 Tu hipótesis era otra, pero los datos muestran que el refresco tiene más azúcar.',
                         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 6),
@@ -791,7 +898,8 @@ class _LabAzucarState extends State<LabAzucar> with SingleTickerProviderStateMix
                           pregunta: '¿Cuál es la mejor bebida para quitarte la sed todos los días?',
                           opciones: ['El refresco', 'El agua simple', 'El jugo envasado'],
                           correcta: 1,
-                          explicacion: 'El agua simple hidrata sin azúcar. Los expertos recomiendan que un niño consuma menos de 6 cucharaditas de azúcar añadida al día.',
+                          explicacion:
+                              'El agua simple hidrata sin azúcar. Los expertos recomiendan que un niño consuma menos de 6 cucharaditas de azúcar añadida al día.',
                         ),
                         onAcierto: (p) => setState(() {
                           _primer = p;
@@ -966,8 +1074,7 @@ class _LabPlantasState extends State<LabPlantas> with SingleTickerProviderStateM
               },
             ),
           ),
-        if (_etapa >= 1)
-          Positioned(left: 244, top: 330, child: _texto('Día ${(d * 14).round()} de 14  ${'🌞' * ((d * 6).round())}')),
+        if (_etapa >= 1) Positioned(left: 244, top: 330, child: _texto('Día ${(d * 14).round()} de 14  ${'🌞' * ((d * 6).round())}')),
         if (_etapa == 2)
           Positioned(
             left: 244,
@@ -1180,8 +1287,10 @@ class _PintorFotosintesis extends CustomPainter {
       c.drawCircle(p, 10, Paint()..color = Colors.white);
       textoEn(c, 'O₂', p, tam: 9, color: const Color(0xFF1E88E5));
     }
-    dibujarPlanta(c, Rect.fromLTWH(s.width * 0.15, s.height * 0.15, s.width * 0.7, s.height * 0.78), t, crecimiento: 0.6 + 0.4 * prod, salud: 0.4 + 0.6 * prod, fruto: false);
-    textoEn(c, '🍬 alimento', Offset(s.width * 0.5, s.height * 0.62), tam: 12 + prod * 6, color: const Color(0xFFE65100), fondo: Colors.white.withValues(alpha: 0.8));
+    dibujarPlanta(c, Rect.fromLTWH(s.width * 0.15, s.height * 0.15, s.width * 0.7, s.height * 0.78), t,
+        crecimiento: 0.6 + 0.4 * prod, salud: 0.4 + 0.6 * prod, fruto: false);
+    textoEn(c, '🍬 alimento', Offset(s.width * 0.5, s.height * 0.62),
+        tam: 12 + prod * 6, color: const Color(0xFFE65100), fondo: Colors.white.withValues(alpha: 0.8));
   }
 
   @override
@@ -1257,7 +1366,9 @@ class _SimEcosistemaState extends State<SimEcosistema> with SingleTickerProvider
       colorVelo: color,
       children: [
         _encabezado('Simulación', 'El equilibrio del ecosistema', color),
-        _zati(_vistos.contains(_e) ? textos[_e]! : 'Elige una situación y presiona “Simular” para ver qué pasa en 2 años con el pasto, los conejos y los zorros.', alto: 200),
+        _zati(
+            _vistos.contains(_e) ? textos[_e]! : 'Elige una situación y presiona “Simular” para ver qué pasa en 2 años con el pasto, los conejos y los zorros.',
+            alto: 200),
         Positioned(
           left: 244,
           top: 62,
@@ -1405,3 +1516,11 @@ class _PintorPoblaciones extends CustomPainter {
   @override
   bool shouldRepaint(_PintorPoblaciones old) => true;
 }
+
+/// Dibujo de una muestra del microscopio (para otros juegos del tema).
+CustomPainter pintorMuestraCelulas(int dibujo, double t, {double zoom = 1.8}) => _PintorMuestra(dibujo, t, zoom);
+
+/// Ejemplos sencillos de células animales (grupo 1) y vegetales (grupo 2).
+List<({String nombre, String emoji, int grupo, String descripcion, int dibujo})> get ejemplosCelulas => [
+      for (final m in _muestrasM2) (nombre: m.nombre, emoji: m.emoji, grupo: m.grupo, descripcion: m.descripcion, dibujo: m.dibujo),
+    ];

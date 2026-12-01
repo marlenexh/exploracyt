@@ -100,7 +100,7 @@ void main() {
     expect(find.textContaining('Primero completa'), findsOneWidget);
   });
 
-  testWidgets('La misión 1 empieza con “¿Qué es el cuerpo humano?”', (
+  testWidgets('La misión 1 empieza con “El cuerpo humano y sus sistemas”', (
     tester,
   ) async {
     _telefono(tester);
@@ -108,7 +108,7 @@ void main() {
     await _cuadros(tester, 20);
     await tester.tap(find.text('Misión 1'));
     await _cuadros(tester, 20);
-    expect(find.text('¿Qué es el cuerpo humano?'), findsWidgets);
+    expect(find.byType(PantallaCuerpoHumano), findsOneWidget);
   });
 
   test('Las misiones se desbloquean en orden', () {
@@ -356,6 +356,13 @@ void main() {
       await _cuadros(tester, 3);
       await tester.tap(find.text('¡A experimentar!'));
       await _cuadros(tester, 5);
+      // Simulación: cómo late el corazón en cada actividad
+      for (final a in ['Dormir', 'Caminar', 'Correr']) {
+        await tester.tap(find.text(a));
+        await _cuadros(tester, 3);
+      }
+      await tester.tap(find.text('Ahora mide tu pulso'));
+      await _cuadros(tester, 5);
       await tester.tap(find.textContaining('usar un ejemplo'));
       await _cuadros(tester, 3);
       await tester.tap(find.text('Guardar y seguir'));
@@ -443,7 +450,6 @@ void main() {
 
   test('La misión 1 sigue el orden de los bocetos', () {
     expect(misionesTema1.first.pasos.map((x) => x.actividad).toList(), [
-      Actividades.tourIntro,
       Actividades.m1Cuerpo,
       Actividades.m1Circulatorio,
       Actividades.m1Vasos,

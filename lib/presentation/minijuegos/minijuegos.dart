@@ -7,6 +7,7 @@ import 'juego_electron.dart';
 import 'juego_etiquetas.dart';
 import 'juego_globulo.dart';
 import 'juego_lanzamiento.dart';
+import '../ciencia/control_dispositivo.dart';
 import 'juego_moleculas.dart';
 import 'juego_plataformas.dart';
 
@@ -22,6 +23,8 @@ Widget juegoLanzamiento(String actividad, {Color color = const Color(0xFF6A1B9A)
       aprendizaje: 'La gravedad jala todo hacia abajo. Donde hay menos gravedad (la Luna), lo que lanzas llega mucho más lejos.',
       alArrastrar: (m, p) => m.apuntar(p),
       alSoltar: (m) => m.soltar(),
+      control: AccionControl.arrastrar,
+      meta: 'Jala hacia atrás, apunta y suelta.',
     );
 
 Widget juegoGlobulo(String actividad, {Color color = const Color(0xFFC62828)}) => PantallaMiniJuego<ModeloGlobulo>(
@@ -33,6 +36,9 @@ Widget juegoGlobulo(String actividad, {Color color = const Color(0xFFC62828)}) =
       aprendizaje: 'Los glóbulos blancos son los defensores del cuerpo: atrapan a los microbios. Los anticuerpos les ayudan.',
       alTocar: (m, p) => m.moverA(p),
       alArrastrar: (m, p) => m.moverA(p),
+      control: AccionControl.mover,
+      flechas: true,
+      meta: 'Atrapa los virus.',
     );
 
 Widget juegoMoleculas(String actividad, {Color color = const Color(0xFF7B1FA2)}) => PantallaMiniJuego<ModeloMoleculas>(
@@ -44,6 +50,9 @@ Widget juegoMoleculas(String actividad, {Color color = const Color(0xFF7B1FA2)})
       aprendizaje: 'Los átomos se unen para formar moléculas: H₂O (agua) tiene 2 hidrógenos y 1 oxígeno.',
       alTocar: (m, p) => m.moverA(p),
       alArrastrar: (m, p) => m.moverA(p),
+      control: AccionControl.mover,
+      flechas: true,
+      meta: 'Atrapa solo los átomos que pide la molécula.',
     );
 
 Widget juegoElectron(String actividad, {Color color = const Color(0xFFD81B60)}) => PantallaMiniJuego<ModeloElectron>(
@@ -54,6 +63,7 @@ Widget juegoElectron(String actividad, {Color color = const Color(0xFFD81B60)}) 
       capas: capasElectron,
       aprendizaje: 'La corriente solo circula si el camino está cerrado. Un cortocircuito es peligroso: la corriente no pasa por el foco.',
       alTocar: (m, p) => m.tocar(p),
+      meta: 'los interruptores y los cables para cerrar el camino del foco.',
     );
 
 Widget juegoEtiquetas(String actividad, {Color color = const Color(0xFF6A1B9A)}) => PantallaMiniJuego<ModeloEtiquetas>(
@@ -63,6 +73,7 @@ Widget juegoEtiquetas(String actividad, {Color color = const Color(0xFF6A1B9A)})
       crearModelo: ModeloEtiquetas.new,
       capas: capasEtiquetas,
       aprendizaje: 'Una IA aprende de los datos que le damos. Si los datos están mal etiquetados, la IA aprende mal.',
+      meta: 'los botones de abajo para etiquetar cada objeto.',
       controles: (context, m) => Row(children: [
         Tooltip(message: 'Es fruta', child: ChipEle(texto: '🍎 Fruta', activo: false, color: const Color(0xFF2E7D32), onTap: () => m.etiquetar(true))),
         const SizedBox(width: 10),
@@ -77,6 +88,7 @@ Widget juegoPlataformas(String actividad, {Color color = const Color(0xFF1E88E5)
       crearModelo: ModeloPlataformas.new,
       capas: capasPlataformas,
       aprendizaje: 'Un programa es una secuencia de instrucciones. Un ciclo (🔁 repite) ahorra bloques cuando algo se repite.',
+      meta: 'los bloques de abajo para armar el programa.',
       controles: (context, m) => Wrap(spacing: 6, runSpacing: 4, children: [
         for (final b in Bloque.values)
           Tooltip(message: b.nombre, child: ChipEle(texto: '${b.emoji} ${b.nombre}', activo: false, color: color, onTap: () => m.agregar(b))),
@@ -95,5 +107,6 @@ Widget juegoAventuraFinal({required void Function(ModeloAventura m) onTerminar})
       capas: capasAventura,
       aprendizaje: 'Cada mundo te dio una pieza: la ciencia funciona mejor cuando juntamos todo lo que sabemos.',
       alTocar: (m, p) => m.volar(),
+      meta: 'la pantalla para que Zati vuele.',
       onTerminar: onTerminar,
     );
