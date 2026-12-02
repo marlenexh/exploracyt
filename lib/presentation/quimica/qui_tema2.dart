@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
+import '../ciencia/fabrica_ciencia.dart';
 import 'fondos_qui.dart';
 import 'ilustraciones_qui.dart';
-import 'sims_qui.dart';
+import 'q2_aire.dart';
+import 'q2_masa_calor.dart';
 import 'sim_3d_estados.dart';
 
 /// Química · Tema 2: Los gases y sus propiedades.
@@ -12,6 +14,7 @@ import 'sim_3d_estados.dart';
 const _c1 = Color(0xFF039BE5);
 const _c2 = Color(0xFF7E57C2);
 const _c3 = Color(0xFF00897B);
+const _c4 = Color(0xFFEF6C00);
 const _ci = Color(0xFF0277BD);
 
 final quiTema2 = TemaBio(
@@ -27,104 +30,77 @@ final quiTema2 = TemaBio(
   emojiInsignia: '🎈',
   emojisPanel: const ['💨', '🫧', '🛞', '🌬️', '☁️'],
   videos: const {
+    // El video de la Misión 1 va primero: cada misión usa el video de su posición.
+    'gases_3': 'assets/videos/gases_vida_diaria.mp4',
     'gases_1': 'assets/videos/gases_que_son.mp4',
     'gases_2': 'assets/videos/gases_propiedades.mp4',
-    'gases_3': 'assets/videos/gases_vida_diaria.mp4',
   },
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: 'Sólidos, líquidos y gases',
-      emoji: '💨',
+      subtitulo: 'El aire es un gas',
+      emoji: '🌬️',
       color: _c1,
-      intro: 'La materia se presenta en tres estados. ¿En qué se distinguen los gases?',
-      mensajeFinal: '¡Conoces los estados de la materia!',
+      intro: 'No lo vemos, pero nos rodea. ¿De qué color es el aire? ¿Se puede agarrar? ¡Usa tus sentidos!',
+      mensajeFinal: '¡Comprobaste que el aire es un gas!',
       pasos: [
+        PasoBio('¿Cómo es el aire?', TipoPasoBio.explicacion, 'q2_m1_exp', (a) => CaracteristicasAire(actividad: a, color: _c1)),
+        PasoBio('El vaso que no se moja', TipoPasoBio.simulacion, 'q2_m1_sim', (a) => SimVasoAgua(actividad: a, color: _c1)),
         PasoBio(
-            'Los estados de la materia',
-            TipoPasoBio.explicacion,
-            'q2_m1_exp',
-            (a) => explicacion(
+            'Laboratorio de los sentidos',
+            TipoPasoBio.laboratorio,
+            'q2_m1_lab',
+            (a) => lab(
                   a,
-                  seccion: '1. Estados',
-                  titulo: 'Sólidos, líquidos y gases',
+                  titulo: 'Investiga con tus sentidos',
                   color: _c1,
-                  il: ilEstados,
-                  textos: const [
-                    'La materia está formada por partículas diminutas. En los sólidos están muy juntas, en los líquidos un poco separadas y en los gases muy separadas y moviéndose rápido.',
-                    'Por eso los sólidos tienen forma propia, los líquidos toman la forma del recipiente, y los gases ocupan todo el espacio disponible.',
-                    'Las partículas de los gases chocan entre sí y con las paredes del recipiente. Esos choques son la presión del gas: lo que mantiene inflado un globo.',
-                    'El aire es una mezcla de gases: casi 4 de cada 5 partes son nitrógeno y 1 de cada 5 es oxígeno, el gas que necesitamos para respirar.',
+                  instruccion: 'Observa, huele y prueba comprimir cada sustancia en una jeringa tapada. Toca cada “?”.',
+                  pruebas: const [
+                    Prueba('Mirar su color', '👀', 'Tiene color', 'Incoloro'),
+                    Prueba('Olerlo', '👃', 'Tiene olor', 'Inodoro'),
+                    Prueba('Apretarlo en una jeringa tapada', '💉', 'Se comprime', 'No se comprime'),
                   ],
-                  izquierda: const [
-                    Parte('solido', 'Sólido', '(partículas juntas)', '🧊', Color(0xFF1E88E5), 'Tiene forma y volumen propios. Sus partículas solo vibran.'),
-                    Parte('liquido', 'Líquido', '(partículas que se deslizan)', '💧', Color(0xFF29B6F6),
-                        'Tiene volumen fijo, pero toma la forma del recipiente.'),
+                  muestras: const [
+                    Muestra('Aire', '🌬️', [false, false, true], datos: ['Es transparente.', 'No huele a nada.', '¡El émbolo baja!']),
+                    Muestra('Agua', '💧', [false, false, false], datos: ['Es transparente.', 'No huele.', 'El émbolo no baja.']),
+                    Muestra('Jugo de naranja', '🧃', [true, true, false], datos: ['Es anaranjado.', 'Huele a naranja.', 'El émbolo no baja.']),
+                    Muestra('Humo de una vela', '🕯️', [true, true, true], datos: ['Es gris.', 'Huele a quemado.', 'Se comprime: es un gas con partículas.']),
+                    Muestra('Arena', '🏖️', [true, false, false], datos: ['Es café claro.', 'No huele.', 'No se comprime.']),
+                    Muestra('Vinagre', '🫙', [false, true, false], datos: ['Es transparente.', '¡Huele fuerte!', 'No se comprime.']),
                   ],
-                  derecha: const [
-                    Parte('gas', 'Gas', '(partículas libres)', '💨', Color(0xFF90A4AE), 'No tiene forma ni volumen propios: ocupa todo el espacio.'),
-                  ],
-                  resaltar: const {
-                    1: {'gas'},
-                    2: {'gas'},
-                  },
-                  mensajeFinal: '¡Ahora descubre datos curiosos de los gases!',
-                )),
-        PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'q2_m1_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Datos curiosos',
-                  titulo: 'Gases sorprendentes',
-                  color: _c1,
-                  textoZati: 'Los gases esconden muchas sorpresas. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(
-                          Icons.local_fire_department_rounded, 'El gas de la estufa', 'No tiene olor: le agregan un olor fuerte para que detectemos una fuga.'),
-                      TarjetaInfo(
-                          Icons.bubble_chart_rounded, 'Las burbujas', 'Las burbujas del refresco son dióxido de carbono disuelto que escapa al abrirlo.'),
-                      TarjetaInfo(Icons.air_rounded, 'El aire pesa', 'El aire de tu salón puede pesar tanto como un niño de tu edad.'),
-                      TarjetaInfo(Icons.celebration_rounded, 'El helio', 'Es más ligero que el aire, por eso los globos con helio suben.'),
-                    ]),
-                    GrupoTarjetas('Gases importantes', _c1, Icons.cloud_rounded, [
-                      TarjetaInfo(Icons.favorite_rounded, 'Oxígeno', 'Lo respiramos los animales y las plantas.'),
-                      TarjetaInfo(Icons.eco_rounded, 'Dióxido de carbono', 'Lo exhalamos; las plantas lo usan para fabricar su alimento.'),
-                      TarjetaInfo(Icons.water_drop_rounded, 'Vapor de agua', 'Forma las nubes.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Los gases están en todas partes!',
+                  pregunta: const PreguntaQuiz(
+                    pregunta: 'Según tus resultados, ¿cuál es incoloro, inodoro y se puede comprimir?',
+                    opciones: ['El aire', 'El agua', 'El jugo'],
+                    correcta: 0,
+                    explicacion: 'El aire es un gas: no tiene color ni olor, y sus partículas separadas se pueden juntar.',
+                  ),
+                  mensajeFinal: 'El aire es un gas incoloro, inodoro y que se puede comprimir.',
                 )),
         PasoBio('Video del tema', TipoPasoBio.video, 'q2_m1_video',
-            (a) => video(a, clave: 'gases_1', titulo: 'Video: los gases', tema: 'los estados de la materia y los gases', siguiente: '¡A clasificar!')),
+            (a) => video(a, clave: 'gases_3', titulo: 'Video: gases en casa', tema: 'los gases que nos rodean', siguiente: '¡A jugar!')),
         PasoBio(
-            '¿Sólido, líquido o gas?',
-            TipoPasoBio.laboratorio,
-            'q2_m1_clas',
-            (a) => clasificar(
+            'Atrapa lo que tiene aire',
+            TipoPasoBio.juego,
+            'q2_m1_juego',
+            (a) => atrapar(
                   a,
-                  seccion: '3. Clasifica',
-                  titulo: '¿Sólido, líquido o gas?',
+                  titulo: 'Atrapa lo que guarda aire',
+                  instrucciones: 'Mueve la canasta para atrapar los objetos que guardan aire dentro. ¡Evita los que no!',
                   color: _c1,
-                  instruccion: 'Arrastra cada sustancia a su estado.',
-                  grupos: const [
-                    GrupoClasificar('Sólido', '🧊', Color(0xFF1E88E5)),
-                    GrupoClasificar('Líquido', '💧', Color(0xFF29B6F6)),
-                    GrupoClasificar('Gas', '💨', Color(0xFF90A4AE)),
+                  recolector: '🧺',
+                  cosas: const [
+                    CosaQueCae('🎈', true),
+                    CosaQueCae('⚽', true),
+                    CosaQueCae('🛞', true),
+                    CosaQueCae('🫧', true),
+                    CosaQueCae('🛟', true),
+                    CosaQueCae('🪨', false, mensaje: 'La piedra es un sólido: no guarda aire.'),
+                    CosaQueCae('🧱', false, mensaje: 'El ladrillo no guarda aire.'),
+                    CosaQueCae('🍎', false, mensaje: 'La manzana no es un recipiente de aire.'),
+                    CosaQueCae('🔨', false, mensaje: 'El martillo no guarda aire.'),
                   ],
-                  items: const [
-                    ItemClasificar('🪨', 'Piedra', 0, 'Tiene forma propia.'),
-                    ItemClasificar('🧊', 'Hielo', 0, 'Es agua en estado sólido.'),
-                    ItemClasificar('🥛', 'Leche', 1, 'Toma la forma del vaso.'),
-                    ItemClasificar('🍯', 'Miel', 1, 'Es un líquido espeso.'),
-                    ItemClasificar('🌬️', 'Aire', 2, 'Ocupa todo el espacio.'),
-                    ItemClasificar('♨️', 'Vapor de agua', 2, 'Es agua en estado gaseoso.'),
-                  ],
-                  mensajeFinal: 'El agua puede estar en los tres estados.',
+                  mensajeFinal: '¡El aire se puede guardar en recipientes!',
                 )),
-        PasoBio('Las partículas en 3D', TipoPasoBio.simulacion, 'q2_m1_3d', (a) => SimEstados3D(actividad: a, color: _c1)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -133,88 +109,125 @@ final quiTema2 = TemaBio(
                   a,
                   color: _c1,
                   fases: [
-                    faseEtiquetar(ilEstados, const {'solido': 'Sólido', 'liquido': 'Líquido', 'gas': 'Gas'}, color: _c1),
                     fasePreguntas(const [
                       PreguntaQuiz(
-                        pregunta: '¿Cómo están las partículas de un gas?',
-                        opciones: ['Muy separadas y moviéndose rápido', 'Muy juntas y quietas', 'No tiene partículas'],
+                        pregunta: '¿Por qué decimos que el aire es incoloro?',
+                        opciones: ['Porque no tiene color', 'Porque es azul', 'Porque no existe'],
                         correcta: 0,
-                        explicacion: 'Por eso ocupan todo el espacio.',
+                        explicacion: 'Lo vemos transparente aunque esté en todas partes.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Por qué no puedes agarrar el aire con la mano?',
+                        opciones: ['Porque es un gas sin forma propia y se escapa', 'Porque es muy pesado', 'Porque está caliente'],
+                        correcta: 0,
+                        explicacion: 'Los gases no tienen forma propia: no se pueden asir.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Dónde podemos guardar aire?',
+                        opciones: ['En un globo o una llanta', 'En la palma de la mano', 'En ningún lugar'],
+                        correcta: 0,
+                        explicacion: 'El aire ocupa espacio dentro de los recipientes cerrados.',
                       ),
                     ], color: _c1),
                   ],
-                  mensajeFinal: 'Distingues los estados de la materia.',
+                  mensajeFinal: 'Describes las características del aire.',
                 )),
       ],
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'Las propiedades de los gases',
-      emoji: '🎈',
+      subtitulo: 'Sólidos, líquidos y gases',
+      emoji: '💨',
       color: _c2,
-      intro: 'Los gases tienen masa, ocupan un volumen, se comprimen, fluyen y se expanden. ¡Compruébalo!',
-      mensajeFinal: '¡Comprobaste las propiedades de los gases!',
+      intro: 'Compara los gases con los sólidos y los líquidos: ¿cuál ocupa un volumen fijo, cuál se comprime y cuál fluye?',
+      mensajeFinal: '¡Conoces el volumen, la compresibilidad y la fluidez!',
       pasos: [
         PasoBio(
-            'Las propiedades',
+            'Los estados de la materia',
             TipoPasoBio.explicacion,
             'q2_m2_exp',
             (a) => explicacion(
                   a,
-                  seccion: '1. Propiedades',
-                  titulo: 'Propiedades de los gases',
+                  seccion: '1. Estados',
+                  titulo: 'Volumen, compresibilidad y fluidez',
                   color: _c2,
-                  il: ilGases,
+                  il: ilEstados,
                   textos: const [
-                    'Los gases son materia: tienen masa y ocupan un volumen. Además se pueden comprimir (apretar en menos espacio), fluyen (se mueven y se esparcen) y se expanden (ocupan más espacio) cuando se calientan.',
-                    'Estas propiedades se aprovechan todos los días: el aire comprimido infla las llantas, la expansión eleva los globos aerostáticos y la fluidez lleva el aroma de la comida hasta tu nariz.',
-                    'Al comprimir un gas, sus partículas quedan más juntas. Al calentarlo, se mueven más rápido, chocan con más fuerza y se separan: el gas se expande.',
-                    'Un balón inflado pesa un poquito más que desinflado. Y si dejas un globo inflado al sol, ¡se hace más grande!',
+                    'La materia está formada por partículas. En los sólidos están muy juntas, en los líquidos un poco separadas y en los gases muy separadas y moviéndose rápido.',
+                    'Volumen: es el espacio que ocupa algo. Los sólidos y los líquidos tienen un volumen fijo; un gas ocupa el volumen del recipiente que lo contiene.',
+                    'Compresibilidad: es la propiedad de reducir su volumen al apretarlo. Los gases se comprimen porque sus partículas están separadas; los sólidos y líquidos casi no.',
+                    'Fluidez: es la propiedad de ocupar todo el espacio del recipiente. El gas fluye y se reparte por todo; el líquido toma la forma del fondo y el sólido conserva su forma.',
                   ],
                   izquierda: const [
-                    Parte('masa', 'Masa', '(pesa)', '⚖️', Color(0xFF7E57C2), 'Un globo inflado pesa más que uno desinflado.'),
-                    Parte('fluidez', 'Fluidez', '(se esparce)', '🌸', Color(0xFFEC407A), 'El aroma de un perfume llega hasta el otro lado del cuarto.'),
-                    Parte('volumen', 'Volumen', '(ocupa espacio)', '🫙', Color(0xFF78909C), 'Un gas ocupa todo el recipiente que lo contiene.'),
+                    Parte('solido', 'Sólido', '(partículas juntas)', '🧊', Color(0xFF1E88E5), 'Forma y volumen propios. No se comprime.'),
+                    Parte('liquido', 'Líquido', '(partículas que se deslizan)', '💧', Color(0xFF29B6F6), 'Volumen fijo; toma la forma del recipiente.'),
                   ],
                   derecha: const [
-                    Parte('compresible', 'Compresibilidad', '(se aprieta)', '🛞', Color(0xFF455A64), 'Las llantas guardan mucho aire en poco espacio.'),
-                    Parte('expansion', 'Expansión', '(crece con el calor)', '🎈', Color(0xFFFF7043), 'Al calentarse, el gas ocupa más espacio.'),
+                    Parte('gas', 'Gas', '(partículas libres)', '💨', Color(0xFF90A4AE), 'Se comprime y fluye: ocupa todo el espacio.'),
                   ],
                   resaltar: const {
-                    1: {'compresible', 'expansion', 'fluidez'},
-                    2: {'compresible', 'expansion'},
+                    1: {'solido', 'liquido'},
+                    2: {'gas'},
+                    3: {'gas'},
                   },
-                  mensajeFinal: '¡Ahora compruébalo en la jeringa!',
+                  mensajeFinal: '¡Ahora compara los tres estados!',
                 )),
-        PasoBio('La jeringa de gas', TipoPasoBio.simulacion, 'q2_m2_sim', (a) => SimGases(actividad: a, color: _c2)),
+        PasoBio('Las partículas en 3D', TipoPasoBio.simulacion, 'q2_m2_3d', (a) => SimEstados3D(actividad: a, color: _c2)),
+        PasoBio('Sólido, líquido y gas', TipoPasoBio.simulacion, 'q2_m2_sim', (a) => SimTresEstados(actividad: a, color: _c2)),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q2_m2_video',
-            (a) => video(a,
-                clave: 'gases_2',
-                titulo: 'Video: propiedades de los gases',
-                tema: 'masa, volumen, compresión y expansión',
-                siguiente: '¡Ordena el experimento!')),
-        PasoBio(
-            'El globo que se infla solo',
+            'Laboratorio de los tres estados',
             TipoPasoBio.laboratorio,
-            'q2_m2_ord',
-            (a) => ordenar(
+            'q2_m2_lab',
+            (a) => lab(
                   a,
-                  seccion: '2. Experimento',
-                  titulo: 'El globo que se infla solo',
+                  titulo: 'Compara los estados',
                   color: _c2,
-                  instruccion: 'Ordena los pasos del experimento (con ayuda de un adulto, por el agua caliente).',
-                  pasos: const [
-                    ('🎈', 'Pon un globo en la boca de una botella vacía'),
-                    ('♨️', 'Mete la botella en agua caliente'),
-                    ('🌡️', 'El aire de la botella se calienta'),
-                    ('💨', 'El aire se expande'),
-                    ('🎉', '¡El globo se infla!'),
+                  instruccion: 'Pasa cada sustancia a otro recipiente y apriétala en una jeringa tapada. Toca cada “?”.',
+                  pruebas: const [
+                    Prueba('¿Conserva su volumen?', '📏', 'Volumen fijo', 'Cambia'),
+                    Prueba('Apretar en la jeringa', '💉', 'Se comprime', 'No se comprime'),
+                    Prueba('¿Llena todo el recipiente?', '🫙', 'Sí, fluye a todo', 'No'),
                   ],
-                  explicacion: 'Si pasas la botella a agua fría, el aire se contrae y el globo se desinfla.',
-                  mensajeFinal: '¡Así funciona la expansión de los gases!',
+                  muestras: const [
+                    Muestra('Piedra', '🪨', [true, false, false], datos: ['Ocupa el mismo espacio.', 'No baja el émbolo.', 'Conserva su forma.']),
+                    Muestra('Agua', '💧', [true, false, false], datos: ['Su volumen no cambia.', 'No baja el émbolo.', 'Solo cubre el fondo.']),
+                    Muestra('Aire', '🌬️', [false, true, true], datos: ['Ocupa el volumen del recipiente.', '¡El émbolo baja!', 'Llena todo el frasco.']),
+                    Muestra('Leche', '🥛', [true, false, false], datos: ['Su volumen no cambia.', 'No se comprime.', 'Toma la forma del fondo.']),
+                    Muestra('Vapor de agua', '♨️', [false, true, true], datos: ['Se reparte por todo.', 'Se comprime.', 'Llena todo el espacio.']),
+                    Muestra('Madera', '🪵', [true, false, false], datos: ['Volumen fijo.', 'No se comprime.', 'Conserva su forma.']),
+                  ],
+                  pregunta: const PreguntaQuiz(
+                    pregunta: 'Según tus resultados, ¿qué tienen los gases que no tienen sólidos ni líquidos?',
+                    opciones: ['Se comprimen y ocupan todo el recipiente', 'Tienen forma propia', 'Tienen volumen fijo'],
+                    correcta: 0,
+                    explicacion: 'Compresibilidad y fluidez son propiedades típicas de los gases.',
+                  ),
+                  mensajeFinal: 'Los gases se comprimen y fluyen; sólidos y líquidos tienen volumen fijo.',
+                )),
+        PasoBio(
+            '¿Sólido, líquido o gas?',
+            TipoPasoBio.juego,
+            'q2_m2_clas',
+            (a) => clasificar(
+                  a,
+                  seccion: '5. Juego',
+                  titulo: '¿Sólido, líquido o gas?',
+                  color: _c2,
+                  instruccion: 'Arrastra cada sustancia a su estado.',
+                  grupos: const [
+                    GrupoClasificar('Sólido', '🧊', Color(0xFF1E88E5)),
+                    GrupoClasificar('Líquido', '💧', Color(0xFF29B6F6)),
+                    GrupoClasificar('Gas', '💨', Color(0xFF90A4AE)),
+                  ],
+                  items: const [
+                    ItemClasificar('🪨', 'Piedra', 0, 'Tiene forma y volumen propios.'),
+                    ItemClasificar('🧊', 'Hielo', 0, 'Es agua en estado sólido.'),
+                    ItemClasificar('🥛', 'Leche', 1, 'Toma la forma del vaso.'),
+                    ItemClasificar('🍯', 'Miel', 1, 'Es un líquido espeso.'),
+                    ItemClasificar('🌬️', 'Aire', 2, 'Ocupa todo el espacio y se comprime.'),
+                    ItemClasificar('♨️', 'Vapor de agua', 2, 'Es agua en estado gaseoso.'),
+                  ],
+                  mensajeFinal: 'Cada estado se comporta distinto.',
                 )),
         PasoBio(
             'Pon a prueba lo que aprendiste',
@@ -224,84 +237,84 @@ final quiTema2 = TemaBio(
                   a,
                   color: _c2,
                   fases: [
-                    faseEtiquetar(ilGases, const {'masa': 'Masa', 'compresible': 'Compresibilidad', 'fluidez': 'Fluidez', 'expansion': 'Expansión'},
-                        color: _c2, instruccion: 'Nombra la propiedad que muestra cada objeto.'),
+                    faseEtiquetar(ilEstados, const {'solido': 'Sólido', 'liquido': 'Líquido', 'gas': 'Gas'}, color: _c2),
                     fasePreguntas(const [
                       PreguntaQuiz(
-                        pregunta: '¿Qué le pasa a un gas cuando se calienta?',
-                        opciones: ['Se expande', 'Se hace sólido', 'Desaparece'],
+                        pregunta: '¿Qué es la compresibilidad?',
+                        opciones: ['La propiedad de reducir su volumen al apretarlo', 'La propiedad de tener color', 'La propiedad de pesar'],
                         correcta: 0,
-                        explicacion: 'Sus partículas se mueven más rápido y ocupan más espacio.',
+                        explicacion: 'Los gases son compresibles: se aprietan en menos espacio.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: 'Si abres un perfume, su aroma llega a todo el cuarto. ¿Qué propiedad del gas es?',
+                        opciones: ['La fluidez', 'La dureza', 'La flexibilidad'],
+                        correcta: 0,
+                        explicacion: 'Los gases fluyen y ocupan todo el espacio disponible.',
                       ),
                     ], color: _c2),
                   ],
-                  mensajeFinal: 'Conoces las propiedades de los gases.',
+                  mensajeFinal: 'Comparas gases, líquidos y sólidos.',
                 )),
       ],
     ),
     MisionBio(
       titulo: 'Misión 3',
-      subtitulo: 'Gases en la vida diaria',
-      emoji: '🛞',
+      subtitulo: 'Los gases tienen masa',
+      emoji: '⚖️',
       color: _c3,
-      intro: 'Los gases nos ayudan todos los días. ¡Y también hay que usarlos con cuidado!',
-      mensajeFinal: '¡Usas los gases de forma segura!',
+      intro: 'Los sólidos y los líquidos tienen masa. ¿Y el aire? ¡Usa la balanza para descubrirlo!',
+      mensajeFinal: '¡Mediste la masa de los gases!',
       pasos: [
         PasoBio(
-            'Usos de los gases',
+            'La masa',
             TipoPasoBio.explicacion,
-            'q2_m3_tarj',
-            (a) => tarjetas(
+            'q2_m3_exp',
+            (a) => explicacion(
                   a,
-                  seccion: '1. Usos',
-                  titulo: 'Gases en la vida diaria',
+                  seccion: '1. Masa',
+                  titulo: '¿El aire tiene masa?',
                   color: _c3,
-                  textoZati: 'Toca cada tarjeta para descubrir cómo aprovechamos los gases.',
-                  grupos: const [
-                    GrupoTarjetas('Los usamos para…', _c3, Icons.build_rounded, [
-                      TarjetaInfo(Icons.tire_repair_rounded, 'Inflar llantas', 'El aire comprimido amortigua los golpes del camino.'),
-                      TarjetaInfo(Icons.scuba_diving_rounded, 'Bucear', 'Los tanques guardan mucho aire comprimido.'),
-                      TarjetaInfo(Icons.outdoor_grill_rounded, 'Cocinar', 'El gas LP de la estufa es un combustible.'),
-                      TarjetaInfo(Icons.paragliding_rounded, 'Volar en globo', 'El aire caliente se expande y eleva el globo.'),
-                    ]),
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.landscape_rounded, 'Globos en Teotihuacan', 'Cada año cientos de globos aerostáticos vuelan sobre las pirámides.'),
-                      TarjetaInfo(Icons.cookie_rounded, 'Palomitas', 'El agua dentro del maíz se vuelve vapor, se expande ¡y la palomita revienta!'),
-                    ]),
+                  il: ilGases,
+                  textos: const [
+                    'La masa es la cantidad de materia que tiene un objeto. Se mide con una balanza o una báscula, en gramos (g) o kilogramos (kg).',
+                    'Los sólidos y los líquidos tienen masa: un vaso con agua pesa más que vacío. Los gases también son materia, así que también tienen masa.',
+                    'Como los gases son muy ligeros, para notarlo hay que meter mucho aire: un balón inflado pesa unos gramos más que desinflado.',
+                    'El aire de tu salón de clases puede tener una masa de ¡más de 200 kilogramos! Tanto como varios niños juntos.',
                   ],
-                  mensajeFinal: '¡Los gases trabajan para nosotros!',
+                  izquierda: const [
+                    Parte('masa', 'Masa', '(cantidad de materia)', '⚖️', Color(0xFF00897B), 'Se mide con una balanza.'),
+                    Parte('volumen', 'El aire en un frasco', '(es materia)', '🫙', Color(0xFF78909C), 'Ocupa espacio y tiene masa.'),
+                  ],
+                  derecha: const [
+                    Parte('compresible', 'Balón inflado', '(pesa más)', '🛞', Color(0xFF455A64), 'El aire que entra le agrega masa.'),
+                  ],
+                  resaltar: const {
+                    0: {'masa'},
+                    2: {'compresible'},
+                  },
+                  mensajeFinal: '¡A la balanza!',
                 )),
+        PasoBio('La balanza', TipoPasoBio.simulacion, 'q2_m3_sim', (a) => SimBalanza(actividad: a, color: _c3)),
+        PasoBio('¿El aire tiene masa?', TipoPasoBio.laboratorio, 'q2_m3_lab', (a) => LabBalon(actividad: a, color: _c3)),
         PasoBio(
-            '¿Qué propiedad aprovecha?',
-            TipoPasoBio.laboratorio,
-            'q2_m3_clas',
-            (a) => clasificar(
+            'Memorama de la masa',
+            TipoPasoBio.juego,
+            'q2_m3_mem',
+            (a) => memorama(
                   a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Qué propiedad aprovecha?',
+                  titulo: 'Memorama de la masa',
                   color: _c3,
-                  instruccion: 'Arrastra cada ejemplo a la propiedad del gas que aprovecha.',
-                  grupos: const [
-                    GrupoClasificar('Compresión', '🛞', Color(0xFF455A64)),
-                    GrupoClasificar('Expansión', '🎈', Color(0xFFFF7043)),
-                    GrupoClasificar('Fluidez', '🌸', Color(0xFFEC407A)),
+                  instruccion: 'Encuentra cada concepto con su ejemplo.',
+                  pares: const [
+                    ('⚖️', 'Balanza', 'Mide la masa'),
+                    ('🎈', 'Globo inflado', 'Pesa más que desinflado'),
+                    ('🌬️', 'Aire', 'Es materia y tiene masa'),
+                    ('🥛', 'Vaso con agua', 'El líquido tiene masa'),
+                    ('🪨', 'Piedra', 'El sólido tiene masa'),
+                    ('⚽', 'Balón', 'Al inflarlo aumenta su masa'),
                   ],
-                  items: const [
-                    ItemClasificar('🤿', 'Tanque de buceo', 0, 'Guarda mucho aire en poco espacio.'),
-                    ItemClasificar('⚽', 'Balón inflado', 0, 'El aire comprimido lo hace rebotar.'),
-                    ItemClasificar('🎈', 'Globo aerostático', 1, 'El aire caliente se expande.'),
-                    ItemClasificar('🍿', 'Palomitas', 1, 'El vapor se expande y las revienta.'),
-                    ItemClasificar('🌺', 'Aroma de perfume', 2, 'Se esparce por el aire.'),
-                    ItemClasificar('🍲', 'Olor de la comida', 2, 'Viaja hasta tu nariz.'),
-                  ],
-                  mensajeFinal: 'Cada aparato aprovecha una propiedad de los gases.',
+                  mensajeFinal: '¡Sólidos, líquidos y gases tienen masa!',
                 )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q2_m3_video',
-            (a) =>
-                video(a, clave: 'gases_3', titulo: 'Video: gases en casa', tema: 'usos de los gases y su uso seguro', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -310,110 +323,89 @@ final quiTema2 = TemaBio(
                   a,
                   color: _c3,
                   fases: [
-                    faseAcciones(
-                        'El gas de la estufa',
-                        'Toca lo que debes hacer si en casa huele a gas y presiona “Comprobar”.',
-                        const [
-                          Accion(Icons.window_rounded, 'Abrir puertas y ventanas', true, 'El gas fluye hacia afuera.'),
-                          Accion(Icons.family_restroom_rounded, 'Avisar a un adulto', true, 'Debe cerrar la llave del tanque.'),
-                          Accion(Icons.directions_walk_rounded, 'Salir de la cocina', true, 'Es más seguro.'),
-                          Accion(Icons.light_rounded, 'Encender la luz o un cerillo', false, 'Una chispa puede provocar una explosión.'),
-                          Accion(Icons.bed_rounded, 'Quedarse a dormir ahí', false, 'El gas es peligroso al respirarlo.'),
-                        ],
-                        color: _c3),
                     fasePreguntas(const [
                       PreguntaQuiz(
-                        pregunta: '¿Por qué el gas de la estufa tiene un olor tan fuerte?',
-                        opciones: ['Le agregan olor para poder detectar fugas', 'Porque es comida', 'Porque es perfume'],
+                        pregunta: '¿Con qué instrumento medimos la masa?',
+                        opciones: ['Con una balanza', 'Con un termómetro', 'Con una regla'],
                         correcta: 0,
-                        explicacion: 'El gas no tiene olor por sí mismo.',
+                        explicacion: 'La balanza o báscula mide la masa en gramos o kilogramos.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: 'Un balón desinflado pesa 420 g. Si lo inflas, ¿cuánto podría pesar?',
+                        opciones: ['431 g', '420 g', '400 g'],
+                        correcta: 0,
+                        explicacion: 'El aire que entra tiene masa, por eso pesa un poco más.',
                       ),
                     ], color: _c3),
                   ],
-                  mensajeFinal: 'Sabes aprovechar los gases con seguridad.',
+                  mensajeFinal: 'Sabes que los gases tienen masa.',
                 )),
       ],
     ),
     MisionBio(
-      titulo: 'Integradora',
-      subtitulo: 'El globo de la feria',
-      emoji: '🏆',
-      color: Color(0xFFE65100),
-      intro: '¡Último desafío! Ayuda a elevar el globo aerostático de la feria del pueblo.',
-      mensajeFinal: '¡El globo aerostático se elevó sobre la feria!',
+      titulo: 'Misión 4',
+      subtitulo: 'Los gases se expanden con el calor',
+      emoji: '🌡️',
+      color: _c4,
+      intro: '¿Qué le pasa a un gas cuando lo calientas o lo enfrías? ¿Aparece más aire? ¡Experimenta!',
+      mensajeFinal: '¡Eres Explorador de los Gases!',
       pasos: [
         PasoBio(
-            'El globo de la feria',
-            TipoPasoBio.reto,
-            'q2_int_sit',
-            (a) => situacion(
+            'La expansión',
+            TipoPasoBio.explicacion,
+            'q2_m4_exp',
+            (a) => explicacion(
                   a,
-                  titulo: 'El globo de la feria',
-                  color: const Color(0xFFE65100),
-                  escenas: const [
-                    EscenaBio(
-                      titulo: 'El globo desinflado',
-                      narracion: 'El globo está tendido en el pasto. Hay que llenarlo de aire.',
-                      emojis: '🎈🌾',
-                      pregunta: 'Al llenarlo, ¿qué propiedad de los gases observamos?',
-                      opciones: ['Ocupan un volumen y todo el espacio', 'Son sólidos', 'No pesan'],
-                      correcta: 0,
-                      explicacion: 'El aire ocupa todo el globo.',
-                    ),
-                    EscenaBio(
-                      titulo: 'El quemador',
-                      narracion: 'El piloto enciende el quemador y calienta el aire del globo.',
-                      emojis: '🔥🎈',
-                      pregunta: '¿Qué le pasa al aire caliente?',
-                      opciones: ['Se expande y se vuelve más ligero', 'Se congela', 'Se vuelve líquido'],
-                      correcta: 0,
-                      explicacion: 'El aire caliente es menos denso y sube.',
-                    ),
-                    EscenaBio(
-                      titulo: 'Bajar',
-                      narracion: 'Para aterrizar, el piloto deja que el aire se enfríe.',
-                      emojis: '🎈⬇️',
-                      pregunta: '¿Qué pasa con el aire frío?',
-                      opciones: ['Se contrae y el globo baja', 'Se expande más', 'Desaparece'],
-                      correcta: 0,
-                      explicacion: 'El aire frío ocupa menos espacio y pesa más.',
-                    ),
+                  seccion: '1. Expansión',
+                  titulo: 'El calor y los gases',
+                  color: _c4,
+                  il: ilGases,
+                  textos: const [
+                    'Cuando un gas se calienta, sus partículas se mueven más rápido, chocan con más fuerza y se separan: el gas ocupa más espacio. A esto se le llama expansión.',
+                    'Cuando el gas se enfría, sus partículas se mueven más lento y se acercan: el gas ocupa menos espacio. Se contrae.',
+                    '¡Ojo! Al expandirse NO aparece más gas: la cantidad de materia (las partículas y su masa) es la misma. Solo cambia el espacio que ocupa.',
+                    'Por eso un globo al sol se ve más grande, y los globos aerostáticos suben al calentar su aire.',
                   ],
-                  mensajeFinal: '¡El globo voló sobre la feria!',
+                  izquierda: const [
+                    Parte('expansion', 'Expansión', '(con calor)', '🎈', Color(0xFFFF7043), 'Las partículas se separan y el gas ocupa más espacio.'),
+                    Parte('masa', 'Misma masa', '(misma materia)', '⚖️', Color(0xFF00897B), 'No entra ni sale aire: solo se expande.'),
+                  ],
+                  derecha: const [
+                    Parte('volumen', 'Contracción', '(con frío)', '🫙', Color(0xFF29B6F6), 'Las partículas se juntan y el gas ocupa menos espacio.'),
+                  ],
+                  resaltar: const {
+                    0: {'expansion'},
+                    1: {'volumen'},
+                    2: {'masa'},
+                  },
+                  mensajeFinal: '¡Calienta la botella!',
                 )),
+        PasoBio('La botella y el globo', TipoPasoBio.simulacion, 'q2_m4_sim', (a) => SimExpansion(actividad: a, color: _c4)),
+        PasoBio('Frío, tibio y caliente', TipoPasoBio.laboratorio, 'q2_m4_lab', (a) => LabExpansion(actividad: a, color: _c4)),
         PasoBio(
-            'Supercerebro de gases',
-            TipoPasoBio.reto,
-            'q2_int_quiz',
-            (a) => miniMision(
+            '¿Se expande o se contrae?',
+            TipoPasoBio.juego,
+            'q2_m4_clas',
+            (a) => clasificar(
                   a,
-                  color: const Color(0xFFE65100),
-                  fases: [
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                          pregunta: '¿Los gases tienen masa?',
-                          opciones: ['Sí, aunque no los veamos', 'No, no pesan nada', 'Solo el helio'],
-                          correcta: 0,
-                          explicacion: 'Un globo inflado pesa más.'),
-                      PreguntaQuiz(
-                          pregunta: '¿Qué gas necesitamos para respirar?',
-                          opciones: ['Oxígeno', 'Helio', 'Gas LP'],
-                          correcta: 0,
-                          explicacion: 'Es 1 de cada 5 partes del aire.'),
-                      PreguntaQuiz(
-                          pregunta: '¿Qué propiedad permite guardar mucho aire en un tanque de buceo?',
-                          opciones: ['Compresibilidad', 'Fluidez', 'Fragilidad'],
-                          correcta: 0,
-                          explicacion: 'Los gases se pueden apretar.'),
-                      PreguntaQuiz(
-                          pregunta: '¿Por qué el aroma del pan recién horneado llega a toda la casa?',
-                          opciones: ['Porque los gases fluyen', 'Porque el pan camina', 'Por la luz'],
-                          correcta: 0,
-                          explicacion: 'Las partículas se esparcen.'),
-                    ], color: const Color(0xFFE65100), instruccion: 'Demuestra todo lo que sabes.'),
+                  seccion: '4. Juego',
+                  titulo: '¿Se expande o se contrae?',
+                  color: _c4,
+                  instruccion: 'Arrastra cada situación a lo que le pasa al gas.',
+                  grupos: const [GrupoClasificar('Se expande', '🔥', Color(0xFFE64A19)), GrupoClasificar('Se contrae', '🧊', Color(0xFF0288D1))],
+                  items: const [
+                    ItemClasificar('☀️', 'Globo al sol', 0, 'El calor separa las partículas del aire.'),
+                    ItemClasificar('🏓', 'Pelota abollada en agua caliente', 0, 'El aire de adentro se expande y la empuja.'),
+                    ItemClasificar('🎈', 'Globo aerostático con fuego', 0, 'El aire caliente se expande y sube.'),
+                    ItemClasificar('🍿', 'Palomitas en el sartén', 0, 'El vapor se expande y las revienta.'),
+                    ItemClasificar('❄️', 'Globo en el congelador', 1, 'El frío junta las partículas.'),
+                    ItemClasificar('🌙', 'Llanta en una noche fría', 1, 'El aire se contrae y se ve más baja.'),
+                    ItemClasificar('🧊', 'Botella con globo en agua con hielo', 1, 'El globo se desinfla.'),
+                    ItemClasificar('🥶', 'Pelota en el frío', 1, 'Rebota menos: su aire se contrajo.'),
                   ],
-                  mensajeFinal: '¡Ganaste la insignia «Explorador de los Gases»!',
+                  mensajeFinal: 'Con calor el gas se expande; con frío se contrae. ¡La cantidad de gas es la misma!',
                 )),
+        PasoBio('Reto final: el globo de la feria', TipoPasoBio.reto, 'q2_m4_reto', (a) => RetoGloboFeria(actividad: a, color: _ci)),
       ],
     ),
   ],

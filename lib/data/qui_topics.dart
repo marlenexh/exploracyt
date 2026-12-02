@@ -6,7 +6,7 @@ const quiTopics = {
   1: TopicInfo(1, ['Materiales naturales, artificiales y su dureza', 'La flexibilidad', 'La permeabilidad', 'Los materiales, la ciencia y el ambiente'],
       'Detective de Materiales',
       mundo: 'qui'),
-  2: TopicInfo(2, ['Sólidos, líquidos y gases', 'Las propiedades de los gases', 'Gases en la vida diaria', 'El globo de la feria'], 'Explorador de los Gases',
+  2: TopicInfo(2, ['El aire es un gas', 'Sólidos, líquidos y gases', 'Los gases tienen masa', 'Los gases se expanden con el calor'], 'Explorador de los Gases',
       mundo: 'qui'),
   3: TopicInfo(3, ['Cambios temporales', 'Cambios permanentes', 'Los cambios de estado', 'La fiesta de cumpleaños'], 'Maestro de las Transformaciones',
       mundo: 'qui'),

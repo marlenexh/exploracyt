@@ -188,7 +188,7 @@ void main() {
   test('Los 5 pasos 3D están en sus mundos y esos mundos tienen su propio fondo', () {
     bool tiene(TemaBio t, String id) => t.misiones.any((m) => m.pasos.any((p) => p.id == id));
     expect(tiene(fisTema5, 'f5_m1_3d'), isTrue);
-    expect(tiene(quiTema2, 'q2_m1_3d'), isTrue);
+    expect(tiene(quiTema2, 'q2_m2_3d'), isTrue);
     expect(fisTema5.estilo, isA<EstiloMundo>());
     expect(quiTema2.estilo, isA<EstiloMundo>());
   });
