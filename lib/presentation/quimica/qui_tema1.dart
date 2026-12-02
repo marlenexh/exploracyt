@@ -5,6 +5,7 @@ import '../biology/temas/motor.dart';
 import '../ciencia/fabrica_ciencia.dart';
 import 'fondos_qui.dart';
 import 'ilustraciones_qui.dart';
+import 'q1_casa.dart';
 import 'q1_materiales.dart';
 import 'q1_relevancia.dart';
 
@@ -489,7 +490,7 @@ final quiTema1 = TemaBio(
                   ],
                   mensajeFinal: '¡Sabes usar los materiales con responsabilidad!',
                 )),
-        PasoBio('Reto final: tu casa 3D', TipoPasoBio.reto, 'q1_m4_reto', (a) => CasaMateriales3D(actividad: a, color: _ci)),
+        PasoBio('Reto final: tu casa 3D', TipoPasoBio.reto, 'q1_m4_reto', (a) => CasaBloques3D(actividad: a, color: _ci)),
       ],
     ),
   ],
