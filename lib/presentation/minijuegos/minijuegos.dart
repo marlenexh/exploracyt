@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../electronica/comun.dart' show ChipEle;
 import 'base.dart';
+import 'juego_abeja.dart';
 import 'juego_aventura_final.dart';
 import 'juego_electron.dart';
 import 'juego_escaner_nutricional.dart';
 import 'juego_etiquetas.dart';
 import 'juego_globulo.dart';
+import 'juego_guardianes.dart';
 import 'juego_lanzamiento.dart';
 import '../ciencia/control_dispositivo.dart';
 import 'juego_moleculas.dart';
@@ -180,6 +182,31 @@ Widget juegoEscanerNutricional(String actividad, {Color color = const Color(0xFF
       alArrastrar: (m, p) => m.tomar(p),
       alSoltar: (m) => m.soltar(),
       indicacionArriba: true,
+    );
+
+Widget juegoAbeja(String actividad, {Color color = const Color(0xFF43A047)}) => PantallaMiniJuego<ModeloAbeja>(
+      actividad: actividad,
+      titulo: 'La abeja polinizadora',
+      color: color,
+      crearModelo: ModeloAbeja.new,
+      capas: capasAbeja,
+      aprendizaje: 'Las abejas llevan el polen de una flor a otra de la misma especie: así se forman frutos y semillas.',
+      alTocar: (m, p) => m.moverA(p),
+      alArrastrar: (m, p) => m.moverA(p),
+      control: AccionControl.mover,
+      flechas: true,
+      meta: 'Lleva el polen a flores del mismo color.',
+    );
+
+Widget juegoGuardianes(String actividad, {Color color = const Color(0xFF6D4C41)}) => PantallaMiniJuego<ModeloGuardianes>(
+      actividad: actividad,
+      titulo: 'Guardianes del ajolote',
+      color: color,
+      crearModelo: ModeloGuardianes.new,
+      capas: capasGuardianes,
+      aprendizaje: 'Cuidar el hogar de los seres vivos (agua limpia, sin basura ni especies invasoras) previene su extinción.',
+      alTocar: (m, p) => m.tocar(p),
+      meta: 'las amenazas antes de que lleguen a los ajolotes.',
     );
 
 /// La aventura final (desde la pantalla de la Brújula).
