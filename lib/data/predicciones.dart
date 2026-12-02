@@ -31,18 +31,30 @@ const predicciones = <String, Prediccion>{
       'Un plato saludable combina varios grupos de alimentos: así tu cuerpo recibe todo lo que necesita.'),
   't3_m3_lab': Prediccion('¿Qué bebida crees que tiene más azúcar?', ['Un refresco', 'Un vaso de agua natural', 'Un vaso de leche sin azúcar'],
       'Muchos refrescos tienen muchísimas cucharaditas de azúcar escondida. El agua natural no tiene nada.'),
-  't4_m1_sim': Prediccion('¿Quién crees que ayuda a llevar el polen de una flor a otra?', ['Las abejas, los colibríes y el viento', 'Las piedras', 'Nadie: el polen no se mueve'],
+  't4_m1_sim': Prediccion(
+      '¿Quién crees que ayuda a llevar el polen de una flor a otra?',
+      ['Las abejas, los colibríes y el viento', 'Las piedras', 'Nadie: el polen no se mueve'],
       'Los polinizadores y el viento llevan el polen; así las flores forman frutos con semillas.'),
-  't4_m1_lab': Prediccion('¿Qué crees que necesita una semilla de frijol para germinar?', ['Agua y una temperatura adecuada', 'Solo oscuridad', 'Nada: germina sola'],
+  't4_m1_lab': Prediccion(
+      '¿Qué crees que necesita una semilla de frijol para germinar?',
+      ['Agua y una temperatura adecuada', 'Solo oscuridad', 'Nada: germina sola'],
       'Con agua y una temperatura adecuada la semilla despierta. La luz la necesita después, para crecer verde.'),
-  't4_m2_lab': Prediccion('¿Crees que todos los animales nacen de un huevo?', ['No: unos nacen de huevos y otros del vientre de su mamá', 'Sí, todos', 'Ninguno nace de huevo'],
+  't4_m2_lab': Prediccion(
+      '¿Crees que todos los animales nacen de un huevo?',
+      ['No: unos nacen de huevos y otros del vientre de su mamá', 'Sí, todos', 'Ninguno nace de huevo'],
       'Los ovíparos nacen de huevos y los vivíparos se desarrollan dentro de su mamá.'),
-  't4_m4_lab': Prediccion('¿Cómo crees que un pez del pasado se convirtió en fósil?', ['Lo cubrieron capas de lodo y en millones de años se volvió roca', 'Se congeló en una nube', 'Alguien lo pintó en una piedra'],
+  't4_m4_lab': Prediccion(
+      '¿Cómo crees que un pez del pasado se convirtió en fósil?',
+      ['Lo cubrieron capas de lodo y en millones de años se volvió roca', 'Se congeló en una nube', 'Alguien lo pintó en una piedra'],
       'Los sedimentos lo cubrieron y, con el tiempo, los minerales ocuparon el lugar del hueso.'),
-  't5_m2_sim': Prediccion(
-      'Si en un bosque desaparecen los conejos, ¿qué crees que les pasará a los zorros que se los comen?',
-      ['Tendrán menos comida y habrá menos zorros', 'Habrá más zorros', 'No les pasa nada'],
-      'En un ecosistema todos están conectados: si falta un ser vivo, los que dependen de él también se afectan.'),
+  't5_m1_lab': Prediccion('¿Por qué crees que México tiene tantas especies?',
+      ['Por su ubicación, relieve, climas y mares', 'Porque tiene muchas ciudades', 'Por casualidad'], 'Esos factores crean muchísimos ecosistemas distintos.'),
+  't5_m2_sim': Prediccion('Si se tala un bosque, ¿qué crees que le pasará al pueblo de al lado?', ['Tendrá menos agua y más calor', 'Nada', 'Tendrá más agua'],
+      'Los bosques regulan el clima y el agua: son servicios ambientales.'),
+  't5_m3_sim': Prediccion('¿Qué crees que pasaría si la Tierra no tuviera atmósfera?', ['Haría muchísimo frío', 'Haría más calor', 'Nada'],
+      'La atmósfera guarda calor: sin ella la Tierra estaría a −18 °C.'),
+  't5_m4_lab': Prediccion('¿Crees que tus hábitos diarios afectan al planeta?',
+      ['Sí: lo que uso y tiro tiene un impacto', 'No, nada', 'Solo los de los adultos'], 'El agua, la energía y lo que compras y tiras forman tu huella.'),
 
   // ---------------- Química ----------------
   'q1_m2_lab': Prediccion('Si echas agua sobre una tela, un papel y un plástico, ¿cuál crees que NO deja pasar el agua?',

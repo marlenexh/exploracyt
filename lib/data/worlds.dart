@@ -76,7 +76,7 @@ List<Tema> _temas(String w, List<String> ts) =>
 final mundos = <Mundo>[
   Mundo('bio', 'Biología', 'Laboratorio de la Vida', Icons.eco, const Color.fromARGB(255, 0, 187, 45), _temas('bio', [
     'El cuerpo humano y sus sistemas', 'El mundo de las células', 'Alimentación saludable',
-    'La vida a nuestro alrededor', 'Biodiversidad y ecosistemas'])),
+    'La vida a nuestro alrededor', 'Biodiversidad y medio ambiente'])),
   Mundo('qui', 'Química', 'El laboratorio de los materiales misteriosos', Icons.science, const Color.fromARGB(255, 141, 19, 255), _temas('qui', [
     'El mundo de los materiales', 'Los gases y sus propiedades', 'Todo se transforma',
     'Cocción y descomposición de los alimentos', 'Combustión y oxidación'])),

@@ -60,7 +60,7 @@ void main() {
     ];
     final claves = {...ConfiguracionJuego.videosPorDefecto.keys, for (final t in temas) ...t.videos.keys};
     expect(enlacesVideos.keys.toSet(), claves);
-    expect(enlacesVideos.length, 91);
+    expect(enlacesVideos.length, 92);
     // 32 videos: uno por tema (misión 3) y uno por misión en Biología tema 1
     expect(enlacesVideos.values.where((v) => v.trim().isNotEmpty).length, 32);
     for (final MapEntry(:key, :value) in enlacesVideos.entries) {
