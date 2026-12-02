@@ -34,12 +34,14 @@ String textoControl(AccionControl accion, {bool flechas = true, String? extra}) 
   final base = switch (accion) {
     AccionControl.mover =>
       tactil ? 'Arrastra tu dedo para moverte.' : (flechas ? 'Muévete con las flechas del teclado o con el mouse.' : 'Muévete arrastrando con el mouse.'),
-    AccionControl.arrastrar => tactil ? 'Arrastra con tu dedo cada pieza a su lugar.' : 'Arrastra con el mouse cada pieza a su lugar.',
+    AccionControl.arrastrar => tactil
+        ? (extra == null ? 'Arrastra con tu dedo cada pieza a su lugar.' : 'Arrastra con tu dedo')
+        : (extra == null ? 'Arrastra con el mouse cada pieza a su lugar.' : 'Arrastra con el mouse'),
     AccionControl.tocar => tactil ? 'Toca con tu dedo' : (extra == null ? 'Haz clic con el mouse' : 'Haz clic con el mouse en'),
     AccionControl.correr =>
       tactil ? 'Usa los botones ◀ ▶ para correr y ⤒ para saltar.' : 'Corre con las flechas ◀ ▶ y salta con la flecha ▲ o la barra espaciadora.',
   };
-  if (accion == AccionControl.tocar) return extra == null ? '$base.' : '$base $extra';
+  if (accion == AccionControl.tocar || accion == AccionControl.arrastrar) return extra == null ? (base.endsWith('.') ? base : '$base.') : '$base $extra';
   return extra == null ? base : '$base $extra';
 }
 
