@@ -19,6 +19,12 @@ const imagenesTarjetas = <String, String>{
   // Seres vivos
   'Plantas': '🪴', 'Animales': '🐾', 'Respiración': '🫁', 'Ovíparos': '🥚', 'Vivíparos': '🐄', 'Pulmones': '🫁', 'Branquias': '🐟',
   'Tráqueas': '🐞', 'Piel': '🐸', 'Vuelan': '🦅', 'Nadan': '🐠', 'Caminan o saltan': '🐇', 'Se arrastran': '🐍',
+  // Seres vivos · reproducción, nacimiento, funciones y extinción (Tema 4)
+  'Frijol y maíz': '🌽', 'Girasol': '🌻', 'Papa': '🥔', 'Nopal': '🌵', 'Rosal': '🌹', 'Siempreviva': '🪴', 'Camote': '🍠',
+  'Polinizadores': '🐝', 'Viento y agua': '🌬️', 'Aves y ardillas': '🐿️', 'Insectos': '🦋', 'Arácnidos': '🕷️', 'Moluscos': '🐌',
+  'Aves': '🐣', 'Reptiles': '🐢', 'Peces': '🐟', 'Anfibios': '🐸', 'Mamíferos': '🐋', 'Sorpresas': '🦂', 'Nutrición': '🍽️',
+  'Relación': '👀', 'Reproducción': '👶', 'Mamut': '🦣', 'Gliptodonte': '🦴', 'Tigre dientes de sable': '🐅', 'Cambio de clima': '🌡️',
+  'Pérdida de hábitat': '🪓', 'Consecuencia': '🔗',
   // Ecosistemas
   'Selva': '🌴', 'Bosque': '🌲', 'Desierto': '🌵', 'Pastizal': '🌾', 'Mar y arrecifes': '🪸', 'Ríos y lagos': '🏞️', 'Manglares': '🌿',
   'Ajolote': '🦎', 'Vaquita marina': '🐬', 'Quetzal': '🦜', 'Jaguar': '🐆', 'Mariposa monarca': '🦋', 'Tala de árboles': '🪓',

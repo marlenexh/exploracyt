@@ -107,8 +107,8 @@ void main() {
       for (final m in tema.misiones.take(3)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
-      // Un solo video complementario por tema, al final de la misión 3.
-      expect([for (var k = 0; k < 3; k++) tema.misiones[k].pasos.any((p) => p.tipo == TipoPasoBio.video)], [false, false, true], reason: tema.titulo);
+      // Un solo video complementario por tema (el que tiene enlace).
+      expect([for (final m in tema.misiones) m.pasos.any((p) => p.tipo == TipoPasoBio.video)].where((x) => x).length, 1, reason: tema.titulo);
       final info = bioTopics[tema.numero]!;
       expect(info.missionIds, tema.idsMisiones);
       expect(info.missions, [for (final m in tema.misiones) m.subtitulo]);
@@ -215,6 +215,6 @@ void main() {
     // cambió por el laboratorio con microscopio. En el Tema 3, la clasificación
     // de la M2 es ahora una búsqueda del tesoro, el orden del día de la M3 es
     // “Elige tu aventura” y la situación de la integradora es el reto de chef.
-    expect(hechas, 12);
+    expect(hechas, 11); // Tema 4 reorganizado en cuatro misiones
   });
 }

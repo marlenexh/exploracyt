@@ -27,9 +27,10 @@ const enlacesVideos = <String, String>{
   'alimentacion_3': 'https://youtu.be/Wr0_wULJnBE?si=cZQw9vy2bBnIorjw', // Misión 3 · hábitos saludables
 
   // ===== Biología · Tema 4: La vida a nuestro alrededor =====
-  'seres_vivos_1': '', // Misión 1 · los seres vivos
-  'seres_vivos_2': '', // Misión 2 · las plantas
-  'seres_vivos_3': 'https://youtu.be/HJDSOa_5Zzs?si=-RjrMaaXhE7S65Aa', // Misión 3 · los animales
+  'seres_vivos_2': '', // Misión 1 · la reproducción de las plantas
+  'seres_vivos_3': 'https://youtu.be/HJDSOa_5Zzs?si=-RjrMaaXhE7S65Aa', // Misión 2 · los animales (ovíparos y vivíparos)
+  'seres_vivos_1': '', // Misión 3 · las funciones vitales
+  'seres_vivos_4': '', // Misión 4 · extinción y fósiles
 
   // ===== Biología · Tema 5: Biodiversidad y ecosistemas =====
   'ecosistemas_1': '', // Misión 1 · los ecosistemas

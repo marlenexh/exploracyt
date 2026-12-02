@@ -30,7 +30,7 @@ const bioTopics = {
       'Explorador de las Células'),
   3: BioTopicInfo(3, ['Los nutrientes', 'La alimentación equilibrada', 'Hábitos saludables', 'El menú de la cafetería'],
       'Experto en Alimentación Saludable'),
-  4: BioTopicInfo(4, ['¿Qué es un ser vivo?', 'Las plantas', 'Los animales', 'El huerto escolar'], 'Guardián de los Seres Vivos'),
+  4: BioTopicInfo(4, ['Las plantas se reproducen', 'Ovíparos y vivíparos', 'Las funciones vitales', 'Cambios a través del tiempo'], 'Guardián de los Seres Vivos'),
   5: BioTopicInfo(5, ['¿Qué es un ecosistema?', 'Cadenas alimenticias', 'Biodiversidad y cuidado', 'Salvemos el río'],
       'Protector de la Biodiversidad'),
 };
