@@ -64,6 +64,52 @@ final ilNaturalArtificial = escena(const [
   textoEn(c, 'se transforman', en(r, 0.5, 0.42), tam: 9 * s, color: const Color(0xFFE65100));
 });
 
+final ilDureza = escena(const [
+  ObjEscena('gis', '🖍️', 0.15, 0.25, tam: 0.12, etiqueta: 'gis'),
+  ObjEscena('una', '💅', 0.38, 0.25, tam: 0.12, etiqueta: 'uña'),
+  ObjEscena('moneda', '🪙', 0.62, 0.25, tam: 0.12, etiqueta: 'moneda'),
+  ObjEscena('clavo', '🔩', 0.85, 0.25, tam: 0.12, etiqueta: 'clavo'),
+  ObjEscena('cuarzo', '💎', 0.3, 0.68, etiqueta: 'cuarzo'),
+  ObjEscena('diamante', '💠', 0.7, 0.68, etiqueta: 'diamante'),
+], despues: (c, r, t, s) {
+  flechaEn(c, en(r, 0.08, 0.45), en(r, 0.92, 0.45), const Color(0xFF5E35B1));
+  textoEn(c, 'más blando  →  más duro', en(r, 0.5, 0.5), tam: 10 * s, color: const Color(0xFF4527A0));
+  // Raya que aparece y desaparece sobre el cuarzo
+  final f = (t * 0.6) % 1;
+  c.drawLine(en(r, 0.2, 0.86), en(r, 0.2 + 0.2 * f, 0.86), linea(const Color(0xFF8D6E63), 2 * s));
+});
+
+final ilFlexibilidad = escena(const [
+  ObjEscena('flexible', '🪢', 0.27, 0.2, etiqueta: 'flexible'),
+  ObjEscena('elastico', '🎗️', 0.73, 0.2, etiqueta: 'elástico'),
+  ObjEscena('rigido', '📏', 0.27, 0.68, etiqueta: 'rígido', anim: Anim.nada),
+  ObjEscena('fragil', '🍪', 0.73, 0.68, etiqueta: 'frágil'),
+], despues: (c, r, t, s) {
+  final k = math.sin(t * 2) * 0.5 + 0.5;
+  final p = Path()
+    ..moveTo(en(r, 0.1, 0.45).dx, en(r, 0.1, 0.45).dy)
+    ..quadraticBezierTo(en(r, 0.27, 0.45 + 0.08 * k).dx, en(r, 0.27, 0.45 + 0.08 * k).dy, en(r, 0.44, 0.45).dx, en(r, 0.44, 0.45).dy);
+  c.drawPath(p, linea(const Color(0xFF66BB6A), 4 * s));
+});
+
+final ilPermeabilidad = escena(const [
+  ObjEscena('esponja', '🧽', 0.2, 0.22, etiqueta: 'esponja'),
+  ObjEscena('tela', '👕', 0.2, 0.5, etiqueta: 'tela'),
+  ObjEscena('filtro', '☕', 0.2, 0.78, etiqueta: 'filtro'),
+  ObjEscena('paraguas', '☂️', 0.8, 0.22, etiqueta: 'paraguas'),
+  ObjEscena('botas', '🥾', 0.8, 0.5, etiqueta: 'botas'),
+  ObjEscena('botella', '🧴', 0.8, 0.78, etiqueta: 'botella'),
+], despues: (c, r, t, s) {
+  c.drawLine(en(r, 0.5, 0.08), en(r, 0.5, 0.92), linea(const Color(0x5590A4AE), 2));
+  textoEn(c, 'Permeables', en(r, 0.2, 0.05), tam: 11 * s, color: const Color(0xFF0277BD));
+  textoEn(c, 'Impermeables', en(r, 0.8, 0.05), tam: 11 * s, color: const Color(0xFF1565C0));
+  for (var k = 0; k < 4; k++) {
+    final f = (t * 0.7 + k / 4) % 1;
+    c.drawCircle(en(r, 0.42, 0.15 + f * 0.75), 3 * s, relleno(const Color(0xFF29B6F6)));
+    c.drawCircle(en(r, 0.6 + f * 0.05, 0.15 + f * 0.2), 3 * s, relleno(Color.fromARGB((255 * (1 - f)).round(), 41, 182, 246)));
+  }
+});
+
 // Tema 2 ----------------------------------------------------------------------
 
 final ilEstados = escena(const [

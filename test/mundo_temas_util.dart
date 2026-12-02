@@ -104,8 +104,8 @@ void probarMundo({
       for (final m in tema.misiones.take(3)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
-      // Un solo video complementario por tema, al final de la misión 3.
-      expect([for (var k = 0; k < 3; k++) tema.misiones[k].pasos.any((p) => p.tipo == TipoPasoBio.video)], [false, false, true], reason: tema.titulo);
+      // Un solo video complementario por tema.
+      expect(tema.misiones.where((m) => m.pasos.any((p) => p.tipo == TipoPasoBio.video)).length, 1, reason: tema.titulo);
       expect(tema.videos.length, 3);
       final info = infos[tema.numero]!;
       expect(info.missionIds, tema.idsMisiones);

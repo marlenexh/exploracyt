@@ -3,7 +3,7 @@ import 'bio_topics.dart';
 /// Temas de Química: identificadores de sus misiones para el resto de la app.
 /// El contenido jugable vive en `lib/presentation/quimica/`.
 const quiTopics = {
-  1: TopicInfo(1, ['¿De qué están hechas las cosas?', 'Dureza, flexibilidad y permeabilidad', 'El material correcto', 'La mochila para la lluvia'],
+  1: TopicInfo(1, ['Materiales naturales, artificiales y su dureza', 'La flexibilidad', 'La permeabilidad', 'Los materiales, la ciencia y el ambiente'],
       'Detective de Materiales',
       mundo: 'qui'),
   2: TopicInfo(2, ['Sólidos, líquidos y gases', 'Las propiedades de los gases', 'Gases en la vida diaria', 'El globo de la feria'], 'Explorador de los Gases',

@@ -57,7 +57,11 @@ const predicciones = <String, Prediccion>{
       ['Sí: lo que uso y tiro tiene un impacto', 'No, nada', 'Solo los de los adultos'], 'El agua, la energía y lo que compras y tiras forman tu huella.'),
 
   // ---------------- Química ----------------
-  'q1_m2_lab': Prediccion('Si echas agua sobre una tela, un papel y un plástico, ¿cuál crees que NO deja pasar el agua?',
+  'q1_m1_lab': Prediccion('Si rayas un gis, una madera y un vidrio con un clavo, ¿cuál crees que NO se raya?', ['El vidrio', 'El gis', 'La madera'],
+      'El vidrio es más duro que el clavo de acero común, por eso no se raya con facilidad.'),
+  'q1_m2_lab': Prediccion('Si doblas una liga, una galleta y una regla de madera, ¿cuál crees que se rompe?', ['La galleta', 'La liga', 'La regla'],
+      'La galleta es rígida y frágil: no se dobla, se rompe. La liga es flexible y elástica.'),
+  'q1_m3_lab': Prediccion('Si echas agua sobre una tela, un papel y un plástico, ¿cuál crees que NO deja pasar el agua?',
       ['El plástico', 'El papel', 'La tela'], 'El plástico es impermeable: no deja pasar el agua. Por eso se usa para hacer impermeables y botellas.'),
   'q2_m2_sim': Prediccion(
       'Si tapas la punta de una jeringa llena de aire y empujas el émbolo, ¿qué crees que pasará?',

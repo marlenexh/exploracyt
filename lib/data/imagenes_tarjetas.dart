@@ -79,6 +79,9 @@ const imagenesTarjetas = <String, String>{
   'Refrigerar y congelar': '❄️', 'Deshidratar': '🌞', 'Salar y endulzar': '🧂', 'Enlatar y pasteurizar': '🥫',
   'Los pueblos antiguos': '🏺', 'Louis Pasteur': '🔬', 'La miel': '🍯', 'Calentamiento global': '🌡️', 'Contaminación del aire': '🏭',
   'Incendios forestales': '🔥', 'La mayoría de los incendios': '🚒', 'Los árboles': '🌳', 'El extintor': '🧯',
+  // Química · Tema 1 · Misión 4
+  'Concreto y acero': '🏗️', 'Plásticos médicos': '💉', 'Fibra óptica': '🌐', 'Paneles solares': '☀️',
+  'Usar y tirar': '🗑️', 'Tala ilegal': '🪓', 'Basura electrónica': '📱',
 };
 
 /// Imagen de una tarjeta (o null si no tiene una propia).
