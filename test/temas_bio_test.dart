@@ -123,7 +123,7 @@ void main() {
       'El mundo de las células',
       'Alimentación saludable',
       'La vida a nuestro alrededor',
-      'Biodiversidad y ecosistemas',
+      'Biodiversidad y medio ambiente',
     ]);
     for (var n = 2; n <= 5; n++) {
       final t = bio.temas[n - 1];
@@ -215,6 +215,6 @@ void main() {
     // cambió por el laboratorio con microscopio. En el Tema 3, la clasificación
     // de la M2 es ahora una búsqueda del tesoro, el orden del día de la M3 es
     // “Elige tu aventura” y la situación de la integradora es el reto de chef.
-    expect(hechas, 11); // Tema 4 reorganizado en cuatro misiones
+    expect(hechas, 10); // Temas 4 y 5 reorganizados en cuatro misiones
   });
 }

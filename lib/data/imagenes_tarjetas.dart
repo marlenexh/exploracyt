@@ -25,6 +25,12 @@ const imagenesTarjetas = <String, String>{
   'Aves': '🐣', 'Reptiles': '🐢', 'Peces': '🐟', 'Anfibios': '🐸', 'Mamíferos': '🐋', 'Sorpresas': '🦂', 'Nutrición': '🍽️',
   'Relación': '👀', 'Reproducción': '👶', 'Mamut': '🦣', 'Gliptodonte': '🦴', 'Tigre dientes de sable': '🐅', 'Cambio de clima': '🌡️',
   'Pérdida de hábitat': '🪓', 'Consecuencia': '🔗',
+  // Biodiversidad y medio ambiente (Tema 5)
+  'Hongos': '🍄', 'Bacterias': '🦠', 'Todo está conectado': '🔗', 'Polinización': '🐝', 'Suelo fértil': '🪱', 'Alimentos': '🌽',
+  'Medicinas': '🌿', 'Materiales': '🪵', 'Trabajo y turismo': '🛶', 'Seres vivos': '🐾', 'Agua': '💧', 'Aire': '🌬️', 'Suelo': '🟫',
+  'Sol': '☀️', 'Clima': '🌦️', 'Cultura': '🎨', 'Economía': '🏪', 'Ciencia y tecnología': '🔬', 'Política': '📜', 'Especies invasoras': '🐟',
+  'Aire sucio': '😷', 'Agua contaminada': '🚱', 'Menos polinizadores': '🐝', 'Áreas naturales protegidas': '🏞️', 'Vedas': '🚫',
+  'Reforestación': '🌱', 'Milpa': '🌽', 'Chinampas': '🛶', 'Huertos escolares': '🥬', 'Rechazar': '🙅', 'Reducir': '📉', 'Reutilizar': '🔁',
   // Ecosistemas
   'Selva': '🌴', 'Bosque': '🌲', 'Desierto': '🌵', 'Pastizal': '🌾', 'Mar y arrecifes': '🪸', 'Ríos y lagos': '🏞️', 'Manglares': '🌿',
   'Ajolote': '🦎', 'Vaquita marina': '🐬', 'Quetzal': '🦜', 'Jaguar': '🐆', 'Mariposa monarca': '🦋', 'Tala de árboles': '🪓',
