@@ -1438,7 +1438,7 @@ class AlmacenConservacionState extends State<AlmacenConservacion> with TickerPro
     final f = mover.isAnimating ? null : frente;
     final m = f == null ? null : maquinasConservacion[f];
     return marcoQ3(
-      seccion: '7. Conservación',
+      seccion: '3. Métodos físicos',
       titulo: 'El almacén científico de conservación',
       color: widget.color,
       zati: m == null

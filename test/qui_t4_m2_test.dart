@@ -21,12 +21,10 @@ void main() {
   test('Química Tema 4 · Misión 2: estructura', () {
     expect(quiTema4.misiones.map((m) => m.subtitulo), quiTopics[4]!.missions);
     final ids = quiTema4.misiones[1].pasos.map((p) => p.id).toList();
-    expect(
-        ids,
-        containsAllInOrder(
-            ['q4_m2_misterio', 'q4_m2_exp', 'q4_m2_porque', 'q4_m2_micro', 'q4_m2_factores', 'q4_m2_cambios', 'q4_m2_almacen', 'q4_m2_lab', 'q4_m2_juego']));
+    expect(ids, containsAllInOrder(['q4_m2_misterio', 'q4_m2_exp', 'q4_m2_porque', 'q4_m2_micro', 'q4_m2_factores', 'q4_m2_cambios', 'q4_m2_juego']));
+    expect(ids, isNot(contains('q4_m2_lab')));
     expect(ids.last, 'q4_m2_mini');
-    expect(quiTema4.misiones[2].pasos.map((p) => p.id), contains('q4_m3_sim'));
+    expect(quiTema4.misiones[2].pasos.map((p) => p.id), containsAll(['q4_m3_almacen', 'q4_m3_lab', 'q4_m3_juego']));
   });
 
   testWidgets('Misterio, máquina del tiempo, lupa y microscopio', (tester) async {
@@ -131,7 +129,7 @@ void main() {
     }
     expect(ca.todos, isTrue);
 
-    await tester.pumpWidget(lanzar(quiTema4, const AlmacenConservacion(actividad: 'q4_m2_almacen'), ProgresoJuego()));
+    await tester.pumpWidget(lanzar(quiTema4, const AlmacenConservacion(actividad: 'q4_m3_almacen'), ProgresoJuego()));
     await cuadros(tester, 3);
     final al = tester.state<AlmacenConservacionState>(find.byType(AlmacenConservacion).last);
     for (var i = 0; i < maquinasConservacion.length; i++) {

@@ -279,7 +279,7 @@ class ModeloCamaras extends ModeloJuego {
   }
 }
 
-void _carne(Canvas c, Offset centro, double tam, double d) {
+void carneCruda(Canvas c, Offset centro, double tam, double d) {
   c.drawOval(Rect.fromCenter(center: centro, width: tam, height: tam * 0.62), _p(Color.lerp(const Color(0xFFE57373), const Color(0xFF8D6E63), d)!));
   c.drawOval(Rect.fromCenter(center: centro.translate(-tam * 0.15, -tam * 0.05), width: tam * 0.35, height: tam * 0.2), _p(const Color(0xFFFFEBEE)));
   moho(c, Rect.fromCenter(center: centro, width: tam, height: tam * 0.62), (d - 0.5) * 2, n: 5, color: const Color(0xFF9CCC65));
@@ -292,7 +292,7 @@ void _muestra(Canvas c, int i, Offset centro, double tam, double d) {
     case 'pan':
       panMohoso(c, centro.translate(0, tam / 2), tam, d);
     default:
-      _carne(c, centro, tam, d);
+      carneCruda(c, centro, tam, d);
   }
 }
 

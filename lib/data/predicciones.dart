@@ -89,10 +89,10 @@ const predicciones = <String, Prediccion>{
       'La mantequilla se derrite a unos 35 °C; el azúcar se carameliza a unos 170 °C.'),
   'q4_m2_factores': Prediccion('Si dejas pescado, pan y arroz seco fuera del refrigerador, ¿cuál crees que se echará a perder primero?',
       ['El pescado', 'El arroz seco', 'Los tres al mismo tiempo'], 'El pescado tiene mucha agua y nutrientes: los microorganismos crecen muy rápido en él.'),
-  'q4_m2_lab': Prediccion('Si guardas una fresa en una cámara fría y otra en una cámara caliente, ¿cuál crees que durará más?',
+  'q4_m3_lab': Prediccion('Si guardas una fresa en una cámara fría y otra en una cámara caliente, ¿cuál crees que durará más?',
       ['La de la cámara fría', 'La de la cámara caliente', 'Las dos igual'], 'El frío hace que los microorganismos crezcan muy despacio.'),
-  'q4_m3_sim': Prediccion('¿Dónde crees que una fruta cortada dura más tiempo sin echarse a perder?',
-      ['En el refrigerador', 'Al sol', 'En una bolsa en un lugar caliente'], 'El frío hace que los microbios que descomponen la comida trabajen más despacio.'),
+  'q4_m3_exp': Prediccion('Si guardas una fresa en el refrigerador y otra sobre la mesa, ¿cuál crees que durará más?',
+      ['La del refrigerador', 'La de la mesa', 'Las dos igual'], 'El frío del refrigerador hace que los microorganismos crezcan muy despacio.'),
   'q5_m1_sim': Prediccion(
       'Si tapas una vela encendida con un vaso, ¿qué crees que pasará?',
       ['Se apaga porque se acaba el oxígeno', 'Brilla más fuerte', 'Sigue encendida para siempre'],
