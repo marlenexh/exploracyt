@@ -4,8 +4,9 @@ import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
 import '../biology/temas/aventura_cuidado.dart' show AfirmacionVF, FaseVerdaderoFalso;
 import 'fondos_qui.dart';
-import 'ilustraciones_qui.dart';
 import 'q4_coccion.dart';
+import 'q4_conservacion_juegos.dart';
+import 'q4_descomposicion.dart';
 import 'sims_qui.dart';
 
 /// Química · Tema 4: Cocción y descomposición de los alimentos.
@@ -93,40 +94,18 @@ final quiTema4 = TemaBio(
       subtitulo: 'La descomposición',
       emoji: '🦠',
       color: _c2,
-      intro: 'Si dejas pan al aire varios días, ¡le sale moho! ¿Qué está pasando?',
-      mensajeFinal: '¡Entiendes por qué se descomponen los alimentos!',
+      intro: '¡Un misterio en la cocina! Unas frutas y un pan cambiaron de apariencia. ¿Qué les pasó?',
+      mensajeFinal: '¡Entiendes por qué se descomponen los alimentos y cómo conservarlos!',
       pasos: [
-        PasoBio(
-            '¿Qué es la descomposición?',
-            TipoPasoBio.explicacion,
-            'q4_m2_exp',
-            (a) => explicacion(
-                  a,
-                  seccion: '1. Descomposición',
-                  titulo: 'La descomposición',
-                  color: _c2,
-                  il: ilDescomposicion,
-                  textos: const [
-                    'La descomposición es un cambio permanente: microorganismos como bacterias y hongos se alimentan del alimento y lo transforman. Aparece moho, mal olor, cambio de color y de textura.',
-                    'Es importante reconocerla para no comer alimentos echados a perder. ¡Pero también es útil! En la naturaleza, la descomposición regresa nutrientes al suelo.',
-                    'Los microorganismos crecen más rápido con calor, humedad y tiempo. Por eso la leche fuera del refrigerador se agria en un día, pero dentro dura varios.',
-                    'El moho verde del pan es un hongo. Nunca lo huelas de cerca ni lo comas: tira el alimento completo.',
-                  ],
-                  izquierda: const [
-                    Parte('bacterias', 'Bacterias', '(microscópicas)', '🦠', Color(0xFF7CB342), 'Seres vivos diminutos que descomponen los alimentos.'),
-                    Parte('calor', 'Calor', '(acelera)', '🌡️', Color(0xFFE53935), 'Con calor los microbios se multiplican más rápido.'),
-                  ],
-                  derecha: const [
-                    Parte('hongos', 'Hongos', '(moho)', '🍄', Color(0xFF8D6E63), 'Forman manchas verdes, blancas o negras.'),
-                    Parte('humedad', 'Humedad', '(acelera)', '💧', Color(0xFF29B6F6), 'Sin agua, los microbios casi no crecen.'),
-                    Parte('alimento', 'Alimento', '(se descompone)', '🍞', Color(0xFFFFB300), 'Cambia su color, olor y textura.'),
-                  ],
-                  resaltar: const {
-                    2: {'calor', 'humedad'},
-                  },
-                  mensajeFinal: '¡Ahora experimenta con la conservación!',
-                )),
-        PasoBio('Conserva los alimentos', TipoPasoBio.laboratorio, 'q4_m2_sim', (a) => SimConservacion(actividad: a, color: _c2)),
+        PasoBio('El misterio de los alimentos', TipoPasoBio.explicacion, 'q4_m2_misterio', (a) => MisterioDescomposicion(actividad: a, color: _c2)),
+        PasoBio('¿Qué es la descomposición?', TipoPasoBio.explicacion, 'q4_m2_exp', (a) => MaquinaTiempo(actividad: a, color: _c2)),
+        PasoBio('¿Por qué se descomponen?', TipoPasoBio.simulacion, 'q4_m2_porque', (a) => LupaProcesos(actividad: a, color: _c2)),
+        PasoBio('Los microorganismos', TipoPasoBio.simulacion, 'q4_m2_micro', (a) => MicroscopioVirtual(actividad: a, color: _c2)),
+        PasoBio('Factores de la descomposición', TipoPasoBio.simulacion, 'q4_m2_factores', (a) => FactoresDescomposicion(actividad: a, color: _c2)),
+        PasoBio('Cambios físicos y químicos', TipoPasoBio.explicacion, 'q4_m2_cambios', (a) => CambiosDescomposicion(actividad: a, color: _c2)),
+        PasoBio('El almacén de conservación', TipoPasoBio.explicacion, 'q4_m2_almacen', (a) => AlmacenConservacion(actividad: a, color: _c2)),
+        PasoBio('Las cámaras experimentales', TipoPasoBio.laboratorio, 'q4_m2_lab', (a) => labCamaras(a, color: _c2)),
+        PasoBio('La fábrica de conservación', TipoPasoBio.juego, 'q4_m2_juego', (a) => juegoFabricaConservacion(a, color: _c2)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -144,17 +123,30 @@ final quiTema4 = TemaBio(
                   a,
                   color: _c2,
                   fases: [
-                    faseEtiquetar(ilDescomposicion, const {'bacterias': 'Bacterias', 'hongos': 'Hongos', 'calor': 'Calor', 'humedad': 'Humedad'}, color: _c2),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Por qué los alimentos duran más en el refrigerador?',
-                        opciones: ['El frío hace que los microorganismos crezcan más lento', 'Porque está oscuro', 'Porque tiene puerta'],
-                        correcta: 0,
-                        explicacion: 'El frío frena a bacterias y hongos.',
+                    FaseMini(
+                      'Sopa de letras: toca la primera y la última letra de cada palabra escondida.',
+                      (fin) => FaseSopaLetras(onCompleto: fin, color: _c2),
+                    ),
+                    FaseMini(
+                      'Lee cada frase y elige: ¿verdadero o falso?',
+                      (fin) => FaseVerdaderoFalso(
+                        color: _c2,
+                        onCompleto: fin,
+                        afirmaciones: const [
+                          AfirmacionVF('Todos los alimentos se descomponen a la misma velocidad.', false,
+                              'El pescado y la leche se descomponen más rápido que el arroz seco.', '🐟🍚'),
+                          AfirmacionVF(
+                              'El moho es un microorganismo que puede crecer en el pan.', true, 'Es un hongo que forma manchas verdes o negras.', '🍞🍄'),
+                          AfirmacionVF('El frío del refrigerador hace más lenta la descomposición.', true,
+                              'Los microorganismos crecen muy despacio con el frío.', '🧊🦠'),
+                          AfirmacionVF(
+                              'Un pan con moho vuelve a estar fresco si lo tuestas.', false, 'La descomposición es un cambio químico: no regresa.', '🍞🔥'),
+                          AfirmacionVF('Madurar y descomponerse es exactamente lo mismo.', false, 'Al madurar la fruta sigue siendo comestible.', '🍌🤢'),
+                        ],
                       ),
-                    ], color: _c2),
+                    ),
                   ],
-                  mensajeFinal: 'Entiendes la descomposición.',
+                  mensajeFinal: 'Entiendes la descomposición y cómo evitarla.',
                 )),
       ],
     ),
@@ -218,6 +210,7 @@ final quiTema4 = TemaBio(
                   ],
                   mensajeFinal: 'Cada método frena a los microorganismos de una forma distinta.',
                 )),
+        PasoBio('Conserva los alimentos', TipoPasoBio.laboratorio, 'q4_m3_sim', (a) => SimConservacion(actividad: a, color: _c3)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
