@@ -10,7 +10,7 @@ const quiTopics = {
       mundo: 'qui'),
   3: TopicInfo(3, ['Cambios temporales', 'Cambios permanentes', 'Los cambios de estado', 'La aldea de los materiales'], 'Maestro de las Transformaciones',
       mundo: 'qui'),
-  4: TopicInfo(4, ['La cocción', 'La descomposición', 'La conservación', 'El refrigerador descompuesto'], 'Chef Científico', mundo: 'qui'),
+  4: TopicInfo(4, ['La cocción', 'La descomposición', 'La conservación', 'La cocina comunitaria'], 'Chef Científico', mundo: 'qui'),
   5: TopicInfo(5, ['La combustión', 'La oxidación', 'Fuego y ambiente', 'Campamento seguro'], 'Guardián del Fuego', mundo: 'qui'),
 };
 
