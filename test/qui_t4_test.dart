@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:explora_ciencia/data/qui_topics.dart';
 import 'package:explora_ciencia/presentation/biology/tema1/progreso.dart';
-import 'package:explora_ciencia/presentation/biology/temas/motor.dart';
 import 'package:explora_ciencia/presentation/quimica/q4_coccion.dart';
 import 'package:explora_ciencia/presentation/quimica/qui_tema4.dart';
 
