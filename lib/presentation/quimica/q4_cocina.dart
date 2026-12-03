@@ -833,125 +833,394 @@ class ModeloCocinaComunitaria extends ModeloJuego {
   }
 }
 
-void _frescura(Canvas c, Offset p, double f, bool echado, double r) {
-  c.drawCircle(p, r, _p(echado ? const Color(0xFFBCAAA4) : Colors.white));
-  if (!echado) {
-    final color = f > 0.6 ? const Color(0xFF66BB6A) : (f > 0.3 ? const Color(0xFFFFCA28) : const Color(0xFFE53935));
-    c.drawArc(
-        Rect.fromCircle(center: p, radius: r),
-        -math.pi / 2,
-        math.pi * 2 * f,
-        false,
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 4);
+// ------------------------------------------------------------ ilustración
+
+Paint _grad(Rect r, List<Color> colores, {bool vertical = true, List<double>? stops}) => Paint()
+  ..shader = LinearGradient(
+          begin: vertical ? Alignment.topCenter : Alignment.centerLeft,
+          end: vertical ? Alignment.bottomCenter : Alignment.centerRight,
+          colors: colores,
+          stops: stops)
+      .createShader(r);
+
+Paint _trazo(Color c, double w) => Paint()
+  ..color = c
+  ..style = PaintingStyle.stroke
+  ..strokeWidth = w
+  ..strokeCap = StrokeCap.round;
+
+void _sombra(Canvas c, RRect r, {double blur = 6, Offset d = const Offset(3, 5), int alfa = 0x55}) => c.drawRRect(
+    r.shift(d),
+    Paint()
+      ..color = Color.fromARGB(alfa, 0, 0, 0)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur));
+
+void _brillo(Canvas c, Rect r) => c.drawRRect(
+    RRect.fromRectAndRadius(Rect.fromLTWH(r.left + 5, r.top + 4, r.width * 0.35, r.height - 8), const Radius.circular(8)),
+    _grad(r, const [Color(0x55FFFFFF), Color(0x00FFFFFF)], vertical: false));
+
+/// Letrero de madera o de lámina con el nombre de la estación.
+void _letrero(Canvas c, Offset centro, String texto, Color color) {
+  textoJuego(c, texto, centro, tam: 9, fondo: color);
+}
+
+void _pared(Canvas c, ModeloCocinaComunitaria m) {
+  const pared = Rect.fromLTWH(0, 0, anchoJuego, 300);
+  c.drawRect(pared, _grad(pared, const [Color(0xFFFFF1DA), Color(0xFFFFE2B8)]));
+  // Azulejos de la pared
+  final linea = _trazo(const Color(0x22B07A3C), 1);
+  for (var y = 30.0; y < 300; y += 22) {
+    c.drawLine(Offset(0, y), Offset(anchoJuego, y), linea);
+    final des = (y ~/ 22).isEven ? 0.0 : 14.0;
+    for (var x = des; x < anchoJuego; x += 28) {
+      c.drawLine(Offset(x, y), Offset(x, y + 22), linea);
+    }
+  }
+  // Piso de mosaico en perspectiva
+  const piso = Rect.fromLTWH(0, 296, anchoJuego, 54);
+  c.drawRect(piso, _grad(piso, const [Color(0xFFB98B63), Color(0xFF8D6142)]));
+  final pl = _trazo(const Color(0x33FFFFFF), 1);
+  for (var k = -8; k <= 20; k++) {
+    final x = k * 40.0;
+    c.drawLine(Offset(x, 296), Offset(x + (x - anchoJuego / 2) * 0.5, 350), pl);
+  }
+  for (final y in [306.0, 320.0, 337.0]) {
+    c.drawLine(Offset(0, y), Offset(anchoJuego, y), pl);
+  }
+  c.drawRect(const Rect.fromLTWH(0, 292, anchoJuego, 6), _p(const Color(0xFF6D4C41)));
+  // Luz del momento del día
+  final t = m.turnoActual;
+  final tinte = switch (t.nombre) {
+    'Desayuno' => const Color(0x18FF9800),
+    'Cena' => const Color(0x332A1B5C),
+    _ => const Color(0x00000000),
+  };
+  c.drawRect(const Rect.fromLTWH(0, 0, anchoJuego, altoJuego), _p(tinte));
+  if (m.calor > 0) {
+    c.drawRect(const Rect.fromLTWH(0, 0, anchoJuego, altoJuego), _p(Color.fromARGB((40 + 20 * math.sin(m.tiempo * 3)).round(), 255, 87, 34)));
   }
 }
 
-void _estacion(Canvas c, Rect r, Color fondo, Color borde, String titulo) {
-  c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(12)), _p(fondo));
+void _mesa(Canvas c, Rect r) {
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(10));
+  _sombra(c, rr);
+  // Cubierta de madera
+  c.drawRRect(rr, _grad(r, const [Color(0xFFD7A26C), Color(0xFFB57A45)]));
+  final veta = _trazo(const Color(0x338B5A2B), 1.4);
+  for (var k = 0; k < 7; k++) {
+    final y = r.top + 14 + k * 15.0;
+    c.drawPath(
+        Path()
+          ..moveTo(r.left + 6, y)
+          ..cubicTo(r.left + r.width * 0.3, y - 4, r.left + r.width * 0.6, y + 5, r.right - 6, y - 1),
+        veta);
+  }
+  // Canto frontal
+  final canto = Rect.fromLTWH(r.left, r.bottom - 10, r.width, 10);
+  c.drawRRect(RRect.fromRectAndCorners(canto, bottomLeft: const Radius.circular(10), bottomRight: const Radius.circular(10)),
+      _grad(canto, const [Color(0xFF9C6534), Color(0xFF6D4321)]));
+  // Canasta de mimbre detrás
+  _letrero(c, Offset(r.center.dx, r.top + 8), '🧺 Mesa de llegada', const Color(0xFF8D5A2B));
+}
+
+void _refri(Canvas c, Rect r, bool sinLuz, double t) {
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(12));
+  _sombra(c, rr);
+  c.drawRRect(rr, _grad(r, const [Color(0xFFF5F7FA), Color(0xFFCFD8DC)], vertical: false));
+  final dentro = Rect.fromLTWH(r.left + 7, r.top + 18, r.width - 14, r.height - 26);
   c.drawRRect(
-      RRect.fromRectAndRadius(r, const Radius.circular(12)),
+      RRect.fromRectAndRadius(dentro, const Radius.circular(6)),
+      _grad(dentro, sinLuz ? const [Color(0xFF90A4AE), Color(0xFF607D8B)] : const [Color(0xFFFFFFFF), Color(0xFFD6F0FF), Color(0xFFB3E1FA)],
+          stops: sinLuz ? null : const [0, 0.25, 1]));
+  // Foco y aire frío
+  if (!sinLuz) {
+    c.drawCircle(
+        Offset(dentro.center.dx, dentro.top + 4),
+        14,
+        Paint()
+          ..color = const Color(0x66FFFDE7)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8));
+    for (var k = 0; k < 3; k++) {
+      final y = dentro.top + 20 + ((t * 14 + k * 40) % (dentro.height - 20));
+      c.drawLine(Offset(dentro.left + 6, y), Offset(dentro.left + 16, y - 3), _trazo(const Color(0x664FC3F7), 2));
+    }
+  }
+  // Repisas de vidrio
+  for (var k = 1; k < 4; k++) {
+    final y = r.top + 32 + k * 40.0 - 18;
+    c.drawRect(Rect.fromLTWH(dentro.left, y, dentro.width, 3), _p(const Color(0x8890CAF9)));
+    c.drawLine(Offset(dentro.left, y), Offset(dentro.right, y), _trazo(const Color(0xAAFFFFFF), 1));
+  }
+  _brillo(c, r);
+  // Manija
+  c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(r.right - 5, r.top + 26, 4, 46), const Radius.circular(2)), _p(const Color(0xFF90A4AE)));
+  _letrero(c, Offset(r.center.dx, r.top + 9), sinLuz ? '💡 Refri sin luz' : '🧊 Refrigerador 4 °C', sinLuz ? const Color(0xFF455A64) : const Color(0xFF0277BD));
+}
+
+void _congelador(Canvas c, Rect r, double t) {
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(12));
+  _sombra(c, rr);
+  c.drawRRect(rr, _grad(r, const [Color(0xFFECEFF1), Color(0xFFB0BEC5)], vertical: false));
+  final dentro = Rect.fromLTWH(r.left + 6, r.top + 18, r.width - 12, r.height - 24);
+  c.drawRRect(RRect.fromRectAndRadius(dentro, const Radius.circular(6)), _grad(dentro, const [Color(0xFFE8EAF6), Color(0xFF9FA8DA)]));
+  // Escarcha en las orillas
+  final escarcha = _p(const Color(0xCCFFFFFF));
+  for (var k = 0; k < 9; k++) {
+    final x = dentro.left + 4 + k * dentro.width / 9;
+    c.drawPath(
+        Path()
+          ..moveTo(x, dentro.top)
+          ..lineTo(x + 5, dentro.top + 6 + (k % 3) * 3)
+          ..lineTo(x + 10, dentro.top)
+          ..close(),
+        escarcha);
+  }
+  for (var k = 0; k < 4; k++) {
+    final p = Offset(dentro.left + 12 + k * 22.0, dentro.bottom - 10 - (k.isEven ? 0 : 8));
+    final a = t * 0.6 + k;
+    for (var j = 0; j < 3; j++) {
+      final d = Offset(math.cos(a + j * math.pi / 3), math.sin(a + j * math.pi / 3)) * 4;
+      c.drawLine(p - d, p + d, _trazo(const Color(0x99FFFFFF), 1.2));
+    }
+  }
+  _brillo(c, r);
+  _letrero(c, Offset(r.center.dx, r.top + 9), '❄️ Congelador −18 °C', const Color(0xFF3949AB));
+}
+
+void _deshidratador(Canvas c, Rect r, double t, bool activo) {
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(10));
+  _sombra(c, rr);
+  c.drawRRect(rr, _grad(r, const [Color(0xFFFFE0A3), Color(0xFFF0A93B)]));
+  // Charolas de malla
+  for (var k = 0; k < 2; k++) {
+    final y = r.top + 30 + k * 22.0;
+    c.drawRect(Rect.fromLTWH(r.left + 6, y, r.width - 12, 3), _p(const Color(0xFF8D6E63)));
+    for (var x = r.left + 8; x < r.right - 8; x += 6) {
+      c.drawLine(Offset(x, y - 2), Offset(x, y + 4), _trazo(const Color(0x558D6E63), 0.8));
+    }
+  }
+  // Aire caliente
+  if (activo) {
+    for (var k = 0; k < 4; k++) {
+      final x = r.left + 16 + k * 22.0;
+      final dy = (t * 20 + k * 9) % 20;
+      c.drawPath(
+          Path()
+            ..moveTo(x, r.bottom - 4 - dy)
+            ..quadraticBezierTo(x + 4, r.bottom - 10 - dy, x, r.bottom - 16 - dy),
+          _trazo(const Color(0x88FF5722), 1.6));
+    }
+  }
+  _letrero(c, Offset(r.center.dx, r.top + 8), '🌞 Deshidratador', const Color(0xFFE65100));
+}
+
+void _alacena(Canvas c, Rect r) {
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(8));
+  _sombra(c, rr);
+  c.drawRRect(rr, _grad(r, const [Color(0xFF9C6B3F), Color(0xFF7A4E2A)], vertical: false));
+  final dentro = Rect.fromLTWH(r.left + 7, r.top + 18, r.width - 14, r.height - 25);
+  c.drawRect(dentro, _grad(dentro, const [Color(0xFF5D3A1E), Color(0xFF7B5232)]));
+  for (var k = 1; k < 4; k++) {
+    final y = r.top + 32 + k * 40.0 - 18;
+    c.drawRect(Rect.fromLTWH(dentro.left - 2, y, dentro.width + 4, 5), _grad(Rect.fromLTWH(0, y, 1, 5), const [Color(0xFFC08A55), Color(0xFF8D5A2B)]));
+  }
+  // Frascos de adorno al fondo
+  for (var k = 0; k < 3; k++) {
+    final f = Rect.fromLTWH(dentro.left + 8 + k * 30.0, dentro.bottom - 26, 16, 22);
+    c.drawRRect(RRect.fromRectAndRadius(f, const Radius.circular(4)), _p(const Color(0x33FFFFFF)));
+    c.drawRect(Rect.fromLTWH(f.left - 1, f.top - 4, f.width + 2, 5), _p(const Color(0x66D32F2F)));
+  }
+  _letrero(c, Offset(r.center.dx, r.top + 9), '🥫 Alacena', const Color(0xFF5D4037));
+}
+
+void _fregadero(Canvas c, Rect r, double t, bool lavando) {
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(10));
+  _sombra(c, rr);
+  c.drawRRect(rr, _grad(r, const [Color(0xFFF5F5F5), Color(0xFFBDBDBD)]));
+  final tarja = Rect.fromLTWH(r.left + 12, r.top + 36, r.width - 24, r.height - 46);
+  c.drawRRect(RRect.fromRectAndRadius(tarja, const Radius.circular(10)), _grad(tarja, const [Color(0xFF78909C), Color(0xFFCFD8DC)]));
+  // Llave
+  final base = Offset(r.center.dx, r.top + 30);
+  c.drawPath(
+      Path()
+        ..moveTo(base.dx - 4, base.dy)
+        ..lineTo(base.dx - 4, base.dy - 12)
+        ..quadraticBezierTo(base.dx - 4, base.dy - 18, base.dx + 6, base.dy - 18)
+        ..lineTo(base.dx + 16, base.dy - 18)
+        ..lineTo(base.dx + 16, base.dy - 12),
+      _trazo(const Color(0xFF90A4AE), 5));
+  final chorro = Rect.fromLTWH(base.dx + 13, base.dy - 12, 6, tarja.center.dy - base.dy + 12);
+  c.drawRect(chorro, _grad(chorro, const [Color(0xCC81D4FA), Color(0x8829B6F6)]));
+  for (var k = 0; k < 5; k++) {
+    final a = t * 2 + k * 1.3;
+    c.drawCircle(Offset(tarja.center.dx + math.cos(a) * 22, tarja.center.dy + math.sin(a * 1.3) * 6), lavando ? 4 : 2.5, _trazo(const Color(0xBBFFFFFF), 1.2));
+  }
+  _letrero(c, Offset(r.center.dx, r.top + 9), '🧼 Lavar y desinfectar', const Color(0xFF00838F));
+}
+
+void _estufa(Canvas c) {
+  const r = Rect.fromLTWH(128, 268, 264, 28);
+  final rr = RRect.fromRectAndRadius(r, const Radius.circular(6));
+  _sombra(c, rr);
+  c.drawRRect(rr, _grad(r, const [Color(0xFF546E7A), Color(0xFF263238)]));
+  for (var k = 0; k < 4; k++) {
+    final p = Offset(r.left + 30 + k * 68.0, r.center.dy + 2);
+    c.drawCircle(p, 6, _grad(Rect.fromCircle(center: p, radius: 6), const [Color(0xFFECEFF1), Color(0xFF90A4AE)]));
+    c.drawLine(p, p.translate(0, -5), _trazo(const Color(0xFF37474F), 2));
+  }
+}
+
+void _olla(Canvas c, Rect r, OllaCocina o, double t) {
+  final centro = r.center.dx;
+  final boca = Rect.fromCenter(center: Offset(centro, r.top + 50), width: r.width - 18, height: 18);
+  final cuerpo = Rect.fromLTRB(boca.left + 4, boca.center.dy, boca.right - 4, r.bottom - 24);
+  // Rejilla del quemador
+  c.drawLine(Offset(cuerpo.left - 6, r.bottom - 12), Offset(cuerpo.right + 6, r.bottom - 12), _trazo(const Color(0xFF212121), 3));
+  // Cuerpo metálico
+  _sombra(c, RRect.fromRectAndRadius(cuerpo, const Radius.circular(8)), blur: 4, d: const Offset(2, 3));
+  c.drawRRect(RRect.fromRectAndCorners(cuerpo, bottomLeft: const Radius.circular(12), bottomRight: const Radius.circular(12)),
+      _grad(cuerpo, const [Color(0xFF78909C), Color(0xFFECEFF1), Color(0xFFB0BEC5), Color(0xFF607D8B)], vertical: false, stops: const [0, 0.3, 0.6, 1]));
+  // Fuego
+  if (o.cocinando) {
+    for (var j = 0; j < 7; j++) {
+      final x = cuerpo.left + 8 + j * (cuerpo.width - 16) / 6;
+      final h = 5 + 2.5 * math.sin(t * 14 + j * 1.7);
+      c.drawPath(
+          Path()
+            ..moveTo(x - 5, r.bottom - 8)
+            ..quadraticBezierTo(x, r.bottom - 8 - h * 2, x + 5, r.bottom - 8)
+            ..close(),
+          _grad(Rect.fromLTWH(x - 5, r.bottom - 8 - h * 2, 10, h * 2), const [Color(0xFFFFEB3B), Color(0xFFFF7043), Color(0xFF42A5F5)]));
+    }
+  }
+  // Asas
+  for (final x in [cuerpo.left - 8, cuerpo.right + 1]) {
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, cuerpo.top + 6, 7, 6), const Radius.circular(3)), _p(const Color(0xFF37474F)));
+  }
+  // Boca de la olla con caldo
+  c.drawOval(boca, _p(const Color(0xFF90A4AE)));
+  final caldo = boca.deflate(3);
+  final colorCaldo = o.dentro.isEmpty
+      ? const Color(0xFF546E7A)
+      : (o.coccion > 1.25 ? const Color(0xFF3E2723) : Color.lerp(const Color(0xFFFFE082), const Color(0xFFD84315), (o.coccion / 1.25).clamp(0.0, 1.0))!);
+  c.drawOval(caldo, _p(colorCaldo));
+  // Vapor
+  if (o.cocinando) {
+    for (var j = 0; j < 3; j++) {
+      final f = (t * 0.8 + j / 3) % 1;
+      final p = Offset(centro - 20 + j * 20 + math.sin(t * 3 + j) * 4, boca.top - f * 30);
+      c.drawCircle(p, 4 + f * 6, _p(Color.fromARGB((120 * (1 - f)).round(), 255, 255, 255)));
+    }
+  }
+}
+
+void _frescura(Canvas c, Offset p, double f, bool echado, double r) {
+  c.drawOval(
+      Rect.fromCenter(center: p.translate(2, r - 2), width: r * 1.8, height: r * 0.6),
       Paint()
-        ..color = borde
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3);
-  textoJuego(c, titulo, Offset(r.center.dx, r.top + 10), tam: 9.5, fondo: borde);
+        ..color = const Color(0x44000000)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3));
+  c.drawCircle(p, r, _p(echado ? const Color(0xCCA1887F) : const Color(0xBBFFFFFF)));
+  if (!echado) {
+    final color = f > 0.6 ? const Color(0xFF43A047) : (f > 0.3 ? const Color(0xFFFFB300) : const Color(0xFFE53935));
+    c.drawArc(Rect.fromCircle(center: p, radius: r), -math.pi / 2, math.pi * 2 * f, false, _trazo(color, 3.5));
+  }
 }
 
 List<Component> capasCocina(ModeloCocinaComunitaria m) => [
       CapaJuego((c) {
         const l = ModeloCocinaComunitaria.lugares;
-        c.drawRect(const Rect.fromLTWH(0, 0, anchoJuego, altoJuego), _p(const Color(0xFFFFF3E0)));
-        c.drawRect(const Rect.fromLTWH(0, 296, anchoJuego, 54), _p(const Color(0xFFBCAAA4)));
         final t = m.turnoActual;
-        textoJuego(c, 'Día ${t.dia} · ${t.emoji} ${t.nombre}', const Offset(130, 14), tam: 12, fondo: const Color(0xFFE65100));
-        if (m.calor > 0) textoJuego(c, '🌡️ ¡Ola de calor!', const Offset(300, 14), tam: 11, fondo: const Color(0xFFE53935));
-        if (m.refriFalla > 0) textoJuego(c, '💡 Sin luz', const Offset(420, 14), tam: 11, fondo: const Color(0xFF37474F));
-        _estacion(c, l['mesa']!, const Color(0xFFD7CCC8), const Color(0xFF8D6E63), 'Mesa de llegada');
-        _estacion(c, l['refri']!, m.refriFalla > 0 ? const Color(0xFFECEFF1) : const Color(0xFFB3E5FC), const Color(0xFF0288D1), '🧊 Refrigerador 4 °C');
-        _estacion(c, l['congelador']!, const Color(0xFFC5CAE9), const Color(0xFF3949AB), '❄️ Congelador');
-        _estacion(c, l['alacena']!, const Color(0xFFFFE0B2), const Color(0xFF6D4C41), '🥫 Alacena');
-        _estacion(c, l['deshidratador']!, const Color(0xFFFFECB3), const Color(0xFFFFA000), '🌞 Deshidratador');
-        _estacion(c, l['tabla']!, const Color(0xFFE1F5FE), const Color(0xFF00838F), '🧼 Lavar');
-        dibujarEmoji(c, '🚰', l['tabla']!.center.translate(0, 10), 34);
-        _estacion(c, l['basura']!, const Color(0xFFCFD8DC), const Color(0xFF546E7A), '🗑️ Basura');
-        dibujarEmoji(c, '🗑️', l['basura']!.center.translate(0, 8), 34);
+        _pared(c, m);
+        _mesa(c, l['mesa']!);
+        _refri(c, l['refri']!, m.refriFalla > 0, m.tiempo);
+        _congelador(c, l['congelador']!, m.tiempo);
+        _alacena(c, l['alacena']!);
+        _deshidratador(c, l['deshidratador']!, m.tiempo, m.items.any((i) => i.lugar == 'deshidratador' && !i.deshidratado));
+        _fregadero(c, l['tabla']!, m.tiempo, m.seleccion?.tipo.lavar ?? false);
+        _estufa(c);
+        // Bote de basura con pedal
+        final b = l['basura']!;
+        final bote = Rect.fromLTWH(b.left + 14, b.top + 20, b.width - 28, b.height - 22);
+        _sombra(c, RRect.fromRectAndRadius(bote, const Radius.circular(6)));
+        c.drawRRect(RRect.fromRectAndRadius(bote, const Radius.circular(6)),
+            _grad(bote, const [Color(0xFF388E3C), Color(0xFF81C784), Color(0xFF2E7D32)], vertical: false, stops: const [0, 0.4, 1]));
+        c.drawRRect(
+            RRect.fromRectAndRadius(Rect.fromLTWH(bote.left - 4, bote.top - 6, bote.width + 8, 8), const Radius.circular(4)), _p(const Color(0xFF1B5E20)));
+        dibujarEmoji(c, '♻️', bote.center.translate(0, 4), 18);
+        _letrero(c, Offset(b.center.dx, b.top + 8), '🗑️ Basura', const Color(0xFF455A64));
         // Ollas sobre la estufa
         for (var k = 0; k < 2; k++) {
           final r = l['olla$k']!;
           final o = m.ollas[k];
-          _estacion(c, r, const Color(0xFF90A4AE), const Color(0xFF37474F), '${o.receta?.emoji ?? ''} ${o.receta?.nombre ?? ''}');
-          if (o.cocinando) {
-            for (var j = 0; j < 4; j++) {
-              final h = 6 + 4 * math.sin(m.tiempo * 12 + j);
-              c.drawPath(
-                  Path()
-                    ..moveTo(r.left + 20 + j * 26 - 5, r.bottom - 4)
-                    ..quadraticBezierTo(r.left + 20 + j * 26, r.bottom - 4 - h * 2, r.left + 20 + j * 26 + 5, r.bottom - 4)
-                    ..close(),
-                  _p(j.isEven ? const Color(0xFF42A5F5) : const Color(0xFFFF7043)));
-            }
+          _olla(c, r, o, m.tiempo);
+          if (o.receta != null) {
+            textoJuego(c, '${o.receta!.emoji} ${o.receta!.nombre}', Offset(r.center.dx, r.top + 8), tam: 8.5, fondo: const Color(0xFF4E342E));
           }
           if (o.servida) {
-            textoJuego(c, '✅ ¡Servido!', r.center, tam: 13, fondo: const Color(0xFF2E7D32));
+            final plato = Offset(r.center.dx, r.top + 44);
+            c.drawOval(Rect.fromCenter(center: plato.translate(0, 10), width: 70, height: 20), _p(Colors.white));
+            dibujarEmoji(c, o.receta!.emoji, plato, 30);
+            textoJuego(c, '✅ ¡Servido!', Offset(r.center.dx, r.bottom - 32), tam: 11, fondo: const Color(0xFF2E7D32));
             continue;
           }
           final receta = o.receta!;
-          // Ingredientes de la receta: los que ya están, en color; los que faltan, en gris
-          final faltan = o.faltan;
+          // Ingredientes dentro de la olla y los que faltan, como fantasmas
+          final total = receta.ingredientes.length;
           var j = 0;
+          Offset pos(int n) => Offset(r.center.dx + (n - (total - 1) / 2) * 28, r.top + 36);
           for (final i in o.dentro) {
-            dibujarEmoji(c, i.tipo.emoji, Offset(r.left + 20 + j++ * 28.0, r.top + 40), 22);
+            dibujarEmoji(c, i.tipo.emoji, pos(j++), 22);
           }
-          for (final id in faltan) {
-            final x = Offset(r.left + 20 + j++ * 28.0, r.top + 40);
-            c.drawCircle(x, 12, _p(const Color(0x66FFFFFF)));
-            dibujarEmoji(c, tiposIngrediente[id]!.emoji, x, 14);
+          for (final id in o.faltan) {
+            final x = pos(j++);
+            c.drawCircle(x, 12, _trazo(const Color(0xAAFFFFFF), 1.5));
+            c.drawCircle(x, 12, _p(const Color(0x55FFFFFF)));
+            dibujarEmoji(c, tiposIngrediente[id]!.emoji, x, 13);
             textoJuego(c, '?', x.translate(9, 9), tam: 8, fondo: const Color(0xFFE53935));
           }
           if (o.cocinando || o.metodo != null) {
-            final barra = Rect.fromLTWH(r.left + 8, r.top + 62, r.width - 16, 12);
-            c.drawRRect(RRect.fromRectAndRadius(barra, const Radius.circular(6)), _p(const Color(0xFFFFF59D)));
+            final barra = Rect.fromLTWH(r.left + 10, r.top + 17, r.width - 20, 8);
+            c.drawRRect(RRect.fromRectAndRadius(barra, const Radius.circular(5)), _p(const Color(0xFFFFF59D)));
             c.drawRect(Rect.fromLTWH(barra.left + barra.width * 0.8 / 1.45, barra.top, barra.width * 0.45 / 1.45, barra.height), _p(const Color(0xFF66BB6A)));
             c.drawRect(Rect.fromLTWH(barra.left + barra.width * 1.25 / 1.45, barra.top, barra.width * 0.2 / 1.45, barra.height), _p(const Color(0xFF6D4C41)));
             c.drawRect(Rect.fromLTWH(barra.left + barra.width * (o.coccion / 1.45).clamp(0.0, 1.0) - 2, barra.top - 3, 4, barra.height + 6),
                 _p(const Color(0xFF263238)));
-            textoJuego(c, '${o.metodo}', Offset(r.center.dx, r.bottom - 12), tam: 9, fondo: const Color(0xAA000000));
           } else if (o.completa) {
-            textoJuego(c, '¡Elige el método abajo!', Offset(r.center.dx, r.bottom - 14), tam: 9, fondo: const Color(0xFFE65100));
-          } else {
-            textoJuego(c, receta.metodo == 'Lavar y desinfectar' ? 'Verduras lavadas' : 'Faltan ingredientes', Offset(r.center.dx, r.bottom - 14),
-                tam: 8.5, fondo: const Color(0xAA000000));
+            textoJuego(c, '¡Elige el método abajo!', Offset(r.center.dx, r.bottom - 30), tam: 8.5, fondo: const Color(0xFFE65100));
           }
         }
         // Ingredientes
         for (final i in m.items) {
           if (i == m.arrastrando) continue;
           final p = m.posicion(i);
-          if (i == m.seleccion) c.drawCircle(p, 24, _p(const Color(0xAAFFEB3B)));
-          _frescura(c, p, i.frescura, i.echado, 18);
-          dibujarEmoji(c, i.deshidratado ? '🟤' : i.tipo.emoji, p, i.deshidratado ? 14 : 24);
-          if (i.deshidratado) dibujarEmoji(c, i.tipo.emoji, p.translate(8, 8), 12);
-          if (i.echado) dibujarEmoji(c, '🤢', p.translate(12, -12), 14);
-          if (i.lavado) dibujarEmoji(c, '🫧', p.translate(-13, -13), 11);
-          if (i.lugar == 'deshidratador' && !i.deshidratado) {
-            c.drawArc(
-                Rect.fromCircle(center: p, radius: 22),
-                -math.pi / 2,
-                math.pi * 2 * (i.secando / 4),
-                false,
+          if (i == m.seleccion) {
+            c.drawCircle(
+                p,
+                23,
                 Paint()
-                  ..color = const Color(0xFFFF6F00)
-                  ..style = PaintingStyle.stroke
-                  ..strokeWidth = 3);
+                  ..color = const Color(0xAAFFEB3B)
+                  ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
+          }
+          _frescura(c, p, i.frescura, i.echado, 17);
+          dibujarEmoji(c, i.deshidratado ? '🟤' : i.tipo.emoji, p, i.deshidratado ? 14 : 23);
+          if (i.deshidratado) dibujarEmoji(c, i.tipo.emoji, p.translate(8, 8), 12);
+          if (i.echado) {
+            for (var k = 0; k < 3; k++) {
+              final f = (m.tiempo * 0.7 + k / 3) % 1;
+              c.drawCircle(p.translate(-6 + k * 6.0, -14 - f * 14), 2 + f * 2, _p(Color.fromARGB((150 * (1 - f)).round(), 104, 159, 56)));
+            }
+            dibujarEmoji(c, '🤢', p.translate(12, -12), 13);
+          }
+          if (i.lavado) dibujarEmoji(c, '✨', p.translate(-13, -13), 10);
+          if (i.lugar == 'deshidratador' && !i.deshidratado) {
+            c.drawArc(Rect.fromCircle(center: p, radius: 21), -math.pi / 2, math.pi * 2 * (i.secando / 4), false, _trazo(const Color(0xFFFF6F00), 3));
           }
         }
         final a = m.arrastrando, pp = m.puntero;
         if (a != null && pp != null) {
-          _frescura(c, pp, a.frescura, a.echado, 20);
-          dibujarEmoji(c, a.tipo.emoji, pp, 28);
+          _frescura(c, pp.translate(0, 6), a.frescura, a.echado, 20);
+          dibujarEmoji(c, a.tipo.emoji, pp, 30);
         }
         // Moscas del acontecimiento
         if (m.evento?.id == 'moscas') {
@@ -960,17 +1229,27 @@ List<Component> capasCocina(ModeloCocinaComunitaria m) => [
             dibujarEmoji(c, '🪰', Offset(130 + math.cos(ang) * 90, 90 + math.sin(ang * 1.4) * 40), 14);
           }
         }
-        // Recetario del turno
-        const rec = Rect.fromLTWH(486, 214, 116, 76);
-        c.drawRRect(RRect.fromRectAndRadius(rec, const Radius.circular(10)), _p(Colors.white));
-        textoJuego(c, '📋 Menú', Offset(rec.center.dx, rec.top + 10), tam: 10, color: const Color(0xFFE65100));
+        // Comanda del turno, prendida con una tachuela
+        c.save();
+        c.translate(544, 252);
+        c.rotate(-0.04);
+        const rec = Rect.fromLTWH(-56, -36, 112, 74);
+        _sombra(c, RRect.fromRectAndRadius(rec, const Radius.circular(3)), blur: 4);
+        c.drawRect(rec, _grad(rec, const [Color(0xFFFFFDE7), Color(0xFFFFF59D)]));
+        for (var y = rec.top + 22; y < rec.bottom; y += 11) {
+          c.drawLine(Offset(rec.left + 4, y), Offset(rec.right - 4, y), _trazo(const Color(0x3342A5F5), 1));
+        }
+        c.drawCircle(Offset(0, rec.top + 3), 5, _p(const Color(0xFFE53935)));
+        textoJuego(c, '📋 Comanda', Offset(0, rec.top + 14), tam: 9.5, color: const Color(0xFFBF360C));
         for (var k = 0; k < 2; k++) {
           final r = t.recetas[k];
-          textoJuego(c, '${m.ollas[k].servida ? '✅' : r.emoji} ${r.nombre}', Offset(rec.center.dx, rec.top + 30 + k * 22.0),
-              tam: 8.5, color: const Color(0xFF4E342E));
+          textoJuego(c, '${m.ollas[k].servida ? '✅' : r.emoji} ${r.nombre}', Offset(0, rec.top + 34 + k * 20.0), tam: 8, color: const Color(0xFF4E342E));
         }
-        // Estufa
-        c.drawRect(const Rect.fromLTWH(134, 290, 252, 6), _p(const Color(0xFF455A64)));
+        c.restore();
+        // Estado del día
+        textoJuego(c, 'Día ${t.dia} · ${t.emoji} ${t.nombre}', const Offset(130, 14), tam: 12, fondo: const Color(0xFFE65100));
+        if (m.calor > 0) textoJuego(c, '🌡️ ¡Ola de calor!', const Offset(300, 14), tam: 11, fondo: const Color(0xFFE53935));
+        if (m.refriFalla > 0) textoJuego(c, '💡 Sin luz', const Offset(420, 14), tam: 11, fondo: const Color(0xFF37474F));
       }),
     ];
 
