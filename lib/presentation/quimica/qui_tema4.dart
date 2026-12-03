@@ -5,9 +5,10 @@ import '../biology/temas/motor.dart';
 import '../biology/temas/aventura_cuidado.dart' show AfirmacionVF, FaseVerdaderoFalso;
 import 'fondos_qui.dart';
 import 'q4_coccion.dart';
+import 'q4_conservacion.dart';
 import 'q4_conservacion_juegos.dart';
+import 'q4_detectives.dart';
 import 'q4_descomposicion.dart';
-import 'sims_qui.dart';
 
 /// Química · Tema 4: Cocción y descomposición de los alimentos.
 
@@ -103,9 +104,7 @@ final quiTema4 = TemaBio(
         PasoBio('Los microorganismos', TipoPasoBio.simulacion, 'q4_m2_micro', (a) => MicroscopioVirtual(actividad: a, color: _c2)),
         PasoBio('Factores de la descomposición', TipoPasoBio.simulacion, 'q4_m2_factores', (a) => FactoresDescomposicion(actividad: a, color: _c2)),
         PasoBio('Cambios físicos y químicos', TipoPasoBio.explicacion, 'q4_m2_cambios', (a) => CambiosDescomposicion(actividad: a, color: _c2)),
-        PasoBio('El almacén de conservación', TipoPasoBio.explicacion, 'q4_m2_almacen', (a) => AlmacenConservacion(actividad: a, color: _c2)),
-        PasoBio('Las cámaras experimentales', TipoPasoBio.laboratorio, 'q4_m2_lab', (a) => labCamaras(a, color: _c2)),
-        PasoBio('La fábrica de conservación', TipoPasoBio.juego, 'q4_m2_juego', (a) => juegoFabricaConservacion(a, color: _c2)),
+        PasoBio('Detectives de los alimentos', TipoPasoBio.juego, 'q4_m2_juego', (a) => juegoDetectives(a, color: _c2)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -158,59 +157,12 @@ final quiTema4 = TemaBio(
       intro: 'Desde hace miles de años las personas inventan formas de conservar los alimentos. ¡Conócelas!',
       mensajeFinal: '¡Conservas los alimentos como un experto!',
       pasos: [
-        PasoBio(
-            'Métodos de conservación',
-            TipoPasoBio.explicacion,
-            'q4_m3_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Conservación',
-                  titulo: 'Métodos de conservación',
-                  color: _c3,
-                  textoZati:
-                      'Conservar es frenar a los microorganismos: con frío, quitando el agua, con sal o azúcar, o con calor y envases cerrados. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Métodos', _c3, Icons.kitchen_rounded, [
-                      TarjetaInfo(Icons.ac_unit_rounded, 'Refrigerar y congelar', 'El frío frena a los microorganismos.'),
-                      TarjetaInfo(Icons.wb_sunny_rounded, 'Deshidratar', 'Sin agua no pueden crecer: chiles secos, pasas, carne seca.'),
-                      TarjetaInfo(Icons.grain_rounded, 'Salar y endulzar', 'La sal y el azúcar quitan el agua: cecina, ates y mermeladas.'),
-                      TarjetaInfo(Icons.inventory_2_rounded, 'Enlatar y pasteurizar', 'Se calientan para eliminar microbios y se cierran sin aire.'),
-                    ]),
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.history_edu_rounded, 'Los pueblos antiguos', 'Los mexicas secaban chile, maíz y pescado al sol para guardarlos meses.'),
-                      TarjetaInfo(
-                          Icons.science_rounded, 'Louis Pasteur', 'Descubrió que calentar la leche elimina microbios: por eso se llama “pasteurizada”.'),
-                      TarjetaInfo(Icons.emoji_food_beverage_rounded, 'La miel', 'Bien guardada puede durar muchísimos años sin echarse a perder.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Conservar los alimentos evita desperdiciarlos!',
-                )),
-        PasoBio(
-            '¿Qué método usa?',
-            TipoPasoBio.laboratorio,
-            'q4_m3_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Qué método de conservación usa?',
-                  color: _c3,
-                  instruccion: 'Arrastra cada alimento al método con el que se conserva.',
-                  grupos: const [
-                    GrupoClasificar('Frío', '❄️', Color(0xFF1E88E5)),
-                    GrupoClasificar('Sin agua', '☀️', Color(0xFFFFB300)),
-                    GrupoClasificar('Sal o azúcar', '🧂', Color(0xFF8D6E63)),
-                  ],
-                  items: const [
-                    ItemClasificar('🍦', 'Helado', 0, 'Se guarda congelado.'),
-                    ItemClasificar('🐟', 'Pescado congelado', 0, 'El congelador lo conserva meses.'),
-                    ItemClasificar('🌶️', 'Chile seco', 1, 'Se seca al sol.'),
-                    ItemClasificar('🍇', 'Pasas', 1, 'Son uvas deshidratadas.'),
-                    ItemClasificar('🥓', 'Cecina', 2, 'Carne salada y seca.'),
-                    ItemClasificar('🍓', 'Mermelada', 2, 'Mucha azúcar la conserva.'),
-                  ],
-                  mensajeFinal: 'Cada método frena a los microorganismos de una forma distinta.',
-                )),
-        PasoBio('Conserva los alimentos', TipoPasoBio.laboratorio, 'q4_m3_sim', (a) => SimConservacion(actividad: a, color: _c3)),
+        PasoBio('¿Qué es la conservación?', TipoPasoBio.explicacion, 'q4_m3_exp', (a) => ComparaConservacion(actividad: a, color: _c3)),
+        PasoBio('¿Por qué conservarlos?', TipoPasoBio.simulacion, 'q4_m3_porque', (a) => ComunidadConservacion(actividad: a, color: _c3)),
+        PasoBio('Métodos físicos de conservación', TipoPasoBio.explicacion, 'q4_m3_almacen', (a) => AlmacenConservacion(actividad: a, color: _c3)),
+        PasoBio('Las cámaras experimentales', TipoPasoBio.laboratorio, 'q4_m3_lab', (a) => labCamaras(a, color: _c3)),
+        PasoBio('Técnicas de los pueblos', TipoPasoBio.explicacion, 'q4_m3_culturas', (a) => TecnicasCulturas(actividad: a, color: _c3)),
+        PasoBio('La fábrica de conservación', TipoPasoBio.juego, 'q4_m3_juego', (a) => juegoFabricaConservacion(a, color: _c3)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -225,20 +177,29 @@ final quiTema4 = TemaBio(
                   a,
                   color: _c3,
                   fases: [
-                    faseAcciones(
-                        'Higiene en la cocina',
-                        'Toca las acciones que mantienen seguros los alimentos y presiona “Comprobar”.',
-                        const [
-                          Accion(Icons.clean_hands_rounded, 'Lavarse las manos antes de cocinar', true, 'Evita llevar microbios a la comida.'),
-                          Accion(Icons.kitchen_rounded, 'Guardar las sobras en el refrigerador', true, 'El frío las conserva.'),
-                          Accion(Icons.event_rounded, 'Revisar la fecha de caducidad', true, 'Indica hasta cuándo es seguro.'),
-                          Accion(Icons.water_drop_rounded, 'Lavar y desinfectar frutas y verduras', true, 'Elimina tierra y microbios.'),
-                          Accion(Icons.sunny, 'Dejar la leche al sol todo el día', false, 'El calor hace que se agríe rápido.'),
-                          Accion(Icons.no_food_rounded, 'Quitar el moho y comer el resto del pan', false, 'El hongo se extiende por dentro.'),
+                    FaseMini(
+                      'Crucigrama: elige una pista y escribe la palabra con las letras.',
+                      (fin) => FaseCrucigrama(onCompleto: fin, color: _c3),
+                    ),
+                    FaseMini(
+                      'Lee cada frase y elige: ¿verdadero o falso?',
+                      (fin) => FaseVerdaderoFalso(
+                        color: _c3,
+                        onCompleto: fin,
+                        afirmaciones: const [
+                          AfirmacionVF(
+                              'Conservar un alimento hace que tarde más en echarse a perder.', true, 'Frena a los microorganismos y la oxidación.', '🧊🍓'),
+                          AfirmacionVF('Deshidratar es quitarle el agua a un alimento.', true, 'Sin agua los microorganismos no pueden crecer.', '🌞🍇'),
+                          AfirmacionVF(
+                              'Sin métodos de conservación una comunidad desperdicia menos comida.', false, 'Se echa a perder mucha más comida.', '🗑️🍌'),
+                          AfirmacionVF('El chuño de los Andes se hace con heladas y sol.', true, 'Las papas se congelan de noche y se secan de día.', '🥔❄️'),
+                          AfirmacionVF('El congelador elimina a todos los microorganismos.', false,
+                              'Solo los frena; por eso hay que cocinar bien al descongelar.', '❄️🦠'),
                         ],
-                        color: _c3),
+                      ),
+                    ),
                   ],
-                  mensajeFinal: 'Mantienes seguros los alimentos.',
+                  mensajeFinal: 'Sabes cómo y por qué se conservan los alimentos.',
                 )),
       ],
     ),
