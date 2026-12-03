@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
+import '../biology/temas/aventura_cuidado.dart' show AfirmacionVF, FaseVerdaderoFalso;
 import 'fondos_qui.dart';
 import 'ilustraciones_qui.dart';
+import 'q4_coccion.dart';
 import 'sims_qui.dart';
 
 /// Química · Tema 4: Cocción y descomposición de los alimentos.
@@ -40,60 +42,13 @@ final quiTema4 = TemaBio(
       intro: '¿Por qué cocinamos los alimentos? ¡El calor y el tiempo los transforman!',
       mensajeFinal: '¡Cocinas con ciencia!',
       pasos: [
-        PasoBio(
-            '¿Qué pasa al cocinar?',
-            TipoPasoBio.explicacion,
-            'q4_m1_exp',
-            (a) => explicacion(
-                  a,
-                  seccion: '1. Cocción',
-                  titulo: 'La cocción de los alimentos',
-                  color: _c1,
-                  il: ilCoccion,
-                  textos: const [
-                    'Cocinar es aplicar calor a los alimentos durante un tiempo. La cocción es un cambio permanente: cambian el color, la textura, el olor y el sabor.',
-                    'Cocinar hace que algunos alimentos sean más fáciles de digerir y, sobre todo, elimina muchos microorganismos que pueden enfermarnos.',
-                    'La temperatura y el tiempo importan: con poco calor o poco tiempo el alimento queda crudo; con demasiado, se quema. Se puede hervir, freír, asar, hornear o cocer al vapor.',
-                    'La carne, el pollo, el huevo y los frijoles siempre deben cocinarse bien. Las frutas y verduras crudas se lavan y desinfectan antes de comerlas.',
-                  ],
-                  izquierda: const [
-                    Parte('tiempo', 'Tiempo', '(cuánto se cocina)', '⏲️', Color(0xFF5E35B1), 'Cada alimento necesita su tiempo de cocción.'),
-                    Parte('crudo', 'Crudo', '(antes)', '🥩', Color(0xFFE53935), 'Puede tener microorganismos dañinos.'),
-                    Parte('calor', 'Calor', '(la temperatura)', '🔥', Color(0xFFFF7043), 'La energía que transforma el alimento.'),
-                  ],
-                  derecha: const [
-                    Parte('microbios', 'Microbios', '(se eliminan)', '🦠', Color(0xFF7CB342), 'El calor elimina muchas bacterias.'),
-                    Parte('cocido', 'Cocido', '(después)', '🍖', Color(0xFF8D6E63), 'Cambia de color, textura y sabor.'),
-                    Parte('olla', 'La olla', '(hervir)', '🍲', Color(0xFF1E88E5), 'El agua hirviendo cocina los alimentos.'),
-                  ],
-                  resaltar: const {
-                    1: {'microbios'},
-                    2: {'calor', 'tiempo'},
-                  },
-                  mensajeFinal: '¡Ahora clasifica los alimentos!',
-                )),
-        PasoBio(
-            '¿Crudo o cocido?',
-            TipoPasoBio.laboratorio,
-            'q4_m1_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Cómo es más seguro comerlo?',
-                  color: _c1,
-                  instruccion: 'Arrastra cada alimento al grupo correcto.',
-                  grupos: const [GrupoClasificar('Siempre cocido', '🔥', Color(0xFFE65100)), GrupoClasificar('Crudo, bien lavado', '💧', Color(0xFF43A047))],
-                  items: const [
-                    ItemClasificar('🍗', 'Pollo', 0, 'Puede tener bacterias como la salmonela.'),
-                    ItemClasificar('🥚', 'Huevo', 0, 'Cocido es más seguro.'),
-                    ItemClasificar('🫘', 'Frijoles', 0, 'Crudos no se pueden digerir.'),
-                    ItemClasificar('🥩', 'Carne', 0, 'Se cocina bien para eliminar microbios.'),
-                    ItemClasificar('🍎', 'Manzana', 1, 'Se lava y se come cruda.'),
-                    ItemClasificar('🥕', 'Zanahoria', 1, 'Lavada y desinfectada, se come cruda.'),
-                    ItemClasificar('🍌', 'Plátano', 1, 'Su cáscara lo protege.'),
-                  ],
-                  mensajeFinal: 'Cocinar bien los alimentos nos protege de enfermedades.',
-                )),
+        PasoBio('¿Qué sucede al cocinar?', TipoPasoBio.explicacion, 'q4_m1_exp', (a) => ExplicaCoccion(actividad: a, color: _c1)),
+        PasoBio('Métodos de cocción', TipoPasoBio.explicacion, 'q4_m1_metodos', (a) => MetodosCoccion(actividad: a, color: _c1)),
+        PasoBio('Cambios físicos y químicos', TipoPasoBio.simulacion, 'q4_m1_cambios', (a) => CambiosCoccion(actividad: a, color: _c1)),
+        PasoBio('Factores de la cocción', TipoPasoBio.simulacion, 'q4_m1_factores', (a) => FactoresCoccion(actividad: a, color: _c1)),
+        PasoBio('Experimentando con el calor', TipoPasoBio.laboratorio, 'q4_m1_lab', (a) => LabCalor(actividad: a, color: _c1)),
+        PasoBio('Chef a tiempo', TipoPasoBio.juego, 'q4_m1_juego', (a) => juegoChefTiempo(a, color: _c1)),
+        PasoBio('Las estaciones de la cocina', TipoPasoBio.juego, 'q4_m1_estaciones', (a) => juegoEstacionesCocina(a, color: _c1)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -108,17 +63,28 @@ final quiTema4 = TemaBio(
                   a,
                   color: _c1,
                   fases: [
-                    faseEtiquetar(ilCoccion, const {'calor': 'Calor', 'tiempo': 'Tiempo', 'crudo': 'Crudo', 'cocido': 'Cocido'}, color: _c1),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Por qué es importante cocinar bien el pollo?',
-                        opciones: ['El calor elimina microorganismos dañinos', 'Para que se vea bonito', 'No es importante'],
-                        correcta: 0,
-                        explicacion: 'Así evitamos enfermedades del estómago.',
+                    FaseMini(
+                      'Adivina la palabra de la cocina: toca las letras. ¡No dejes que la olla se desborde!',
+                      (fin) => FaseAhorcado(palabras: palabrasCoccion, onCompleto: fin, color: _c1),
+                    ),
+                    FaseMini(
+                      'Lee cada frase y elige: ¿verdadero o falso?',
+                      (fin) => FaseVerdaderoFalso(
+                        color: _c1,
+                        onCompleto: fin,
+                        afirmaciones: const [
+                          AfirmacionVF(
+                              'Cocinar es aplicar calor a un alimento durante un tiempo.', true, 'Así se transforman su color, textura, olor y sabor.', '🔥🍲'),
+                          AfirmacionVF('La temperatura se mide en kilogramos.', false, 'Se mide en grados Celsius (°C) con un termómetro.', '🌡️⚖️'),
+                          AfirmacionVF('Derretir mantequilla es un cambio químico.', false, 'Es físico: solo pasa de sólido a líquido.', '🧈🔥'),
+                          AfirmacionVF('Al tostar pan se forman sustancias nuevas.', true, 'Cambian su color, olor y sabor: es un cambio químico.', '🍞🔥'),
+                          AfirmacionVF(
+                              'Cortar los alimentos en trozos chicos hace que se cocinen más rápido.', true, 'El calor llega antes al centro.', '🔪🥔'),
+                        ],
                       ),
-                    ], color: _c1),
+                    ),
                   ],
-                  mensajeFinal: 'Sabes por qué y cómo se cocinan los alimentos.',
+                  mensajeFinal: 'Sabes qué pasa al cocinar los alimentos.',
                 )),
       ],
     ),
