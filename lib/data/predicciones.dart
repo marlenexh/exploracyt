@@ -75,6 +75,14 @@ const predicciones = <String, Prediccion>{
       'Si derrites chocolate y luego lo dejas enfriar, ¿qué crees que pasará?',
       ['Vuelve a ser chocolate sólido', 'Se convierte en otra cosa', 'Se vuelve gas'],
       'Derretirse es un cambio temporal (físico): el chocolate sigue siendo chocolate y puede volver a ser sólido.'),
+  'q3_m2_lab': Prediccion(
+      'Si estiras una liga y la sueltas, ¿qué crees que pasará?',
+      ['Regresa a su forma', 'Se queda estirada', 'Se convierte en otro material'],
+      'La liga es elástica: al soltarla recupera su forma. Es un cambio temporal.'),
+  'q3_m3_lab': Prediccion('¿A qué temperatura crees que hierve el agua al nivel del mar?', ['100 °C', '0 °C', '50 °C'],
+      'En la escala Celsius (°C) el agua hierve a 100 °C y se congela a 0 °C.'),
+  'q3_int_mezclas': Prediccion('Si mezclas agua y aceite y los dejas reposar, ¿qué crees que pasará?',
+      ['Se separan en dos capas', 'Se mezclan para siempre', 'El aceite desaparece'], 'El aceite no se mezcla con el agua: sube y forma una capa arriba.'),
   'q4_m2_sim': Prediccion('¿Dónde crees que una fruta cortada dura más tiempo sin echarse a perder?',
       ['En el refrigerador', 'Al sol', 'En una bolsa en un lugar caliente'], 'El frío hace que los microbios que descomponen la comida trabajen más despacio.'),
   'q5_m1_sim': Prediccion(
