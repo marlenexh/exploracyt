@@ -31,7 +31,7 @@ void main() {
 
   testWidgets('Simulaciones de Química', (tester) async {
     pantalla(tester, const Size(844, 390));
-    await resolver(tester, temasQui, 'q4_m2_sim', () async {
+    await resolver(tester, temasQui, 'q4_m3_sim', () async {
       final st = tester.state<SimConservacionState>(find.byType(SimConservacion));
       st.cambiar(a: 0, m: 0, d: 6);
       st.cambiar(a: 1, m: 1, d: 7);
