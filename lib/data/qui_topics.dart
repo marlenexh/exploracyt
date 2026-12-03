@@ -8,7 +8,7 @@ const quiTopics = {
       mundo: 'qui'),
   2: TopicInfo(2, ['El aire es un gas', 'Sólidos, líquidos y gases', 'Los gases tienen masa', 'Los gases se expanden con el calor'], 'Explorador de los Gases',
       mundo: 'qui'),
-  3: TopicInfo(3, ['Cambios temporales', 'Cambios permanentes', 'Los cambios de estado', 'La fiesta de cumpleaños'], 'Maestro de las Transformaciones',
+  3: TopicInfo(3, ['Cambios temporales', 'Cambios permanentes', 'Los cambios de estado', 'La aldea de los materiales'], 'Maestro de las Transformaciones',
       mundo: 'qui'),
   4: TopicInfo(4, ['La cocción', 'La descomposición', 'La conservación', 'El refrigerador descompuesto'], 'Chef Científico', mundo: 'qui'),
   5: TopicInfo(5, ['La combustión', 'La oxidación', 'Fuego y ambiente', 'Campamento seguro'], 'Guardián del Fuego', mundo: 'qui'),
