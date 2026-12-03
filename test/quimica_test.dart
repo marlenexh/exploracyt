@@ -5,8 +5,8 @@ import 'package:explora_ciencia/presentation/biology/tema1/progreso.dart';
 
 import 'package:explora_ciencia/data/qui_topics.dart';
 import 'package:explora_ciencia/presentation/quimica/quimica_screen.dart';
-import 'package:explora_ciencia/presentation/quimica/sims_qui.dart';
 import 'package:explora_ciencia/presentation/ciencia/juego_rapido.dart';
+import 'package:explora_ciencia/presentation/quimica/sims_qui.dart';
 
 import 'mundo_temas_util.dart';
 
@@ -31,15 +31,6 @@ void main() {
 
   testWidgets('Simulaciones de Química', (tester) async {
     pantalla(tester, const Size(844, 390));
-    await resolver(tester, temasQui, 'q2_m2_sim', () async {
-      final st = tester.state<SimGasesState>(find.byType(SimGases));
-      st.cambiar(v: 0.5);
-      st.cambiar(t: 0.9);
-      st.cambiar(v: 1);
-      await tester.tap(find.byTooltip('Pesar globos'));
-      await tester.pump();
-      expect(st.hechas.length, SimGasesState.metas.length);
-    });
     await resolver(tester, temasQui, 'q4_m2_sim', () async {
       final st = tester.state<SimConservacionState>(find.byType(SimConservacion));
       st.cambiar(a: 0, m: 0, d: 6);

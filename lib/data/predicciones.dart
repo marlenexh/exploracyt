@@ -63,6 +63,10 @@ const predicciones = <String, Prediccion>{
       'La galleta es rígida y frágil: no se dobla, se rompe. La liga es flexible y elástica.'),
   'q1_m3_lab': Prediccion('Si echas agua sobre una tela, un papel y un plástico, ¿cuál crees que NO deja pasar el agua?',
       ['El plástico', 'El papel', 'La tela'], 'El plástico es impermeable: no deja pasar el agua. Por eso se usa para hacer impermeables y botellas.'),
+  'q2_m1_sim': Prediccion('Si hundes un vaso boca abajo en el agua con un papel pegado en el fondo, ¿qué crees que pasará con el papel?',
+      ['Seguirá seco', 'Se mojará', 'Se deshará'], 'El aire que está dentro del vaso ocupa ese espacio y no deja entrar el agua.'),
+  'q2_m3_sim': Prediccion('¿Qué crees que pesa más: un globo inflado o el mismo globo desinflado?', ['El globo inflado', 'El desinflado', 'Pesan igual'],
+      'El aire tiene masa: el globo inflado pesa un poquito más.'),
   'q2_m2_sim': Prediccion(
       'Si tapas la punta de una jeringa llena de aire y empujas el émbolo, ¿qué crees que pasará?',
       ['El aire se aprieta y ocupa menos espacio', 'El aire desaparece', 'El émbolo no se mueve nada'],
@@ -289,7 +293,7 @@ const predicciones = <String, Prediccion>{
       '¿Qué planeta crees que da la vuelta al Sol más rápido?',
       ['Mercurio, el más cercano al Sol', 'Neptuno, el más lejano', 'Todos tardan lo mismo'],
       'Mientras más cerca está un planeta del Sol, más corto es su camino y más rápido va. ¡Un año en Mercurio dura solo 88 días!'),
-  'q2_m1_3d': Prediccion(
+  'q2_m2_3d': Prediccion(
       'Si calientas mucho el agua, ¿qué crees que les pasa a sus partículas?',
       ['Se mueven más rápido y se separan', 'Se quedan quietas', 'Se hacen más pequeñas'],
       'El calor les da energía: se mueven cada vez más rápido y se separan, hasta que el agua se vuelve vapor (gas).'),
