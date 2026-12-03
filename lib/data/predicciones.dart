@@ -83,6 +83,10 @@ const predicciones = <String, Prediccion>{
       'En la escala Celsius (°C) el agua hierve a 100 °C y se congela a 0 °C.'),
   'q3_int_mezclas': Prediccion('Si mezclas agua y aceite y los dejas reposar, ¿qué crees que pasará?',
       ['Se separan en dos capas', 'Se mezclan para siempre', 'El aceite desaparece'], 'El aceite no se mezcla con el agua: sube y forma una capa arriba.'),
+  'q4_m1_factores': Prediccion('Si cortas una papa en trozos chicos, ¿qué crees que pasará al cocinarla?',
+      ['Se cocina más rápido', 'Tarda más en cocinarse', 'No cambia nada'], 'En trozos chicos el calor llega antes al centro del alimento.'),
+  'q4_m1_lab': Prediccion('¿Qué crees que se calienta más para cambiar: la mantequilla o el azúcar?', ['El azúcar', 'La mantequilla', 'Los dos igual'],
+      'La mantequilla se derrite a unos 35 °C; el azúcar se carameliza a unos 170 °C.'),
   'q4_m2_sim': Prediccion('¿Dónde crees que una fruta cortada dura más tiempo sin echarse a perder?',
       ['En el refrigerador', 'Al sol', 'En una bolsa en un lugar caliente'], 'El frío hace que los microbios que descomponen la comida trabajen más despacio.'),
   'q5_m1_sim': Prediccion(
