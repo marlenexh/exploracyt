@@ -4,6 +4,7 @@ import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
 import '../biology/temas/aventura_cuidado.dart' show AfirmacionVF, FaseVerdaderoFalso;
 import 'fondos_qui.dart';
+import 'q4_cocina.dart';
 import 'q4_coccion.dart';
 import 'q4_conservacion.dart';
 import 'q4_conservacion_juegos.dart';
@@ -205,60 +206,15 @@ final quiTema4 = TemaBio(
     ),
     MisionBio(
       titulo: 'Integradora',
-      subtitulo: 'El refrigerador descompuesto',
+      subtitulo: 'La cocina comunitaria',
       emoji: '🏆',
       color: Color(0xFF6A1B9A),
-      intro: '¡Último desafío! El refrigerador del comedor se descompuso. ¡Salva la comida!',
-      mensajeFinal: '¡Salvaste la comida del comedor!',
+      intro: '¡Explorador! Hoy prepararemos una deliciosa comida para nuestra comunidad. Tenemos muchos ingredientes, pero debemos descubrir '
+          'cuáles podemos utilizar, cómo cocinarlos y cómo conservar los que nos sobren. ¡Utiliza tus conocimientos de química para que ningún '
+          'alimento se desperdicie!',
+      mensajeFinal: '¡La comunidad comió delicioso y nada se desperdició!',
       pasos: [
-        PasoBio(
-            'El refrigerador descompuesto',
-            TipoPasoBio.reto,
-            'q4_int_sit',
-            (a) => situacion(
-                  a,
-                  titulo: 'El refrigerador descompuesto',
-                  color: const Color(0xFF6A1B9A),
-                  escenas: const [
-                    EscenaBio(
-                      titulo: 'Sin frío',
-                      narracion: 'El refrigerador dejó de enfriar en un día de mucho calor.',
-                      emojis: '🧊❌☀️',
-                      pregunta: '¿Qué alimento corre más peligro?',
-                      opciones: ['La leche y la carne', 'El arroz crudo', 'Los chiles secos'],
-                      correcta: 0,
-                      explicacion: 'Tienen mucha agua y se descomponen rápido.',
-                    ),
-                    EscenaBio(
-                      titulo: 'La solución',
-                      narracion: 'Hay hielo en una hielera.',
-                      emojis: '🧊🧺',
-                      pregunta: '¿Qué conviene hacer?',
-                      opciones: ['Pasar la leche y la carne a la hielera con hielo', 'Dejarlos al sol', 'Taparlos con papel'],
-                      correcta: 0,
-                      explicacion: 'El frío frena a los microbios.',
-                    ),
-                    EscenaBio(
-                      titulo: 'Las frutas',
-                      narracion: 'Sobran muchas manzanas que no se van a comer pronto.',
-                      emojis: '🍎🍎',
-                      pregunta: '¿Cómo podrían conservarlas mucho tiempo sin refrigerador?',
-                      opciones: ['Deshidratarlas en rebanadas', 'Mojarlas todos los días', 'Ponerlas junto a la estufa'],
-                      correcta: 0,
-                      explicacion: 'Sin agua los microorganismos no crecen.',
-                    ),
-                    EscenaBio(
-                      titulo: 'La comida',
-                      narracion: 'Van a preparar pollo para el almuerzo.',
-                      emojis: '🍗🔥',
-                      pregunta: '¿Cómo debe cocinarse?',
-                      opciones: ['Bien cocido, sin partes rosadas', 'Casi crudo', 'Solo calentarlo un segundo'],
-                      correcta: 0,
-                      explicacion: 'El calor elimina las bacterias.',
-                    ),
-                  ],
-                  mensajeFinal: '¡La comida está a salvo!',
-                )),
+        PasoBio('La cocina comunitaria', TipoPasoBio.juego, 'q4_int_juego', (a) => juegoCocinaComunitaria(a)),
         PasoBio(
             'Supercerebro de la cocina',
             TipoPasoBio.reto,
