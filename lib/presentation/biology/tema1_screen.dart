@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'fondos_bio.dart';
+import 'tema1/estilo_mundo.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -95,9 +97,12 @@ class _Tema1ScreenState extends State<Tema1Screen> {
       );
     }
     final nombre = store.nombre.trim();
-    return CuerpoHumanoJuego(
-      progreso: p,
-      nombreAlumno: nombre.isEmpty ? null : nombre,
+    return FondoJuego(
+      estilo: estiloBio(FondoBio.cuerpo),
+      child: CuerpoHumanoJuego(
+        progreso: p,
+        nombreAlumno: nombre.isEmpty ? null : nombre,
+      ),
     );
   }
 }

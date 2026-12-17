@@ -58,7 +58,7 @@ final proTema1 = TemaBio(
               textos: const [
                 'Un programa es un conjunto de instrucciones, escritas en un lenguaje de programación, que una computadora sigue para resolver un problema o hacer una tarea. Programar es crear esas instrucciones.',
                 'Los programas hacen funcionar los videojuegos, las apps del celular, los semáforos y hasta las lavadoras. Sin programas, la computadora no sabría qué hacer.',
-                'Primero el programador piensa los pasos para resolver el problema: eso es un algoritmo. Luego lo escribe en un lenguaje que la computadora entiende, como Scratch, Python o Java. Al final la computadora lo ejecuta.',
+                'Primero el programador piensa los pasos para resolver el problema: eso es un algoritmo. Luego lo escribe en un lenguaje que la computadora entiende, con bloques o con palabras. Al final la computadora lo ejecuta.',
                 'Un buen programa es claro (fácil de entender), conciso (sin pasos de sobra) y eficaz (cumple su objetivo). ¡Así lo hacen los programadores de verdad!',
               ],
               izquierda: const [

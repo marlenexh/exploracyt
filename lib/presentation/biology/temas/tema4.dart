@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../fondos_bio.dart';
 import '../../minijuegos/minijuegos.dart' show juegoAbeja, juegoGuardianes;
 import 'fabrica.dart';
 import 'enciclopedia.dart';
@@ -29,6 +30,7 @@ final tema4 = TemaBio(
   misionDelTema:
       'Conviértete en explorador o exploradora de la vida: investiga cómo nacen plantas y animales, descubre fósiles y completa la enciclopedia digital de los seres vivos.',
   color: _ci,
+  estilo: estiloBio(FondoBio.vida),
   insignia: 'Guardián de los Seres Vivos',
   emojiInsignia: '🌱',
   emojisPanel: const ['🌻', '🐞', '🐝', '🦋', '🐦'],

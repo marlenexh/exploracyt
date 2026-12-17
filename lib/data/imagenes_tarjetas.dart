@@ -71,7 +71,7 @@ const imagenesTarjetas = <String, String>{
   // Programación
   'Televisión': '📺', 'Microondas': '♨️', 'Videojuegos': '🎮', 'Apps': '📱', 'Calculadora': '🧮', 'Semáforos': '🚦', 'Cajero': '🏧',
   'Elevador': '🛗', 'Uno tras otro': '➡️', 'Una sola vez': '1️⃣', 'El orden importa': '🔢', 'Avanzar': '⬆️', 'Girar': '↪️',
-  'Recoger': '🖐️', 'Scratch': '🐱', 'Code.org': '💻', 'ScratchJr': '📱', 'MakeCode': '🧩', 'Arrastrar': '👆', 'Encajar': '🧩',
+  'Recoger': '🖐️', 'Animaciones': '🎞️', 'Historias interactivas': '📖', 'Robots': '🤖', 'Arrastrar': '👆', 'Encajar': '🧩',
   'Ejecutar': '▶️', 'Cuadrado': '⬜', 'Observa el modelo': '👀', 'Ponte en su lugar': '🤖', 'Prueba de escritorio': '📝',
   'Explícalo en voz alta': '🗣️', 'Prueba con datos': '🧪', 'El orden': '🔢', 'Las condiciones': '❓', 'Los ciclos': '🔁',
   'La escritura': '✍️',

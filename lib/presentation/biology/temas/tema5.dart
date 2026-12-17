@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../fondos_bio.dart';
 import 'fabrica.dart';
 import 'motor.dart';
 import 't5_biodiversidad.dart';
@@ -26,6 +27,7 @@ final tema5 = TemaBio(
   misionDelTema:
       'La comunidad necesita a alguien que entienda la biodiversidad y el medio ambiente. Investiga, descubre los problemas y propone acciones para lograr una comunidad sustentable.',
   color: _ci,
+  estilo: estiloBio(FondoBio.biodiversidad),
   insignia: 'Protector de la Biodiversidad',
   emojiInsignia: '🌎',
   emojisPanel: const ['🦎', '🌵', '🐢', '🦜', '🌳'],

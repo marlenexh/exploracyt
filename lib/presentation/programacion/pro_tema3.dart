@@ -20,7 +20,7 @@ final proTema3 = TemaBio(
   mundo: 'pro',
   estilo: estiloPro(FondoPro.bloques),
   titulo: 'Programa con bloques',
-  saludo: 'En la programación por bloques, las instrucciones son piezas de colores que se encajan como un rompecabezas. ¡Así programan millones de niñas y niños en Scratch, Code.org y MakeCode!',
+  saludo: 'En la programación por bloques, las instrucciones son piezas de colores que se encajan como un rompecabezas. ¡Así aprenden a programar millones de niñas y niños en todo el mundo!',
   misionDelTema: 'La fábrica de bloques del reino necesita programadores. Conoce los tipos de bloques, programa al robot y dibuja figuras con código.',
   color: _ci,
   insignia: 'Programador de Bloques',
@@ -50,7 +50,7 @@ final proTema3 = TemaBio(
                 'La programación por bloques usa piezas visuales en lugar de escribir código. Cada bloque es una instrucción, y se encajan unos con otros para formar un programa.',
                 'Es perfecta para aprender: no hay errores de escritura, y puedes concentrarte en la lógica. Con bloques se crean juegos, animaciones e historias.',
                 'Cada color es una categoría: amarillo para eventos (cuándo empieza), azul para movimiento, morado para apariencia, naranja para control (repetir y decidir) y celeste para sensores (preguntas).',
-                'Scratch, ScratchJr, Code.org y MakeCode usan bloques. ¡Muchos programadores empezaron así!',
+                'Con bloques puedes crear juegos, animaciones, historias y hasta programar robots. ¡Muchos programadores empezaron así!',
               ],
               izquierda: const [
                 Parte('eventos', 'Eventos', '(amarillo)', '🟨', Color(0xFFFFBF00), 'Indican cuándo empieza el programa, por ejemplo “al hacer clic en la bandera”.'),
@@ -66,20 +66,20 @@ final proTema3 = TemaBio(
                 2: {'eventos', 'movimiento', 'apariencia', 'control', 'sensores'},
                 3: {'escenario'},
               },
-              mensajeFinal: '¡Ahora conoce dónde se programa con bloques!',
+              mensajeFinal: '¡Ahora descubre qué puedes crear con bloques!',
             )),
         PasoBio('Programas de bloques', TipoPasoBio.explicacion, 'p3_m1_tarj', (a) => tarjetas(
               a,
-              seccion: '2. Herramientas',
-              titulo: '¿Dónde se programa con bloques?',
+              seccion: '2. Creaciones',
+              titulo: '¿Qué puedes crear con bloques?',
               color: _c1,
-              textoZati: 'Hay muchas herramientas gratuitas para programar con bloques. Toca cada tarjeta.',
+              textoZati: 'Con bloques se pueden crear muchas cosas. Toca cada tarjeta.',
               grupos: const [
-                GrupoTarjetas('Herramientas', _c1, Icons.extension_rounded, [
-                  TarjetaInfo(Icons.pets_rounded, 'Scratch', 'Creas historias y juegos con un gatito. La hizo el MIT.'),
-                  TarjetaInfo(Icons.school_rounded, 'Code.org', 'Retos con laberintos y personajes de juegos famosos.'),
-                  TarjetaInfo(Icons.tablet_android_rounded, 'ScratchJr', 'La versión de Scratch para tabletas: creas historias con bloques de imágenes.'),
-                  TarjetaInfo(Icons.developer_board_rounded, 'MakeCode', 'Programa tarjetas como la micro:bit.'),
+                GrupoTarjetas('Creaciones', _c1, Icons.extension_rounded, [
+                  TarjetaInfo(Icons.sports_esports_rounded, 'Videojuegos', 'Un personaje que salta, junta puntos y esquiva obstáculos.'),
+                  TarjetaInfo(Icons.animation_rounded, 'Animaciones', 'Dibujos que se mueven, cambian de color y bailan.'),
+                  TarjetaInfo(Icons.menu_book_rounded, 'Historias interactivas', 'Personajes que platican y tú decides qué pasa.'),
+                  TarjetaInfo(Icons.smart_toy_rounded, 'Robots', 'Bloques que le dicen a un robot cómo moverse y qué hacer.'),
                 ]),
                 GrupoTarjetas('Cómo se usan', _c2, Icons.touch_app_rounded, [
                   TarjetaInfo(Icons.pan_tool_alt_rounded, 'Arrastrar', 'Tomas un bloque de la paleta y lo llevas al programa.'),
@@ -168,8 +168,8 @@ final proTema3 = TemaBio(
             )),
         PasoBio('Plataformas con bloques', TipoPasoBio.juego, 'p3_m2_flame', (a) => juegoPlataformas(a, color: _c2)),
         PasoBio('Video del tema', TipoPasoBio.video, 'p3_m2_video', (a) => video(a,
-            clave: 'bloques_2', titulo: 'Video: programa al robot', tema: 'cómo armar programas con bloques', siguiente: '¡A ordenar un programa de Scratch!')),
-        PasoBio('Programa de Scratch', TipoPasoBio.juego, 'p3_m2_ord', (a) => ordenar(
+            clave: 'bloques_2', titulo: 'Video: programa al robot', tema: 'cómo armar programas con bloques', siguiente: '¡A ordenar un programa de bloques!')),
+        PasoBio('Programa de bloques', TipoPasoBio.juego, 'p3_m2_ord', (a) => ordenar(
               a,
               seccion: '2. Ordena',
               titulo: 'Arma el programa del gato',
@@ -357,7 +357,7 @@ final proTema3 = TemaBio(
                     explicacion: 'Los eventos dicen cuándo empieza.',
                   ),
                   PreguntaQuiz(
-                    pregunta: '¿Qué color tienen los bloques de control en Scratch?',
+                    pregunta: 'En esta misión, ¿de qué color son los bloques de control?',
                     opciones: ['Naranja', 'Azul', 'Morado'],
                     correcta: 0,
                     explicacion: 'Ahí están repetir y si… entonces.',

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../fondos_bio.dart';
 import '../../minijuegos/minijuegos.dart' show juegoEscanerNutricional;
 import 'aventura_cuidado.dart';
 import 'chef_cocina.dart';
@@ -24,6 +25,7 @@ final tema3 = TemaBio(
       'Lo que comes le da a tu cuerpo la energía para jugar, aprender y crecer. ¡Vamos a descubrir los nutrientes, a armar un plato equilibrado y a elegir hábitos saludables!',
   misionDelTema: 'La cafetería de la escuela necesita un nuevo menú. Conviértete en Chef Científico y ayuda a que todos coman de forma saludable.',
   color: _ci,
+  estilo: estiloBio(FondoBio.alimentacion),
   insignia: 'Experto en Alimentación Saludable',
   emojiInsignia: '🥗',
   emojisPanel: const ['🍎', '🥦', '🌽', '🫘', '💧'],
