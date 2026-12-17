@@ -170,7 +170,7 @@ class _SimBandasState extends State<SimBandasResistencia> {
                   actividad: widget.actividad,
                   estrellas: estrellasPorErrores(_errores),
                   titulo: '¡Código de colores!',
-                  mensaje: 'Ya sabes leer y armar el valor de una resistencia, como en Tinkercad.'),
+                  mensaje: 'Ya sabes leer y armar el valor de una resistencia, como los técnicos en electrónica.'),
             ),
           ),
         const BotonVolverEscena(),

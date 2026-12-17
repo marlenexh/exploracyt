@@ -293,6 +293,10 @@ const predicciones = <String, Prediccion>{
       'Los videojuegos están hechos de programas con eventos: cuando pasa algo (presionas un botón), se ejecuta una acción.'),
 
   // ---------------- Simulaciones 3D ----------------
+  'e2_m1_solar': Prediccion(
+      'Si una nube tapa el sol, ¿qué crees que le pasa a la electricidad del panel solar?',
+      ['Produce menos electricidad', 'Produce más electricidad', 'No cambia nada'],
+      'El panel convierte la luz en electricidad. Con menos luz produce menos, y de noche no produce: por eso se usa una pila que guarda la energía.'),
   'e2_m1_3d': Prediccion(
       'Si el interruptor está cerrado pero un cable está cortado, ¿qué crees que hará el foco?',
       ['Se apaga, porque el camino se rompió', 'Sigue encendido', 'Brilla más fuerte'],

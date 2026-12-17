@@ -48,7 +48,7 @@ final eleTema4 = TemaBio(
               color: _c1,
               il: ilMotorPartes,
               textos: const [
-                'Un motor eléctrico es una máquina que convierte la energía eléctrica en movimiento. El motor de corriente directa (CD) es el que usan los juguetes y el que encuentras en Tinkercad.',
+                'Un motor eléctrico es una máquina que convierte la energía eléctrica en movimiento. El motor de corriente directa (CD) es el que usan los juguetes, los carritos y los robots.',
                 'Hace girar ruedas, aspas y engranes. Es la pieza que da movimiento a ventiladores, licuadoras, carritos, drones y robots.',
                 'Por dentro tiene imanes y una bobina de alambre de cobre. Cuando pasa la corriente, la bobina se vuelve un imán que es empujado por los otros imanes: ¡y gira! Las escobillas le llevan la corriente al eje que gira.',
                 'Si inviertes los cables de la pila, el motor gira al revés. Así un carrito a control remoto puede ir hacia adelante o hacia atrás.',
@@ -259,6 +259,27 @@ final eleTema4 = TemaBio(
                 ]),
               ],
               mensajeFinal: '¡Los motores trabajan para nosotros todo el día!',
+            )),
+        PasoBio('Juguetes y robots por dentro', TipoPasoBio.explicacion, 'e4_m3_robots', (a) => tarjetas(
+              a,
+              seccion: '2. Juguetes y robots',
+              titulo: 'Juguetes y robots por dentro',
+              color: _c3,
+              textoZati: '¿Cómo sabe un carrito hacia dónde ir? ¿Cómo esquiva un robot los muebles? Toca cada tarjeta.',
+              grupos: const [
+                GrupoTarjetas('Carrito a control remoto', Color(0xFFE53935), Icons.toys_rounded, [
+                  TarjetaInfo(Icons.settings_remote_rounded, 'El control', 'Al mover la palanca, manda ondas de radio invisibles con la orden.', emoji: '🕹️'),
+                  TarjetaInfo(Icons.wifi_rounded, 'La antena', 'El receptor del carrito recibe las ondas y un chip entiende la orden.', emoji: '📡'),
+                  TarjetaInfo(Icons.sync_rounded, 'Adelante y atrás', 'Si la corriente cambia de sentido, el motor gira al revés y el carrito retrocede.', emoji: '🔄'),
+                ]),
+                GrupoTarjetas('Un robot es como nosotros', Color(0xFF5E35B1), Icons.smart_toy_rounded, [
+                  TarjetaInfo(Icons.visibility_rounded, 'Sensores = sentidos', 'Ven, oyen o sienten lo que pasa a su alrededor, como el sensor de distancia.', emoji: '👀'),
+                  TarjetaInfo(Icons.memory_rounded, 'Chip = cerebro', 'Sigue un programa para decidir qué hacer.', emoji: '🧠'),
+                  TarjetaInfo(Icons.precision_manufacturing_rounded, 'Motores = músculos', 'Mueven ruedas, brazos y pinzas.', emoji: '💪'),
+                  TarjetaInfo(Icons.battery_charging_full_rounded, 'Pilas = comida', 'Le dan la energía para trabajar.', emoji: '🔋'),
+                ]),
+              ],
+              mensajeFinal: '¡En el último tema construirás tu propio robot!',
             )),
         PasoBio('¿Tiene motor?', TipoPasoBio.laboratorio, 'e4_m3_clas', (a) => clasificar(
               a,

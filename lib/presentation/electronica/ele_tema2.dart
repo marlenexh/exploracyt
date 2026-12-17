@@ -6,6 +6,7 @@ import 'circuito.dart';
 import 'ele_tema1.dart' show pz, taller, abiertoYListo;
 import 'fondos.dart';
 import 'ilustraciones_ele.dart';
+import 'sims_vida.dart';
 import 'taller.dart';
 import 'sim_3d_circuito.dart';
 import '../minijuegos/minijuegos.dart';
@@ -85,7 +86,7 @@ final eleTema2 = TemaBio(
                 GrupoTarjetas('Abierto o cerrado', Color(0xFF00897B), Icons.sync_alt_rounded, [
                   TarjetaInfo(Icons.link_rounded, 'Circuito cerrado', 'El camino está completo: la corriente circula y el LED enciende.'),
                   TarjetaInfo(Icons.link_off_rounded, 'Circuito abierto', 'Hay un corte: un cable suelto o el interruptor apagado.'),
-                  TarjetaInfo(Icons.speed_rounded, 'Multímetro', 'Aparato que mide voltaje y corriente. Tinkercad tiene uno.'),
+                  TarjetaInfo(Icons.speed_rounded, 'Multímetro', 'Aparato que usan los técnicos para medir voltaje y corriente.'),
                 ]),
               ],
               mensajeFinal: 'La pila empuja (voltaje), la electricidad fluye (corriente) y la resistencia la frena.',
@@ -120,6 +121,28 @@ final eleTema2 = TemaBio(
               ],
             )),
         PasoBio('Circuito en 3D', TipoPasoBio.simulacion, 'e2_m1_3d', (a) => SimCircuito3D(actividad: a, color: _c1)),
+        PasoBio('Pilas y energía del sol', TipoPasoBio.explicacion, 'e2_m1_energia', (a) => tarjetas(
+              a,
+              seccion: 'Energía',
+              titulo: '¿De dónde sale la energía?',
+              color: _c1,
+              textoZati: 'Todo circuito necesita una fuente de energía. Las pilas la guardan y los paneles solares la toman del sol. Toca cada tarjeta.',
+              grupos: const [
+                GrupoTarjetas('Pilas', Color(0xFF455A64), Icons.battery_full_rounded, [
+                  TarjetaInfo(Icons.battery_std_rounded, 'Pila AA', 'Las de los controles y juguetes. Guardan energía química.', emoji: '🔋'),
+                  TarjetaInfo(Icons.circle_outlined, 'Pila de botón', 'Pequeña y plana, para relojes y calculadoras.', emoji: '⌚'),
+                  TarjetaInfo(Icons.battery_charging_full_rounded, 'Pila recargable', 'La del celular: cuando se vacía, se vuelve a llenar con el cargador.', emoji: '📱'),
+                  TarjetaInfo(Icons.recycling_rounded, 'Al terminarse', 'No se tiran a la basura: se llevan a un centro de acopio porque contaminan.', emoji: '♻️'),
+                ]),
+                GrupoTarjetas('Energía del sol', Color(0xFFFFA000), Icons.wb_sunny_rounded, [
+                  TarjetaInfo(Icons.solar_power_rounded, 'Panel solar', 'Convierte la luz del sol en electricidad sin hacer ruido ni humo.', emoji: '🔆'),
+                  TarjetaInfo(Icons.light_rounded, 'Lámpara solar', 'De día guarda energía en su pila; de noche la usa para encender un LED.', emoji: '💡'),
+                  TarjetaInfo(Icons.calculate_rounded, 'Calculadora solar', 'Tiene una celda solar pequeña: funciona con la luz del salón.', emoji: '🧮'),
+                ]),
+              ],
+              mensajeFinal: '¡Ahora prueba un panel solar!',
+            )),
+        PasoBio('La energía del sol', TipoPasoBio.simulacion, 'e2_m1_solar', (a) => SimSolar(actividad: a, color: _c1)),
         PasoBio('El viaje de la corriente', TipoPasoBio.juego, 'e2_m1_ord', (a) => ordenar(
               a,
               seccion: '3. El recorrido',
