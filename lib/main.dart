@@ -3,13 +3,14 @@ import 'core/theme.dart';
 import 'domain/progress_store.dart';
 import 'presentation/brujula/brujula.dart';
 import 'presentation/home_screens.dart';
+import 'presentation/zati_rive.dart';
 
 
 final store = ProgressStore();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await store.cargar();
+  await Future.wait([store.cargar(), iniciarRive()]);
   runApp(const ExploraApp());
 }
 
