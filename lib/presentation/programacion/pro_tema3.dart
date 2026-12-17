@@ -20,7 +20,7 @@ final proTema3 = TemaBio(
   mundo: 'pro',
   estilo: estiloPro(FondoPro.bloques),
   titulo: 'Programa con bloques',
-  saludo: 'En la programación por bloques, las instrucciones son piezas de colores que se encajan como un rompecabezas. ¡Así programan millones de niños en Scratch, Code.org y Tinkercad!',
+  saludo: 'En la programación por bloques, las instrucciones son piezas de colores que se encajan como un rompecabezas. ¡Así programan millones de niñas y niños en Scratch, Code.org y MakeCode!',
   misionDelTema: 'La fábrica de bloques del reino necesita programadores. Conoce los tipos de bloques, programa al robot y dibuja figuras con código.',
   color: _ci,
   insignia: 'Programador de Bloques',
@@ -50,7 +50,7 @@ final proTema3 = TemaBio(
                 'La programación por bloques usa piezas visuales en lugar de escribir código. Cada bloque es una instrucción, y se encajan unos con otros para formar un programa.',
                 'Es perfecta para aprender: no hay errores de escritura, y puedes concentrarte en la lógica. Con bloques se crean juegos, animaciones e historias.',
                 'Cada color es una categoría: amarillo para eventos (cuándo empieza), azul para movimiento, morado para apariencia, naranja para control (repetir y decidir) y celeste para sensores (preguntas).',
-                'Scratch, Code.org, MakeCode y los Bloques de código de Tinkercad usan bloques. ¡Muchos programadores empezaron así!',
+                'Scratch, ScratchJr, Code.org y MakeCode usan bloques. ¡Muchos programadores empezaron así!',
               ],
               izquierda: const [
                 Parte('eventos', 'Eventos', '(amarillo)', '🟨', Color(0xFFFFBF00), 'Indican cuándo empieza el programa, por ejemplo “al hacer clic en la bandera”.'),
@@ -78,7 +78,7 @@ final proTema3 = TemaBio(
                 GrupoTarjetas('Herramientas', _c1, Icons.extension_rounded, [
                   TarjetaInfo(Icons.pets_rounded, 'Scratch', 'Creas historias y juegos con un gatito. La hizo el MIT.'),
                   TarjetaInfo(Icons.school_rounded, 'Code.org', 'Retos con laberintos y personajes de juegos famosos.'),
-                  TarjetaInfo(Icons.memory_rounded, 'Tinkercad', 'Programa un Arduino con bloques de código.'),
+                  TarjetaInfo(Icons.tablet_android_rounded, 'ScratchJr', 'La versión de Scratch para tabletas: creas historias con bloques de imágenes.'),
                   TarjetaInfo(Icons.developer_board_rounded, 'MakeCode', 'Programa tarjetas como la micro:bit.'),
                 ]),
                 GrupoTarjetas('Cómo se usan', _c2, Icons.touch_app_rounded, [
