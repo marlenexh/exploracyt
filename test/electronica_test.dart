@@ -13,7 +13,9 @@ import 'package:explora_ciencia/presentation/biology/tema1/progreso.dart';
 import 'package:explora_ciencia/presentation/biology/temas/motor.dart';
 import 'package:explora_ciencia/presentation/electronica/bloques.dart';
 import 'package:explora_ciencia/presentation/electronica/electronica_screen.dart';
+import 'package:explora_ciencia/presentation/electronica/robot_ele.dart';
 import 'package:explora_ciencia/presentation/electronica/sims_ele.dart';
+import 'package:explora_ciencia/presentation/electronica/sims_vida.dart';
 import 'package:explora_ciencia/presentation/electronica/taller.dart';
 
 Future<void> _fuentes() async {
@@ -355,6 +357,7 @@ void main() {
         await _cuadros(tester, 12);
       }
       expect(p.estrellasDe(paso.id), 3, reason: paso.titulo);
+      expect(tester.takeException(), isNull, reason: 'tras siguiente ${paso.titulo}');
       if (find.text('¡Genial!').evaluate().isNotEmpty) await tester.tap(find.text('¡Genial!').first);
       await _cuadros(tester, 6);
     }
@@ -421,12 +424,106 @@ void main() {
         await _cuadros(tester, 2);
         expect(st.logros, 3);
       }
+      expect(tester.takeException(), isNull, reason: 'fin ${paso.titulo}');
       await tester.tap(find.byType(BotonSiguiente));
       await _cuadros(tester, 12);
       expect(p.estrellasDe(paso.id), 3, reason: paso.titulo);
       if (find.text('¡Genial!').evaluate().isNotEmpty) await tester.tap(find.text('¡Genial!').first);
       await _cuadros(tester, 6);
       expect(tester.takeException(), isNull);
+    }
+  });
+
+  test('El robot llega a la estrella solo con las piezas que tiene', () {
+    const prog = [
+      AccionRobot.izquierda,
+      AccionRobot.avanzar,
+      AccionRobot.avanzar,
+      AccionRobot.avanzar,
+      AccionRobot.derecha,
+      AccionRobot.hastaObstaculo,
+      AccionRobot.luces,
+    ];
+    final base = {PiezaRobot.pilas, PiezaRobot.ruedas};
+    expect(simularRobot(prog, base).faltaPieza, PiezaRobot.sensor);
+    final r = simularRobot(prog, {...base, PiezaRobot.sensor, PiezaRobot.luces});
+    expect(r.llego, isTrue);
+    expect(r.festejo, isTrue);
+    expect(r.choco, isFalse);
+    // Avanzar de frente hacia la caja: choca.
+    expect(simularRobot(const [AccionRobot.avanzar, AccionRobot.avanzar], base).choco, isTrue);
+  });
+
+  testWidgets('Actividades de la vida diaria: aparatos, sol, zumbador y robot', (tester) async {
+    _pantalla(tester, const Size(1280, 800));
+    for (final (tema, paso) in _pasos()) {
+      final w = paso.pantalla(paso.id);
+      if (w is! SimAbreAparato && w is! SimSolar && w is! SimZumbador && w is! TallerRobot) continue;
+      final p = ProgresoJuego();
+      await tester.pumpWidget(_lanzar(tema, KeyedSubtree(key: ValueKey(paso.id), child: w), p));
+      await _cuadros(tester, 6);
+      expect(tester.takeException(), isNull, reason: 'inicio ${paso.titulo}');
+      if (w is SimAbreAparato) {
+        await tester.tap(find.byTooltip('Abrir el aparato'));
+        await _cuadros(tester, 10);
+        await tester.tap(find.byTooltip('Pilas').first);
+        await tester.pump();
+        final st = tester.state<SimAbreAparatoState>(find.byType(SimAbreAparato));
+        st.revisarTodo();
+        await _cuadros(tester, 2);
+        expect(st.listo, isTrue);
+      } else if (w is SimSolar) {
+        final st = tester.state<SimSolarState>(find.byType(SimSolar));
+        st.ponerHora(0.41);
+        await _cuadros(tester, 120, 100);
+        expect(st.reto, 1);
+        st.ponerNube(true);
+        await _cuadros(tester, 3);
+        st.ponerNube(false);
+        st.ponerHora(1);
+        await _cuadros(tester, 3);
+        expect(st.reto, 3);
+        expect(st.lamparaEncendida, isTrue);
+      } else if (w is SimZumbador) {
+        final st = tester.state<SimZumbadorState>(find.byType(SimZumbador));
+        for (var i = 0; i < melodiaObjetivo.length; i++) {
+          st.melodia[i] = melodiaObjetivo[i];
+        }
+        st.tocar();
+        await _cuadros(tester, 45);
+        expect(st.reto, 1);
+        for (var i = 0; i < 6; i++) {
+          st.melodia[i] = i;
+        }
+        st.tocar();
+        await _cuadros(tester, 45);
+        expect(st.reto, 2);
+      } else if (w is TallerRobot) {
+        final st = tester.state<TallerRobotState>(find.byType(TallerRobot));
+        st.aProgramar();
+        await tester.pump();
+        expect(st.programando, isFalse, reason: 'sin pilas ni ruedas no se puede programar');
+        for (final pz in const ['Pilas *', 'Ruedas y motores *', 'Sensor de distancia', 'Luces LED']) {
+          await tester.tap(find.text(pz));
+          await tester.pump();
+        }
+        await tester.tap(find.byTooltip('Terminar de armar y programar'));
+        await tester.pump();
+        expect(st.programando, isTrue);
+        for (final a in const ['Girar a la izquierda', 'Avanzar', 'Avanzar', 'Avanzar', 'Girar a la derecha', 'Avanzar hasta un obstáculo', 'Encender luces']) {
+          await tester.tap(find.text(a).first);
+          await tester.pump();
+        }
+        await tester.tap(find.byTooltip('Ejecutar el programa'));
+        await _cuadros(tester, 80, 100);
+        expect(st.listo, isTrue);
+      }
+      await tester.tap(find.byType(BotonSiguiente));
+      await _cuadros(tester, 12);
+      expect(p.estrellasDe(paso.id), 3, reason: paso.titulo);
+      if (find.text('¡Genial!').evaluate().isNotEmpty) await tester.tap(find.text('¡Genial!').first);
+      await _cuadros(tester, 6);
+      expect(tester.takeException(), isNull, reason: 'dialogo ${paso.titulo}');
     }
   });
 }

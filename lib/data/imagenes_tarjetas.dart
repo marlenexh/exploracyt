@@ -35,6 +35,12 @@ const imagenesTarjetas = <String, String>{
   'Selva': '🌴', 'Bosque': '🌲', 'Desierto': '🌵', 'Pastizal': '🌾', 'Mar y arrecifes': '🪸', 'Ríos y lagos': '🏞️', 'Manglares': '🌿',
   'Ajolote': '🦎', 'Vaquita marina': '🐬', 'Quetzal': '🦜', 'Jaguar': '🐆', 'Mariposa monarca': '🦋', 'Tala de árboles': '🪓',
   'Contaminación': '🏭', 'Caza y pesca ilegal': '🎣', 'Cambio climático': '🌡️',
+  // Electrónica · en mi casa y mi comunidad, energía del sol y robots
+  'La tele y la radio': '📺', 'El celular': '📱', 'La licuadora': '🥤', 'La computadora': '💻', 'La bocina del patio': '🔊',
+  'El timbre': '🔔', 'La lámpara solar': '🔆', 'La bomba de agua': '🚰', 'La radio comunitaria': '📻', 'La clínica': '🏥',
+  'Pila AA': '🔋', 'Pila recargable': '🔌', 'Al terminarse': '♻️', 'Panel solar': '☀️', 'Lámpara solar': '🔆',
+  'Calculadora solar': '🧮', 'El control': '🎮', 'La antena': '📡', 'Adelante y atrás': '🔄', 'Sensores = sentidos': '👀',
+  'Chip = cerebro': '🧠', 'Motores = músculos': '💪', 'Pilas = comida': '🍎',
   // Electrónica
   'Un programa gratuito': '💻', 'Circuits': '🔌', 'Simular': '▶️', 'Sin peligro': '🦺', 'Sin gastar': '💰', 'Nuestro taller': '🧰',
   'Pila de 9 V': '🔋', 'Portapilas': '🔋', 'Pila de botón': '🪙', 'Interruptor': '🔘', 'Botón': '🔴', 'Potenciómetro': '🎛️',

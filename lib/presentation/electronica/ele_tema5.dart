@@ -7,6 +7,8 @@ import 'circuito.dart';
 import 'ele_tema1.dart' show pz, taller;
 import 'fondos.dart';
 import 'ilustraciones_ele.dart';
+import 'robot_ele.dart';
+import 'sims_vida.dart';
 import 'taller.dart';
 
 /// Electrónica · Tema 5: Crea tu invento (sistemas automatizados sencillos).
@@ -104,7 +106,7 @@ final eleTema5 = TemaBio(
   mundo: 'ele',
   estilo: estiloEle(FondoEle.planos),
   titulo: 'Crea tu invento',
-  saludo: 'Ya conoces los componentes, los circuitos, los sensores y los motores. ¡Ahora vas a unirlos para crear inventos que funcionan solos, programándolos con bloques como en Tinkercad!',
+  saludo: 'Ya conoces los componentes, los circuitos, los sensores y los motores. ¡Ahora vas a unirlos para crear inventos que funcionan solos, programándolos con bloques! También construirás tu propio robot y harás música con un zumbador.',
   misionDelTema: 'La escuela organiza un concurso de inventos. Aprende cómo trabajan los sistemas automáticos, prográmalos con bloques y construye un invernadero que cuide las plantas solo.',
   color: _ci,
   insignia: 'Inventor Electrónico',
@@ -133,7 +135,7 @@ final eleTema5 = TemaBio(
               textos: const [
                 'Un sistema automático hace su trabajo solo, sin que una persona lo encienda o lo apague. Une sensores, un controlador con un programa y actuadores.',
                 'Nos ayudan a ahorrar energía, a estar seguros y a hacer tareas difíciles o repetitivas, como regar las plantas o abrir una puerta.',
-                'El sensor mide (entrada), el controlador sigue un programa con reglas “SI… ENTONCES…” (proceso) y el actuador hace la acción (salida). En Tinkercad, el controlador es una placa Arduino que se programa con bloques de código.',
+                'El sensor mide (entrada), el controlador sigue un programa con reglas “SI… ENTONCES…” (proceso) y el actuador hace la acción (salida). Muchas veces el controlador es una placa Arduino que se programa con bloques de código.',
                 'Una casa inteligente enciende la luz al anochecer, prende el ventilador con calor, abre la puerta al detectar a alguien y riega el jardín cuando la tierra está seca.',
               ],
               izquierda: const [
@@ -155,7 +157,7 @@ final eleTema5 = TemaBio(
               seccion: '2. Las tres partes',
               titulo: 'Entrada, proceso y salida',
               color: _c1,
-              textoZati: 'Todo invento automático tiene tres partes, igual que en Tinkercad: entradas, el cerebro y salidas. Toca cada tarjeta.',
+              textoZati: 'Todo invento automático tiene tres partes, igual que un robot: entradas, el cerebro y salidas. Toca cada tarjeta.',
               grupos: const [
                 GrupoTarjetas('Entradas', colorEntrada, Icons.input_rounded, [
                   TarjetaInfo(Icons.sensors_rounded, 'Sensores', 'Luz, temperatura, movimiento, distancia, humedad.'),
@@ -213,8 +215,8 @@ final eleTema5 = TemaBio(
       subtitulo: 'Programa con bloques',
       emoji: '🧩',
       color: _c2,
-      intro: 'En Tinkercad, el Arduino se programa uniendo bloques de colores. ¡Programa un ventilador y una alarma!',
-      mensajeFinal: '¡Ya programas como en Tinkercad!',
+      intro: 'El cerebro de un invento se programa uniendo bloques de colores. ¡Programa un ventilador, una alarma y hasta una melodía!',
+      mensajeFinal: '¡Ya programas inventos con bloques!',
       pasos: [
         PasoBio('El cerebro del invento', TipoPasoBio.explicacion, 'e5_m2_exp', (a) => explicacion(
               a,
@@ -225,7 +227,7 @@ final eleTema5 = TemaBio(
               textos: const [
                 'Arduino es una pequeña placa con un microcontrolador: una computadora diminuta. Tiene pines para conectar sensores (entradas) y LED, motores o zumbadores (salidas).',
                 'Por sí solo no sabe qué hacer: hay que darle un programa. El programa son instrucciones en orden que el Arduino repite muy rápido, miles de veces por segundo.',
-                'En la pestaña “Código” de Tinkercad hay bloques de colores: los morados leen las ENTRADAS, los naranjas son de CONTROL (como “si… entonces… si no…”) y los azules mandan las SALIDAS.',
+                'Para programarlo se usan bloques de colores: los morados leen las ENTRADAS, los naranjas son de CONTROL (como “si… entonces… si no…”) y los azules mandan las SALIDAS.',
                 'Las lavadoras, los microondas y los juguetes robot tienen un microcontrolador con un programa adentro.',
               ],
               izquierda: const [
@@ -250,6 +252,7 @@ final eleTema5 = TemaBio(
               retos: [retoVentilador, retoAlarma],
               mensajeFinal: 'Programaste un ventilador inteligente y una alarma.',
             )),
+        PasoBio('Música con el zumbador', TipoPasoBio.laboratorio, 'e5_m2_musica', (a) => SimZumbador(actividad: a, color: _c2)),
         PasoBio('Video del tema', TipoPasoBio.video, 'e5_m2_video', (a) => video(a,
             clave: 'inventos_2', titulo: 'Video: programación por bloques', tema: 'cómo programar un Arduino con bloques', siguiente: '¡Ordena los pasos de un programador!')),
         PasoBio('Pasos para programar', TipoPasoBio.juego, 'e5_m2_ord', (a) => ordenar(
@@ -303,9 +306,10 @@ final eleTema5 = TemaBio(
       subtitulo: 'Diseña tu invento',
       emoji: '💡',
       color: _c3,
-      intro: 'Es hora de diseñar inventos completos: arma el prototipo, programa su cerebro y pruébalo.',
+      intro: 'Es hora de diseñar inventos completos: construye tu propio robot, arma prototipos, programa su cerebro y pruébalos.',
       mensajeFinal: '¡Diseñaste y probaste tus propios inventos!',
       pasos: [
+        PasoBio('Construye tu robot', TipoPasoBio.laboratorio, 'e5_m3_robot', (a) => TallerRobot(actividad: a, color: _c3)),
         PasoBio('Barrera del estacionamiento', TipoPasoBio.simulacion, 'e5_m3_prog', (a) => programa(
               a,
               seccion: 'Programa',
@@ -370,7 +374,7 @@ final eleTema5 = TemaBio(
                   Accion(Icons.groups_rounded, 'Trabajar en equipo', true, 'Las ideas de todos hacen mejor el invento.'),
                   Accion(Icons.volunteer_activism_rounded, 'Pensar cómo ayudar a otros', true, 'Los mejores inventos resuelven problemas reales.'),
                   Accion(Icons.recycling_rounded, 'Reutilizar materiales', true, 'Cuidas el planeta y ahorras.'),
-                  Accion(Icons.computer_rounded, 'Simular antes de construir', true, 'En Tinkercad no se quema nada de verdad.'),
+                  Accion(Icons.computer_rounded, 'Simular antes de construir', true, 'En la simulación no se quema nada de verdad.'),
                   Accion(Icons.sentiment_very_dissatisfied_rounded, 'Rendirse si falla la primera vez', false, 'Casi ningún invento funciona al primer intento.'),
                   Accion(Icons.bolt_rounded, 'Conectar inventos a la corriente de la casa sin ayuda', false, 'Usa pilas y pide ayuda a un adulto.'),
                 ], color: _c3),
@@ -471,7 +475,7 @@ final eleTema5 = TemaBio(
                     explicacion: 'El motor produce movimiento.',
                   ),
                   PreguntaQuiz(
-                    pregunta: '¿Para qué sirve simular en Tinkercad antes de construir?',
+                    pregunta: '¿Para qué sirve probar un invento en la computadora antes de construirlo?',
                     opciones: ['Para probar y corregir sin quemar piezas reales', 'Para gastar más pilas', 'No sirve'],
                     correcta: 0,
                     explicacion: 'Ahorra tiempo, dinero y materiales.',

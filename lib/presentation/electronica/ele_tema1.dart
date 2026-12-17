@@ -7,6 +7,7 @@ import 'circuito.dart';
 import 'fondos.dart';
 import 'ilustraciones_ele.dart';
 import 'sims_ele.dart';
+import 'sims_vida.dart';
 import 'taller.dart';
 
 /// Electrónica · Tema 1: Conoce los componentes.
@@ -61,7 +62,7 @@ final eleTema1 = TemaBio(
   estilo: estiloEle(FondoEle.taller),
   titulo: 'Conoce los componentes',
   saludo:
-      'El celular, la tele, los videojuegos y los robots funcionan gracias a la electrónica. ¡Vamos a descubrir qué es, a conocer sus piezas más importantes (el LED, la resistencia, la pila, el interruptor y más) y a armar circuitos como en Tinkercad!',
+      'El celular, la tele, los videojuegos y los robots funcionan gracias a la electrónica. ¡Vamos a descubrir qué es, a conocer sus piezas más importantes (el LED, la resistencia, la pila, el interruptor y más) a abrir aparatos para ver qué tienen por dentro y a armar circuitos en el taller!',
   misionDelTema:
       'El taller de Zati está lleno de piezas revueltas. Aprende a reconocer cada componente y para qué sirve para construir tu primer aparato: una linterna.',
   color: _ci,
@@ -113,42 +114,46 @@ final eleTema1 = TemaBio(
                     1: {'celular', 'control', 'robot', 'compu'},
                     2: {'rayo', 'circuito'},
                   },
-                  mensajeFinal: '¡Ahora conoce la herramienta con la que vamos a practicar!',
+                  mensajeFinal: '¡Ahora descubre dónde está la electrónica a tu alrededor!',
                 )),
         PasoBio(
-            '¿Qué es Tinkercad?',
+            'La electrónica a mi alrededor',
             TipoPasoBio.explicacion,
-            'e1_m1_tinkercad',
+            'e1_m1_comunidad',
             (a) => tarjetas(
                   a,
-                  seccion: '2. Tinkercad',
-                  titulo: 'Tinkercad: un taller en la computadora',
+                  seccion: '2. A mi alrededor',
+                  titulo: 'La electrónica en mi casa y mi comunidad',
                   color: _c1,
-                  textoZati:
-                      'Los ingenieros prueban sus circuitos en la computadora antes de construirlos. Nosotros usaremos un taller parecido a Tinkercad. Toca cada tarjeta.',
+                  textoZati: 'La electrónica no solo está en las ciudades: también en tu casa, en tu escuela y en tu comunidad. Toca cada tarjeta.',
                   grupos: const [
-                    GrupoTarjetas('¿Qué es Tinkercad?', _c1, Icons.computer_rounded, [
-                      TarjetaInfo(Icons.language_rounded, 'Un programa gratuito',
-                          'Tinkercad es una página de internet gratuita para diseñar en 3D y armar circuitos electrónicos virtuales.',
-                          emoji: '💻'),
-                      TarjetaInfo(Icons.electrical_services_rounded, 'Circuits',
-                          'En su parte llamada “Circuits” arrastras pilas, LED, cables y motores a una mesa de trabajo, como si fueran de verdad.',
-                          emoji: '🔌'),
-                      TarjetaInfo(Icons.play_circle_rounded, 'Simular',
-                          'Con el botón “Iniciar simulación” el circuito funciona en la pantalla: los LED brillan y los motores giran.',
-                          emoji: '▶️'),
+                    GrupoTarjetas('En mi casa', _c1, Icons.home_rounded, [
+                      TarjetaInfo(Icons.tv_rounded, 'La tele y la radio', 'Reciben ondas que viajan por el aire y las convierten en imágenes y sonidos.',
+                          emoji: '📺'),
+                      TarjetaInfo(Icons.phone_android_rounded, 'El celular', 'Tiene pantalla, cámara, micrófono, bocina y un chip que funciona como cerebro.',
+                          emoji: '📱'),
+                      TarjetaInfo(Icons.blender_rounded, 'La licuadora', 'Un motor eléctrico hace girar las cuchillas muy rápido.', emoji: '🥤'),
                     ]),
-                    GrupoTarjetas('¿Por qué usarlo?', Color(0xFF43A047), Icons.thumb_up_alt_rounded, [
-                      TarjetaInfo(Icons.health_and_safety_rounded, 'Sin peligro',
-                          'Si te equivocas, nada se quema de verdad: solo aparece un aviso y lo vuelves a intentar.',
-                          emoji: '🛡️'),
-                      TarjetaInfo(Icons.savings_rounded, 'Sin gastar', 'No necesitas comprar piezas para practicar: todas están en la pantalla.', emoji: '🪙'),
-                      TarjetaInfo(Icons.build_circle_rounded, 'Nuestro taller',
-                          'En este juego tienes un taller de circuitos que funciona como Tinkercad. ¡Ahí armarás tus inventos!',
-                          emoji: '🧰'),
+                    GrupoTarjetas('En la escuela', Color(0xFF43A047), Icons.school_rounded, [
+                      TarjetaInfo(Icons.computer_rounded, 'La computadora', 'Sigue programas para escribir, dibujar, buscar información y jugar.', emoji: '💻'),
+                      TarjetaInfo(Icons.campaign_rounded, 'La bocina del patio', 'Un amplificador hace más fuerte la voz para que todos escuchen.',
+                          emoji: '📢'),
+                      TarjetaInfo(Icons.notifications_active_rounded, 'El timbre', 'Un botón cierra el circuito y suena para avisar la hora del recreo.',
+                          emoji: '🔔'),
+                    ]),
+                    GrupoTarjetas('En mi comunidad', Color(0xFF1E88E5), Icons.holiday_village_rounded, [
+                      TarjetaInfo(
+                          Icons.solar_power_rounded, 'La lámpara solar', 'De día un panel guarda la energía del sol en una pila; de noche enciende un LED.',
+                          emoji: '🔆'),
+                      TarjetaInfo(Icons.water_drop_rounded, 'La bomba de agua', 'Un motor sube el agua del pozo o del río hasta los tanques y las casas.',
+                          emoji: '💧'),
+                      TarjetaInfo(Icons.radio_rounded, 'La radio comunitaria', 'Un transmisor manda la voz por el aire para que la escuchen en toda la región.',
+                          emoji: '📻'),
+                      TarjetaInfo(Icons.local_hospital_rounded, 'La clínica', 'Termómetros, básculas y aparatos médicos usan sensores y pantallas.',
+                          emoji: '🏥'),
                     ]),
                   ],
-                  mensajeFinal: '¡Listo! Ahora abre la caja de componentes.',
+                  mensajeFinal: '¡La electrónica está en todas partes! Ahora abre la caja de componentes.',
                 )),
         PasoBio(
             '¿Qué son los componentes?',
@@ -194,7 +199,7 @@ final eleTema1 = TemaBio(
                   seccion: '4. ¿Qué hacen?',
                   titulo: 'El trabajo de cada componente',
                   color: _c1,
-                  textoZati: 'En el panel de componentes de Tinkercad las piezas se agrupan según su trabajo. Toca cada tarjeta para conocerlas.',
+                  textoZati: 'Las piezas se agrupan según su trabajo. Toca cada tarjeta para conocerlas.',
                   grupos: const [
                     GrupoTarjetas('Dan energía', Color(0xFF455A64), Icons.battery_charging_full_rounded, [
                       TarjetaInfo(Icons.battery_full_rounded, 'Pila de 9 V', 'Rectangular, con dos broches arriba: + y −.'),
@@ -214,6 +219,7 @@ final eleTema1 = TemaBio(
                   ],
                   mensajeFinal: '¡Cada componente tiene un trabajo especial en el circuito!',
                 )),
+        PasoBio('¿Qué hay dentro?', TipoPasoBio.laboratorio, 'e1_m1_dentro', (a) => SimAbreAparato(actividad: a, color: _c1)),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -325,7 +331,7 @@ final eleTema1 = TemaBio(
                   textos: const [
                     'LED significa “diodo emisor de luz”. Es una luz pequeña que gasta muy poca energía. Tiene dos patas y polaridad: importa cómo lo conectas.',
                     'La resistencia se opone al paso de la corriente. Se conecta junto al LED para que no le llegue demasiada corriente. ¡Es su guardaespaldas!',
-                    'La corriente debe entrar por el ánodo (+, la pata larga; en Tinkercad es la pata doblada) y salir por el cátodo (−). Si lo volteas, no enciende. Sin resistencia, el LED se quema: en Tinkercad aparece una explosión.',
+                    'La corriente debe entrar por el ánodo (+, la pata larga; en nuestro taller es la pata doblada) y salir por el cátodo (−). Si lo volteas, no enciende. Sin resistencia, el LED se quema: en el taller aparece una pequeña explosión.',
                     'Los semáforos, las pantallas, las luces de Navidad y las lámparas modernas usan LED porque duran mucho y ahorran energía.',
                   ],
                   izquierda: const [
@@ -366,7 +372,7 @@ final eleTema1 = TemaBio(
                   seccion: 'Simulación',
                   titulo: 'Enciende tu primer LED',
                   color: _c2,
-                  mensajeFinal: '¡Encendiste LED como en Tinkercad! Recuerda: ánodo al +, cátodo al − y siempre una resistencia.',
+                  mensajeFinal: '¡Encendiste tu primer LED! Recuerda: ánodo al +, cátodo al − y siempre una resistencia.',
                   retos: [
                     RetoCircuito(
                       titulo: 'Tu primer LED',
@@ -471,11 +477,12 @@ final eleTema1 = TemaBio(
                   textos: const [
                     'La pila guarda energía química y la entrega como energía eléctrica. Su fuerza se mide en voltios (V): una pila de 9 V empuja más que dos pilas AA (3 V).',
                     'El interruptor y el botón controlan cuándo pasa la corriente. El potenciómetro deja pasar más o menos corriente según gires su perilla.',
-                    'El interruptor se queda en encendido (ON) o apagado (OFF). El botón cierra el circuito solo mientras lo presionas. En la simulación de Tinkercad puedes tocarlos para usarlos.',
+                    'El interruptor se queda en encendido (ON) o apagado (OFF). El botón cierra el circuito solo mientras lo presionas. En el taller puedes tocarlos para usarlos.',
                     'Una linterna tiene pilas, un interruptor y un foco. El timbre de tu casa usa un botón. El volumen de una bocina usa un potenciómetro.',
                   ],
                   izquierda: const [
-                    Parte('pila9v', 'Pila de 9 V', '(9 voltios)', '🔋', Color(0xFF263238), 'Muy usada en Tinkercad. Sus broches de arriba son el + y el −.'),
+                    Parte('pila9v', 'Pila de 9 V', '(9 voltios)', '🔋', Color(0xFF263238),
+                        'Muy usada en los experimentos. Sus broches de arriba son el + y el −.'),
                     Parte('interruptor', 'Interruptor', '(ON / OFF)', '🎚️', Color(0xFF546E7A), 'Se desliza para encender o apagar y se queda así.'),
                   ],
                   derecha: const [
@@ -534,27 +541,33 @@ final eleTema1 = TemaBio(
                 clave: 'componentes_3',
                 titulo: 'Video: pilas e interruptores',
                 tema: 'cómo funcionan las pilas, interruptores y botones',
-                siguiente: '¡Ordena los pasos!')),
+                siguiente: '¡A cuidarte de la electricidad!')),
         PasoBio(
-            'Pasos en Tinkercad',
-            TipoPasoBio.juego,
-            'e1_m3_ord',
-            (a) => ordenar(
+            '¿Seguro o peligroso?',
+            TipoPasoBio.laboratorio,
+            'e1_m3_seg',
+            (a) => clasificar(
                   a,
-                  seccion: '2. Paso a paso',
-                  titulo: 'Arma un circuito en Tinkercad',
+                  seccion: '2. Seguridad',
+                  titulo: '¿Seguro o peligroso?',
                   color: _c3,
-                  instruccion: 'Ordena los pasos para armar y probar un circuito en Tinkercad Circuits.',
-                  pasos: const [
-                    ('🆕', 'Crear un circuito nuevo'),
-                    ('🧲', 'Arrastrar los componentes'),
-                    ('〰️', 'Unir terminales con cables'),
-                    ('➕', 'Revisar el + y el −'),
-                    ('▶️', 'Iniciar simulación'),
-                    ('🔧', 'Observar y corregir'),
+                  instruccion: 'La electricidad es muy útil, pero hay que cuidarse. Clasifica cada situación.',
+                  grupos: const [
+                    GrupoClasificar('Seguro', '✅', Color(0xFF43A047)),
+                    GrupoClasificar('Peligroso', '⚠️', Color(0xFFE53935)),
                   ],
-                  explicacion: 'Si algo no funciona, detén la simulación, corrige y vuelve a probar: así trabajan los ingenieros.',
-                  mensajeFinal: '¡Sigues los pasos de un ingeniero!',
+                  items: const [
+                    ItemClasificar('🔋', 'Experimentar con pilas pequeñas', 0, 'Las pilas tienen poco voltaje: son seguras para aprender.'),
+                    ItemClasificar('🧑‍🏫', 'Pedir ayuda a un adulto', 0, 'Un adulto te puede guiar y cuidar.'),
+                    ItemClasificar('🔌', 'Desconectar antes de limpiar un aparato', 0, 'Sin corriente no hay peligro de descarga.'),
+                    ItemClasificar('🧤', 'Tomar el enchufe por la parte de plástico', 0, 'El plástico es aislante: no deja pasar la corriente.'),
+                    ItemClasificar('🍴', 'Meter objetos en un contacto', 1, 'La corriente de la casa es muy fuerte y puede lastimarte gravemente.'),
+                    ItemClasificar('💧', 'Usar aparatos con las manos mojadas', 1, 'El agua conduce la electricidad.'),
+                    ItemClasificar('🪢', 'Tocar un cable pelado', 1, 'Sin su cubierta de plástico, la corriente puede pasar a tu cuerpo.'),
+                    ItemClasificar('🪁', 'Volar papalotes cerca de los cables de luz', 1, 'Si el hilo toca los cables puede conducir la corriente.'),
+                    ItemClasificar('🧨', 'Abrir, morder o calentar una pila', 1, 'Tiene sustancias dañinas y puede explotar.'),
+                  ],
+                  mensajeFinal: '¡Sabes cuidarte! La corriente de las pilas es segura para aprender; la de los contactos de la casa, no.',
                 )),
         PasoBio(
             'Pon a prueba lo que aprendiste',
@@ -582,7 +595,7 @@ final eleTema1 = TemaBio(
                               Icons.battery_full_rounded, 'Usar pilas en los experimentos', true, 'Las pilas tienen poco voltaje: son seguras para aprender.'),
                           Accion(Icons.family_restroom_rounded, 'Pedir ayuda a un adulto', true, 'Un adulto te puede guiar y cuidar.'),
                           Accion(Icons.power_off_rounded, 'Desconectar antes de cambiar piezas', true, 'Así evitas cortocircuitos.'),
-                          Accion(Icons.computer_rounded, 'Probar primero en Tinkercad', true, 'En la simulación nada se quema de verdad.'),
+                          Accion(Icons.computer_rounded, 'Probar primero en el simulador', true, 'En la simulación nada se quema de verdad.'),
                           Accion(Icons.electrical_services_rounded, 'Meter objetos en un enchufe', false, 'La corriente de la casa es muy peligrosa.'),
                           Accion(Icons.water_drop_rounded, 'Tocar aparatos con las manos mojadas', false, 'El agua conduce la electricidad.'),
                           Accion(Icons.content_cut_rounded, 'Abrir o morder una pila', false, 'Tiene sustancias dañinas.'),

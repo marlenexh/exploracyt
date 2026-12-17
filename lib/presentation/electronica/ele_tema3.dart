@@ -54,12 +54,12 @@ final eleTema3 = TemaBio(
                 'Las puertas del supermercado se abren solas, la pantalla del celular gira y las lámparas de la calle se encienden de noche: ¡todo gracias a sensores!',
               ],
               izquierda: const [
-                Parte('luz', 'Fotorresistencia', '(sensor de luz)', '☀️', Color(0xFFFF8F00), 'Cambia su resistencia con la luz. En Tinkercad se llama fotorresistencia.'),
+                Parte('luz', 'Fotorresistencia', '(sensor de luz)', '☀️', Color(0xFFFF8F00), 'Cambia su resistencia con la luz.'),
                 Parte('movimiento', 'Sensor PIR', '(movimiento)', '🚶', Color(0xFF2E7D32), 'Detecta el calor de una persona o animal que se mueve frente a él.'),
                 Parte('tacto', 'Botón', '(presión)', '👆', Color(0xFFE53935), 'También es un sensor sencillo: detecta cuando lo presionas.'),
               ],
               derecha: const [
-                Parte('temperatura', 'Sensor de temperatura', '(calor y frío)', '🌡️', Color(0xFF424242), 'Da más voltaje cuando hace más calor. En Tinkercad es el TMP36.'),
+                Parte('temperatura', 'Sensor de temperatura', '(calor y frío)', '🌡️', Color(0xFF424242), 'Da más voltaje cuando hace más calor.'),
                 Parte('distancia', 'Sensor ultrasónico', '(distancia)', '📏', Color(0xFF1565C0), 'Mide la distancia con sonidos que no escuchamos, como los murciélagos.'),
               ],
               resaltar: const {
@@ -147,7 +147,7 @@ final eleTema3 = TemaBio(
               il: ilEntradaSalida,
               textos: const [
                 'Un sensor es la ENTRADA de un sistema: recoge información. Esa información viaja como una señal eléctrica hacia un controlador.',
-                'El controlador, como la placa Arduino que usa Tinkercad, es el PROCESO: decide qué hacer. Después activa la SALIDA, como un LED, un motor o un zumbador.',
+                'El controlador, como una placa Arduino, es el PROCESO: decide qué hacer. Después activa la SALIDA, como un LED, un motor o un zumbador.',
                 'Ejemplo de una alarma: el sensor PIR detecta movimiento, manda una señal, el Arduino la recibe y decide encender el zumbador. ¡Todo en menos de un segundo!',
                 'El termostato del aire acondicionado mide la temperatura y, si hace calor, enciende el ventilador. Es entrada, proceso y salida.',
               ],
