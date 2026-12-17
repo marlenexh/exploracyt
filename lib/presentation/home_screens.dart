@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'zati_rive.dart';
 
 import '../core/theme.dart';
 import '../data/models.dart';
@@ -92,7 +93,7 @@ class _BienvenidaState extends State<Bienvenida> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Zati(
+                            ZatiAnimado(
                               size: math.min(
                                 (MediaQuery.of(context).size.height * .25)
                                     .clamp(90.0, 200.0),
@@ -696,7 +697,7 @@ class Home extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Zati(size: zs),
+                      ZatiAnimado(size: zs),
                       const SizedBox(height: 0),
                       Transform.translate(
                         offset: const Offset(
@@ -743,7 +744,7 @@ class Home extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 0),
-                      Zati(size: math.min(zs * .72, 175.0)),
+                      ZatiAnimado(size: math.min(zs * .72, 175.0)),
                     ],
                   );
 

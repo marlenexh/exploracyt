@@ -8,6 +8,7 @@ dependencies:
   flame: ^1.38.2
   flutter:
     sdk: flutter
+  rive: ^0.14.11
   shared_preferences: ^2.2.3
   video_player: ^2.14.1
   youtube_player_iframe: ^6.0.4
