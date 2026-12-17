@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../fondos_bio.dart';
 import '../../minijuegos/juego_celula_viva.dart' show JuegoCelulaViva;
 import '../../minijuegos/minijuegos.dart' show juegoPlataformaCelulas;
 import 'fabrica.dart';
@@ -29,6 +30,7 @@ final tema2 = TemaBio(
   misionDelTema:
       'El Laboratorio de la Vida recibió muestras misteriosas. Usa el microscopio y descubre de qué están hechos los seres vivos para resolver el misterio.',
   color: _ci,
+  estilo: estiloBio(FondoBio.celulas),
   insignia: 'Explorador de las Células',
   emojiInsignia: '🔬',
   emojisPanel: const ['🦠', '🧫', '🌿', '🧅', '🧬'],
