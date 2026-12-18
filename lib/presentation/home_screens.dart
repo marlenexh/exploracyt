@@ -1545,22 +1545,20 @@ class _MapaState extends State<MapaMundos>
                         // Celular: una isla por fila, en zigzag y grande.
                         // Pantalla ancha: 3 islas arriba y 3 abajo.
                         final columnas = celular ? 1 : 3;
-                        final separacion = ancho > 500 ? 20.0 : 8.0;
+                        // En pantalla ancha los mundos van más separados para que
+                        // los puentes entre ellos se vean largos.
+                        final separacion = ((ancho - 24) * 0.11).clamp(20.0, 140.0);
                         final anchoUtil = ancho - 24;
                         final filas = (mundos.length / columnas).ceil();
-                        // En celular los seis mundos caben en una sola pantalla:
-                        // las islas de izquierda y derecha no se tocan, así que
-                        // cada fila puede subir un poco sobre la anterior.
-                        final altoDisp = box.maxHeight - 142;
+                        // En celular las islas de izquierda y derecha no se tocan,
+                        // así que cada fila puede subir un poco sobre la anterior.
                         double alto(double w) => w * .73 + 5 + (w < 150 ? 52 : 46);
                         final w = celular
-                            ? math.min(anchoUtil * 0.47, (altoDisp / 3.5 - 57) / .73).clamp(70.0, 300.0)
-                            : ((ancho - 24 - separacion * (columnas - 1)) / columnas).clamp(96.0, 250.0);
+                            ? (anchoUtil * 0.47).clamp(120.0, 300.0)
+                            : ((ancho - 24 - separacion * (columnas - 1)) / columnas).clamp(96.0, 230.0);
                         final altoIsla = w * .73;
                         final altoItem = alto(w);
-                        final paso = celular
-                            ? ((altoDisp - altoItem) / (filas - 1)).clamp(altoItem * 0.5, altoItem + 8)
-                            : altoItem + 24;
+                        final paso = celular ? altoItem * 0.5 : altoItem + 36;
                         final altoMapa = paso * (filas - 1) + altoItem;
 
                         // Posición (esquina superior izquierda) de cada isla.
