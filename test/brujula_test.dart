@@ -75,17 +75,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Mapa: 3 mundos arriba y 3 abajo, con el botón de la brújula', (tester) async {
+  testWidgets('Mapa: 3 mundos arriba y 3 abajo (zigzag en celular), con el botón de la brújula', (tester) async {
     for (final s in const [Size(390, 844), Size(844, 390), Size(1280, 800), Size(1920, 1080)]) {
       pantalla(tester, s);
       await tester.pumpWidget(MaterialApp(theme: buildTheme(), home: const MapaMundos()));
       await cuadros(tester, 6);
-      final ys = [for (final m in mundos) tester.getTopLeft(find.text(m.nombre, skipOffstage: false)).dy];
-      for (var i = 1; i < 3; i++) {
-        expect((ys[i] - ys[0]).abs(), lessThan(12), reason: '$s fila de arriba');
-        expect((ys[3 + i] - ys[3]).abs(), lessThan(12), reason: '$s fila de abajo');
+      final pos = [for (final m in mundos) tester.getTopLeft(find.text(m.nombre, skipOffstage: false))];
+      final ys = [for (final p in pos) p.dy];
+      if (s.width < 600) {
+        // Una isla por fila, alternando izquierda y derecha.
+        for (var i = 1; i < mundos.length; i++) {
+          expect(ys[i], greaterThan(ys[i - 1] + 40), reason: '$s fila $i');
+        }
+        expect(pos[1].dx, greaterThan(pos[0].dx + 40), reason: '$s zigzag');
+        expect(pos[2].dx, lessThan(pos[1].dx - 40), reason: '$s zigzag');
+      } else {
+        for (var i = 1; i < 3; i++) {
+          expect((ys[i] - ys[0]).abs(), lessThan(12), reason: '$s fila de arriba');
+          expect((ys[3 + i] - ys[3]).abs(), lessThan(12), reason: '$s fila de abajo');
+        }
+        expect(ys[3], greaterThan(ys[0] + 40), reason: '$s');
       }
-      expect(ys[3], greaterThan(ys[0] + 40), reason: '$s');
       expect(find.byType(BotonBrujula), findsOneWidget);
       expect(tester.takeException(), isNull, reason: '$s');
     }
