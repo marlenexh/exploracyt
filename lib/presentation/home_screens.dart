@@ -1637,7 +1637,7 @@ class _MapaState extends State<MapaMundos>
                                 clipBehavior: Clip.none,
                                 children: [
                                   // Camino punteado que une los seis mundos.
-                                  Positioned.fill(child: CustomPaint(painter: _CaminoMapaPainter(centros, w))),
+                                  Positioned.fill(child: CustomPaint(painter: _CaminoMapaPainter(centros, w, colgante: !celular))),
                                   for (var i = 0; i < mundos.length; i++)
                                     Positioned(
                                       left: posiciones[i].dx,
@@ -1899,9 +1899,12 @@ class _Isla extends StatelessWidget {
 /// CAMINO PUNTEADO ENTRE LOS MUNDOS
 
 class _CaminoMapaPainter extends CustomPainter {
-  const _CaminoMapaPainter(this.centros, this.w);
+  const _CaminoMapaPainter(this.centros, this.w, {this.colgante = false});
   final List<Offset> centros;
   final double w;
+
+  /// Si es verdadero, los puentes horizontales cuelgan en forma de U.
+  final bool colgante;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1924,8 +1927,8 @@ class _CaminoMapaPainter extends CustomPainter {
       if (largo < 4) continue;
       var normal = Offset(-d.dy, d.dx) / largo;
       final medio = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
-      if (horizontal ? normal.dy > 0 : (normal.dx * (medio.dx - cx)) < 0) normal = -normal;
-      final control = medio + normal * math.max(18, largo * (horizontal ? 0.45 : 0.3));
+      if (horizontal ? (colgante ? normal.dy < 0 : normal.dy > 0) : (normal.dx * (medio.dx - cx)) < 0) normal = -normal;
+      final control = medio + normal * math.max(18, largo * (horizontal ? (colgante ? 0.35 : 0.45) : 0.3));
       camino
         ..moveTo(a.dx, a.dy)
         ..quadraticBezierTo(control.dx, control.dy, b.dx, b.dy);
@@ -1950,7 +1953,7 @@ class _CaminoMapaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CaminoMapaPainter old) => old.w != w || old.centros.length != centros.length || (centros.isNotEmpty && old.centros.first != centros.first) || (centros.isNotEmpty && old.centros.last != centros.last);
+  bool shouldRepaint(_CaminoMapaPainter old) => old.w != w || old.colgante != colgante || old.centros.length != centros.length || (centros.isNotEmpty && old.centros.first != centros.first) || (centros.isNotEmpty && old.centros.last != centros.last);
 }
 
 /// ============================================================
