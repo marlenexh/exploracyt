@@ -1546,15 +1546,22 @@ class _MapaState extends State<MapaMundos>
                         // Pantalla ancha: 3 islas arriba y 3 abajo.
                         final columnas = celular ? 1 : 3;
                         final separacion = ancho > 500 ? 20.0 : 8.0;
+                        final anchoUtil = ancho - 24;
+                        final filas = (mundos.length / columnas).ceil();
+                        // En celular los seis mundos caben en una sola pantalla:
+                        // las islas de izquierda y derecha no se tocan, así que
+                        // cada fila puede subir un poco sobre la anterior.
+                        final altoDisp = box.maxHeight - 142;
+                        double alto(double w) => w * .73 + 5 + (w < 150 ? 52 : 46);
                         final w = celular
-                            ? (ancho * 0.6).clamp(170.0, 300.0)
+                            ? math.min(anchoUtil * 0.47, (altoDisp / 3.5 - 57) / .73).clamp(70.0, 300.0)
                             : ((ancho - 24 - separacion * (columnas - 1)) / columnas).clamp(96.0, 250.0);
                         final altoIsla = w * .73;
-                        final altoItem = altoIsla + 5 + (w < 150 ? 52 : 46);
-                        final paso = celular ? altoItem + 8 : altoItem + 24;
-                        final filas = (mundos.length / columnas).ceil();
+                        final altoItem = alto(w);
+                        final paso = celular
+                            ? ((altoDisp - altoItem) / (filas - 1)).clamp(altoItem * 0.5, altoItem + 8)
+                            : altoItem + 24;
                         final altoMapa = paso * (filas - 1) + altoItem;
-                        final anchoUtil = ancho - 24;
 
                         // Posición (esquina superior izquierda) de cada isla.
                         final posiciones = <Offset>[];
@@ -1577,6 +1584,9 @@ class _MapaState extends State<MapaMundos>
                               if (f * columnas + k < mundos.length) (celular || f.isEven) ? f * columnas + k : f * columnas + (columnas - 1 - k),
                         ].where((i) => i < mundos.length);
                         final centros = [for (final i in orden) posiciones[i] + Offset(w / 2, altoIsla * 0.55)];
+                        // En pantalla ancha el camino da la vuelta completa:
+                        // de Electrónica regresa a Biología.
+                        if (!celular && centros.length > 2) centros.add(centros.first);
 
                         return ListView(
                           padding: const EdgeInsets.fromLTRB(
@@ -1629,7 +1639,7 @@ class _MapaState extends State<MapaMundos>
                                 clipBehavior: Clip.none,
                                 children: [
                                   // Camino punteado que une los seis mundos.
-                                  Positioned.fill(child: CustomPaint(painter: _CaminoMapaPainter(centros))),
+                                  Positioned.fill(child: CustomPaint(painter: _CaminoMapaPainter(centros, w))),
                                   for (var i = 0; i < mundos.length; i++)
                                     Positioned(
                                       left: posiciones[i].dx,
@@ -1811,9 +1821,9 @@ class _Isla extends StatelessWidget {
                       right: 2,
                       top: 2,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: w < 120 ? 6 : 10,
+                          vertical: w < 120 ? 3 : 5,
                         ),
                         decoration: BoxDecoration(
                           color: C.sol,
@@ -1832,10 +1842,10 @@ class _Isla extends StatelessWidget {
                         ),
                         child: Text(
                           '$hechos/5',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: C.tinta,
                             fontFamily: 'LilitaOne',
-                            fontSize: 13,
+                            fontSize: w < 120 ? 10 : 13,
                           ),
                         ),
                       ),
@@ -1848,9 +1858,9 @@ class _Isla extends StatelessWidget {
 
               Container(
                 width: w * .95,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 7,
+                padding: EdgeInsets.symmetric(
+                  horizontal: w < 120 ? 3 : 8,
+                  vertical: w < 120 ? 5 : 7,
                 ),
                 decoration: BoxDecoration(
                   color: C.tinta,
@@ -1875,7 +1885,7 @@ class _Isla extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontFamily: 'LilitaOne',
-                    fontSize: w < 150 ? 12 : 15,
+                    fontSize: w < 120 ? 10 : (w < 150 ? 12 : 15),
                   ),
                 ),
               ),
@@ -1891,21 +1901,36 @@ class _Isla extends StatelessWidget {
 /// CAMINO PUNTEADO ENTRE LOS MUNDOS
 
 class _CaminoMapaPainter extends CustomPainter {
-  const _CaminoMapaPainter(this.centros);
+  const _CaminoMapaPainter(this.centros, this.w);
   final List<Offset> centros;
+  final double w;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (centros.length < 2) return;
-    final camino = Path()..moveTo(centros.first.dx, centros.first.dy);
+    final cx = centros.fold<double>(0, (a, c) => a + c.dx) / centros.length;
+    final camino = Path();
     for (var i = 1; i < centros.length; i++) {
-      final a = centros[i - 1], b = centros[i];
-      // Curva suave: se dobla un poco hacia un lado y hacia el otro.
-      final medio = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+      var a = centros[i - 1], b = centros[i];
+      final d0 = b - a;
+      final horizontal = d0.dx.abs() > d0.dy.abs();
+      // Cada tramo es un puente en arco: sale del borde de una isla y llega
+      // al borde de la otra, curvándose hacia arriba (o hacia afuera si baja).
+      if (horizontal) {
+        final dir = d0 / d0.distance;
+        a = a + dir * (w * 0.42);
+        b = b - dir * (w * 0.42);
+      }
       final d = b - a;
-      final normal = Offset(-d.dy, d.dx) / (d.distance == 0 ? 1 : d.distance);
-      final control = medio + normal * (i.isEven ? 18 : -18);
-      camino.quadraticBezierTo(control.dx, control.dy, b.dx, b.dy);
+      final largo = d.distance;
+      if (largo < 4) continue;
+      var normal = Offset(-d.dy, d.dx) / largo;
+      final medio = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+      if (horizontal ? normal.dy > 0 : (normal.dx * (medio.dx - cx)) < 0) normal = -normal;
+      final control = medio + normal * math.max(18, largo * (horizontal ? 0.45 : 0.3));
+      camino
+        ..moveTo(a.dx, a.dy)
+        ..quadraticBezierTo(control.dx, control.dy, b.dx, b.dy);
     }
     final sombra = Paint()
       ..color = const Color(0x33000000)
@@ -1927,7 +1952,7 @@ class _CaminoMapaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CaminoMapaPainter old) => old.centros.length != centros.length || (centros.isNotEmpty && old.centros.first != centros.first) || (centros.isNotEmpty && old.centros.last != centros.last);
+  bool shouldRepaint(_CaminoMapaPainter old) => old.w != w || old.centros.length != centros.length || (centros.isNotEmpty && old.centros.first != centros.first) || (centros.isNotEmpty && old.centros.last != centros.last);
 }
 
 /// ============================================================
