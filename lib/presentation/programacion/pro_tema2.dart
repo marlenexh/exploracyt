@@ -4,428 +4,414 @@ import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
 import 'fondos_pro.dart';
 import 'ilustraciones_pro.dart';
-import 'pro_tema1.dart' show robot, conGemas;
-import 'robot.dart';
-import 'sim_3d_robot.dart';
+import 'lenguajes.dart';
+import 'tienda.dart';
+import 'variables.dart';
 
-/// Programación · Tema 2: Sigue las instrucciones (algoritmos y secuencias).
+/// Programación · Tema 2: Guarda datos (códigos, lenguajes y variables).
 
-const _c1 = Color(0xFF43A047);
-const _c2 = Color(0xFF1E88E5);
+const _c1 = Color(0xFF1E88E5);
+const _c2 = Color(0xFFFFA000);
 const _c3 = Color(0xFF8E24AA);
-const _ci = Color(0xFF2E7D32);
+const _ci = Color(0xFF00897B);
+
+const programasVariables = [
+  ProgramaVar(
+    titulo: 'El marcador',
+    instrucciones: [
+      Instr.asignar('puntos', 0, nota: '🎮 empieza el juego'),
+      Instr.sumar('puntos', 5, nota: '⭐ atrapas una estrella'),
+      Instr.sumar('puntos', 5, nota: '⭐ atrapas otra estrella'),
+      Instr.mostrar('Tienes {puntos} puntos'),
+    ],
+    pregunta: '¿Cuánto valdrá «puntos» al final?',
+    opciones: ['10', '5', '0'],
+    logro: 'La caja «puntos» empezó en 0 y cada estrella le sumó 5: 0 + 5 + 5 = 10.',
+  ),
+  ProgramaVar(
+    titulo: 'Las vidas',
+    instrucciones: [
+      Instr.asignar('vidas', 3, nota: '❤️ empiezas con 3 vidas'),
+      Instr.sumar('vidas', -1, nota: '👾 te toca un bicho'),
+      Instr.sumar('vidas', 1, nota: '💖 encuentras un corazón'),
+      Instr.sumar('vidas', -1, nota: '👾 otro bicho'),
+    ],
+    pregunta: '¿Cuántas vidas quedarán al final?',
+    opciones: ['2', '3', '1'],
+    logro: 'La caja «vidas» cambió 3 veces: 3 − 1 + 1 − 1 = 2.',
+  ),
+  ProgramaVar(
+    titulo: 'El saludo',
+    instrucciones: [
+      Instr.asignar('nombre', '{heroe}', nota: '🦸 el nombre de tu héroe'),
+      Instr.mostrar('¡Hola, {nombre}!'),
+    ],
+    pregunta: '¿Qué aparecerá en la pantalla?',
+    opciones: ['¡Hola, y el nombre de tu héroe!', '¡Hola, nombre!', 'Nada'],
+    logro: 'La computadora buscó qué había en la caja «nombre» y lo escribió en la pantalla.',
+  ),
+];
+
+const programasCambios = [
+  ProgramaVar(
+    titulo: 'La alcancía',
+    instrucciones: [
+      Instr.asignar('monedas', 10, nota: '🐷 tienes 10 monedas'),
+      Instr.sumar('monedas', 5, nota: '🎁 te regalan 5'),
+      Instr.sumar('monedas', -8, nota: '🍦 compras un helado'),
+      Instr.mostrar('Te quedan {monedas} monedas'),
+    ],
+    pregunta: '¿Cuántas monedas quedarán?',
+    opciones: ['7', '15', '2'],
+    logro: '10 + 5 = 15, y 15 − 8 = 7. ¡La caja guardó cada cambio!',
+  ),
+  ProgramaVar(
+    titulo: 'Tu edad',
+    instrucciones: [
+      Instr.preguntar('edad', [9, 10, 11], nota: '⌨️ entrada: tú das el dato'),
+      Instr.sumar('edad', 1, nota: '⚙️ proceso: suma 1'),
+      Instr.mostrar('El próximo año tendrás {edad} años'),
+    ],
+    antes: false,
+    pregunta: 'Si alguien escribe 9, ¿qué mostrará la pantalla?',
+    opciones: ['El próximo año tendrás 10 años', 'El próximo año tendrás 9 años', 'El próximo año tendrás 1 año'],
+    logro: 'Entrada: el dato que das. Proceso: sumar 1. Salida: el mensaje en la pantalla.',
+  ),
+  ProgramaVar(
+    titulo: 'El puntaje doble',
+    instrucciones: [
+      Instr.asignar('puntos', 4, nota: '⭐ ya tienes 4 puntos'),
+      Instr.sumar('puntos', 4, nota: '✨ ¡bonus: se duplican!'),
+      Instr.sumar('puntos', 2, nota: '⭐ una estrella más'),
+      Instr.mostrar('Puntaje final: {puntos}'),
+    ],
+    pregunta: '¿Cuál será el puntaje final?',
+    opciones: ['10', '8', '6'],
+    logro: '4 + 4 = 8, y 8 + 2 = 10. Una variable puede cambiar muchas veces.',
+  ),
+];
 
 final proTema2 = TemaBio(
   numero: 2,
   mundo: 'pro',
   estilo: estiloPro(FondoPro.tablero),
-  titulo: 'Sigue las instrucciones',
-  saludo: 'Un algoritmo es una lista de pasos ordenados para resolver un problema. ¡Las recetas, los instructivos y hasta tu camino a la escuela son algoritmos! Vamos a aprender a escribirlos y seguirlos.',
-  misionDelTema: 'El mapa del tesoro del reino está escrito en instrucciones. Aprende qué es un algoritmo, ordena secuencias y dibuja diagramas de flujo para encontrar el tesoro.',
+  titulo: 'Guarda datos',
+  saludo: 'Los programas se escriben en lenguajes especiales y guardan información en “cajas” llamadas variables. ¡Vamos a descubrirlas!',
+  misionDelTema:
+      'Tu héroe necesita recordar sus puntos, sus vidas y sus monedas. Conoce cómo son los códigos, aprende a usar variables y ayúdale a comprar en la tienda del reino.',
   color: _ci,
-  insignia: 'Maestro de los Algoritmos',
-  emojiInsignia: '📜',
-  emojisPanel: const ['🗺️', '➡️', '🔢', '🏁', '💎'],
+  insignia: 'Guardián de los Datos',
+  emojiInsignia: '📦',
+  emojisPanel: const ['🐍', '🌐', '📦', '🪙', '💻'],
   videos: const {
-    'algoritmos_1': 'assets/videos/algoritmos_que_son.mp4',
-    'algoritmos_2': 'assets/videos/algoritmos_secuencias.mp4',
-    'algoritmos_3': 'assets/videos/algoritmos_diagramas.mp4',
+    'datos_1': 'assets/videos/datos_lenguajes.mp4',
+    'datos_2': 'assets/videos/datos_variables.mp4',
+    'datos_3': 'assets/videos/datos_cambios.mp4',
   },
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: '¿Qué es un algoritmo?',
-      emoji: '📜',
+      subtitulo: 'Los códigos y los lenguajes',
+      emoji: '🐍',
       color: _c1,
-      intro: 'Todos seguimos algoritmos sin darnos cuenta. ¡Descubre qué los hace buenos!',
-      mensajeFinal: '¡Ya sabes qué es un algoritmo y cómo debe ser!',
+      intro: 'Las computadoras entienden lenguajes de programación. ¡Mira cómo se escribe la misma orden en varios de ellos!',
+      mensajeFinal: '¡Ya sabes cómo son los códigos!',
       pasos: [
-        PasoBio('¿Qué es un algoritmo?', TipoPasoBio.explicacion, 'p2_m1_exp', (a) => explicacion(
-              a,
-              seccion: '1. Algoritmo',
-              titulo: '¿Qué es un algoritmo?',
-              color: _c1,
-              il: ilAlgoritmo,
-              textos: const [
-                'Un algoritmo es un conjunto finito de pasos, precisos y ordenados para resolver un problema. Todo algoritmo empieza con “Inicio” y termina con “Fin”.',
-                'Los programadores escriben algoritmos antes de programar. Después los traducen a un lenguaje de programación para que la computadora los ejecute.',
-                'Finito: tiene un número razonable de pasos, solo los necesarios. Preciso: cada paso es claro y no da lugar a dudas. Ordenado: los pasos siguen un orden lógico.',
-                'Tu camino a la escuela es un algoritmo: me despierto, me levanto, me baño, me visto, desayuno, me lavo los dientes, tomo el transporte y llego. ¡Si cambias el orden, algo sale mal!',
-              ],
-              izquierda: const [
-                Parte('inicio', 'Inicio', '(el comienzo)', '🟢', Color(0xFF43A047), 'Todo algoritmo comienza con “Inicio”.'),
-                Parte('paso', 'Paso preciso', '(claro, sin dudas)', '🎯', Color(0xFF1E88E5), 'Cada paso dice exactamente qué hacer.'),
-              ],
-              derecha: const [
-                Parte('orden', 'Orden', '(uno tras otro)', '🔢', Color(0xFFFFAB19), 'Los pasos se hacen en un orden lógico.'),
-                Parte('fin', 'Fin', '(finito: termina)', '🔴', Color(0xFFE53935), 'Todo algoritmo termina: tiene un número limitado de pasos.'),
-              ],
-              resaltar: const {
-                2: {'paso', 'orden', 'fin'},
-                3: {'orden'},
-              },
-              mensajeFinal: '¡Ahora ordena un algoritmo!',
-            )),
-        PasoBio('Algoritmo para ir a la escuela', TipoPasoBio.juego, 'p2_m1_ord', (a) => ordenar(
-              a,
-              seccion: '2. Ordena',
-              titulo: 'Algoritmo para ir a la escuela',
-              color: _c1,
-              instruccion: 'Ordena los pasos del algoritmo para ir a la escuela.',
-              pasos: const [
-                ('⏰', 'Me despierto'),
-                ('🛏️', 'Me levanto de la cama'),
-                ('🚿', 'Me baño'),
-                ('👕', 'Me visto'),
-                ('🥣', 'Me desayuno'),
-                ('🪥', 'Me lavo los dientes'),
-                ('🚌', 'Tomo el transporte'),
-              ],
-              explicacion: 'Cada paso se hace una sola vez y en orden: es una secuencia.',
-              mensajeFinal: '¡Escribiste un algoritmo de la vida diaria!',
-            )),
-        PasoBio('¿Paso preciso o confuso?', TipoPasoBio.laboratorio, 'p2_m1_clas', (a) => clasificar(
-              a,
-              seccion: '3. Clasifica',
-              titulo: '¿Paso preciso o confuso?',
-              color: _c1,
-              instruccion: 'Una computadora necesita pasos precisos. Arrastra cada instrucción al grupo correcto.',
-              grupos: const [GrupoClasificar('Preciso ✔️', '🎯', Color(0xFF2E7D32)), GrupoClasificar('Confuso ❓', '🌫️', Color(0xFF9E9E9E))],
-              items: const [
-                ItemClasificar('➡️', 'Avanza 3 pasos', 0, 'Dice exactamente cuánto avanzar.'),
-                ItemClasificar('🥛', 'Sirve un vaso de leche', 0, 'Es claro qué hacer.'),
-                ItemClasificar('↩️', 'Gira a la derecha', 0, 'No deja dudas.'),
-                ItemClasificar('⏲️', 'Hornea 20 minutos', 0, 'Dice cuánto tiempo.'),
-                ItemClasificar('🤷', 'Camina un poco', 1, '¿Cuánto es “un poco”?'),
-                ItemClasificar('🍲', 'Ponle sal al gusto', 1, 'La computadora no tiene “gusto”.'),
-                ItemClasificar('🙃', 'Haz lo de siempre', 1, '¿Qué es “lo de siempre”?'),
-                ItemClasificar('🌀', 'Muévete por ahí', 1, 'No dice a dónde.'),
-              ],
-              mensajeFinal: 'Las computadoras necesitan instrucciones precisas: no adivinan.',
-            )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p2_m1_video', (a) => video(a,
-            clave: 'algoritmos_1', titulo: 'Video: los algoritmos', tema: 'qué es un algoritmo y sus características', siguiente: '¡Último reto de la misión!')),
-        PasoBio('Pon a prueba lo que aprendiste', TipoPasoBio.reto, 'p2_m1_mini', (a) => miniMision(
-              a,
-              color: _c1,
-              fases: [
-                faseRelacionar(const [
-                  ('Finito', 'Tiene un número limitado de pasos.'),
-                  ('Preciso', 'Cada paso es claro y sin dudas.'),
-                  ('Ordenado', 'Los pasos siguen un orden lógico.'),
-                  ('Inicio y Fin', 'Marcan dónde empieza y termina.'),
-                ], color: _c1, instruccion: 'Relaciona cada característica del algoritmo.'),
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: '¿Qué es un algoritmo?',
-                    opciones: ['Pasos finitos, precisos y ordenados para resolver un problema', 'Un tipo de computadora', 'Un juego de mesa'],
-                    correcta: 0,
-                    explicacion: 'Así lo define el libro de fundamentos de programación.',
-                  ),
-                ], color: _c1),
-              ],
-              mensajeFinal: 'Conoces las características de un buen algoritmo.',
-            )),
+        PasoBio('Una orden, muchos lenguajes', TipoPasoBio.explicacion, 'p2_m1_leng', (a) => LenguajesIlustrados(actividad: a, color: _c1)),
+        PasoBio(
+            'Memorama de lenguajes',
+            TipoPasoBio.juego,
+            'p2_m1_mem',
+            (a) => memorama(
+                  a,
+                  titulo: 'Memorama de lenguajes',
+                  color: _c1,
+                  instruccion: 'Encuentra cada lenguaje con lo que hace mejor.',
+                  pares: const [
+                    ('🐍', 'Python', 'Ciencia e inteligencia artificial'),
+                    ('🌐', 'JavaScript', 'Páginas de internet'),
+                    ('⚙️', 'C++', 'Videojuegos grandes y robots'),
+                    ('🧩', 'Bloques', 'Para empezar sin escribir'),
+                    ('📄', 'Código', 'Instrucciones escritas'),
+                    ('🗣️', 'Lenguaje', 'Forma de escribir las órdenes'),
+                  ],
+                  mensajeFinal: '¡Conoces varios lenguajes de programación!',
+                )),
+        PasoBio(
+            '¿Para la computadora o para personas?',
+            TipoPasoBio.laboratorio,
+            'p2_m1_clas',
+            (a) => clasificar(
+                  a,
+                  seccion: '3. Clasifica',
+                  titulo: '¿Es un código?',
+                  color: _c1,
+                  instruccion: 'Arrastra cada texto: ¿es código para la computadora o es para personas?',
+                  grupos: const [GrupoClasificar('Código para la computadora', '💻', _c1), GrupoClasificar('Texto para personas', '🧑', Color(0xFF8D6E63))],
+                  items: const [
+                    ItemClasificar('🐍', 'print("¡Hola!")', 0, 'Es Python: muestra «¡Hola!».'),
+                    ItemClasificar('⚙️', 'cout << "Gol";', 0, 'Es C++: muestra «Gol».'),
+                    ItemClasificar('🧩', 'repetir 3 veces: saltar', 0, 'Son bloques: también es código.'),
+                    ItemClasificar('🌐', 'console.log("Sí");', 0, 'Es JavaScript.'),
+                    ItemClasificar('💌', 'Querida abuela: te extraño', 1, 'Es una carta para una persona.'),
+                    ItemClasificar('🛒', 'Lista: tortillas, frijol, jitomate', 1, 'Es la lista del mandado.'),
+                    ItemClasificar('📖', 'Había una vez un ajolote…', 1, 'Es un cuento.'),
+                    ItemClasificar('📝', 'Tarea: leer la página 20', 1, 'Es un recado.'),
+                  ],
+                  mensajeFinal: 'El código sigue las reglas de un lenguaje de programación para que la computadora lo entienda.',
+                )),
+        PasoBio(
+            'Pon a prueba lo que aprendiste',
+            TipoPasoBio.reto,
+            'p2_m1_mini',
+            (a) => miniMision(
+                  a,
+                  color: _c1,
+                  fases: [
+                    faseRelacionar(const [
+                      ('Código', 'Instrucciones escritas para la computadora.'),
+                      ('Lenguaje de programación', 'Las reglas para escribir el código.'),
+                      ('Python', 'Un lenguaje fácil de leer.'),
+                      ('Bloques', 'Piezas que se arman sin escribir.'),
+                    ], color: _c1, instruccion: 'Relaciona cada palabra con su significado.'),
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: 'La orden «saluda 3 veces» escrita en Python y en JavaScript, ¿hace lo mismo?',
+                        opciones: ['Sí: se escribe distinto, pero hace lo mismo', 'No: hacen cosas diferentes', 'Solo funciona en Python'],
+                        correcta: 0,
+                        explicacion: 'Como «hola» y «hello»: distinto idioma, mismo mensaje.',
+                      ),
+                    ], color: _c1),
+                  ],
+                  mensajeFinal: 'Sabes qué es un código y qué es un lenguaje de programación.',
+                )),
       ],
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'Secuencias',
-      emoji: '➡️',
+      subtitulo: 'Las variables',
+      emoji: '📦',
       color: _c2,
-      intro: 'Una secuencia son pasos que se hacen uno tras otro, en orden. ¡Guía al robot por el mapa!',
-      mensajeFinal: '¡Programaste secuencias perfectas!',
+      intro: '¿Cómo recuerda un videojuego tus puntos? ¡Los guarda en cajas llamadas variables!',
+      mensajeFinal: '¡Ya sabes usar variables!',
       pasos: [
-        PasoBio('La secuencia', TipoPasoBio.explicacion, 'p2_m2_tarj', (a) => tarjetas(
-              a,
-              seccion: '1. Secuencia',
-              titulo: 'Las secuencias',
-              color: _c2,
-              textoZati: 'En una secuencia, la computadora hace un paso, luego el siguiente, y así hasta el final. ¡El orden lo es todo! Toca cada tarjeta.',
-              grupos: const [
-                GrupoTarjetas('¿Qué es?', _c2, Icons.format_list_numbered_rounded, [
-                  TarjetaInfo(Icons.looks_one_rounded, 'Uno tras otro', 'Las instrucciones se ejecutan una después de otra, de arriba hacia abajo.'),
-                  TarjetaInfo(Icons.repeat_one_rounded, 'Una sola vez', 'En una secuencia simple cada paso se hace una vez.'),
-                  TarjetaInfo(Icons.swap_vert_rounded, 'El orden importa', 'Si cambias el orden, el resultado cambia.'),
-                ]),
-                GrupoTarjetas('Para el robot', Color(0xFFEF6C00), Icons.smart_toy_rounded, [
-                  TarjetaInfo(Icons.arrow_upward_rounded, 'Avanzar', 'Se mueve un cuadro hacia donde mira.'),
-                  TarjetaInfo(Icons.rotate_left_rounded, 'Girar', 'Gira sin moverse de su lugar.'),
-                  TarjetaInfo(Icons.diamond_rounded, 'Recoger', 'Toma la gema del cuadro donde está.'),
-                ]),
-              ],
-              mensajeFinal: '¡Ahora programa secuencias para el robot!',
-            )),
-        PasoBio('Secuencias con el robot', TipoPasoBio.simulacion, 'p2_m2_robot', (a) => robot(
-              a,
-              seccion: 'Simulación',
-              titulo: 'Secuencias con el robot',
-              color: _c2,
-              mensajeFinal: 'Programaste secuencias: cada bloque se ejecuta uno tras otro.',
-              niveles: const [
-                NivelRobot(
-                  titulo: 'El camino',
-                  instruccion: 'Escribe la secuencia para llegar a la meta. Recuerda: el robot gira sin moverse.',
-                  mapa: ['S.#', '#.#', '#.M'],
-                  logro: 'Tu secuencia llevó al robot paso a paso hasta la meta.',
-                  pista: 'Avanza 1, gira a la derecha, avanza 2, gira a la izquierda, avanza 1.',
-                ),
-                NivelRobot(
-                  titulo: 'La gema',
-                  instruccion: 'Recoge la gema 💎 en el camino. Usa “recoger gema” cuando el robot esté sobre ella.',
-                  mapa: ['S.G.M'],
-                  bloques: conGemas,
-                  logro: 'Recogiste la gema en el momento correcto de la secuencia.',
-                ),
-                NivelRobot(
-                  titulo: 'Bajando',
-                  instruccion: 'El robot mira hacia abajo. Planea con cuidado: ¿hacia dónde queda su derecha?',
-                  mapa: ['#S##', '#..#', '##.#', '##GM'],
-                  dir: Dir.abajo,
-                  bloques: conGemas,
-                  logro: 'Pensaste desde el punto de vista del robot. ¡Eso hacen los programadores!',
-                  pista: 'Mirando hacia abajo, “girar a la izquierda” hace que mire a la derecha de la pantalla.',
-                ),
-              ],
-            )),
-        PasoBio('Robot en 3D', TipoPasoBio.simulacion, 'p2_m2_3d', (a) => SimRobot3D(actividad: a, color: _c2)),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p2_m2_video', (a) => video(a,
-            clave: 'algoritmos_2', titulo: 'Video: las secuencias', tema: 'cómo se ejecutan las instrucciones en orden', siguiente: '¡A ordenar otra secuencia!')),
-        PasoBio('Lávate las manos', TipoPasoBio.juego, 'p2_m2_ord', (a) => ordenar(
-              a,
-              seccion: '2. Ordena',
-              titulo: 'Secuencia: lavarse las manos',
-              color: _c2,
-              instruccion: 'Ordena la secuencia para lavarse bien las manos.',
-              pasos: const [
-                ('🚰', 'Abrir la llave'),
-                ('💧', 'Mojar las manos'),
-                ('🧼', 'Poner jabón'),
-                ('👐', 'Tallar 20 segundos'),
-                ('🚿', 'Enjuagar'),
-                ('🧻', 'Secar las manos'),
-              ],
-              explicacion: 'Si te enjuagas antes del jabón, ¡el algoritmo no funciona!',
-              mensajeFinal: '¡Manos limpias y secuencia correcta!',
-            )),
-        PasoBio('Pon a prueba lo que aprendiste', TipoPasoBio.reto, 'p2_m2_mini', (a) => miniMision(
-              a,
-              color: _c2,
-              fases: [
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: 'El robot mira a la derecha. Ejecuta: avanzar, girar a la izquierda, avanzar. ¿Hacia dónde mira al final?',
-                    opciones: ['Hacia arriba', 'Hacia abajo', 'Hacia la derecha'],
-                    correcta: 0,
-                    explicacion: 'Mirando a la derecha, su izquierda es hacia arriba.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: '¿Qué es una secuencia?',
-                    opciones: ['Instrucciones que se ejecutan una tras otra en orden', 'Instrucciones que se repiten sin fin', 'Un error del programa'],
-                    correcta: 0,
-                    explicacion: 'El orden es muy importante en una secuencia.',
-                  ),
-                ], color: _c2),
-              ],
-              mensajeFinal: 'Dominas las secuencias.',
-            )),
+        PasoBio(
+            'Cajas con nombre',
+            TipoPasoBio.explicacion,
+            'p2_m2_exp',
+            (a) => explicacion(
+                  a,
+                  seccion: '1. Variables',
+                  titulo: '¿Qué es una variable?',
+                  color: _c2,
+                  il: ilVariables,
+                  textos: const [
+                    'Los programas necesitan recordar cosas: tus puntos, tus vidas o tu nombre. Para eso usan variables.',
+                    'Una variable es como una caja con etiqueta: la etiqueta es su nombre y adentro se guarda un dato.',
+                    'Puede guardar números, como vidas = 3, o palabras, como nombre = "Luna". Las palabras van entre comillas.',
+                    '¡Y su valor puede cambiar! Cuando atrapas una estrella: puntos = puntos + 5.',
+                  ],
+                  izquierda: const [
+                    Parte('etiqueta', 'Nombre', '(la etiqueta)', '🏷️', Color(0xFFFFA000), 'Así se llama la variable: «puntos».'),
+                    Parte('valor', 'Valor', '(lo que guarda)', '🔢', Color(0xFFE65100), 'El dato que hay dentro de la caja. ¡Puede cambiar!'),
+                  ],
+                  derecha: const [
+                    Parte('numero', 'Número', '(vidas = 3)', '❤️', Color(0xFFE53935), 'Una variable que guarda un número.'),
+                    Parte('texto', 'Palabra', '(nombre = "Luna")', '🔤', Color(0xFF8E24AA), 'Una variable que guarda una palabra, entre comillas.'),
+                  ],
+                  resaltar: const {
+                    1: {'etiqueta', 'valor'},
+                    2: {'numero', 'texto'},
+                    3: {'valor'},
+                  },
+                  mensajeFinal: '¡Ahora mira las variables en acción!',
+                )),
+        PasoBio(
+            'Las cajas en acción',
+            TipoPasoBio.laboratorio,
+            'p2_m2_traza',
+            (a) => TrazaVariables(
+                  actividad: a,
+                  seccion: '2. Laboratorio',
+                  titulo: 'Las cajas en acción',
+                  color: _c2,
+                  programas: programasVariables,
+                  mensajeFinal: 'Viste cómo las variables guardan datos y cómo cambian con cada línea del programa.',
+                )),
+        PasoBio(
+            '¿Número o palabra?',
+            TipoPasoBio.juego,
+            'p2_m2_clas',
+            (a) => clasificar(
+                  a,
+                  seccion: '3. Clasifica',
+                  titulo: '¿Número o palabra?',
+                  color: _c2,
+                  instruccion: 'Cada dato va en una caja. ¿Es un número o una palabra?',
+                  grupos: const [GrupoClasificar('Número', '🔢', Color(0xFFE65100)), GrupoClasificar('Palabra', '🔤', _c3)],
+                  items: const [
+                    ItemClasificar('❤️', 'vidas = 3', 0, '3 es un número.'),
+                    ItemClasificar('⭐', 'puntos = 100', 0, '100 es un número.'),
+                    ItemClasificar('🪙', 'monedas = 0', 0, '0 también es un número.'),
+                    ItemClasificar('🎂', 'edad = 11', 0, 'La edad es un número.'),
+                    ItemClasificar('🦸', 'nombre = "Luna"', 1, 'Va entre comillas: es una palabra.'),
+                    ItemClasificar('🎨', 'color = "rojo"', 1, 'Es una palabra.'),
+                    ItemClasificar('🏆', 'mensaje = "¡Ganaste!"', 1, 'Es texto.'),
+                    ItemClasificar('🐶', 'mascota = "Chispa"', 1, 'Es un nombre: una palabra.'),
+                  ],
+                  mensajeFinal: 'Las variables guardan números o palabras (las palabras van entre comillas).',
+                )),
+        PasoBio(
+            'Pon a prueba lo que aprendiste',
+            TipoPasoBio.reto,
+            'p2_m2_mini',
+            (a) => miniMision(
+                  a,
+                  color: _c2,
+                  fases: [
+                    faseEtiquetar(ilVariables, const {'etiqueta': 'Nombre', 'valor': 'Valor', 'numero': 'Número', 'texto': 'Palabra'},
+                        color: _c2, instruccion: 'Nombra las partes de las variables.'),
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: 'Si puntos = 7 y luego puntos = puntos + 3, ¿cuánto vale puntos?',
+                        opciones: ['10', '7', '3'],
+                        correcta: 0,
+                        explicacion: '7 + 3 = 10: la caja guarda el valor nuevo.',
+                      ),
+                    ], color: _c2),
+                  ],
+                  mensajeFinal: 'Sabes qué es una variable y cómo cambia.',
+                )),
       ],
     ),
     MisionBio(
       titulo: 'Misión 3',
-      subtitulo: 'Diagramas y pseudocódigo',
-      emoji: '🔷',
+      subtitulo: 'Cambia los valores',
+      emoji: '🔄',
       color: _c3,
-      intro: 'Los programadores dibujan sus algoritmos con diagramas de flujo y los escriben en pseudocódigo. ¡Aprende sus símbolos!',
-      mensajeFinal: '¡Ya representas algoritmos como los programadores!',
+      intro: 'Los programas reciben datos, los cambian y te muestran el resultado. ¡Haz cuentas como una computadora!',
+      mensajeFinal: '¡Ya entiendes la entrada, el proceso y la salida!',
       pasos: [
-        PasoBio('El diagrama de flujo', TipoPasoBio.explicacion, 'p2_m3_exp', (a) => explicacion(
-              a,
-              seccion: '1. Diagramas',
-              titulo: 'El diagrama de flujo',
-              color: _c3,
-              il: ilDiagrama,
-              textos: const [
-                'Un diagrama de flujo es una forma de dibujar un algoritmo usando figuras geométricas para cada tipo de paso, unidas con flechas. Tiene un solo inicio y un solo final.',
-                'Sirve para ver de un vistazo cómo “fluye” el algoritmo y encontrar errores antes de programar. Otra forma es el pseudocódigo: escribir los pasos con palabras como “leer”, “imprimir”, “si”, “mientras”.',
-                'Óvalo: Inicio y Fin. Paralelogramo: entrada o salida de datos (leer, imprimir). Rectángulo: un proceso o cálculo. Rombo: una decisión con dos caminos (sí o no). Flechas: indican el orden.',
-                'Este diagrama calcula el área de un rectángulo: lee la base y la altura, multiplica y muestra el resultado. En pseudocódigo sería: inicio, leer base y altura, área = base × altura, imprimir área, fin.',
-              ],
-              izquierda: const [
-                Parte('inicioFin', 'Óvalo', '(inicio y fin)', '⭕', Color(0xFF43A047), 'Marca dónde empieza y dónde termina el algoritmo.'),
-                Parte('entrada', 'Paralelogramo', '(entrada / salida)', '▱', Color(0xFF8E24AA), 'Para leer datos o mostrar resultados.'),
-                Parte('flecha', 'Flecha', '(dirección)', '⬇️', Color(0xFF455A64), 'Indica qué paso sigue.'),
-              ],
-              derecha: const [
-                Parte('proceso', 'Rectángulo', '(proceso)', '▭', Color(0xFFEF6C00), 'Un cálculo u operación.'),
-                Parte('decision', 'Rombo', '(decisión)', '🔷', Color(0xFF00897B), 'Hace una pregunta: según la respuesta, sigue un camino u otro.'),
-                Parte('salida', 'Imprimir', '(salida)', '🖨️', Color(0xFF1E88E5), 'Muestra el resultado en la pantalla.'),
-              ],
-              resaltar: const {
-                2: {'inicioFin', 'entrada', 'proceso', 'decision'},
-              },
-              mensajeFinal: '¡Ahora memoriza los símbolos!',
-            )),
-        PasoBio('Memorama de símbolos', TipoPasoBio.juego, 'p2_m3_mem', (a) => memorama(
-              a,
-              titulo: 'Memorama de símbolos',
-              color: _c3,
-              instruccion: 'Encuentra cada símbolo del diagrama de flujo con su significado.',
-              pares: const [
-                ('⭕', 'Óvalo', 'Inicio o fin'),
-                ('▱', 'Paralelogramo', 'Leer o imprimir datos'),
-                ('▭', 'Rectángulo', 'Proceso o cálculo'),
-                ('🔷', 'Rombo', 'Decisión: sí o no'),
-                ('⬇️', 'Flecha', 'Orden de los pasos'),
-                ('📝', 'Pseudocódigo', 'Pasos escritos con palabras'),
-              ],
-              mensajeFinal: '¡Conoces los símbolos de los diagramas de flujo!',
-            )),
-        PasoBio('Arma el diagrama', TipoPasoBio.laboratorio, 'p2_m3_ord', (a) => ordenar(
-              a,
-              seccion: '2. Arma el diagrama',
-              titulo: 'Diagrama: área del rectángulo',
-              color: _c3,
-              instruccion: 'Ordena los pasos del diagrama de flujo que calcula el área de un rectángulo.',
-              pasos: const [
-                ('⭕', 'Inicio'),
-                ('▱', 'Leer base y altura'),
-                ('▭', 'área = base × altura'),
-                ('▱', 'Imprimir el área'),
-                ('⭕', 'Fin'),
-              ],
-              explicacion: 'Entrada → proceso → salida, entre el inicio y el fin.',
-              mensajeFinal: '¡Armaste un diagrama de flujo!',
-            )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p2_m3_video', (a) => video(a,
-            clave: 'algoritmos_3', titulo: 'Video: diagramas de flujo', tema: 'los símbolos del diagrama de flujo y el pseudocódigo', siguiente: '¡Último reto de la misión!')),
-        PasoBio('Pon a prueba lo que aprendiste', TipoPasoBio.reto, 'p2_m3_mini', (a) => miniMision(
-              a,
-              color: _c3,
-              fases: [
-                faseEtiquetar(ilDiagrama, const {'inicioFin': 'Inicio / Fin', 'entrada': 'Entrada', 'proceso': 'Proceso', 'decision': 'Decisión', 'salida': 'Salida'}, color: _c3,
-                    instruccion: 'Nombra cada símbolo del diagrama de flujo.'),
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: '¿Qué símbolo se usa para una decisión?',
-                    opciones: ['El rombo', 'El óvalo', 'El rectángulo'],
-                    correcta: 0,
-                    explicacion: 'Del rombo salen dos caminos: sí y no.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: '¿Qué es el pseudocódigo?',
-                    opciones: ['Escribir el algoritmo con palabras como “leer”, “imprimir” y “si”', 'Un virus', 'Un dibujo con figuras'],
-                    correcta: 0,
-                    explicacion: 'Es parecido a un lenguaje de programación, pero en español.',
-                  ),
-                ], color: _c3),
-              ],
-              mensajeFinal: 'Representas algoritmos con diagramas y pseudocódigo.',
-            )),
+        PasoBio(
+            'Entrada, proceso y salida',
+            TipoPasoBio.explicacion,
+            'p2_m3_tarj',
+            (a) => tarjetas(
+                  a,
+                  seccion: '1. El viaje de los datos',
+                  titulo: 'Entrada, proceso y salida',
+                  color: _c3,
+                  textoZati: 'Los programas reciben datos (entrada), hacen algo con ellos (proceso) y te muestran el resultado (salida). Toca cada tarjeta.',
+                  grupos: const [
+                    GrupoTarjetas('Entrada: le das datos', Color(0xFF1E88E5), Icons.input_rounded, [
+                      TarjetaInfo(Icons.keyboard_rounded, 'Escribir en el teclado', 'Le das letras y números a la computadora.'),
+                      TarjetaInfo(Icons.mic_rounded, 'Hablarle al micrófono', 'Tu voz también es un dato.'),
+                      TarjetaInfo(Icons.gamepad_rounded, 'Presionar un botón', 'El control le avisa al juego qué quieres hacer.'),
+                    ]),
+                    GrupoTarjetas('Proceso: los cambia', Color(0xFFFFA000), Icons.settings_rounded, [
+                      TarjetaInfo(Icons.calculate_rounded, 'Hacer cuentas', 'Sumar puntos o restar monedas.'),
+                      TarjetaInfo(Icons.compare_arrows_rounded, 'Comparar', 'Revisar si ya ganaste.'),
+                      TarjetaInfo(Icons.save_rounded, 'Guardar en una variable', 'Poner el dato nuevo en su caja.'),
+                    ]),
+                    GrupoTarjetas('Salida: te muestra', Color(0xFF43A047), Icons.output_rounded, [
+                      TarjetaInfo(Icons.monitor_rounded, 'La pantalla', 'Ves tus puntos o un mensaje.'),
+                      TarjetaInfo(Icons.volume_up_rounded, 'La bocina', 'Escuchas un sonido de victoria.'),
+                      TarjetaInfo(Icons.print_rounded, 'La impresora', 'Sale tu trabajo en papel.'),
+                    ]),
+                  ],
+                  mensajeFinal: '¡Los datos entran, se procesan y salen!',
+                )),
+        PasoBio(
+            'Cuentas de computadora',
+            TipoPasoBio.laboratorio,
+            'p2_m3_traza',
+            (a) => TrazaVariables(
+                  actividad: a,
+                  seccion: '2. Laboratorio',
+                  titulo: 'Cuentas de computadora',
+                  color: _c3,
+                  programas: programasCambios,
+                  mensajeFinal: 'Cambiaste valores, diste datos de entrada y viste la salida en la pantalla. ¡Como un programador!',
+                )),
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'p2_m3_video',
+            (a) => video(a,
+                clave: 'datos_3', titulo: 'Video: las variables', tema: 'cómo los programas guardan y cambian datos', siguiente: '¡Último reto de la misión!')),
+        PasoBio(
+            'Pon a prueba lo que aprendiste',
+            TipoPasoBio.reto,
+            'p2_m3_mini',
+            (a) => miniMision(
+                  a,
+                  color: _c3,
+                  fases: [
+                    faseRelacionar(const [
+                      ('Entrada', 'El dato que le das al programa.'),
+                      ('Proceso', 'Lo que el programa hace con el dato.'),
+                      ('Salida', 'El resultado que te muestra.'),
+                      ('Variable', 'La caja donde se guarda el dato.'),
+                    ], color: _c3, instruccion: 'Relaciona cada palabra.'),
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: 'monedas = 12 y luego monedas = monedas − 5. ¿Cuánto vale monedas?',
+                        opciones: ['7', '17', '12'],
+                        correcta: 0,
+                        explicacion: '12 − 5 = 7.',
+                      ),
+                    ], color: _c3),
+                  ],
+                  mensajeFinal: 'Sabes cambiar los valores de las variables.',
+                )),
       ],
     ),
     MisionBio(
       titulo: 'Integradora',
-      subtitulo: 'El mapa del tesoro',
+      subtitulo: 'La tienda del héroe',
       emoji: '🏆',
-      color: Color(0xFFE65100),
-      intro: '¡Último desafío! Sigue y programa las instrucciones del mapa para encontrar el tesoro del reino.',
-      mensajeFinal: '¡Encontraste el tesoro del reino!',
+      color: Color(0xFF00897B),
+      intro: '¡Último desafío! Tu héroe va de compras. Cada compra cambia la variable «monedas».',
+      mensajeFinal: '¡Tu héroe está listo para la aventura!',
       pasos: [
-        PasoBio('Las pistas del mapa', TipoPasoBio.reto, 'p2_int_sit', (a) => situacion(
-              a,
-              titulo: 'Las pistas del mapa',
-              color: const Color(0xFFE65100),
-              escenas: const [
-                EscenaBio(
-                  titulo: 'La primera pista',
-                  narracion: 'El mapa dice: “Camina hacia donde sale el sol”. El robot no sabe qué hacer.',
-                  emojis: '🗺️🤖',
-                  pregunta: '¿Cómo mejorarías la instrucción?',
-                  opciones: ['Avanza 3 cuadros hacia la derecha', 'Camina feliz', 'Ve por ahí'],
-                  correcta: 0,
-                  explicacion: 'Una instrucción precisa no deja dudas.',
-                ),
-                EscenaBio(
-                  titulo: 'El orden',
-                  narracion: 'Las pistas están revueltas: “abre el cofre”, “camina al árbol”, “cava un hoyo”.',
-                  emojis: '🌳⛏️🧰',
-                  pregunta: '¿Cuál es el orden correcto?',
-                  opciones: ['Caminar al árbol, cavar, abrir el cofre', 'Abrir el cofre, cavar, caminar', 'Cavar, abrir, caminar'],
-                  correcta: 0,
-                  explicacion: 'Un algoritmo es ordenado.',
-                ),
-                EscenaBio(
-                  titulo: 'El dibujo',
-                  narracion: 'Quieres dibujar el algoritmo con figuras para que todos lo entiendan.',
-                  emojis: '🔷⬇️',
-                  pregunta: '¿Qué usarías?',
-                  opciones: ['Un diagrama de flujo', 'Un poema', 'Una foto'],
-                  correcta: 0,
-                  explicacion: 'Usa óvalos, rectángulos, rombos y flechas.',
-                ),
-                EscenaBio(
-                  titulo: 'El fin',
-                  narracion: 'Un amigo escribió un mapa que dice “camina y camina” sin parar nunca.',
-                  emojis: '♾️😵',
-                  pregunta: '¿Qué característica le falta a ese algoritmo?',
-                  opciones: ['Ser finito: debe terminar', 'Ser de colores', 'Ser largo'],
-                  correcta: 0,
-                  explicacion: 'Todo algoritmo tiene un fin.',
-                ),
-              ],
-              mensajeFinal: '¡Descifraste las pistas! Ahora programa al robot.',
-            )),
-        PasoBio('Programa el camino al tesoro', TipoPasoBio.simulacion, 'p2_int_robot', (a) => robot(
-              a,
-              seccion: 'Integradora',
-              titulo: 'Camino al tesoro',
-              color: const Color(0xFFE65100),
-              mensajeFinal: '¡El robot encontró el tesoro con tu secuencia!',
-              niveles: const [
-                NivelRobot(
-                  titulo: 'El tesoro',
-                  instruccion: 'Programa la secuencia completa: llega al tesoro 🏁 y recoge la gema 💎 del camino.',
-                  mapa: ['S..##', '##.##', '##.GM'],
-                  bloques: conGemas,
-                  logro: 'Secuencia perfecta: precisa, ordenada y finita.',
-                  pista: 'Avanza 2, gira a la derecha, avanza 2, gira a la izquierda, avanza, recoge y avanza.',
-                ),
-              ],
-            )),
-        PasoBio('Supercerebro de algoritmos', TipoPasoBio.reto, 'p2_int_quiz', (a) => miniMision(
-              a,
-              color: const Color(0xFFE65100),
-              fases: [
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: '¿Con qué empieza y termina todo algoritmo?',
-                    opciones: ['Con Inicio y Fin', 'Con un dibujo', 'Con una pregunta'],
-                    correcta: 0,
-                    explicacion: 'Así se marcan sus límites.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: '¿Qué figura del diagrama de flujo es un proceso?',
-                    opciones: ['El rectángulo', 'El rombo', 'El óvalo'],
-                    correcta: 0,
-                    explicacion: 'Ahí van los cálculos.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: '¿Qué pasa si cambias el orden de una secuencia?',
-                    opciones: ['El resultado puede cambiar o fallar', 'Nada', 'Se hace más rápido siempre'],
-                    correcta: 0,
-                    explicacion: 'En una secuencia el orden importa.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: '¿Cuál es una instrucción precisa?',
-                    opciones: ['Gira a la izquierda', 'Muévete un poquito', 'Haz algo'],
-                    correcta: 0,
-                    explicacion: 'No deja dudas.',
-                  ),
-                ], color: const Color(0xFFE65100), instruccion: 'Demuestra todo lo que sabes de algoritmos.'),
-              ],
-              mensajeFinal: '¡Ganaste la insignia «Maestro de los Algoritmos»!',
-            )),
+        PasoBio('La tienda del héroe', TipoPasoBio.juego, 'p2_int_tienda', (a) => TiendaHeroe(actividad: a, color: const Color(0xFF00897B))),
+        PasoBio(
+            'Supercerebro de datos',
+            TipoPasoBio.reto,
+            'p2_int_quiz',
+            (a) => miniMision(
+                  a,
+                  color: const Color(0xFF00897B),
+                  fases: [
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: '¿Qué es una variable?',
+                        opciones: ['Una caja con nombre que guarda un dato', 'Un error del programa', 'Una pieza del teclado'],
+                        correcta: 0,
+                        explicacion: 'Su valor puede cambiar.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Cuál variable guarda una palabra?',
+                        opciones: ['color = "azul"', 'vidas = 3', 'puntos = 50'],
+                        correcta: 0,
+                        explicacion: 'Las palabras van entre comillas.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: 'monedas = 20. Compras una espada de 8. ¿Cómo se escribe?',
+                        opciones: ['monedas = monedas − 8', 'monedas = 8', 'espada = monedas'],
+                        correcta: 0,
+                        explicacion: 'A lo que había se le restan 8.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Qué lenguaje se usa mucho para las páginas de internet?',
+                        opciones: ['JavaScript', 'C++', 'Ninguno'],
+                        correcta: 0,
+                        explicacion: 'JavaScript hace que las páginas se muevan.',
+                      ),
+                    ], color: const Color(0xFF00897B), instruccion: 'Demuestra todo lo que sabes.'),
+                  ],
+                  mensajeFinal: '¡Ganaste la insignia «Guardián de los Datos»!',
+                )),
       ],
     ),
   ],

@@ -19,7 +19,7 @@ import '../ciencia/piensa_antes.dart';
 /// Juegos de los temas de Programación, por número de tema.
 final temasPro = <int, TemaBio>{1: proTema1, 2: proTema2, 3: proTema3, 4: proTema4, 5: proTema5};
 
-const _emojisTema = {1: '🧠', 2: '📜', 3: '🧩', 4: '🔁', 5: '🐞'};
+const _emojisTema = {1: '🧠', 2: '📦', 3: '🔀', 4: '🔁', 5: '🚀'};
 
 /// Mapa del mundo de Programación: "El reino de los algoritmos".
 class ProgramacionScreen extends StatelessWidget {
@@ -35,7 +35,7 @@ class ProgramacionScreen extends StatelessWidget {
         emojis: _emojisTema,
         colorFondo: const Color(0xFF1A91AC),
         fondo: const FondoProgramacion(FondoPro.reino),
-        descripcion: 'Aprende a pensar como programador, crea algoritmos y programa con bloques.',
+        descripcion: 'Crea tu héroe, guarda datos, toma decisiones, repite y crea tus propios proyectos.',
         extra: (context, ancho, enFila) => TarjetaLaboratorio(ancho: ancho, enFila: enFila),
       );
 }

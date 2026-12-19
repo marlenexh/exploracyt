@@ -90,6 +90,6 @@ final mundos = <Mundo>[
     'Máquinas inteligentes', 'Encuentra el patrón', 'Enseña a una máquina',
     'Inteligencia en acción', 'Usa la IA con cuidado'])),
   Mundo('pro', 'Programación', 'El reino de los algoritmos', Icons.code, const Color.fromARGB(255, 26, 145, 172), _temas('pro', [
-    'Piensa como programador', 'Sigue las instrucciones', 'Programa con bloques',
-    'Repite y decide', 'Encuentra el error'])),
+    'Piensa como programador', 'Guarda datos', 'Toma decisiones',
+    'Repite', 'Crea, comparte y mejora'])),
 ];

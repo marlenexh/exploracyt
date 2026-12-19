@@ -65,28 +65,28 @@ const enlacesVideos = <String, String>{
 
   // ===== Programación · Tema 1: Piensa como programador =====
   'programacion_1': '', // Misión 1 · ¿qué es programar?
-  'programacion_2': '', // Misión 2 · pensamiento computacional
-  'programacion_3': 'https://youtu.be/ibsOa90EYq0?si=i6IjkLMn2cZU1fyU', // Misión 3 · resolver problemas
+  'programacion_2': '', // Misión 2 · hardware y software
+  'programacion_3': 'https://youtu.be/ibsOa90EYq0?si=i6IjkLMn2cZU1fyU', // Misión 3 · pensamiento computacional
 
-  // ===== Programación · Tema 2: Sigue las instrucciones =====
-  'algoritmos_1': '', // Misión 1 · los algoritmos
-  'algoritmos_2': '', // Misión 2 · las secuencias
-  'algoritmos_3': 'https://youtu.be/VZe9tjqa9xw?si=lYzrQe97rWZJ09L0', // Misión 3 · diagramas de flujo
+  // ===== Programación · Tema 2: Guarda datos =====
+  'datos_1': '', // Misión 1 · los códigos y los lenguajes
+  'datos_2': '', // Misión 2 · las variables
+  'datos_3': '', // Misión 3 · cambia los valores
 
-  // ===== Programación · Tema 3: Programa con bloques =====
-  'bloques_1': '', // Misión 1 · programar con bloques
-  'bloques_2': '', // Misión 2 · programa al robot
-  'bloques_3': 'https://youtu.be/LtCQhxqGeZY?si=lw5x3ASWvHE7h_CH', // Misión 3 · dibuja con código
+  // ===== Programación · Tema 3: Toma decisiones =====
+  'decide_1': '', // Misión 1 · si… entonces
+  'decide_2': '', // Misión 2 · si… si no
+  'decide_3': '', // Misión 3 · decisiones con variables
 
-  // ===== Programación · Tema 4: Repite y decide =====
-  'repite_1': '', // Misión 1 · las decisiones
-  'repite_2': '', // Misión 2 · los ciclos
-  'repite_3': 'https://youtu.be/rNY5eWogl18?si=0vp90NI8GWJhT7wy', // Misión 3 · ciclos y decisiones
+  // ===== Programación · Tema 4: Repite =====
+  'repite_1': '', // Misión 1 · repetir varias veces
+  'repite_2': '', // Misión 2 · repetir hasta que
+  'repite_3': 'https://youtu.be/rNY5eWogl18?si=0vp90NI8GWJhT7wy', // Misión 3 · repetir y decidir
 
-  // ===== Programación · Tema 5: Encuentra el error =====
-  'errores_1': '', // Misión 1 · los bugs
-  'errores_2': '', // Misión 2 · depurar algoritmos
-  'errores_3': 'https://youtu.be/eJ89uDLNzco?si=rLHa45QnSsLeyg5S', // Misión 3 · depurar programas
+  // ===== Programación · Tema 5: Crea, comparte y mejora =====
+  'errores_1': '', // Misión 1 · los errores son pistas
+  'errores_2': '', // Misión 2 · crea tu proyecto
+  'errores_3': 'https://youtu.be/eJ89uDLNzco?si=rLHa45QnSsLeyg5S', // Misión 3 · programa un robot
 
   // ===== Química · Tema 1: El mundo de los materiales =====
   'materiales_1': '', // Misión 1 · los materiales

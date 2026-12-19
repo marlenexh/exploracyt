@@ -13,6 +13,10 @@ class ProgressStore extends ChangeNotifier {
   String? ultimaMision;
   bool sonido = true, musica = true, textoGrande = false, reducirAnim = false;
   String avatar = 'zati';
+
+  /// Héroe del mundo de Programación ("emoji|color|nombre"); vacío si aún no se crea.
+  String heroe = '';
+  bool _cargado = false;
   final Set<String> completadas = {};
   final Set<String> recompensas = {}; // Set: nunca hay duplicados
 
@@ -36,6 +40,8 @@ class ProgressStore extends ChangeNotifier {
     textoGrande = _p.getBool('$_v.textoGrande') ?? false;
     reducirAnim = _p.getBool('$_v.reducirAnim') ?? false;
     avatar = _p.getString('$_v.avatar') ?? 'zati';
+    heroe = _p.getString('$_v.heroe') ?? '';
+    _cargado = true;
     completadas.addAll(_p.getStringList('$_v.completadas') ?? []);
     recompensas.addAll(_p.getStringList('$_v.recompensas') ?? []);
     // Tema 1: solo hay insignia al terminar todo el tema.
@@ -73,6 +79,12 @@ class ProgressStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> guardarHeroe(String h) async {
+    heroe = h;
+    if (_cargado) await _p.setString('$_v.heroe', h);
+    notifyListeners();
+  }
+
   /// Borra todo el progreso y el perfil de este dispositivo.
   Future<void> reiniciar() async {
     await _p.clear();
@@ -81,6 +93,7 @@ class ProgressStore extends ChangeNotifier {
     ultimaMision = null;
     sonido = musica = true;
     textoGrande = reducirAnim = false;
+    heroe = '';
     completadas.clear();
     recompensas.clear();
     notifyListeners();

@@ -66,7 +66,8 @@ class EstudioVideojuegosState extends State<EstudioVideojuegos> with SingleTicke
   bool probado = false;
   bool ganado = false;
   int _pruebas = 0;
-  String _mensaje = '¡Te damos la bienvenida al laboratorio de programación! Crea tu propio videojuego: elige personaje y escenario, y programa qué pasa con cada evento. Luego presiona “Probar juego”.';
+  String _mensaje =
+      '¡Te damos la bienvenida al laboratorio de programación! Crea tu propio videojuego: elige personaje y escenario, y programa qué pasa con cada evento. Luego presiona “Probar juego”.';
 
   // Estado de la partida
   double _x = 304, _t = 0, _spawn = 0;
@@ -137,9 +138,7 @@ class EstudioVideojuegosState extends State<EstudioVideojuegos> with SingleTicke
     if (!jugando) return;
     setState(() {
       _t += dt;
-      final dir = _mov == 0
-          ? 0
-          : _accionMover(_mov < 0 ? config.izquierda : config.derecha, _mov < 0 ? -1 : 1);
+      final dir = _mov == 0 ? 0 : _accionMover(_mov < 0 ? config.izquierda : config.derecha, _mov < 0 ? -1 : 1);
       _x = (_x + dir * 260 * dt).clamp(24.0, ancho - 24);
       if (config.caer == 0) {
         _spawn -= dt;
@@ -273,16 +272,18 @@ class EstudioVideojuegosState extends State<EstudioVideojuegos> with SingleTicke
             height: 352,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: Reloj(builder: (_, t) => CustomPaint(painter: _PintorJuego(esc, _personajes[config.personaje], 115, const [], t, null, null, vistaPrevia: true))),
+              child: Reloj(
+                  builder: (_, t) => CustomPaint(painter: _PintorJuego(esc, _personajes[config.personaje], 115, const [], t, null, null, vistaPrevia: true))),
             ),
           ),
           Positioned(
             left: 244,
             top: 420,
-            child: Tooltip(message: 'Probar juego', child: BotonJuego(texto: 'Probar juego', icono: Icons.sports_esports_rounded, color: const Color(0xFF2DB84C), onTap: jugar)),
+            child: Tooltip(
+                message: 'Probar juego',
+                child: BotonJuego(texto: 'Probar juego', icono: Icons.sports_esports_rounded, color: const Color(0xFF2DB84C), onTap: jugar)),
           ),
-          if (listo)
-            Positioned(left: 640, top: 420, child: BotonSiguiente(texto: 'Publicar juego', onTap: publicar)),
+          if (listo) Positioned(left: 640, top: 420, child: BotonSiguiente(texto: 'Publicar juego', onTap: publicar)),
         ],
         if (jugando) ...[
           Positioned(
@@ -304,13 +305,24 @@ class EstudioVideojuegosState extends State<EstudioVideojuegos> with SingleTicke
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),
-                child: CustomPaint(painter: _PintorJuego(esc, _personajes[config.personaje], _x, _objs, _t, puntos, vidas, sinCaer: config.caer != 0 && _t > 4)),
+                child:
+                    CustomPaint(painter: _PintorJuego(esc, _personajes[config.personaje], _x, _objs, _t, puntos, vidas, sinCaer: config.caer != 0 && _t > 4)),
               ),
             ),
           ),
-          Positioned(left: 250, top: 418, child: _BotonFlecha(icono: Icons.arrow_back_rounded, etiqueta: 'Flecha izquierda', onCambio: (v) => _mov = v ? -1 : (_mov == -1 ? 0 : _mov))),
-          Positioned(left: 330, top: 418, child: _BotonFlecha(icono: Icons.arrow_forward_rounded, etiqueta: 'Flecha derecha', onCambio: (v) => _mov = v ? 1 : (_mov == 1 ? 0 : _mov))),
-          Positioned(left: 700, top: 420, child: Tooltip(message: 'Detener prueba', child: BotonJuego(texto: 'Detener', icono: Icons.stop_rounded, color: const Color(0xFFE53935), onTap: detener))),
+          Positioned(
+              left: 250,
+              top: 418,
+              child: _BotonFlecha(icono: Icons.arrow_back_rounded, etiqueta: 'Flecha izquierda', onCambio: (v) => _mov = v ? -1 : (_mov == -1 ? 0 : _mov))),
+          Positioned(
+              left: 330,
+              top: 418,
+              child: _BotonFlecha(icono: Icons.arrow_forward_rounded, etiqueta: 'Flecha derecha', onCambio: (v) => _mov = v ? 1 : (_mov == 1 ? 0 : _mov))),
+          Positioned(
+              left: 700,
+              top: 420,
+              child: Tooltip(
+                  message: 'Detener prueba', child: BotonJuego(texto: 'Detener', icono: Icons.stop_rounded, color: const Color(0xFFE53935), onTap: detener))),
         ],
         const BotonVolverEscena(),
       ],
@@ -346,7 +358,8 @@ class EstudioVideojuegosState extends State<EstudioVideojuegos> with SingleTicke
     const efectoN = ['restar 1 vida', 'sumar 1 punto', 'no hacer nada'];
     return Container(
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(color: const Color(0xFFF9F9FB), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFB0BEC5), width: 2)),
+      decoration:
+          BoxDecoration(color: const Color(0xFFF9F9FB), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFB0BEC5), width: 2)),
       child: SingleChildScrollView(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -359,18 +372,23 @@ class EstudioVideojuegosState extends State<EstudioVideojuegos> with SingleTicke
               '🚩 al empezar, repetir siempre:',
               chip('Bloque al empezar', ['hacer caer ${esc.premio} y ${esc.peligro}', 'no hacer nada'][config.caer], colorControl,
                   () => config.caer = (config.caer + 1) % 2)),
-          evento('⌨️ cuando presiono ⬅️', chip('Bloque flecha izquierda', mover[config.izquierda], colorMovimiento, () => config.izquierda = (config.izquierda + 1) % 3)),
-          evento('⌨️ cuando presiono ➡️', chip('Bloque flecha derecha', moverD[config.derecha], colorMovimiento, () => config.derecha = (config.derecha + 1) % 3)),
+          evento('⌨️ cuando presiono ⬅️',
+              chip('Bloque flecha izquierda', mover[config.izquierda], colorMovimiento, () => config.izquierda = (config.izquierda + 1) % 3)),
+          evento(
+              '⌨️ cuando presiono ➡️', chip('Bloque flecha derecha', moverD[config.derecha], colorMovimiento, () => config.derecha = (config.derecha + 1) % 3)),
           evento('💥 cuando $p toca ${esc.premio}', chip('Bloque premio', efectoP[config.premio], colorAccion, () => config.premio = (config.premio + 1) % 3)),
-          evento('💥 cuando $p toca ${esc.peligro}', chip('Bloque peligro', efectoN[config.peligro], colorAccion, () => config.peligro = (config.peligro + 1) % 3)),
+          evento('💥 cuando $p toca ${esc.peligro}',
+              chip('Bloque peligro', efectoN[config.peligro], colorAccion, () => config.peligro = (config.peligro + 1) % 3)),
           evento(
               '🏆 si puntos =',
               Wrap(spacing: 4, children: [
                 chip('Bloque meta', config.meta < 3 ? '${ConfigJuego.metas[config.meta]}' : 'nunca', colorControl, () => config.meta = (config.meta + 1) % 4),
                 const Text('entonces ganar', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF5D4037))),
               ])),
-          evento('💔 si vidas = 0', chip('Bloque perder', ['terminar el juego', 'no hacer nada'][config.perder], colorControl, () => config.perder = (config.perder + 1) % 2)),
-          evento('⚙️ velocidad del juego', chip('Bloque velocidad', ['lenta', 'normal', 'rápida'][config.velocidad], colorControl, () => config.velocidad = (config.velocidad + 1) % 3)),
+          evento('💔 si vidas = 0',
+              chip('Bloque perder', ['terminar el juego', 'no hacer nada'][config.perder], colorControl, () => config.perder = (config.perder + 1) % 2)),
+          evento('⚙️ velocidad del juego',
+              chip('Bloque velocidad', ['lenta', 'normal', 'rápida'][config.velocidad], colorControl, () => config.velocidad = (config.velocidad + 1) % 3)),
         ]),
       ),
     );
@@ -392,7 +410,11 @@ class _BotonFlecha extends StatelessWidget {
           child: Container(
             width: 70,
             height: 54,
-            decoration: BoxDecoration(color: colorMovimiento, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.white, width: 3), boxShadow: const [BoxShadow(color: Color(0xFF2D5FB0), offset: Offset(0, 4))]),
+            decoration: BoxDecoration(
+                color: colorMovimiento,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.white, width: 3),
+                boxShadow: const [BoxShadow(color: Color(0xFF2D5FB0), offset: Offset(0, 4))]),
             child: Icon(icono, color: Colors.white, size: 34),
           ),
         ),
@@ -410,11 +432,13 @@ class _PintorJuego extends CustomPainter {
 
   @override
   void paint(Canvas c, Size s) {
-    c.drawRect(Offset.zero & s, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: esc.cielo).createShader(Offset.zero & s));
+    c.drawRect(Offset.zero & s,
+        Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: esc.cielo).createShader(Offset.zero & s));
     switch (esc.nombre) {
       case 'espacio':
         for (var k = 0; k < 40; k++) {
-          c.drawCircle(Offset((k * 97 % 600) / 600 * s.width, (k * 53 % 340) / 340 * s.height), 1.2, relleno(Colors.white.withValues(alpha: 0.4 + 0.4 * math.sin(t * 2 + k).abs())));
+          c.drawCircle(Offset((k * 97 % 600) / 600 * s.width, (k * 53 % 340) / 340 * s.height), 1.2,
+              relleno(Colors.white.withValues(alpha: 0.4 + 0.4 * math.sin(t * 2 + k).abs())));
         }
         dibujarEmoji(c, '🪐', Offset(s.width * 0.82, s.height * 0.2), s.height * 0.16);
       case 'bosque':
@@ -441,8 +465,11 @@ class _PintorJuego extends CustomPainter {
     }
     dibujarEmoji(c, personaje, Offset(x, s.height - 44), 52);
     textoEn(c, '${esc.premio} Puntos: $puntos', const Offset(80, 18), tam: 15, color: Colors.white, fondo: const Color(0x99000000));
-    textoEn(c, '❤️ Vidas: $vidas', Offset(s.width - 70, 18), tam: 15, color: Colors.white, fondo: (vidas ?? 1) <= 0 ? const Color(0xCCE53935) : const Color(0x99000000));
-    if (sinCaer) textoEn(c, 'No cae nada… ¿programaste el bloque “al empezar”?', Offset(s.width / 2, s.height / 2), tam: 15, color: Colors.white, fondo: const Color(0xAA000000));
+    textoEn(c, '❤️ Vidas: $vidas', Offset(s.width - 70, 18),
+        tam: 15, color: Colors.white, fondo: (vidas ?? 1) <= 0 ? const Color(0xCCE53935) : const Color(0x99000000));
+    if (sinCaer)
+      textoEn(c, 'No cae nada… ¿programaste el bloque “al empezar”?', Offset(s.width / 2, s.height / 2),
+          tam: 15, color: Colors.white, fondo: const Color(0xAA000000));
   }
 
   @override

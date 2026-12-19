@@ -221,56 +221,38 @@ const predicciones = <String, Prediccion>{
       'Si los ejemplos no son variados, la IA aprende con sesgo: solo reconoce lo que vio. Por eso los datos deben ser variados.'),
 
   // ---------------- Programación ----------------
-  'p1_m3_robot': Prediccion(
-      'Si le dices al robot «avanza 2» y después «gira a la derecha», ¿qué crees que hará?',
-      ['Camina 2 casillas y después gira', 'Gira primero y luego camina', 'No hace nada'],
-      'El robot sigue las instrucciones en orden, una por una, exactamente como se las diste.'),
-  'p2_m2_robot': Prediccion(
-      'Si cambias el orden de las instrucciones del robot, ¿qué crees que pasará?',
-      ['Hará un camino diferente', 'Hará exactamente lo mismo', 'Se apagará'],
-      'El orden importa: con los mismos bloques en otro orden, el robot hace otro recorrido.'),
-  'p2_int_robot': Prediccion(
-      'Antes de programar el camino al tesoro, ¿qué crees que conviene hacer?',
-      ['Mirar el mapa y planear el camino', 'Poner bloques al azar', 'Programar sin mirar el mapa'],
-      'Los programadores primero piensan y planean (un algoritmo) y después escriben el programa.'),
-  'p3_m2_robot': Prediccion(
-      '¿Qué crees que pasa si un bloque manda al robot contra una pared?',
-      ['Choca y hay que corregir el programa', 'Atraviesa la pared', 'Salta la pared'],
-      'El robot no piensa por sí mismo: hace lo que dice el programa. Si el programa está mal, hay que corregirlo.'),
-  'p3_m3_dibujo': Prediccion('Para que el robot dibuje un cuadrado, ¿cuántas veces crees que debe girar?', ['4 veces', '1 vez', '10 veces'],
-      'Un cuadrado tiene 4 lados iguales: avanza y gira, 4 veces.'),
-  'p3_int_robot': Prediccion(
-      'En una fábrica, ¿para qué crees que sirve programar un robot?',
-      ['Para que haga tareas repetidas sin equivocarse', 'Para que juegue', 'Para que descanse'],
-      'Los robots son muy buenos para repetir la misma tarea muchas veces, siempre igual.'),
-  'p4_m1_robot': Prediccion('Si el robot tiene la instrucción «SI hay pared → gira», ¿qué crees que hará cuando NO hay pared?',
-      ['Sigue avanzando', 'Gira de todos modos', 'Se detiene para siempre'], 'La condición solo se cumple cuando hay pared. Si no hay, el robot no gira.'),
+  'p1_int_robot': Prediccion(
+      'Si le dices a tu héroe «avanzar» y después «girar a la derecha», ¿qué crees que hará?',
+      ['Camina una casilla y después gira', 'Gira primero y luego camina', 'No hace nada'],
+      'La computadora sigue las instrucciones en orden, una por una, exactamente como se las diste.'),
+  'p4_m1_robot': Prediccion(
+      'Para que el robot avance 7 casillas, ¿qué crees que es mejor?',
+      ['Usar «repetir 7 veces: avanzar»', 'Poner 7 bloques iguales sin repetir', 'No se puede'],
+      'Un ciclo (repetir) hace lo mismo varias veces con un solo bloque: el programa queda más corto.'),
   'p4_m2_robot': Prediccion(
-      'Para que el robot avance 5 casillas, ¿qué crees que es mejor?',
-      ['Usar «repite 5 veces: avanza»', 'Poner muchos bloques iguales', 'No se puede'],
-      'Un ciclo (repite) hace lo mismo varias veces con un solo bloque: el programa queda más corto.'),
-  'p4_m3_robot': Prediccion(
-      '¿Qué crees que hace que un robot sea «autónomo»?',
-      ['Decide solo usando sensores y condiciones', 'Alguien lo maneja con un control', 'Que no se mueve'],
-      'Un robot autónomo usa sensores para saber qué hay a su alrededor y condiciones para decidir qué hacer.'),
+      'Si no sabes cuántas casillas hay hasta la meta, ¿qué crees que conviene usar?',
+      ['«Mientras no llegue a la meta: avanzar»', '«Repetir 3 veces»', 'Un solo «avanzar»'],
+      'El ciclo «mientras» se repite hasta que pasa algo, así no necesitas contar las casillas.'),
+  'p4_m2_3d': Prediccion(
+      'Si el robot mira a la derecha y le dices «girar a la derecha», ¿hacia dónde quedará mirando?',
+      ['Hacia abajo', 'Hacia arriba', 'Hacia la izquierda'],
+      'Girar a la derecha es dar un cuarto de vuelta como las manecillas del reloj: de mirar a la derecha pasa a mirar hacia abajo.'),
+  'p4_m3_robot': Prediccion('Si el robot tiene la instrucción «si hay pared → girar», ¿qué crees que hará cuando NO hay pared?',
+      ['Sigue avanzando', 'Gira de todos modos', 'Se detiene para siempre'], 'La condición solo se cumple cuando hay pared. Si no hay, el robot no gira.'),
   'p4_int_robot': Prediccion(
-      'Para salir de un laberinto, ¿qué crees que ayuda más al robot?',
-      ['Repetir y decidir: avanzar y girar cuando hay pared', 'Avanzar siempre derecho', 'Girar sin parar'],
-      'Combinar ciclos y condiciones permite que el robot encuentre la salida.'),
-  'p5_m2_caza': Prediccion(
-      'Si un programa no hace lo que esperabas, ¿qué crees que conviene hacer?',
-      ['Revisarlo paso a paso para encontrar el error', 'Borrarlo todo', 'Ignorarlo'],
-      'Revisar con calma cada instrucción ayuda a encontrar el error. A eso se le llama depurar.'),
-  'p5_m3_robot': Prediccion(
+      'Para salir de un laberinto, ¿qué crees que ayuda más a tu héroe?',
+      ['Repetir y decidir: avanzar o girar si hay pared', 'Avanzar siempre derecho', 'Girar sin parar'],
+      'Repetir y decidir al mismo tiempo permite encontrar la salida aunque el laberinto cambie.'),
+  'p5_m1_robot': Prediccion(
       'El robot debía llegar a la meta pero chocó. ¿Dónde crees que está el error?',
       ['En alguna instrucción del programa', 'En la pared', 'En la meta'],
-      'El robot hace justo lo que dice el programa. Si chocó, alguna instrucción está mal.'),
-  'p5_m3_dibujo': Prediccion('El robot debía dibujar un cuadrado y dibujó un lado de más. ¿Qué crees que hay que cambiar?',
-      ['Las veces que se repite', 'El color del lápiz', 'Nada'], 'Si dibujó de más, el ciclo se repitió demasiadas veces.'),
-  'p5_int_caza': Prediccion(
-      '¿Qué crees que es un «bug» en programación?',
-      ['Un error en el programa', 'Un insecto dentro de la computadora', 'Un tipo de robot'],
-      'Bug significa «bicho» en inglés. Así se llama a los errores de los programas.'),
+      'El robot hace justo lo que dice el programa. Si chocó, esa es la pista: alguna instrucción está mal.'),
+  'p5_m3_robot': Prediccion('Para que el robot pinte un cuadrado, ¿cuántas veces crees que debe girar?', ['4 veces', '1 vez', '10 veces'],
+      'Un cuadrado tiene 4 lados iguales: avanza y gira, 4 veces.'),
+  'p5_int_robot': Prediccion(
+      'Para pintar la letra T, ¿qué crees que conviene hacer antes de poner bloques?',
+      ['Mirar la figura y planear el camino', 'Poner bloques al azar', 'Pintar sin mirar'],
+      'Los programadores primero piensan y planean (un algoritmo) y después escriben el programa.'),
 
   // ---------------- Laboratorios finales ----------------
   'bio-lab': Prediccion(
@@ -305,10 +287,6 @@ const predicciones = <String, Prediccion>{
       'El murciélago vuela, tiene pelo y toma leche de su mamá. ¿Qué crees que dirá la red neuronal?',
       ['Mamífero', 'Ave', 'No puede decidir nada'],
       'Aunque vuela, el murciélago tiene pelo y toma leche: es un mamífero. La red suma todas las pistas, no solo una.'),
-  'p2_m2_3d': Prediccion(
-      'Si el robot mira a la derecha y le dices «girar a la derecha», ¿hacia dónde quedará mirando?',
-      ['Hacia abajo', 'Hacia arriba', 'Hacia la izquierda'],
-      'Girar a la derecha es dar un cuarto de vuelta como las manecillas del reloj: de mirar a la derecha pasa a mirar hacia abajo.'),
   'f5_m1_3d': Prediccion(
       '¿Qué planeta crees que da la vuelta al Sol más rápido?',
       ['Mercurio, el más cercano al Sol', 'Neptuno, el más lejano', 'Todos tardan lo mismo'],

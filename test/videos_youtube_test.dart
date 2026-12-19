@@ -61,8 +61,9 @@ void main() {
     final claves = {...ConfiguracionJuego.videosPorDefecto.keys, for (final t in temas) ...t.videos.keys};
     expect(enlacesVideos.keys.toSet(), claves);
     expect(enlacesVideos.length, 92);
-    // 32 videos: uno por tema (misión 3) y uno por misión en Biología tema 1
-    expect(enlacesVideos.values.where((v) => v.trim().isNotEmpty).length, 32);
+    // 30 videos: uno por tema (misión 3) y uno por misión en Biología tema 1.
+    // Programación temas 2 y 3 aún no tienen video.
+    expect(enlacesVideos.values.where((v) => v.trim().isNotEmpty).length, 30);
     for (final MapEntry(:key, :value) in enlacesVideos.entries) {
       if (value.trim().isNotEmpty) expect(idYoutube(value), isNotNull, reason: 'El enlace de “$key” no es un video de YouTube válido');
     }

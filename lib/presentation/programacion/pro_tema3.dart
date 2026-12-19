@@ -4,374 +4,466 @@ import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
 import 'fondos_pro.dart';
 import 'ilustraciones_pro.dart';
-import 'pro_tema1.dart' show robot, conGemas;
-import 'robot.dart';
-import '../minijuegos/minijuegos.dart';
+import 'variables.dart';
 
-/// Programación · Tema 3: Programa con bloques.
+/// Programación · Tema 3: Toma decisiones (si… entonces… si no).
 
-const _c1 = Color(0xFFFFAB19);
-const _c2 = Color(0xFF4C97FF);
-const _c3 = Color(0xFF9966FF);
-const _ci = Color(0xFFEF6C00);
+const _c1 = Color(0xFF00897B);
+const _c2 = Color(0xFF3949AB);
+const _c3 = Color(0xFFEF6C00);
+const _ci = Color(0xFFFFAB19);
+
+const programasDecisiones = [
+  ProgramaVar(
+    titulo: '¿Fin del juego?',
+    instrucciones: [
+      Instr.asignar('vidas', 1, nota: '❤️ te queda 1 vida'),
+      Instr.sumar('vidas', -1, nota: '👾 te toca un bicho'),
+      Instr.si('vidas', '==', 0, [Instr.mostrar('Fin del juego 😵')], sino: [Instr.mostrar('¡Sigue jugando!')]),
+    ],
+    pregunta: '¿Qué aparecerá en la pantalla?',
+    opciones: ['Fin del juego 😵', '¡Sigue jugando!', 'Las dos cosas'],
+    logro: 'vidas llegó a 0, la condición fue verdadera y el programa tomó el camino del «si».',
+  ),
+  ProgramaVar(
+    titulo: '¿Ganaste?',
+    instrucciones: [
+      Instr.asignar('puntos', 8, nota: '⭐ llevas 8 puntos'),
+      Instr.sumar('puntos', 3, nota: '⭐ atrapas 3 más'),
+      Instr.si('puntos', '>=', 10, [Instr.mostrar('¡Ganaste! 🏆')], sino: [Instr.mostrar('Te faltan puntos')]),
+    ],
+    pregunta: '¿Qué aparecerá en la pantalla?',
+    opciones: ['¡Ganaste! 🏆', 'Te faltan puntos', 'Nada'],
+    logro: '8 + 3 = 11. Como 11 es mayor o igual que 10, ¡ganaste!',
+  ),
+  ProgramaVar(
+    titulo: 'La puerta secreta',
+    instrucciones: [
+      Instr.preguntar('clave', ['sol', 'luna'], nota: '🔑 escribe la clave'),
+      Instr.si('clave', '==', 'sol', [Instr.mostrar('La puerta se abre 🚪')], sino: [Instr.mostrar('Clave incorrecta 🔒')]),
+    ],
+    antes: false,
+    pregunta: 'Si alguien escribe «luna», ¿qué pasará?',
+    opciones: ['Clave incorrecta 🔒', 'La puerta se abre 🚪', 'El programa se apaga'],
+    logro: 'Solo «sol» cumple la condición. Con cualquier otra clave, el programa toma el camino del «si no».',
+  ),
+];
+
+const programasCamino = [
+  ProgramaVar(
+    titulo: 'El río',
+    instrucciones: [
+      Instr.preguntar('camino', ['bosque', 'río'], nota: '🗺️ elige el camino'),
+      Instr.si('camino', '==', 'río', [Instr.mostrar('Necesitas el bote 🚣')], sino: [Instr.mostrar('Cuidado con el lobo 🐺')]),
+    ],
+    antes: false,
+    pregunta: 'Si tu héroe elige el bosque, ¿qué le dice el programa?',
+    opciones: ['Cuidado con el lobo 🐺', 'Necesitas el bote 🚣', 'Nada'],
+    logro: 'El programa decidió según el dato que diste: eso es una decisión.',
+  ),
+  ProgramaVar(
+    titulo: 'El puente',
+    instrucciones: [
+      Instr.asignar('monedas', 5, nota: '🪙 tu héroe tiene 5 monedas'),
+      Instr.si('monedas', '>=', 4, [Instr.mostrar('Pagas el puente y cruzas 🌉'), Instr.sumar('monedas', -4, nota: '🪙 pagas 4')],
+          sino: [Instr.mostrar('No te alcanza: busca otro camino')]),
+      Instr.mostrar('Te quedan {monedas} monedas'),
+    ],
+    pregunta: '¿Cuántas monedas le quedarán a tu héroe?',
+    opciones: ['1', '5', '4'],
+    logro: '5 es mayor o igual que 4: pagó el puente y le quedó 1 moneda.',
+  ),
+];
 
 final proTema3 = TemaBio(
   numero: 3,
   mundo: 'pro',
   estilo: estiloPro(FondoPro.bloques),
-  titulo: 'Programa con bloques',
-  saludo: 'En la programación por bloques, las instrucciones son piezas de colores que se encajan como un rompecabezas. ¡Así aprenden a programar millones de niñas y niños en todo el mundo!',
-  misionDelTema: 'La fábrica de bloques del reino necesita programadores. Conoce los tipos de bloques, programa al robot y dibuja figuras con código.',
+  titulo: 'Toma decisiones',
+  saludo: 'Todos los días decides: si llueve, llevas paraguas. ¡Los programas también deciden! Lo hacen revisando si algo es verdadero o falso.',
+  misionDelTema: 'Tu héroe llega a un cruce de caminos. Aprende a usar “si… entonces” y “si… si no” para que tus programas elijan el mejor camino.',
   color: _ci,
-  insignia: 'Programador de Bloques',
-  emojiInsignia: '🧩',
-  emojisPanel: const ['🟨', '🟦', '🟧', '🟪', '🟩'],
+  insignia: 'Experto en Decisiones',
+  emojiInsignia: '🔀',
+  emojisPanel: const ['❓', '✅', '❌', '🔀', '🚦'],
   videos: const {
-    'bloques_1': 'assets/videos/bloques_que_son.mp4',
-    'bloques_2': 'assets/videos/bloques_robot.mp4',
-    'bloques_3': 'assets/videos/bloques_dibujo.mp4',
+    'decide_1': 'assets/videos/decide_si.mp4',
+    'decide_2': 'assets/videos/decide_sino.mp4',
+    'decide_3': 'assets/videos/decide_variables.mp4',
   },
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: '¿Qué son los bloques?',
-      emoji: '🧩',
+      subtitulo: 'Si… entonces',
+      emoji: '❓',
       color: _c1,
-      intro: 'Los bloques de programación tienen colores y formas que te ayudan a armar programas sin errores de escritura. ¡Conócelos!',
-      mensajeFinal: '¡Ya conoces los bloques de programación!',
+      intro: 'Si el semáforo está en rojo, entonces te detienes. ¡Así deciden también los programas!',
+      mensajeFinal: '¡Tus programas ya pueden decidir!',
       pasos: [
-        PasoBio('Los bloques de colores', TipoPasoBio.explicacion, 'p3_m1_exp', (a) => explicacion(
-              a,
-              seccion: '1. Bloques',
-              titulo: 'Programar con bloques',
-              color: _c1,
-              il: ilBloques,
-              textos: const [
-                'La programación por bloques usa piezas visuales en lugar de escribir código. Cada bloque es una instrucción, y se encajan unos con otros para formar un programa.',
-                'Es perfecta para aprender: no hay errores de escritura, y puedes concentrarte en la lógica. Con bloques se crean juegos, animaciones e historias.',
-                'Cada color es una categoría: amarillo para eventos (cuándo empieza), azul para movimiento, morado para apariencia, naranja para control (repetir y decidir) y celeste para sensores (preguntas).',
-                'Con bloques puedes crear juegos, animaciones, historias y hasta programar robots. ¡Muchos programadores empezaron así!',
-              ],
-              izquierda: const [
-                Parte('eventos', 'Eventos', '(amarillo)', '🟨', Color(0xFFFFBF00), 'Indican cuándo empieza el programa, por ejemplo “al hacer clic en la bandera”.'),
-                Parte('movimiento', 'Movimiento', '(azul)', '🟦', Color(0xFF4C97FF), 'Mueven y giran al personaje.'),
-                Parte('apariencia', 'Apariencia', '(morado)', '🟪', Color(0xFF9966FF), 'Hacen que el personaje hable o cambie de disfraz.'),
-              ],
-              derecha: const [
-                Parte('control', 'Control', '(naranja)', '🟧', Color(0xFFFFAB19), 'Repiten instrucciones o deciden qué hacer.'),
-                Parte('sensores', 'Sensores', '(celeste)', '🟦', Color(0xFF5CB1D6), 'Hacen preguntas: ¿toca el borde?, ¿presionaron una tecla?'),
-                Parte('escenario', 'Escenario', '(donde pasa todo)', '🐱', Color(0xFF66BB6A), 'Ahí se ve lo que hace tu programa.'),
-              ],
-              resaltar: const {
-                2: {'eventos', 'movimiento', 'apariencia', 'control', 'sensores'},
-                3: {'escenario'},
-              },
-              mensajeFinal: '¡Ahora descubre qué puedes crear con bloques!',
-            )),
-        PasoBio('Programas de bloques', TipoPasoBio.explicacion, 'p3_m1_tarj', (a) => tarjetas(
-              a,
-              seccion: '2. Creaciones',
-              titulo: '¿Qué puedes crear con bloques?',
-              color: _c1,
-              textoZati: 'Con bloques se pueden crear muchas cosas. Toca cada tarjeta.',
-              grupos: const [
-                GrupoTarjetas('Creaciones', _c1, Icons.extension_rounded, [
-                  TarjetaInfo(Icons.sports_esports_rounded, 'Videojuegos', 'Un personaje que salta, junta puntos y esquiva obstáculos.'),
-                  TarjetaInfo(Icons.animation_rounded, 'Animaciones', 'Dibujos que se mueven, cambian de color y bailan.'),
-                  TarjetaInfo(Icons.menu_book_rounded, 'Historias interactivas', 'Personajes que platican y tú decides qué pasa.'),
-                  TarjetaInfo(Icons.smart_toy_rounded, 'Robots', 'Bloques que le dicen a un robot cómo moverse y qué hacer.'),
-                ]),
-                GrupoTarjetas('Cómo se usan', _c2, Icons.touch_app_rounded, [
-                  TarjetaInfo(Icons.pan_tool_alt_rounded, 'Arrastrar', 'Tomas un bloque de la paleta y lo llevas al programa.'),
-                  TarjetaInfo(Icons.link_rounded, 'Encajar', 'Los bloques se unen solo si tienen sentido juntos.'),
-                  TarjetaInfo(Icons.play_circle_rounded, 'Ejecutar', 'Presionas la bandera o “Ejecutar” y ves el resultado.'),
-                ]),
-              ],
-              mensajeFinal: '¡Con bloques cualquiera puede programar!',
-            )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p3_m1_video', (a) => video(a,
-            clave: 'bloques_1', titulo: 'Video: programar con bloques', tema: 'qué son los bloques de programación', siguiente: '¡A ordenar los bloques!')),
-        PasoBio('¿De qué color es?', TipoPasoBio.laboratorio, 'p3_m1_clas', (a) => clasificar(
-              a,
-              seccion: '3. Clasifica',
-              titulo: '¿A qué categoría pertenece?',
-              color: _c1,
-              instruccion: 'Arrastra cada bloque a su categoría.',
-              grupos: const [
-                GrupoClasificar('Eventos', '🟨', Color(0xFFFFBF00)),
-                GrupoClasificar('Movimiento', '🟦', Color(0xFF4C97FF)),
-                GrupoClasificar('Apariencia', '🟪', Color(0xFF9966FF)),
-                GrupoClasificar('Control', '🟧', Color(0xFFFFAB19)),
-              ],
-              items: const [
-                ItemClasificar('🚩', 'al hacer clic en la bandera', 0, 'Indica cuándo empieza el programa.'),
-                ItemClasificar('⌨️', 'al presionar una tecla', 0, 'Es un evento.'),
-                ItemClasificar('👣', 'mover 10 pasos', 1, 'Mueve al personaje.'),
-                ItemClasificar('↻', 'girar 90 grados', 1, 'Es de movimiento.'),
-                ItemClasificar('💬', 'decir ¡Hola!', 2, 'Cambia lo que se ve.'),
-                ItemClasificar('👕', 'cambiar de disfraz', 2, 'Es de apariencia.'),
-                ItemClasificar('🔁', 'repetir 10 veces', 3, 'Controla cuántas veces se hace algo.'),
-                ItemClasificar('❓', 'si… entonces', 3, 'Toma decisiones.'),
-              ],
-              mensajeFinal: 'Los colores te ayudan a encontrar el bloque que necesitas.',
-            )),
-        PasoBio('Pon a prueba lo que aprendiste', TipoPasoBio.reto, 'p3_m1_mini', (a) => miniMision(
-              a,
-              color: _c1,
-              fases: [
-                faseEtiquetar(ilBloques, const {'eventos': 'Eventos', 'movimiento': 'Movimiento', 'apariencia': 'Apariencia', 'control': 'Control'}, color: _c1,
-                    instruccion: 'Nombra cada categoría de bloques.'),
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: '¿Por qué es más fácil empezar con bloques?',
-                    opciones: ['No hay errores de escritura y te concentras en la lógica', 'Porque no hacen nada', 'Porque son más caros'],
-                    correcta: 0,
-                    explicacion: 'Los bloques solo encajan si tienen sentido.',
-                  ),
-                ], color: _c1),
-              ],
-              mensajeFinal: 'Conoces las categorías de bloques.',
-            )),
+        PasoBio(
+            'Las decisiones',
+            TipoPasoBio.explicacion,
+            'p3_m1_exp',
+            (a) => explicacion(
+                  a,
+                  seccion: '1. Decisiones',
+                  titulo: 'Si… entonces… si no',
+                  color: _c1,
+                  il: ilDecision,
+                  textos: const [
+                    'Un programa puede elegir qué hacer. Para eso revisa una condición: una pregunta que solo puede ser verdadera o falsa.',
+                    'Si la condición es verdadera, hace unas instrucciones. Si no, puede hacer otras.',
+                    'Ejemplo: si tu calificación es 70 o más, el programa dice “Aprobado”; si no, dice “Reprobado”.',
+                    'Si el semáforo está en rojo, me detengo; si no, avanzo. ¡Tú usas decisiones todo el tiempo!',
+                  ],
+                  izquierda: const [
+                    Parte('condicion', 'Condición', '(¿verdadero o falso?)', '❓', Color(0xFF00897B),
+                        'La pregunta que revisa el programa: ¿la calificación es 70 o más?'),
+                    Parte('verdadero', 'Si es verdadera', '(camino “sí”)', '✅', Color(0xFF43A047), 'Lo que se hace cuando se cumple la condición.'),
+                  ],
+                  derecha: const [
+                    Parte('falso', 'Si no', '(camino “no”)', '❌', Color(0xFFE53935), 'Lo que se hace cuando NO se cumple.'),
+                    Parte('ejemplo', 'Ejemplo', '(85 o 60)', '📝', Color(0xFF7E57C2), 'Con 85 dice “Aprobado”; con 60, “Reprobado”.'),
+                  ],
+                  resaltar: const {
+                    0: {'condicion'},
+                    1: {'verdadero', 'falso'},
+                    2: {'ejemplo'},
+                  },
+                  mensajeFinal: '¡Ahora revisa condiciones!',
+                )),
+        PasoBio(
+            '¿Verdadero o falso?',
+            TipoPasoBio.laboratorio,
+            'p3_m1_clas',
+            (a) => clasificar(
+                  a,
+                  seccion: '2. Condiciones',
+                  titulo: '¿La condición se cumple?',
+                  color: _c1,
+                  instruccion: 'Lee cada condición con su dato y decide si es verdadera o falsa.',
+                  grupos: const [GrupoClasificar('Verdadera ✅', '✅', Color(0xFF43A047)), GrupoClasificar('Falsa ❌', '❌', Color(0xFFE53935))],
+                  items: const [
+                    ItemClasificar('📝', '¿calificación ≥ 70? La calificación es 85', 0, '85 es mayor que 70.'),
+                    ItemClasificar('🌡️', '¿hace calor? Hay 35 grados', 0, '35 grados es mucho calor.'),
+                    ItemClasificar('🔑', '¿la clave es “sol”? Escribiste “sol”', 0, 'Son iguales.'),
+                    ItemClasificar('🎮', '¿vidas = 0? Te quedan 0 vidas', 0, 'Se cumple: fin del juego.'),
+                    ItemClasificar('📝', '¿calificación ≥ 70? La calificación es 60', 1, '60 es menor que 70.'),
+                    ItemClasificar('🌧️', '¿está lloviendo? Hay sol', 1, 'No se cumple.'),
+                    ItemClasificar('🔢', '¿número < 5? El número es 9', 1, '9 no es menor que 5.'),
+                    ItemClasificar('⭐', '¿puntos = 10? Tienes 7', 1, 'Todavía no llega a 10.'),
+                  ],
+                  mensajeFinal: 'Las condiciones siempre son verdaderas o falsas.',
+                )),
+        PasoBio(
+            'El día de tu héroe',
+            TipoPasoBio.juego,
+            'p3_m1_sit',
+            (a) => situacion(
+                  a,
+                  titulo: 'El día de tu héroe',
+                  color: _c1,
+                  escenas: const [
+                    EscenaBio(
+                      titulo: 'La mañana',
+                      narracion: 'El programa de tu héroe dice: “si llueve, entonces lleva paraguas”. Hoy está lloviendo.',
+                      emojis: '🌧️☂️',
+                      pregunta: '¿Qué hace tu héroe?',
+                      opciones: ['Lleva paraguas', 'Se queda en casa', 'Nada'],
+                      correcta: 0,
+                      explicacion: 'La condición “llueve” es verdadera: se hace la instrucción.',
+                    ),
+                    EscenaBio(
+                      titulo: 'El semáforo',
+                      narracion: '“Si el semáforo está en rojo, entonces detente.” El semáforo está en verde.',
+                      emojis: '🚦🟢',
+                      pregunta: '¿Se detiene?',
+                      opciones: ['No: la condición es falsa', 'Sí: siempre se detiene', 'Se regresa'],
+                      correcta: 0,
+                      explicacion: 'Si la condición es falsa, no se hace esa instrucción.',
+                    ),
+                    EscenaBio(
+                      titulo: 'La cena',
+                      narracion: '“Si tienes hambre, entonces come una manzana.” Tu héroe tiene mucha hambre.',
+                      emojis: '😋🍎',
+                      pregunta: '¿Qué pasa?',
+                      opciones: ['Come una manzana', 'Se va a dormir', 'Lleva paraguas'],
+                      correcta: 0,
+                      explicacion: 'La condición es verdadera.',
+                    ),
+                  ],
+                  mensajeFinal: '¡Tu héroe tomó buenas decisiones!',
+                )),
+        PasoBio(
+            'Pon a prueba lo que aprendiste',
+            TipoPasoBio.reto,
+            'p3_m1_mini',
+            (a) => miniMision(
+                  a,
+                  color: _c1,
+                  fases: [
+                    faseEtiquetar(ilDecision, const {'condicion': 'Condición', 'verdadero': 'Camino “sí”', 'falso': 'Camino “no”'}, color: _c1),
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: '“Si tienes 10 puntos o más, ganas.” Tienes 12 puntos. ¿Ganas?',
+                        opciones: ['Sí', 'No', 'Depende del color'],
+                        correcta: 0,
+                        explicacion: '12 es mayor que 10: la condición es verdadera.',
+                      ),
+                    ], color: _c1),
+                  ],
+                  mensajeFinal: 'Sabes qué es una condición.',
+                )),
       ],
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'Mueve al robot',
-      emoji: '🤖',
+      subtitulo: 'Si… si no',
+      emoji: '🔀',
       color: _c2,
-      intro: 'Arma programas con bloques para guiar al robot y recoger todas las gemas.',
-      mensajeFinal: '¡Programas con bloques como un experto!',
+      intro: 'Muchas máquinas tienen sensores y deciden entre dos caminos: si pasa algo, hacen una cosa; si no, otra.',
+      mensajeFinal: '¡Sabes elegir entre dos caminos!',
       pasos: [
-        PasoBio('Programa con bloques', TipoPasoBio.simulacion, 'p3_m2_robot', (a) => robot(
-              a,
-              seccion: 'Simulación',
-              titulo: 'Mueve al robot',
-              color: _c2,
-              mensajeFinal: 'Armaste programas de bloques y el robot los ejecutó uno por uno.',
-              niveles: const [
-                NivelRobot(
-                  titulo: 'El pasillo',
-                  instruccion: 'Arma el programa con los bloques azules de movimiento y lleva al robot a la meta.',
-                  mapa: ['S....#', '####.#', '####.M'],
-                  logro: 'Usaste bloques de movimiento en secuencia.',
-                  pista: 'Avanza 4, gira a la derecha, avanza 2, gira a la izquierda y avanza 1.',
-                ),
-                NivelRobot(
-                  titulo: 'Las tres gemas',
-                  instruccion: 'Recoge las 3 gemas 💎 y llega a la meta. Si te equivocas, toca un bloque y usa 🗑️ para borrarlo.',
-                  mapa: ['SG.G', '###.', 'M.G.'],
-                  bloques: conGemas,
-                  logro: 'Recogiste todas las gemas con un programa largo… ¡pronto aprenderás a hacerlo más corto!',
-                  pista: 'En la orilla derecha gira a la derecha para bajar; abajo, gira otra vez a la derecha para regresar.',
-                ),
-              ],
-            )),
-        PasoBio('Plataformas con bloques', TipoPasoBio.juego, 'p3_m2_flame', (a) => juegoPlataformas(a, color: _c2)),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p3_m2_video', (a) => video(a,
-            clave: 'bloques_2', titulo: 'Video: programa al robot', tema: 'cómo armar programas con bloques', siguiente: '¡A ordenar un programa de bloques!')),
-        PasoBio('Programa de bloques', TipoPasoBio.juego, 'p3_m2_ord', (a) => ordenar(
-              a,
-              seccion: '2. Ordena',
-              titulo: 'Arma el programa del gato',
-              color: _c2,
-              instruccion: 'Ordena los bloques para que el gato salude, camine y maúlle.',
-              pasos: const [
-                ('🚩', 'al hacer clic en la bandera'),
-                ('💬', 'decir ¡Hola! por 2 segundos'),
-                ('👣', 'mover 10 pasos'),
-                ('↻', 'girar 15 grados'),
-                ('🔊', 'tocar sonido miau'),
-              ],
-              explicacion: 'El evento va primero: el programa empieza cuando alguien hace clic en la bandera.',
-              mensajeFinal: '¡Tu gato está programado!',
-            )),
-        PasoBio('Pon a prueba lo que aprendiste', TipoPasoBio.reto, 'p3_m2_mini', (a) => miniMision(
-              a,
-              color: _c2,
-              fases: [
-                faseRelacionar(const [
-                  ('avanzar', 'Mueve al robot un cuadro hacia donde mira.'),
-                  ('girar a la derecha', 'Cambia hacia dónde mira, sin moverse.'),
-                  ('recoger gema', 'Toma la gema del cuadro actual.'),
-                  ('al empezar', 'Evento con el que inicia el programa.'),
-                ], color: _c2, instruccion: 'Relaciona cada bloque con lo que hace.'),
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: 'Pusiste un bloque equivocado en tu programa. ¿Qué haces?',
-                    opciones: ['Lo selecciono y lo borro o lo cambio de lugar', 'Apago la computadora', 'Empiezo todo desde cero siempre'],
-                    correcta: 0,
-                    explicacion: 'Los bloques se pueden mover y borrar fácilmente.',
-                  ),
-                ], color: _c2),
-              ],
-              mensajeFinal: 'Sabes armar y editar programas de bloques.',
-            )),
+        PasoBio(
+            'Máquinas que deciden',
+            TipoPasoBio.explicacion,
+            'p3_m2_tarj',
+            (a) => tarjetas(
+                  a,
+                  seccion: '1. A tu alrededor',
+                  titulo: 'Máquinas que deciden',
+                  color: _c2,
+                  textoZati: 'Estas máquinas usan “si… si no” todo el tiempo. Toca cada tarjeta para descubrir cómo deciden.',
+                  grupos: const [
+                    GrupoTarjetas('En la calle', Color(0xFF00897B), Icons.location_city_rounded, [
+                      TarjetaInfo(Icons.door_sliding_rounded, 'Puerta automática', 'Si alguien se acerca, se abre; si no, se queda cerrada.'),
+                      TarjetaInfo(Icons.lightbulb_rounded, 'Lámpara de la calle', 'Si está oscuro, se enciende; si no, se apaga.'),
+                    ]),
+                    GrupoTarjetas('En casa', Color(0xFFEF6C00), Icons.home_rounded, [
+                      TarjetaInfo(Icons.cleaning_services_rounded, 'Robot aspiradora', 'Si choca con algo, gira; si no, sigue derecho.'),
+                      TarjetaInfo(Icons.thermostat_rounded, 'Refrigerador', 'Si está muy caliente adentro, enfría; si no, descansa.'),
+                    ]),
+                    GrupoTarjetas('En los juegos', _c2, Icons.sports_esports_rounded, [
+                      TarjetaInfo(Icons.favorite_rounded, 'Las vidas', 'Si llegan a 0, se acaba el juego; si no, sigues jugando.'),
+                      TarjetaInfo(Icons.lock_rounded, 'La contraseña', 'Si es correcta, entras; si no, te pide otra vez.'),
+                    ]),
+                  ],
+                  mensajeFinal: '¡Las decisiones están en todas partes!',
+                )),
+        PasoBio(
+            'El robot aspiradora',
+            TipoPasoBio.juego,
+            'p3_m2_sit',
+            (a) => situacion(
+                  a,
+                  titulo: 'El robot aspiradora',
+                  color: _c2,
+                  escenas: const [
+                    EscenaBio(
+                      titulo: 'El sensor',
+                      narracion: 'Su programa dice: “si hay pared enfrente, gira; si no, avanza”. Enfrente no hay nada.',
+                      emojis: '🤖➡️',
+                      pregunta: '¿Qué hace?',
+                      opciones: ['Avanza', 'Gira', 'Se apaga'],
+                      correcta: 0,
+                      explicacion: 'La condición es falsa: toma el camino del “si no”.',
+                    ),
+                    EscenaBio(
+                      titulo: '¡Una pared!',
+                      narracion: 'Ahora el sensor detecta una pared enfrente.',
+                      emojis: '🤖🧱',
+                      pregunta: '¿Qué hace?',
+                      opciones: ['Gira', 'Avanza y choca', 'Se queda quieto para siempre'],
+                      correcta: 0,
+                      explicacion: 'La condición es verdadera: gira.',
+                    ),
+                    EscenaBio(
+                      titulo: 'La batería',
+                      narracion: '“Si la batería es menor que 10, regresa a cargar; si no, sigue limpiando.” Su batería está en 5.',
+                      emojis: '🔋🏠',
+                      pregunta: '¿Qué hace?',
+                      opciones: ['Regresa a cargar', 'Sigue limpiando', 'Barre más rápido'],
+                      correcta: 0,
+                      explicacion: '5 es menor que 10: la condición es verdadera.',
+                    ),
+                    EscenaBio(
+                      titulo: 'Tu idea',
+                      narracion: 'Quieres que el robot no se caiga por las escaleras.',
+                      emojis: '🤖🪜',
+                      pregunta: '¿Qué decisión le programarías?',
+                      opciones: ['Si hay escalón, regresa; si no, avanza', 'Avanza siempre', 'Gira siempre'],
+                      correcta: 0,
+                      explicacion: '¡Pensaste como programador!',
+                    ),
+                  ],
+                  mensajeFinal: 'El robot decide con sus sensores y con “si… si no”.',
+                )),
+        PasoBio(
+            'Pon a prueba lo que aprendiste',
+            TipoPasoBio.reto,
+            'p3_m2_mini',
+            (a) => miniMision(
+                  a,
+                  color: _c2,
+                  fases: [
+                    faseRelacionar(const [
+                      ('Condición', 'Una pregunta que es verdadera o falsa.'),
+                      ('si', 'Lo que se hace cuando es verdadera.'),
+                      ('si no', 'Lo que se hace cuando es falsa.'),
+                      ('Sensor', 'Le dice a la máquina lo que pasa a su alrededor.'),
+                    ], color: _c2, instruccion: 'Relaciona cada palabra.'),
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: '“Si está oscuro, enciende la luz; si no, apágala.” Es mediodía y hay mucho sol. ¿Qué pasa?',
+                        opciones: ['Se apaga la luz', 'Se enciende la luz', 'Parpadea'],
+                        correcta: 0,
+                        explicacion: 'No está oscuro: se hace lo del “si no”.',
+                      ),
+                    ], color: _c2),
+                  ],
+                  mensajeFinal: 'Sabes usar “si… si no”.',
+                )),
       ],
     ),
     MisionBio(
       titulo: 'Misión 3',
-      subtitulo: 'Dibuja con código',
-      emoji: '✏️',
+      subtitulo: 'Decisiones con variables',
+      emoji: '🧠',
       color: _c3,
-      intro: 'Si el robot lleva un lápiz, ¡cada movimiento deja una línea! Programa al robot para dibujar figuras.',
-      mensajeFinal: '¡Dibujaste con código!',
+      intro: 'Los videojuegos revisan sus variables para decidir: ¿ganaste?, ¿se acabaron tus vidas? ¡Descúbrelo!',
+      mensajeFinal: '¡Tus programas deciden con variables!',
       pasos: [
-        PasoBio('El robot dibujante', TipoPasoBio.explicacion, 'p3_m3_tarj', (a) => tarjetas(
-              a,
-              seccion: '1. Dibujar',
-              titulo: 'Dibujar con código',
-              color: _c3,
-              textoZati: 'Muchos programadores aprendieron dibujando con una “tortuga” que deja un rastro. Cada “avanzar” traza una línea y cada “girar” cambia la dirección 90 grados. Toca cada tarjeta.',
-              grupos: const [
-                GrupoTarjetas('Cómo dibuja', _c3, Icons.draw_rounded, [
-                  TarjetaInfo(Icons.straight_rounded, 'Avanzar', 'Traza una línea de un punto al siguiente.'),
-                  TarjetaInfo(Icons.turn_right_rounded, 'Girar', 'Cambia la dirección: un cuarto de vuelta.'),
-                  TarjetaInfo(Icons.crop_square_rounded, 'Cuadrado', 'Lados iguales y 4 giros iguales.'),
-                ]),
-                GrupoTarjetas('Para pensar', Color(0xFF00897B), Icons.lightbulb_rounded, [
-                  TarjetaInfo(Icons.visibility_rounded, 'Observa el modelo', 'Las líneas punteadas muestran lo que debes dibujar.'),
-                  TarjetaInfo(Icons.navigation_rounded, 'Ponte en su lugar', 'Piensa hacia dónde mira el robot antes de girar.'),
-                ]),
-              ],
-              mensajeFinal: '¡A dibujar!',
-            )),
-        PasoBio('Dibuja figuras', TipoPasoBio.simulacion, 'p3_m3_dibujo', (a) => robot(
-              a,
-              seccion: 'Simulación',
-              titulo: 'Dibuja con código',
-              color: _c3,
-              mensajeFinal: 'Programaste dibujos. ¿Viste que en el cuadrado se repetían los mismos bloques? En el próximo tema aprenderás a repetir.',
-              niveles: [
-                NivelRobot(
-                  titulo: 'La letra L',
-                  instruccion: 'Dibuja la letra L siguiendo el modelo punteado. El robot empieza arriba, mirando hacia abajo.',
-                  mapa: const ['.....', '.....', '.....', '.....'],
-                  dir: Dir.abajo,
-                  dibujo: figura(const [(0, 0), (0, 3), (2, 3)]),
-                  logro: 'Dibujaste la L: dos líneas y un giro.',
-                  pista: 'Avanza 3, gira a la izquierda (¡mirando hacia abajo!) y avanza 2.',
-                ).conInicio(0, 0),
-                NivelRobot(
-                  titulo: 'La escalera',
-                  instruccion: 'Dibuja la escalera: sube un escalón y avanza uno, tres veces.',
-                  mapa: const ['.....', '.....', '.....', '.....'],
-                  dir: Dir.arriba,
-                  dibujo: figura(const [(0, 3), (0, 2), (1, 2), (1, 1), (2, 1), (2, 0), (3, 0)]),
-                  logro: '¿Notaste el patrón? Los mismos bloques se repiten.',
-                  pista: 'Avanzar, girar a la derecha, avanzar, girar a la izquierda… y otra vez.',
-                ).conInicio(0, 3),
-                NivelRobot(
-                  titulo: 'El cuadrado',
-                  instruccion: 'Dibuja un cuadrado de 2 cuadros por lado.',
-                  mapa: const ['.....', '.....', '.....', '.....'],
-                  dir: Dir.arriba,
-                  dibujo: figura(const [(0, 3), (0, 1), (2, 1), (2, 3), (0, 3)]),
-                  logro: '¡Un cuadrado! 4 lados iguales y 4 giros iguales.',
-                  pista: 'Cada lado: avanzar, avanzar, girar a la derecha.',
-                ).conInicio(0, 3),
-              ],
-            )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p3_m3_video', (a) => video(a,
-            clave: 'bloques_3', titulo: 'Video: dibuja con código', tema: 'cómo dibujar figuras con instrucciones', siguiente: '¡A jugar memorama!')),
-        PasoBio('Memorama de bloques', TipoPasoBio.juego, 'p3_m3_mem', (a) => memorama(
-              a,
-              titulo: 'Memorama de bloques',
-              color: _c3,
-              instruccion: 'Encuentra cada color de bloque con lo que hace.',
-              pares: const [
-                ('🟨', 'Amarillo', 'Eventos: cuándo empieza'),
-                ('🟦', 'Azul', 'Movimiento'),
-                ('🟪', 'Morado', 'Apariencia'),
-                ('🟧', 'Naranja', 'Control: repetir y decidir'),
-                ('🟩', 'Verde', 'Operadores y acciones'),
-                ('🩵', 'Celeste', 'Sensores: preguntas'),
-              ],
-              mensajeFinal: '¡Conoces los colores de los bloques!',
-            )),
-        PasoBio('Pon a prueba lo que aprendiste', TipoPasoBio.reto, 'p3_m3_mini', (a) => miniMision(
-              a,
-              color: _c3,
-              fases: [
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: 'Para dibujar un cuadrado, ¿cuántas veces giras?',
-                    opciones: ['4 veces', '2 veces', '8 veces'],
-                    correcta: 0,
-                    explicacion: 'Un giro en cada esquina.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: 'En el cuadrado repetiste “avanzar, avanzar, girar” 4 veces. ¿Qué encontraste?',
-                    opciones: ['Un patrón', 'Un error', 'Un sensor'],
-                    correcta: 0,
-                    explicacion: 'Los patrones se pueden programar con “repetir”.',
-                  ),
-                ], color: _c3),
-              ],
-              mensajeFinal: 'Dibujas con código y encuentras patrones.',
-            )),
+        PasoBio(
+            '¿Qué decide el programa?',
+            TipoPasoBio.laboratorio,
+            'p3_m3_traza',
+            (a) => TrazaVariables(
+                  actividad: a,
+                  seccion: '1. Laboratorio',
+                  titulo: '¿Qué decide el programa?',
+                  color: _c3,
+                  programas: programasDecisiones,
+                  mensajeFinal: 'El programa revisó sus variables y eligió un camino. ¡Así deciden los videojuegos!',
+                )),
+        PasoBio('Video del tema', TipoPasoBio.video, 'p3_m3_video',
+            (a) => video(a, clave: 'decide_3', titulo: 'Video: las decisiones', tema: 'cómo deciden los programas', siguiente: '¡Último reto de la misión!')),
+        PasoBio(
+            'Pon a prueba lo que aprendiste',
+            TipoPasoBio.reto,
+            'p3_m3_mini',
+            (a) => miniMision(
+                  a,
+                  color: _c3,
+                  fases: [
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: 'vidas = 2. “Si vidas = 0, fin del juego; si no, sigue jugando.” ¿Qué pasa?',
+                        opciones: ['Sigue jugando', 'Fin del juego', 'Gana un premio'],
+                        correcta: 0,
+                        explicacion: '2 no es 0: la condición es falsa.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: 'puntos = 9. “Si puntos ≥ 10, ganas.” ¿Cuántos puntos te faltan para ganar?',
+                        opciones: ['1', '10', '0'],
+                        correcta: 0,
+                        explicacion: 'Con 10 puntos la condición ya es verdadera.',
+                      ),
+                    ], color: _c3),
+                  ],
+                  mensajeFinal: 'Sabes usar decisiones con variables.',
+                )),
       ],
     ),
     MisionBio(
       titulo: 'Integradora',
-      subtitulo: 'La gran fábrica',
+      subtitulo: 'El héroe elige su camino',
       emoji: '🏆',
-      color: Color(0xFF00897B),
-      intro: '¡Último desafío! Programa al robot de la fábrica para recoger las piezas y dibujar el logo del reino.',
-      mensajeFinal: '¡La fábrica de bloques funciona gracias a ti!',
+      color: Color(0xFFD84315),
+      intro: '¡Último desafío! Tu héroe llega al cruce de caminos. Programa sus decisiones para llegar al castillo.',
+      mensajeFinal: '¡Tu héroe llegó al castillo!',
       pasos: [
-        PasoBio('El robot de la fábrica', TipoPasoBio.simulacion, 'p3_int_robot', (a) => robot(
-              a,
-              seccion: 'Integradora',
-              titulo: 'El robot de la fábrica',
-              color: const Color(0xFF00897B),
-              mensajeFinal: '¡Programaste al robot de la fábrica con bloques!',
-              niveles: [
-                const NivelRobot(
-                  titulo: 'Las piezas',
-                  instruccion: 'Recoge las 2 piezas 💎 de la fábrica y llega a la meta.',
-                  mapa: ['S.G#', '##.#', 'MG.#'],
-                  bloques: conGemas,
-                  logro: 'Recogiste las piezas.',
-                  pista: 'Avanza, avanza y recoge; gira a la derecha, avanza 2, gira a la derecha, avanza, recoge y avanza.',
-                ),
-                NivelRobot(
-                  titulo: 'El logo',
-                  instruccion: 'Dibuja el logo del reino: una letra T.',
-                  mapa: const ['.....', '.....', '.....', '.....'],
-                  dir: Dir.derecha,
-                  dibujo: figura(const [(0, 0), (4, 0)])..addAll(figura(const [(2, 0), (2, 3)])),
-                  logro: '¡El logo del reino quedó perfecto!',
-                  pista: 'Avanza 2, gira a la derecha, avanza 3; luego regresa (2 giros), avanza 3, gira a la derecha y avanza 2.',
-                ).conInicio(0, 0),
-              ],
-            )),
-        PasoBio('Supercerebro de bloques', TipoPasoBio.reto, 'p3_int_quiz', (a) => miniMision(
-              a,
-              color: const Color(0xFF00897B),
-              fases: [
-                fasePreguntas(const [
-                  PreguntaQuiz(
-                    pregunta: '¿Qué bloque se usa para que un programa empiece?',
-                    opciones: ['Un bloque de eventos, como “al hacer clic en la bandera”', 'Un bloque de apariencia', 'Ninguno'],
-                    correcta: 0,
-                    explicacion: 'Los eventos dicen cuándo empieza.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: 'En esta misión, ¿de qué color son los bloques de control?',
-                    opciones: ['Naranja', 'Azul', 'Morado'],
-                    correcta: 0,
-                    explicacion: 'Ahí están repetir y si… entonces.',
-                  ),
-                  PreguntaQuiz(
-                    pregunta: '¿Qué hace “girar a la derecha” al robot?',
-                    opciones: ['Cambia hacia dónde mira sin moverse', 'Lo mueve dos cuadros', 'Recoge una gema'],
-                    correcta: 0,
-                    explicacion: 'Gira en su lugar.',
-                  ),
-                ], color: const Color(0xFF00897B), instruccion: 'Demuestra todo lo que sabes de bloques.'),
-              ],
-              mensajeFinal: '¡Ganaste la insignia «Programador de Bloques»!',
-            )),
+        PasoBio(
+            'El cruce de caminos',
+            TipoPasoBio.reto,
+            'p3_int_sit',
+            (a) => situacion(
+                  a,
+                  titulo: 'El cruce de caminos',
+                  color: const Color(0xFFD84315),
+                  escenas: const [
+                    EscenaBio(
+                      titulo: 'La puerta',
+                      narracion: 'Una puerta tiene un letrero: “Si tienes la llave, entra; si no, busca otro camino”. Tu héroe tiene la llave.',
+                      emojis: '🚪🔑',
+                      pregunta: '¿Qué hace tu héroe?',
+                      opciones: ['Entra', 'Busca otro camino', 'Se regresa a casa'],
+                      correcta: 0,
+                      explicacion: 'La condición es verdadera.',
+                    ),
+                    EscenaBio(
+                      titulo: 'El dragón',
+                      narracion: '“Si el dragón está dormido, pasa caminando; si no, espera.” El dragón ronca.',
+                      emojis: '🐉💤',
+                      pregunta: '¿Qué hace tu héroe?',
+                      opciones: ['Pasa caminando', 'Espera', 'Despierta al dragón'],
+                      correcta: 0,
+                      explicacion: 'Está dormido: la condición es verdadera.',
+                    ),
+                    EscenaBio(
+                      titulo: 'Tu regla',
+                      narracion: 'Hay un puente que se mueve con el viento.',
+                      emojis: '🌉🌬️',
+                      pregunta: '¿Cuál es la mejor decisión para tu héroe?',
+                      opciones: ['Si hay mucho viento, espera; si no, cruza', 'Cruza siempre', 'Nunca cruces'],
+                      correcta: 0,
+                      explicacion: 'Una buena decisión revisa la condición antes de actuar.',
+                    ),
+                  ],
+                  mensajeFinal: '¡Ahora programa las decisiones del camino!',
+                )),
+        PasoBio(
+            'Programa el camino',
+            TipoPasoBio.laboratorio,
+            'p3_int_traza',
+            (a) => TrazaVariables(
+                  actividad: a,
+                  seccion: 'Integradora',
+                  titulo: 'Programa el camino',
+                  color: const Color(0xFFD84315),
+                  programas: programasCamino,
+                  mensajeFinal: 'Tus programas decidieron con los datos de tu héroe.',
+                )),
+        PasoBio(
+            'Supercerebro de decisiones',
+            TipoPasoBio.reto,
+            'p3_int_quiz',
+            (a) => miniMision(
+                  a,
+                  color: const Color(0xFFD84315),
+                  fases: [
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: '¿Qué puede ser una condición?',
+                        opciones: ['Verdadera o falsa', 'Roja o azul', 'Grande o chica'],
+                        correcta: 0,
+                        explicacion: 'Solo tiene dos respuestas.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Cuándo se hace lo que está en “si no”?',
+                        opciones: ['Cuando la condición es falsa', 'Siempre', 'Nunca'],
+                        correcta: 0,
+                        explicacion: 'Es el otro camino.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Qué usa una puerta automática para decidir si se abre?',
+                        opciones: ['Un sensor', 'Una llave', 'Un dibujo'],
+                        correcta: 0,
+                        explicacion: 'El sensor detecta si alguien se acerca.',
+                      ),
+                    ], color: const Color(0xFFD84315), instruccion: 'Demuestra todo lo que sabes.'),
+                  ],
+                  mensajeFinal: '¡Ganaste la insignia «Experto en Decisiones»!',
+                )),
       ],
     ),
   ],

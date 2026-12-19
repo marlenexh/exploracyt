@@ -61,16 +61,9 @@ Iterable<(TemaBio, PasoBio)> _pasos() sync* {
 /// Programa que resuelve cada nivel, por título.
 final Map<String, List<Bloque> Function()> soluciones = {
   'Hasta la meta': () => [av(), av(), av(), av()],
-  'Da la vuelta': () => [av(), av(), gd(), av(), av(), gi(), av()],
   'El camino': () => [av(), gd(), av(), av(), gi(), av()],
-  'La gema': () => [av(), av(), rc(), av(), av()],
-  'Bajando': () => [av(), gi(), av(), gd(), av(), av(), rc(), gi(), av()],
-  'El tesoro': () => [av(), av(), gd(), av(), av(), gi(), av(), rc(), av()],
-  'El pasillo': () => [av(), av(), av(), av(), gd(), av(), av(), gi(), av()],
+  'Da la vuelta': () => [av(), av(), gd(), av(), av(), gi(), av()],
   'Las tres gemas': () => [av(), rc(), av(), av(), rc(), gd(), av(), av(), gd(), av(), rc(), av(), av()],
-  'La letra L': () => [av(), av(), av(), gi(), av(), av()],
-  'La escalera': () => [av(), gd(), av(), gi(), av(), gd(), av(), gi(), av(), gd(), av()],
-  'El cuadrado': () => [av(), av(), gd(), av(), av(), gd(), av(), av(), gd(), av(), av()],
   'Las piezas': () => [av(), av(), rc(), gd(), av(), av(), gd(), av(), rc(), av()],
   'El logo': () => [av(), av(), gd(), av(), av(), av(), gd(), gd(), av(), av(), av(), gd(), av(), av()],
   '¿Hay gema?': () => [
@@ -134,13 +127,16 @@ void main() {
     for (final tema in temasPro.values) {
       expect(tema.id, 'pro-t${tema.numero}');
       expect(tema.misiones.length, 4);
-      final ids = [for (final m in tema.misiones) for (final p in m.pasos) p.id];
+      final ids = [
+        for (final m in tema.misiones)
+          for (final p in m.pasos) p.id
+      ];
       expect(ids.toSet().length, ids.length, reason: tema.titulo);
       for (final m in tema.misiones.take(3)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
-      // Un solo video complementario por tema, al final de la misión 3.
-      expect([for (var k = 0; k < 3; k++) tema.misiones[k].pasos.any((p) => p.tipo == TipoPasoBio.video)], [false, false, true], reason: tema.titulo);
+      // El video complementario, si hay enlace, solo va al final de la misión 3.
+      expect([for (var k = 0; k < 2; k++) tema.misiones[k].pasos.any((p) => p.tipo == TipoPasoBio.video)], [false, false], reason: tema.titulo);
       final info = proTopics[tema.numero]!;
       expect(info.missionIds, tema.idsMisiones);
       expect(info.missions, [for (final m in tema.misiones) m.subtitulo]);
@@ -166,8 +162,7 @@ void main() {
 
   test('El mapa registra temas, insignias y el laboratorio', () {
     final pro = mundos.firstWhere((m) => m.id == 'pro');
-    expect(pro.temas.map((t) => t.titulo).toList(),
-        ['Piensa como programador', 'Sigue las instrucciones', 'Programa con bloques', 'Repite y decide', 'Encuentra el error']);
+    expect(pro.temas.map((t) => t.titulo).toList(), ['Piensa como programador', 'Guarda datos', 'Toma decisiones', 'Repite', 'Crea, comparte y mejora']);
     for (var n = 1; n <= 5; n++) {
       expect(pro.temas[n - 1].misiones.last.recompensa?.id, 'pro-t$n-integration-badge');
       expect(nombreRecompensa('pro-t$n-integration-badge'), proTopics[n]!.badge);
@@ -220,7 +215,7 @@ void main() {
   testWidgets('Se arma un programa tocando bloques y el robot llega', (tester) async {
     _pantalla(tester, const Size(844, 390));
     final tema = temasPro[1]!;
-    final paso = tema.misiones[2].pasos.firstWhere((p) => p.id == 'p1_m3_robot');
+    final paso = tema.misiones[3].pasos.firstWhere((p) => p.id == 'p1_int_robot');
     final p = ProgresoJuego();
     await tester.pumpWidget(_lanzar(tema, paso.pantalla(paso.id), p));
     await _cuadros(tester, 6);
@@ -296,7 +291,7 @@ void main() {
       if (find.text('¡Genial!').evaluate().isNotEmpty) await tester.tap(find.text('¡Genial!').first);
       await _cuadros(tester, 6);
     }
-    expect(n, 6);
+    expect(n, 5);
   });
 
   testWidgets('Laboratorio: el juego con bugs se detecta y el correcto se publica', (tester) async {
