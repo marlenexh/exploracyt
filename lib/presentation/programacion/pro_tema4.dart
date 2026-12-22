@@ -54,8 +54,8 @@ final proTema4 = TemaBio(
                   textos: const [
                     'Un ciclo (también se llama bucle) hace las mismas instrucciones varias veces.',
                     'Con “repetir 10 veces: saltar”, tu personaje salta 10 veces y tú solo escribiste dos bloques.',
-                    'Cada vuelta, el ciclo revisa si debe seguir. Cuando termina, el programa continúa con lo que sigue.',
-                    'Dar 10 vueltas a la cancha, cantar el coro 3 veces o lavar cada plato… ¡son ciclos de la vida diaria!',
+                    'Cada vuelta se llama iteración. Antes de cada vuelta, el ciclo revisa si debe seguir; cuando termina, el programa continúa con lo que sigue. Si nunca termina, es un ciclo infinito.',
+                    'Los ciclos también cuentan y suman: “repetir 5 veces: puntos = puntos + 1” junta un punto en cada vuelta. Dar 10 vueltas a la cancha o lavar cada plato… ¡son ciclos de la vida diaria!',
                   ],
                   izquierda: const [
                     Parte('regreso', 'Otra vuelta', '(regresa)', '🔁', Color(0xFF7E57C2), 'Después de las instrucciones, regresa al inicio del ciclo.'),
@@ -323,6 +323,14 @@ final proTema4 = TemaBio(
                       ('si', 'Hace algo solo si se cumple la condición.'),
                       ('si no', 'Lo que se hace cuando NO se cumple.'),
                     ], color: _c3, instruccion: 'Relaciona cada bloque con lo que hace.'),
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: 'puntos empieza en 0. Luego: repetir 3 veces: puntos = puntos + 2. ¿Cuánto vale puntos al final?',
+                        opciones: ['6', '2', '3'],
+                        correcta: 0,
+                        explicacion: 'Cada vuelta suma 2: 0 + 2 + 2 + 2 = 6.',
+                      ),
+                    ], color: _c3),
                   ],
                   mensajeFinal: 'Combinas repetir y decidir.',
                 )),

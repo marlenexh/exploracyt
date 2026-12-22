@@ -142,17 +142,19 @@ final proTema5 = TemaBio(
                   il: ilErrores,
                   textos: const [
                     'Un error o “bug” es algo que hace que el programa no funcione como queríamos. ¡Todos los programadores se equivocan!',
-                    'Si el robot gira hacia el lado equivocado, hace algo antes de tiempo o nunca se detiene… ¡encontraste una pista!',
-                    'Depurar es buscar el error, corregirlo y volver a probar. Se hace muchas veces hasta que todo funciona.',
+                    'Hay tres tipos de bichos: la orden está mal escrita y la computadora no la entiende; la orden es imposible, como dividir entre cero, y el programa se detiene; o el programa funciona, pero da un resultado equivocado. ¡Cada uno es una pista!',
+                    'Para encontrarlos, los programadores prueban su programa con muchos datos distintos. Depurar es buscar el error, corregirlo y volver a probar, hasta que todo funciona.',
                     'En 1947, la programadora Grace Hopper encontró una polilla dentro de una computadora que fallaba. ¡Desde entonces a los errores se les dice “bugs”!',
                   ],
                   izquierda: const [
-                    Parte('sintaxis', 'Giro equivocado', '(¿hacia qué lado?)', '↩️', Color(0xFFE53935),
-                        'El robot gira a la izquierda cuando debía ir a la derecha.'),
-                    Parte('logico', 'Orden equivocado', '(¿antes o después?)', '🔀', Color(0xFFFB8C00), 'Recoge la gema antes de llegar a ella.'),
+                    Parte('sintaxis', 'Mal escrita', '(no la entiende)', '✍️', Color(0xFFE53935),
+                        '“avanzr” en lugar de “avanzar”: la computadora no entiende la orden.'),
+                    Parte('logico', 'Resultado equivocado', '(hace otra cosa)', '🤔', Color(0xFFFB8C00),
+                        'El programa funciona, pero hace algo distinto: recoge la gema antes de llegar a ella.'),
                   ],
                   derecha: const [
-                    Parte('ejecucion', 'Nunca termina', '(¡no para!)', '🌀', Color(0xFF8E24AA), 'Un ciclo que se repite para siempre.'),
+                    Parte('ejecucion', 'Imposible', '(se detiene)', '💥', Color(0xFF8E24AA),
+                        'Una orden que no se puede hacer, como repartir 10 dulces entre 0 niños.'),
                     Parte('depurar', 'Depurar', '(buscar y corregir)', '🔍', Color(0xFF00897B), 'Probar, encontrar el error, corregirlo y volver a probar.'),
                   ],
                   resaltar: const {

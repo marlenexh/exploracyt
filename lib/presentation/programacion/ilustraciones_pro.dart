@@ -439,10 +439,10 @@ void _errores(Canvas c, Rect r, double t, String? sel) {
   }
   final lineas = [
     ('inicio', const Color(0xFF80CBC4), null),
-    ('girar a la izquierda', const Color(0xFFFFCC80), 'sintaxis'),
+    ('avanzr', const Color(0xFFFFCC80), 'sintaxis'),
     ('avanzar', const Color(0xFFB3E5FC), null),
     ('recoger gema', const Color(0xFFFFCC80), 'logico'),
-    ('repetir siempre: girar', const Color(0xFFB3E5FC), 'ejecucion'),
+    ('dulces = 10 ÷ 0', const Color(0xFFB3E5FC), 'ejecucion'),
     ('fin', const Color(0xFF80CBC4), null),
   ];
   for (var k = 0; k < lineas.length; k++) {
@@ -460,7 +460,7 @@ void _errores(Canvas c, Rect r, double t, String? sel) {
         ondas.relativeLineTo(3 * s, (x ~/ (6 * s)).isEven ? -3 * s : 3 * s);
       }
       c.drawPath(ondas, linea(const Color(0xFFFF5252), 1.5));
-      final et = switch (err) { 'sintaxis' => '¿lado?', 'logico' => '¿aquí?', _ => '¡no para!' };
+      final et = switch (err) { 'sintaxis' => '¿avanzr?', 'logico' => '¿aquí?', _ => '÷ 0 💥' };
       textoEn(c, et, Offset(ed.right - 36 * s, y), tam: 10 * s, color: Colors.white, fondo: const Color(0xFFE53935));
       _resalte(c, Offset(ed.left + 30 * s + tp.width / 2, y), 26 * s, sel == err, t);
     }

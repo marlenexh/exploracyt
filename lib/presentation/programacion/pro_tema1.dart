@@ -191,8 +191,8 @@ final proTema1 = TemaBio(
                   il: ilComputadora,
                   textos: const [
                     'Una computadora tiene dos partes que trabajan en equipo: el hardware y el software.',
-                    'El hardware es todo lo que puedes tocar: la pantalla, el teclado, el ratón, la bocina y el gabinete, donde está el “cerebro” de la computadora.',
-                    'El software son los programas: los juegos, las apps y todo lo que aparece en la pantalla. No se puede tocar, ¡pero le dice al hardware qué hacer!',
+                    'El hardware es todo lo que puedes tocar. Por los dispositivos de entrada, como el teclado y el ratón, le das datos; por los de salida, como la pantalla y la bocina, te muestra resultados. En el gabinete están el procesador, el “cerebro” que hace las cuentas, y la memoria, que guarda la información.',
+                    'El software son los programas: no se pueden tocar, ¡pero le dicen al hardware qué hacer! Hay dos tipos: el sistema operativo, que organiza toda la computadora, y las aplicaciones, como los juegos, el navegador o el programa de dibujo.',
                     'Es como tú: tu cuerpo es el hardware y lo que sabes hacer, como leer o jugar, es el software. Uno sin el otro no sirve.',
                   ],
                   izquierda: const [
@@ -202,7 +202,8 @@ final proTema1 = TemaBio(
                   ],
                   derecha: const [
                     Parte('software', 'Programas', '(software)', '🎮', Color(0xFF8E24AA), 'Los juegos y las apps: no se tocan, pero dan las órdenes.'),
-                    Parte('cpu', 'Gabinete', '(hardware)', '🧠', Color(0xFF455A64), 'Ahí está el procesador, el “cerebro” que hace los cálculos.'),
+                    Parte('cpu', 'Gabinete', '(hardware)', '🧠', Color(0xFF455A64),
+                        'Ahí están el procesador, el “cerebro” que hace los cálculos, y la memoria, que guarda los datos.'),
                     Parte('bocina', 'Bocina', '(hardware)', '🔊', Color(0xFF263238), 'Por aquí sale el sonido.'),
                   ],
                   resaltar: const {
@@ -290,6 +291,12 @@ final proTema1 = TemaBio(
                         correcta: 0,
                         explicacion: 'El software le da las órdenes al hardware.',
                       ),
+                      PreguntaQuiz(
+                        pregunta: 'Cuando escribes con el teclado, ¿qué tipo de dispositivo usas?',
+                        opciones: ['De entrada: le das datos a la computadora', 'De salida: te muestra resultados', 'Es software'],
+                        correcta: 0,
+                        explicacion: 'Teclado y ratón son de entrada; pantalla, bocina e impresora, de salida.',
+                      ),
                     ], color: _c2),
                   ],
                   mensajeFinal: 'Sabes qué es el hardware y qué es el software.',
@@ -316,7 +323,7 @@ final proTema1 = TemaBio(
                   il: ilPensamiento,
                   textos: const [
                     'Pensar como programador se llama pensamiento computacional. Sirve en la computadora… ¡y en la vida diaria!',
-                    'Tiene 4 superpoderes. Descomponer: partir un problema grande en partes pequeñas. Patrones: encontrar lo que se repite.',
+                    'Tiene 4 superpoderes. Descomponer: partir un problema grande en partes pequeñas (los programadores le dicen “divide y vencerás”). Patrones: encontrar lo que se repite.',
                     'Abstraer: quedarte solo con lo importante. Algoritmo: escribir los pasos en orden.',
                     'Para organizar una fiesta: la partes (comida, música, invitaciones), ves que todas las invitaciones son iguales, no te preocupas por el color del lápiz y haces una lista de pasos.',
                   ],
@@ -375,22 +382,23 @@ final proTema1 = TemaBio(
                   color: _c3,
                   il: ilAlgoritmo,
                   textos: const [
-                    'Un algoritmo es una lista de pasos, en orden, para resolver un problema. Empieza en “Inicio” y termina en “Fin”.',
-                    'Cada paso debe ser claro: “avanza 3 pasos” sí se entiende; “camina un poco” no. ¡La computadora no adivina!',
-                    'El orden importa: si te pones los zapatos antes que los calcetines, algo sale mal.',
+                    'Un algoritmo es una lista de pasos, en orden, para resolver un problema. Su nombre viene de al-Juarismi, un matemático que hace más de mil años escribió los pasos para sumar, restar, multiplicar y dividir.',
+                    'Un buen algoritmo es preciso: cada paso es claro y va en su orden (“avanza 3 pasos” sí se entiende; “camina un poco”, no). Es definido: si lo sigues dos veces, da el mismo resultado. Y es finito: empieza en “Inicio” y termina en “Fin”.',
+                    'Todo algoritmo tiene entrada, proceso y salida. En una receta, los ingredientes son la entrada, cocinar es el proceso y el platillo listo es la salida.',
                     'Tu camino a la escuela es un algoritmo: me despierto, me visto, desayuno, me lavo los dientes y salgo. ¡Ordénalo tú!',
                   ],
                   izquierda: const [
                     Parte('inicio', 'Inicio', '(el comienzo)', '🟢', Color(0xFF43A047), 'Todo algoritmo comienza con “Inicio”.'),
-                    Parte('paso', 'Paso claro', '(sin dudas)', '🎯', Color(0xFF1E88E5), 'Cada paso dice exactamente qué hacer.'),
+                    Parte('paso', 'Preciso', '(pasos claros)', '🎯', Color(0xFF1E88E5),
+                        'Cada paso dice exactamente qué hacer. Si lo sigues dos veces, da el mismo resultado.'),
                   ],
                   derecha: const [
                     Parte('orden', 'Orden', '(uno tras otro)', '🔢', Color(0xFFFFAB19), 'Los pasos se hacen en orden.'),
-                    Parte('fin', 'Fin', '(termina)', '🔴', Color(0xFFE53935), 'Todo algoritmo termina.'),
+                    Parte('fin', 'Fin', '(finito: termina)', '🔴', Color(0xFFE53935), 'Todo algoritmo termina: tiene un número de pasos que se acaba.'),
                   ],
                   resaltar: const {
-                    1: {'paso'},
-                    2: {'orden'},
+                    1: {'paso', 'orden', 'fin'},
+                    2: {'inicio', 'fin'},
                   },
                   mensajeFinal: '¡Ahora ordena un algoritmo!',
                 )),
@@ -448,6 +456,12 @@ final proTema1 = TemaBio(
                         opciones: ['Descomponer', 'Abstraer', 'Patrones'],
                         correcta: 0,
                         explicacion: 'Partes un problema grande en partes pequeñas.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: 'Un algoritmo que nunca llega a “Fin”, ¿es un buen algoritmo?',
+                        opciones: ['No: un algoritmo debe terminar', 'Sí: entre más largo, mejor', 'Sí, si tiene colores'],
+                        correcta: 0,
+                        explicacion: 'Todo algoritmo debe ser finito: tiene que terminar.',
                       ),
                     ], color: _c3),
                   ],

@@ -133,7 +133,7 @@ final proTema2 = TemaBio(
                     ('⚙️', 'C++', 'Videojuegos grandes y robots'),
                     ('🧩', 'Bloques', 'Para empezar sin escribir'),
                     ('📄', 'Código', 'Instrucciones escritas'),
-                    ('🗣️', 'Lenguaje', 'Forma de escribir las órdenes'),
+                    ('0️⃣', 'Lenguaje máquina', 'Ceros y unos'),
                   ],
                   mensajeFinal: '¡Conoces varios lenguajes de programación!',
                 )),
@@ -171,7 +171,7 @@ final proTema2 = TemaBio(
                     faseRelacionar(const [
                       ('Código', 'Instrucciones escritas para la computadora.'),
                       ('Lenguaje de programación', 'Las reglas para escribir el código.'),
-                      ('Python', 'Un lenguaje fácil de leer.'),
+                      ('Traductor', 'Convierte el código en ceros y unos.'),
                       ('Bloques', 'Piezas que se arman sin escribir.'),
                     ], color: _c1, instruccion: 'Relaciona cada palabra con su significado.'),
                     fasePreguntas(const [
@@ -180,6 +180,12 @@ final proTema2 = TemaBio(
                         opciones: ['Sí: se escribe distinto, pero hace lo mismo', 'No: hacen cosas diferentes', 'Solo funciona en Python'],
                         correcta: 0,
                         explicacion: 'Como «hola» y «hello»: distinto idioma, mismo mensaje.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Qué idioma entiende la computadora por dentro?',
+                        opciones: ['Ceros y unos: el lenguaje máquina', 'Español', 'Dibujos'],
+                        correcta: 0,
+                        explicacion: 'Un programa traductor convierte el código que escribimos en ceros y unos.',
                       ),
                     ], color: _c1),
                   ],
@@ -209,7 +215,7 @@ final proTema2 = TemaBio(
                     'Los programas necesitan recordar cosas: tus puntos, tus vidas o tu nombre. Para eso usan variables.',
                     'Una variable es como una caja con etiqueta: la etiqueta es su nombre y adentro se guarda un dato.',
                     'Puede guardar números, como vidas = 3, o palabras, como nombre = "Luna". Las palabras van entre comillas.',
-                    '¡Y su valor puede cambiar! Cuando atrapas una estrella: puntos = puntos + 5.',
+                    '¡Y su valor puede cambiar! Cuando atrapas una estrella: puntos = puntos + 5. Si un dato nunca cambia, como los 7 días de la semana, se llama constante.',
                   ],
                   izquierda: const [
                     Parte('etiqueta', 'Nombre', '(la etiqueta)', '🏷️', Color(0xFFFFA000), 'Así se llama la variable: «puntos».'),
@@ -277,6 +283,12 @@ final proTema2 = TemaBio(
                         opciones: ['10', '7', '3'],
                         correcta: 0,
                         explicacion: '7 + 3 = 10: la caja guarda el valor nuevo.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: 'Los meses del año siempre son 12. ¿Qué es ese dato?',
+                        opciones: ['Una constante: no cambia', 'Una variable que cambia en cada juego', 'Un error'],
+                        correcta: 0,
+                        explicacion: 'Las constantes no cambian; las variables, sí.',
                       ),
                     ], color: _c2),
                   ],

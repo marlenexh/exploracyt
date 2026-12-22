@@ -114,7 +114,7 @@ final proTema3 = TemaBio(
                     'Un programa puede elegir qué hacer. Para eso revisa una condición: una pregunta que solo puede ser verdadera o falsa.',
                     'Si la condición es verdadera, hace unas instrucciones. Si no, puede hacer otras.',
                     'Ejemplo: si tu calificación es 70 o más, el programa dice “Aprobado”; si no, dice “Reprobado”.',
-                    'Si el semáforo está en rojo, me detengo; si no, avanzo. ¡Tú usas decisiones todo el tiempo!',
+                    'Hay decisiones simples (si…), dobles (si… si no) y múltiples (según sea…), que eligen entre muchos caminos. ¡Tú usas decisiones todo el tiempo!',
                   ],
                   izquierda: const [
                     Parte('condicion', 'Condición', '(¿verdadero o falso?)', '❓', Color(0xFF00897B),
@@ -333,6 +333,45 @@ final proTema3 = TemaBio(
       intro: 'Los videojuegos revisan sus variables para decidir: ¿ganaste?, ¿se acabaron tus vidas? ¡Descúbrelo!',
       mensajeFinal: '¡Tus programas deciden con variables!',
       pasos: [
+        PasoBio(
+            'Según sea…',
+            TipoPasoBio.juego,
+            'p3_m3_segun',
+            (a) => situacion(
+                  a,
+                  titulo: 'Muchos caminos: según sea…',
+                  color: _c3,
+                  escenas: const [
+                    EscenaBio(
+                      titulo: 'El elevador',
+                      narracion: 'El programa del elevador dice: “según sea el botón: 1 → primer piso, 2 → segundo piso, 3 → tercer piso”. Presionas el 3.',
+                      emojis: '🛗3️⃣',
+                      pregunta: '¿A dónde va el elevador?',
+                      opciones: ['Al tercer piso', 'Al primer piso', 'Se queda quieto'],
+                      correcta: 0,
+                      explicacion: 'Una decisión múltiple elige el camino que corresponde al dato.',
+                    ),
+                    EscenaBio(
+                      titulo: 'Las medallas',
+                      narracion: '“Según sea tu lugar: 1 → oro 🥇, 2 → plata 🥈, 3 → bronce 🥉.” Tu héroe llegó en segundo lugar.',
+                      emojis: '🏃🥈',
+                      pregunta: '¿Qué medalla recibe?',
+                      opciones: ['Plata', 'Oro', 'Bronce'],
+                      correcta: 0,
+                      explicacion: 'El dato es 2, así que toma el camino de la plata.',
+                    ),
+                    EscenaBio(
+                      titulo: 'El semáforo',
+                      narracion: '“Según sea el color: verde → avanza, amarillo → con cuidado, rojo → detente.” El semáforo está en amarillo.',
+                      emojis: '🚦🟡',
+                      pregunta: '¿Qué hace el auto?',
+                      opciones: ['Pasa con cuidado', 'Acelera', 'Se detiene para siempre'],
+                      correcta: 0,
+                      explicacion: 'Tres colores, tres caminos: una decisión múltiple.',
+                    ),
+                  ],
+                  mensajeFinal: 'Con “según sea” un programa elige entre muchos caminos.',
+                )),
         PasoBio(
             '¿Qué decide el programa?',
             TipoPasoBio.laboratorio,

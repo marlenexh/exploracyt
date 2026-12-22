@@ -121,7 +121,7 @@ class LenguajesIlustradosState extends State<LenguajesIlustrados> with TickerPro
       return 'Las personas hablamos idiomas distintos: «hola», «hello», «niltze». ¡Las computadoras también! Cada lenguaje de programación escribe las órdenes a su manera. Toca un lenguaje.';
     }
     if (listo)
-      return '¡Viste los ${lenguajes.length} lenguajes! Se escriben distinto, pero todos le dicen a la computadora lo mismo: saluda 3 veces. ¡Así son los códigos!';
+      return '¡Viste los ${lenguajes.length} lenguajes! Todos dicen lo mismo: saluda 3 veces. Por dentro, la computadora solo entiende ceros y unos (el lenguaje máquina); un programa traductor convierte tu código a 0101.';
     final l = lenguajes[s];
     return '${l.emoji} ${l.nombre}: ${l.paraQue} Toca otro lenguaje (llevas ${vistos.length} de ${lenguajes.length}).';
   }
