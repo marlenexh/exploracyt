@@ -68,8 +68,7 @@ Future<void> _recorrerCapitulo(WidgetTester tester, CapituloTour cap) async {
 
 Future<void> _cargarFuentes() async {
   final fredoka = FontLoader('Fredoka');
-  fredoka.addFont(Future.value(ByteData.sublistView(
-      File('assets/fonts/Fredoka.ttf').readAsBytesSync())));
+  fredoka.addFont(Future.value(ByteData.sublistView(File('assets/fonts/Fredoka.ttf').readAsBytesSync())));
   await fredoka.load();
 }
 
@@ -80,8 +79,7 @@ void main() {
   setUpAll(_cargarFuentes);
   testWidgets('Intro del tema → menú de misiones', (tester) async {
     _telefono(tester);
-    await tester.pumpWidget(
-        const MaterialApp(home: CuerpoHumanoJuego(horizontal: false)));
+    await tester.pumpWidget(const MaterialApp(home: CuerpoHumanoJuego(horizontal: false)));
     await _cuadros(tester, 30);
     expect(find.text('Misión del tema'), findsOneWidget);
     await tester.tap(find.text('Comenzar'));
@@ -138,8 +136,7 @@ void main() {
     expect(copia.totalEstrellas, p.totalEstrellas);
   });
 
-  test('Las actividades del tema son exactamente los pasos de las misiones',
-      () {
+  test('Las actividades del tema son exactamente los pasos de las misiones', () {
     final pasos = [
       for (final m in misionesTema1)
         for (final x in m.pasos) x.actividad
@@ -345,12 +342,10 @@ void main() {
       expect(find.textContaining('Partes descubiertas'), findsOneWidget);
     });
 
-    testWidgets('Laboratorio de frecuencia cardiaca completo ($n)',
-        (tester) async {
+    testWidgets('Laboratorio de frecuencia cardiaca completo ($n)', (tester) async {
       _telefono(tester, tam: tam);
       final progreso = ProgresoJuego();
-      await tester.pumpWidget(
-          _envolver(const PantallaLabFrecuencia(), progreso: progreso));
+      await tester.pumpWidget(_envolver(const PantallaLabFrecuencia(), progreso: progreso));
       await _cuadros(tester, 10);
       await tester.tap(find.text('Va a aumentar'));
       await _cuadros(tester, 3);
@@ -373,12 +368,10 @@ void main() {
       await _cuadros(tester, 3);
       await tester.tap(find.text('Guardar y seguir'));
       await _cuadros(tester, 5);
-      expect(find.textContaining('Tu frecuencia subió de 84 a 128'),
-          findsOneWidget);
+      expect(find.textContaining('Tu frecuencia subió de 84 a 128'), findsOneWidget);
       await tester.tap(find.text('Sacar conclusión'));
       await _cuadros(tester, 5);
-      await tester.tap(
-          find.textContaining('Porque los músculos necesitan más oxígeno'));
+      await tester.tap(find.textContaining('Porque los músculos necesitan más oxígeno'));
       await _cuadros(tester, 5);
       await tester.tap(find.byTooltip('Terminar'));
       await cerrarCelebracion(tester);
@@ -396,8 +389,7 @@ void main() {
       for (final nombre in ['Corazón', 'Venas', 'Arterias', 'Capilares']) {
         await tester.dragFrom(
           tester.getCenter(find.text(nombre)),
-          tester.getCenter(find.text('?').first) -
-              tester.getCenter(find.text(nombre)),
+          tester.getCenter(find.text('?').first) - tester.getCenter(find.text(nombre)),
         );
         await _cuadros(tester, 3);
       }
@@ -431,12 +423,7 @@ void main() {
         await _cuadros(tester, 8);
       }
       // Fase final: acciones saludables para el corazón
-      for (final a in [
-        'Hacer ejercicio o jugar activamente',
-        'Comer frutas y verduras',
-        'Tomar agua simple',
-        'Dormir de 9 a 11 horas'
-      ]) {
+      for (final a in ['Hacer ejercicio o jugar activamente', 'Comer frutas y verduras', 'Tomar agua simple', 'Dormir de 9 a 11 horas']) {
         await tester.tap(find.text(a));
         await _cuadros(tester, 2);
       }

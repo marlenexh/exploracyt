@@ -102,7 +102,10 @@ void main() {
     expect(temasBio.keys, [2, 3, 4, 5]);
     for (final tema in temasBio.values) {
       expect(tema.misiones.length, 4, reason: tema.titulo);
-      final ids = [for (final m in tema.misiones) for (final p in m.pasos) p.id];
+      final ids = [
+        for (final m in tema.misiones)
+          for (final p in m.pasos) p.id
+      ];
       expect(ids.toSet().length, ids.length, reason: 'ids repetidos en ${tema.titulo}');
       for (final m in tema.misiones.take(3)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);

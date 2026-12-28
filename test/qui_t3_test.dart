@@ -22,17 +22,11 @@ void correr(dynamic m, double segundos) {
 void main() {
   setUpAll(fuentes);
 
-  test('Química Tema 3: estructura de las misiones', () {
+  test('Química Tema 3: dos misiones y la integradora', () {
     expect(quiTema3.misiones.map((m) => m.subtitulo), quiTopics[3]!.missions);
-    final tipos = [for (final m in quiTema3.misiones) m.pasos.map((p) => p.tipo).toSet()];
-    for (final t in tipos.take(3)) {
-      expect(t, containsAll([TipoPasoBio.laboratorio, TipoPasoBio.juego, TipoPasoBio.simulacion]));
-    }
-    expect(quiTema3.misiones[0].pasos.first.id, 'q3_m1_sit');
-    expect(quiTema3.misiones[1].pasos.first.id, 'q3_m2_sit');
-    expect(quiTema3.misiones[3].pasos.first.id, 'q3_int_aldea');
-    expect(quiTema3.misiones[3].pasos.map((p) => p.id), contains('q3_int_mezclas'));
-    expect(quiTema3.misiones[2].pasos.any((p) => p.tipo == TipoPasoBio.video), isTrue);
+    expect(quiTema3.misiones[0].pasos.map((p) => p.id), ['q3_m1_exp', 'q3_m1_lab', 'q3_m1_juego', 'q3_m1_mini']);
+    expect(quiTema3.misiones[1].pasos.map((p) => p.id), ['q3_m2_senales', 'q3_m2_clas', 'q3_m2_mini']);
+    expect(quiTema3.misiones[2].pasos.map((p) => p.id), ['q3_int_aldea', 'q3_int_mezclas', 'q3_m3_video', 'q3_int_quiz']);
   });
 
   testWidgets('Misión 1: situación, explicación, laboratorio y 3D', (tester) async {

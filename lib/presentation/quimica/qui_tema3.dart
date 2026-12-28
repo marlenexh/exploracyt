@@ -5,8 +5,6 @@ import '../biology/temas/motor.dart';
 import 'fondos_qui.dart';
 import '../biology/temas/aventura_cuidado.dart' show AfirmacionVF, FaseVerdaderoFalso;
 import 'q3_aldea.dart';
-import 'q3_comun.dart';
-import 'q3_estados.dart';
 import 'q3_permanentes.dart';
 import 'q3_temporales.dart';
 
@@ -39,25 +37,14 @@ final quiTema3 = TemaBio(
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: 'Cambios temporales',
+      subtitulo: 'Cambios temporales y de estado',
       emoji: '🧊',
       color: _c1,
       intro: 'Algunos materiales cambian su forma y hasta sus propiedades, pero no su composición: pueden regresar a como estaban. ¡Experimenta!',
       mensajeFinal: '¡Reconoces los cambios temporales!',
       pasos: [
-        PasoBio(
-            'El chocolate derretido',
-            TipoPasoBio.explicacion,
-            'q3_m1_sit',
-            (a) => HistoriaCotidiana(
-                actividad: a,
-                titulo: 'El chocolate derretido',
-                color: _c1,
-                escenas: escenasChocolate,
-                mensajeFinal: 'El chocolate se derritió con el calor y se endureció con el frío: sigue siendo chocolate. ¡Es un cambio temporal!')),
         PasoBio('¿Qué es un cambio temporal?', TipoPasoBio.explicacion, 'q3_m1_exp', (a) => ExplicaTemporal(actividad: a, color: _c1)),
         PasoBio('Transformaciones de la materia', TipoPasoBio.laboratorio, 'q3_m1_lab', (a) => LabTransformaciones(actividad: a, color: _c1)),
-        PasoBio('¿Por qué es temporal? (3D)', TipoPasoBio.simulacion, 'q3_m1_3d', (a) => Sim3DTemporal(actividad: a, color: _c1)),
         PasoBio('Guardián del frío', TipoPasoBio.juego, 'q3_m1_juego', (a) => juegoGuardianFrio(a, color: _c1)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
@@ -85,6 +72,12 @@ final quiTema3 = TemaBio(
                         ],
                       ),
                     ),
+                    faseRelacionar(const [
+                      ('Fusión', 'De sólido a líquido.'),
+                      ('Evaporación', 'De líquido a gas.'),
+                      ('Condensación', 'De gas a líquido.'),
+                      ('Solidificación', 'De líquido a sólido.'),
+                    ], color: _c3, instruccion: 'Relaciona cada cambio de estado.'),
                   ],
                   mensajeFinal: 'Identificas los cambios temporales.',
                 )),
@@ -98,19 +91,7 @@ final quiTema3 = TemaBio(
       intro: 'En un cambio permanente cambian las propiedades y la composición: se forma un material diferente que ya no regresa.',
       mensajeFinal: '¡Reconoces los cambios permanentes!',
       pasos: [
-        PasoBio(
-            'El desayuno del domingo',
-            TipoPasoBio.explicacion,
-            'q3_m2_sit',
-            (a) => HistoriaCotidiana(
-                actividad: a,
-                titulo: 'El desayuno del domingo',
-                color: _c2,
-                escenas: escenasDesayuno,
-                mensajeFinal: 'El huevo frito y el pan tostado ya no regresan a como eran: son cambios permanentes.')),
         PasoBio('Señales de un cambio permanente', TipoPasoBio.explicacion, 'q3_m2_senales', (a) => SenalesPermanente(actividad: a, color: _c2)),
-        PasoBio('Temporal vs. permanente', TipoPasoBio.simulacion, 'q3_m2_dif', (a) => DiferenciasCambios(actividad: a, color: _c2)),
-        PasoBio('Transforma los materiales', TipoPasoBio.laboratorio, 'q3_m2_lab', (a) => labTransformaMateriales(a, color: _c2)),
         PasoBio(
             '¿Temporal o permanente?',
             TipoPasoBio.juego,
@@ -134,7 +115,6 @@ final quiTema3 = TemaBio(
                   ],
                   mensajeFinal: 'Los cambios permanentes forman materiales nuevos.',
                 )),
-        PasoBio('La banda de los cambios', TipoPasoBio.juego, 'q3_m2_flame', (a) => juegoBandaCambios(a, color: _c2)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -171,66 +151,6 @@ final quiTema3 = TemaBio(
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Los cambios de estado',
-      emoji: '💧',
-      color: _c3,
-      intro: 'El agua viaja por todo el planeta cambiando de estado. ¡Sigue su camino!',
-      mensajeFinal: '¡Conoces los cambios de estado!',
-      pasos: [
-        PasoBio('Los cambios de estado en 3D', TipoPasoBio.explicacion, 'q3_m3_exp', (a) => EstadosCambios3D(actividad: a, color: _c3)),
-        PasoBio('El ciclo del agua', TipoPasoBio.simulacion, 'q3_m3_ciclo', (a) => CicloAguaPartes(actividad: a, color: _c3)),
-        PasoBio('La temperatura y los °C', TipoPasoBio.laboratorio, 'q3_m3_lab', (a) => LabTemperatura(actividad: a, color: _c3)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q3_m3_video',
-            (a) => video(a,
-                clave: 'cambios_3',
-                titulo: 'Video: cambios de estado',
-                tema: 'fusión, evaporación, condensación y solidificación',
-                siguiente: '¡Al viaje de la gota!')),
-        PasoBio('El viaje de la gota', TipoPasoBio.juego, 'q3_m3_runner', (a) => juegoViajeGota(a, color: _c3)),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'q3_m3_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c3,
-                  fases: [
-                    faseRelacionar(const [
-                      ('Fusión', 'De sólido a líquido.'),
-                      ('Evaporación', 'De líquido a gas.'),
-                      ('Condensación', 'De gas a líquido.'),
-                      ('Solidificación', 'De líquido a sólido.'),
-                    ], color: _c3, instruccion: 'Relaciona cada cambio de estado.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: 'Se forman gotitas por fuera de un vaso con agua fría. ¿Qué cambio de estado es?',
-                        opciones: ['Condensación', 'Fusión', 'Evaporación'],
-                        correcta: 0,
-                        explicacion: 'El vapor del aire se enfría y se vuelve líquido.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: '¿Qué significa °C?',
-                        opciones: ['Grados Celsius, para medir la temperatura', 'Centímetros', 'Calorías'],
-                        correcta: 0,
-                        explicacion: 'En esa escala el agua se congela a 0 °C y hierve a 100 °C.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: 'En el ciclo del agua, ¿dónde empieza el viaje del agua que se evapora?',
-                        opciones: ['En el mar', 'En las nubes', 'Bajo la tierra'],
-                        correcta: 0,
-                        explicacion: 'El Sol calienta el agua del mar y se evapora.',
-                      ),
-                    ], color: _c3),
-                  ],
-                  mensajeFinal: 'Conoces los cambios de estado y el ciclo del agua.',
-                )),
-      ],
-    ),
-    MisionBio(
       titulo: 'Integradora',
       subtitulo: 'La aldea de los materiales',
       emoji: '🏆',
@@ -240,6 +160,15 @@ final quiTema3 = TemaBio(
       pasos: [
         PasoBio('La aldea de los materiales', TipoPasoBio.reto, 'q3_int_aldea', (a) => retoAldea(a, color: _ci4)),
         PasoBio('Laboratorio de mezclas', TipoPasoBio.laboratorio, 'q3_int_mezclas', (a) => labMezclas(a, color: _ci4)),
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'q3_m3_video',
+            (a) => video(a,
+                clave: 'cambios_3',
+                titulo: 'Video: cambios de estado',
+                tema: 'fusión, evaporación, condensación y solidificación',
+                siguiente: '¡Al viaje de la gota!')),
         PasoBio(
             'Supercerebro de cambios',
             TipoPasoBio.reto,

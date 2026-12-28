@@ -85,6 +85,7 @@ void probarMundo({
   required List<String> titulos,
   required Widget Function(Mundo) mapa,
   int minTablas = 0,
+  int misiones = 4,
 }) {
   test('Los 5 temas de $nombre están completos', () {
     expect(temas.keys, [1, 2, 3, 4, 5]);
@@ -92,7 +93,7 @@ void probarMundo({
     for (final tema in temas.values) {
       expect(tema.id, '$w-t${tema.numero}');
       expect(tema.titulo, titulos[tema.numero - 1]);
-      expect(tema.misiones.length, 4);
+      expect(tema.misiones.length, misiones);
       expect(tema.estilo, isNotNull, reason: 'Cada tema tiene su fondo');
       final ids = [
         for (final m in tema.misiones)
@@ -101,7 +102,7 @@ void probarMundo({
       for (final id in ids) {
         expect(todos.add(id), isTrue, reason: 'Id repetido: $id');
       }
-      for (final m in tema.misiones.take(3)) {
+      for (final m in tema.misiones.take(misiones - 1)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
       // Un solo video complementario por tema.

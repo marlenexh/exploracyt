@@ -11,7 +11,6 @@ import 'sims_qui.dart';
 
 const _c1 = Color(0xFFE64A19);
 const _c2 = Color(0xFF8D6E63);
-const _c3 = Color(0xFF43A047);
 const _ci = Color(0xFFBF360C);
 
 final quiTema5 = TemaBio(
@@ -55,7 +54,6 @@ final quiTema5 = TemaBio(
                     'La combustión es un cambio permanente rápido: un material (el combustible) reacciona con el oxígeno del aire y libera luz y calor. Para que ocurra se necesitan tres cosas: combustible, oxígeno y calor. Es el triángulo del fuego.',
                     'La usamos para cocinar, calentar el agua, mover los coches y producir electricidad.',
                     'Si quitas uno de los tres lados del triángulo, el fuego se apaga: los bomberos echan agua (quitan calor) o usan extintores que cubren el fuego (quitan oxígeno).',
-                    'Al quemarse, el combustible se transforma en gases como el dióxido de carbono y en humo y cenizas.',
                   ],
                   izquierda: const [
                     Parte('combustible', 'Combustible', '(lo que se quema)', '🪵', Color(0xFF8D6E63), 'Madera, papel, gas, gasolina o cera.'),
@@ -73,8 +71,6 @@ final quiTema5 = TemaBio(
                   mensajeFinal: '¡Ahora experimenta con la vela!',
                 )),
         PasoBio('La vela y el triángulo del fuego', TipoPasoBio.laboratorio, 'q5_m1_sim', (a) => SimCombustion(actividad: a, color: _c1)),
-        PasoBio('Video del tema', TipoPasoBio.video, 'q5_m1_video',
-            (a) => video(a, clave: 'combustion_1', titulo: 'Video: la combustión', tema: 'qué necesita el fuego', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -119,7 +115,6 @@ final quiTema5 = TemaBio(
                     'La oxidación es un cambio permanente en el que un material reacciona con el oxígeno. Puede ser lenta, como el óxido del hierro, o rápida, como la combustión.',
                     'Conocerla nos ayuda a proteger herramientas, bicicletas y puentes, y a conservar los alimentos.',
                     'El hierro se oxida con oxígeno y humedad y forma una capa rojiza y quebradiza: el óxido. Una manzana partida se pone café porque su pulpa reacciona con el oxígeno del aire.',
-                    'Pintar, engrasar o mantener secos los objetos de hierro los protege. Unas gotas de limón evitan que la manzana o el aguacate se pongan cafés tan rápido.',
                   ],
                   izquierda: const [
                     Parte('clavo', 'Clavo oxidado', '(hierro + oxígeno + agua)', '🔩', Color(0xFFBF360C), 'El óxido es rojizo y hace que el metal se rompa.'),
@@ -165,29 +160,6 @@ final quiTema5 = TemaBio(
                   mensajeFinal: 'El hierro se oxida con oxígeno y agua; cubrirlo lo protege.',
                 )),
         PasoBio(
-            '¿Rápida o lenta?',
-            TipoPasoBio.juego,
-            'q5_m2_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Oxidación rápida o lenta?',
-                  color: _c2,
-                  instruccion: 'Arrastra cada ejemplo al grupo correcto.',
-                  grupos: const [GrupoClasificar('Rápida (combustión)', '🔥', Color(0xFFE64A19)), GrupoClasificar('Lenta', '🐌', Color(0xFF8D6E63))],
-                  items: const [
-                    ItemClasificar('🪵', 'Leña en la fogata', 0, 'Se quema en minutos.'),
-                    ItemClasificar('🕯️', 'Vela encendida', 0, 'Libera luz y calor.'),
-                    ItemClasificar('🚗', 'Gasolina en el motor', 0, 'Se quema dentro del motor.'),
-                    ItemClasificar('🔩', 'Clavo oxidado', 1, 'Tarda días o semanas.'),
-                    ItemClasificar('🍎', 'Manzana partida', 1, 'Se oscurece en minutos u horas.'),
-                    ItemClasificar('🚲', 'Bici oxidada', 1, 'Tarda meses en la intemperie.'),
-                  ],
-                  mensajeFinal: 'La combustión es una oxidación muy rápida.',
-                )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'q5_m2_video',
-            (a) => video(a, clave: 'combustion_2', titulo: 'Video: la oxidación', tema: 'el óxido y cómo evitarlo', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
             'q5_m2_mini',
@@ -206,94 +178,6 @@ final quiTema5 = TemaBio(
                     ], color: _c2),
                   ],
                   mensajeFinal: 'Sabes prevenir la oxidación.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Fuego y ambiente',
-      emoji: '🌲',
-      color: _c3,
-      intro: 'La combustión nos ayuda, pero también contamina y puede provocar incendios. ¡Aprende a cuidarte y a cuidar el planeta!',
-      mensajeFinal: '¡Usas el fuego con responsabilidad!',
-      pasos: [
-        PasoBio(
-            'Implicaciones de la combustión',
-            TipoPasoBio.explicacion,
-            'q5_m3_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Ambiente',
-                  titulo: 'La combustión y el ambiente',
-                  color: _c3,
-                  textoZati: 'Al quemar combustibles se liberan gases y humo. Toca cada tarjeta para conocer sus efectos y datos curiosos.',
-                  grupos: const [
-                    GrupoTarjetas('Efectos', Color(0xFF78909C), Icons.cloud_rounded, [
-                      TarjetaInfo(Icons.thermostat_rounded, 'Calentamiento global', 'El dióxido de carbono atrapa el calor y calienta el planeta.'),
-                      TarjetaInfo(Icons.masks_rounded, 'Contaminación del aire', 'El humo de coches y fábricas daña los pulmones.'),
-                      TarjetaInfo(Icons.forest_rounded, 'Incendios forestales', 'Destruyen bosques y el hogar de muchos animales.'),
-                    ]),
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.local_fire_department_rounded, 'La mayoría de los incendios',
-                          'En México, la mayoría de los incendios forestales los provocan las personas.'),
-                      TarjetaInfo(Icons.park_rounded, 'Los árboles', 'Absorben dióxido de carbono y liberan oxígeno: ¡plantar árboles ayuda!'),
-                      TarjetaInfo(Icons.science_rounded, 'El extintor', 'Muchos extintores cubren el fuego con un polvo o gas que le quita el oxígeno.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Hay que usar el fuego con cuidado!',
-                )),
-        PasoBio(
-            '¿Ayuda o daña?',
-            TipoPasoBio.laboratorio,
-            'q5_m3_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Ayuda o daña al ambiente?',
-                  color: _c3,
-                  instruccion: 'Arrastra cada acción al grupo correcto.',
-                  grupos: const [GrupoClasificar('Ayuda 💚', '💚', Color(0xFF43A047)), GrupoClasificar('Daña ⚠️', '⚠️', Color(0xFFE53935))],
-                  items: const [
-                    ItemClasificar('🚲', 'Ir en bici a la escuela', 0, 'No quema combustible.'),
-                    ItemClasificar('🌳', 'Plantar árboles', 0, 'Absorben dióxido de carbono.'),
-                    ItemClasificar('☀️', 'Usar calentador solar', 0, 'Usa la energía del Sol.'),
-                    ItemClasificar('🗑️', 'Quemar basura', 1, 'Libera humo tóxico.'),
-                    ItemClasificar('🚗', 'Dejar el coche encendido sin necesidad', 1, 'Gasta combustible y contamina.'),
-                    ItemClasificar('🔥', 'Dejar una fogata sin apagar', 1, 'Puede provocar un incendio.'),
-                  ],
-                  mensajeFinal: 'Pequeñas acciones reducen la contaminación.',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q5_m3_video',
-            (a) => video(a,
-                clave: 'combustion_3',
-                titulo: 'Video: el fuego y el ambiente',
-                tema: 'implicaciones ambientales de la combustión',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'q5_m3_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c3,
-                  fases: [
-                    faseAcciones(
-                        'Seguridad con el fuego',
-                        'Toca las acciones seguras y presiona “Comprobar”.',
-                        const [
-                          Accion(Icons.water_drop_rounded, 'Apagar la fogata con agua y tierra', true, 'Así no queda ninguna brasa.'),
-                          Accion(Icons.family_restroom_rounded, 'Usar cerillos solo con un adulto', true, 'El fuego es peligroso.'),
-                          Accion(Icons.phone_in_talk_rounded, 'Llamar al 911 si ves un incendio', true, 'Avisar rápido salva bosques y vidas.'),
-                          Accion(Icons.kitchen_rounded, 'Alejar lo que se quema de la estufa', true, 'Evitas que se encienda.'),
-                          Accion(Icons.delete_rounded, 'Quemar la basura en el patio', false, 'Contamina y puede salirse de control.'),
-                          Accion(Icons.smoking_rooms_rounded, 'Tirar cerillos encendidos al pasto', false, 'Causa incendios forestales.'),
-                        ],
-                        color: _c3),
-                  ],
-                  mensajeFinal: 'Usas el fuego de forma segura.',
                 )),
       ],
     ),
@@ -353,6 +237,15 @@ final quiTema5 = TemaBio(
                   ],
                   mensajeFinal: '¡El bosque quedó intacto!',
                 )),
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'q5_m3_video',
+            (a) => video(a,
+                clave: 'combustion_3',
+                titulo: 'Video: el fuego y el ambiente',
+                tema: 'implicaciones ambientales de la combustión',
+                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Supercerebro del fuego',
             TipoPasoBio.reto,

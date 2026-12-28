@@ -51,9 +51,7 @@ void main() {
     },
   );
 
-  test(
-      'La insignia del Tema 1 solo se entrega al terminar todo y se quitan las anteriores',
-      () async {
+  test('La insignia del Tema 1 solo se entrega al terminar todo y se quitan las anteriores', () async {
     SharedPreferences.setMockInitialValues({
       'v1.completadas': ['bio-t1-m1'],
       'v1.recompensas': ['bio-t1-m1-badge', 'robot-brazo-izq'],
@@ -64,9 +62,7 @@ void main() {
     for (var i = 1; i < bodyMissions.length; i++) {
       await progress.completeBodyInvestigation(i);
     }
-    expect(
-        progress.recompensas, {'robot-brazo-izq', 'bio-t1-integration-badge'});
-    expect(bodyBadgeName('bio-t1-integration-badge'),
-        'Explorador del Cuerpo Humano');
+    expect(progress.recompensas, {'robot-brazo-izq', 'bio-t1-integration-badge'});
+    expect(bodyBadgeName('bio-t1-integration-badge'), 'Explorador del Cuerpo Humano');
   });
 }

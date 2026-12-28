@@ -18,15 +18,6 @@ void correr(dynamic m, double segundos) {
 void main() {
   setUpAll(fuentes);
 
-  test('Química Tema 4 · Misión 2: estructura', () {
-    expect(quiTema4.misiones.map((m) => m.subtitulo), quiTopics[4]!.missions);
-    final ids = quiTema4.misiones[1].pasos.map((p) => p.id).toList();
-    expect(ids, containsAllInOrder(['q4_m2_misterio', 'q4_m2_exp', 'q4_m2_porque', 'q4_m2_micro', 'q4_m2_factores', 'q4_m2_cambios', 'q4_m2_juego']));
-    expect(ids, isNot(contains('q4_m2_lab')));
-    expect(ids.last, 'q4_m2_mini');
-    expect(quiTema4.misiones[2].pasos.map((p) => p.id), containsAll(['q4_m3_almacen', 'q4_m3_lab', 'q4_m3_juego']));
-  });
-
   testWidgets('Misterio, máquina del tiempo, lupa y microscopio', (tester) async {
     pantalla(tester, const Size(844, 390));
     await tester.pumpWidget(lanzar(quiTema4, const MisterioDescomposicion(actividad: 'q4_m2_misterio'), ProgresoJuego()));

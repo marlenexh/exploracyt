@@ -231,7 +231,10 @@ void main() {
     for (final tema in temasEle.values) {
       expect(tema.id, 'ele-t${tema.numero}');
       expect(tema.misiones.length, 4);
-      final ids = [for (final m in tema.misiones) for (final p in m.pasos) p.id];
+      final ids = [
+        for (final m in tema.misiones)
+          for (final p in m.pasos) p.id
+      ];
       expect(ids.toSet().length, ids.length, reason: tema.titulo);
       for (final m in tema.misiones.take(3)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);

@@ -15,9 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> _cargarFuentes() async {
-  final f = FontLoader('Fredoka')
-    ..addFont(Future.value(ByteData.sublistView(
-        File('assets/fonts/Fredoka.ttf').readAsBytesSync())));
+  final f = FontLoader('Fredoka')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Fredoka.ttf').readAsBytesSync())));
   await f.load();
 }
 
@@ -72,14 +70,9 @@ void main() {
 
     testWidgets('M2 explicación con pestañas ($n)', (tester) async {
       _pantalla(tester, tam);
-      await tester
-          .pumpWidget(_envolver(const PantallaRespiratorioExplicacion()));
+      await tester.pumpWidget(_envolver(const PantallaRespiratorioExplicacion()));
       await _cuadros(tester, 10);
-      for (final t in [
-        '¿Para qué sirve?',
-        '¿Cómo funciona?',
-        'En la vida diaria'
-      ]) {
+      for (final t in ['¿Para qué sirve?', '¿Cómo funciona?', 'En la vida diaria']) {
         await tester.tap(find.text(t));
         await _cuadros(tester, 4);
       }
@@ -94,23 +87,20 @@ void main() {
     testWidgets('M2 intercambio de gases ($n)', (tester) async {
       _pantalla(tester, tam);
       final p = ProgresoJuego();
-      await tester
-          .pumpWidget(_envolver(const PantallaIntercambioGases(), progreso: p));
+      await tester.pumpWidget(_envolver(const PantallaIntercambioGases(), progreso: p));
       await _cuadros(tester, 5);
       for (var i = 0; i < 3; i++) {
         await tester.tap(find.byTooltip('Adelante'));
         await _cuadros(tester, 3);
       }
-      await tester.tap(
-          find.text('Porque se mueven de donde hay más hacia donde hay menos'));
+      await tester.tap(find.text('Porque se mueven de donde hay más hacia donde hay menos'));
       await _cuadros(tester, 4);
       await tester.tap(find.byTooltip('Siguiente'));
       await _cerrarCelebracion(tester);
       expect(p.estrellasDe(Actividades.m2Intercambio), 3);
     });
 
-    testWidgets('M2 cómo cambia tu respiración y ambiente ($n)',
-        (tester) async {
+    testWidgets('M2 cómo cambia tu respiración y ambiente ($n)', (tester) async {
       _pantalla(tester, tam);
       await tester.pumpWidget(_envolver(const PantallaComoCambiaRespiracion()));
       await _cuadros(tester, 5);
@@ -134,8 +124,7 @@ void main() {
     testWidgets('M2 laboratorio completo ($n)', (tester) async {
       _pantalla(tester, tam);
       final p = ProgresoJuego();
-      await tester
-          .pumpWidget(_envolver(const PantallaLabRespiracion(), progreso: p));
+      await tester.pumpWidget(_envolver(const PantallaLabRespiracion(), progreso: p));
       await _cuadros(tester, 6);
       // 0. Pregunta, hipótesis y observación de situaciones
       await tester.tap(find.text('Respiro más rápido cuando mi cuerpo se mueve más.'));
@@ -145,23 +134,14 @@ void main() {
       await tester.tap(find.byTooltip('Al experimento'));
       await _cuadros(tester, 6);
       // 1. Arma el recorrido (los recuadros están numerados en orden)
-      for (final x in [
-        'Nariz',
-        'Faringe',
-        'Laringe',
-        'Tráquea',
-        'Bronquios',
-        'Bronquiolos',
-        'Alvéolos'
-      ]) {
+      for (final x in ['Nariz', 'Faringe', 'Laringe', 'Tráquea', 'Bronquios', 'Bronquiolos', 'Alvéolos']) {
         await _arrastrarAlPrimerHueco(tester, x);
       }
       await tester.tap(find.byTooltip('Comprobar etiquetas'));
       await _cuadros(tester, 15);
       // 2. Simula 3 respiraciones
       for (var k = 0; k < 3; k++) {
-        final g = await tester
-            .startGesture(tester.getCenter(find.byTooltip('Inhalar')));
+        final g = await tester.startGesture(tester.getCenter(find.byTooltip('Inhalar')));
         await _cuadros(tester, 30, 50);
         await g.up();
         await _cuadros(tester, 34, 50);
@@ -187,24 +167,13 @@ void main() {
       expect(p.estrellasDe(Actividades.m2Lab), 3);
     });
 
-    testWidgets('M2 mini misión: nombrar, relacionar y cuidar ($n)',
-        (tester) async {
+    testWidgets('M2 mini misión: nombrar, relacionar y cuidar ($n)', (tester) async {
       _pantalla(tester, tam);
       final p = ProgresoJuego();
-      await tester.pumpWidget(
-          _envolver(const PantallaMiniMisionRespiratorio(), progreso: p));
+      await tester.pumpWidget(_envolver(const PantallaMiniMisionRespiratorio(), progreso: p));
       await _cuadros(tester, 6);
       // Orden de los recuadros: nariz, faringe, laringe, tráquea, bronquios, pulmones, alvéolos, diafragma
-      for (final x in [
-        'Nariz',
-        'Faringe',
-        'Laringe',
-        'Tráquea',
-        'Bronquios',
-        'Pulmones',
-        'Alvéolos',
-        'Diafragma'
-      ]) {
+      for (final x in ['Nariz', 'Faringe', 'Laringe', 'Tráquea', 'Bronquios', 'Pulmones', 'Alvéolos', 'Diafragma']) {
         await _arrastrarAlPrimerHueco(tester, x);
       }
       await tester.tap(find.byTooltip('Comprobar etiquetas'));
@@ -243,11 +212,7 @@ void main() {
       _pantalla(tester, tam);
       await tester.pumpWidget(_envolver(const PantallaInmuneExplicacion()));
       await _cuadros(tester, 6);
-      for (final t in [
-        '¿Para qué sirve?',
-        '¿Cómo funciona?',
-        'En la vida diaria'
-      ]) {
+      for (final t in ['¿Para qué sirve?', '¿Cómo funciona?', 'En la vida diaria']) {
         await tester.tap(find.text(t));
         await _cuadros(tester, 4);
       }
@@ -273,8 +238,7 @@ void main() {
     testWidgets('M3 rompecabezas ($n)', (tester) async {
       _pantalla(tester, tam);
       final p = ProgresoJuego();
-      await tester
-          .pumpWidget(_envolver(const PantallaMiniMisionInmune(), progreso: p));
+      await tester.pumpWidget(_envolver(const PantallaMiniMisionInmune(), progreso: p));
       await _cuadros(tester, 6);
       const funciones = [
         'Barrera que impide la entrada de microbios.',
@@ -298,15 +262,13 @@ void main() {
     testWidgets('Integradora: la excursión al cerro ($n)', (tester) async {
       _pantalla(tester, tam);
       final p = ProgresoJuego();
-      await tester.pumpWidget(
-          _envolver(const PantallaSituacionIntegradora(), progreso: p));
+      await tester.pumpWidget(_envolver(const PantallaSituacionIntegradora(), progreso: p));
       await _cuadros(tester, 6);
       for (var i = 0; i < escenasExcursion.length; i++) {
         final e = escenasExcursion[i];
         await tester.tap(find.text(e.opciones[e.correcta]));
         await _cuadros(tester, 6);
-        await tester.tap(find.byTooltip(
-            i < escenasExcursion.length - 1 ? 'Siguiente escena' : 'Terminar'));
+        await tester.tap(find.byTooltip(i < escenasExcursion.length - 1 ? 'Siguiente escena' : 'Terminar'));
         await _cuadros(tester, 6);
       }
       await _cerrarCelebracion(tester);
@@ -331,10 +293,8 @@ void main() {
 
     testWidgets('Videos de las misiones 2 y 3 ($n)', (tester) async {
       _pantalla(tester, tam);
-      final m2 =
-          misionesTema1[1].pasos.firstWhere((x) => x.tipo == TipoPaso.video);
-      final m3 =
-          misionesTema1[2].pasos.firstWhere((x) => x.tipo == TipoPaso.video);
+      final m2 = misionesTema1[1].pasos.firstWhere((x) => x.tipo == TipoPaso.video);
+      final m3 = misionesTema1[2].pasos.firstWhere((x) => x.tipo == TipoPaso.video);
       for (final paso in [m2, m3]) {
         await tester.pumpWidget(_envolver(paso.pantalla()));
         await _cuadros(tester, 8);
@@ -353,26 +313,17 @@ void main() {
     });
   }
 
-  testWidgets('Cada misión tiene video y una mini misión al final',
-      (tester) async {
+  testWidgets('Cada misión tiene video y una mini misión al final', (tester) async {
     for (final m in misionesTema1.take(3)) {
-      expect(m.pasos.where((x) => x.tipo == TipoPaso.video), isNotEmpty,
-          reason: m.titulo);
+      expect(m.pasos.where((x) => x.tipo == TipoPaso.video), isNotEmpty, reason: m.titulo);
       expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste');
     }
   });
 
-  for (final tam in [
-    const Size(390, 844),
-    const Size(360, 740),
-    const Size(800, 1280)
-  ]) {
-    testWidgets(
-        'En pantalla vertical el juego se gira (${tam.width.toInt()}×${tam.height.toInt()})',
-        (tester) async {
+  for (final tam in [const Size(390, 844), const Size(360, 740), const Size(800, 1280)]) {
+    testWidgets('En pantalla vertical el juego se gira (${tam.width.toInt()}×${tam.height.toInt()})', (tester) async {
       _pantalla(tester, tam);
-      await tester.pumpWidget(
-          const MaterialApp(home: CuerpoHumanoJuego(horizontal: false)));
+      await tester.pumpWidget(const MaterialApp(home: CuerpoHumanoJuego(horizontal: false)));
       await _cuadros(tester, 20);
       expect(find.text('Misión del tema'), findsOneWidget);
       final giro = tester.widget<RotatedBox>(find.byType(RotatedBox).first);
@@ -390,11 +341,9 @@ void main() {
     });
   }
 
-  testWidgets('Pantalla de la simulación del corazón se abre en la misión 1',
-      (tester) async {
+  testWidgets('Pantalla de la simulación del corazón se abre en la misión 1', (tester) async {
     _pantalla(tester, const Size(844, 390));
-    final paso = misionesTema1.first.pasos
-        .firstWhere((x) => x.actividad == Actividades.m1Sim3d);
+    final paso = misionesTema1.first.pasos.firstWhere((x) => x.actividad == Actividades.m1Sim3d);
     expect(paso.tipo, TipoPaso.sim3d);
     await tester.pumpWidget(_envolver(paso.pantalla()));
     await _cuadros(tester, 6);
