@@ -126,13 +126,13 @@ void main() {
     expect(temasPro.keys, [1, 2, 3, 4, 5]);
     for (final tema in temasPro.values) {
       expect(tema.id, 'pro-t${tema.numero}');
-      expect(tema.misiones.length, 4);
+      expect(tema.misiones.length, 3);
       final ids = [
         for (final m in tema.misiones)
           for (final p in m.pasos) p.id
       ];
       expect(ids.toSet().length, ids.length, reason: tema.titulo);
-      for (final m in tema.misiones.take(3)) {
+      for (final m in tema.misiones.take(2)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
       // El video complementario, si hay enlace, solo va al final de la misión 3.
@@ -215,7 +215,7 @@ void main() {
   testWidgets('Se arma un programa tocando bloques y el robot llega', (tester) async {
     _pantalla(tester, const Size(844, 390));
     final tema = temasPro[1]!;
-    final paso = tema.misiones[3].pasos.firstWhere((p) => p.id == 'p1_int_robot');
+    final paso = tema.misiones.last.pasos.firstWhere((p) => p.id == 'p1_int_robot');
     final p = ProgresoJuego();
     await tester.pumpWidget(_lanzar(tema, paso.pantalla(paso.id), p));
     await _cuadros(tester, 6);
@@ -291,7 +291,7 @@ void main() {
       if (find.text('¡Genial!').evaluate().isNotEmpty) await tester.tap(find.text('¡Genial!').first);
       await _cuadros(tester, 6);
     }
-    expect(n, 5);
+    expect(n, 3);
   });
 
   testWidgets('Laboratorio: el juego con bugs se detecta y el correcto se publica', (tester) async {

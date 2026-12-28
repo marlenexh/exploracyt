@@ -144,7 +144,6 @@ final proTema5 = TemaBio(
                     'Un error o “bug” es algo que hace que el programa no funcione como queríamos. ¡Todos los programadores se equivocan!',
                     'Hay tres tipos de bichos: la orden está mal escrita y la computadora no la entiende; la orden es imposible, como dividir entre cero, y el programa se detiene; o el programa funciona, pero da un resultado equivocado. ¡Cada uno es una pista!',
                     'Para encontrarlos, los programadores prueban su programa con muchos datos distintos. Depurar es buscar el error, corregirlo y volver a probar, hasta que todo funciona.',
-                    'En 1947, la programadora Grace Hopper encontró una polilla dentro de una computadora que fallaba. ¡Desde entonces a los errores se les dice “bugs”!',
                   ],
                   izquierda: const [
                     Parte('sintaxis', 'Mal escrita', '(no la entiende)', '✍️', Color(0xFFE53935),
@@ -260,61 +259,10 @@ final proTema5 = TemaBio(
       subtitulo: 'Crea tu proyecto',
       emoji: '🎬',
       color: _c2,
-      intro: 'Con lo que aprendiste puedes crear juegos, historias y animaciones. ¡Hoy creas el tuyo!',
-      mensajeFinal: '¡Creaste tu propio proyecto!',
+      intro: 'Crea tu propia animación y programa un robot ayudante.',
+      mensajeFinal: '¡Creaste tus propios proyectos!',
       pasos: [
-        PasoBio(
-            '¿Qué puedes crear?',
-            TipoPasoBio.explicacion,
-            'p5_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Ideas',
-                  titulo: '¿Qué puedes crear?',
-                  color: _c2,
-                  textoZati: 'Los programas pueden ser divertidos o útiles. Toca cada tarjeta para buscar ideas.',
-                  grupos: const [
-                    GrupoTarjetas('Divertidos', Color(0xFFFFAB19), Icons.celebration_rounded, [
-                      TarjetaInfo(Icons.sports_esports_rounded, 'Videojuegos', 'Un personaje que atrapa estrellas y suma puntos.'),
-                      TarjetaInfo(Icons.movie_rounded, 'Animaciones', 'Personajes que se mueven, saltan y bailan.'),
-                      TarjetaInfo(Icons.auto_stories_rounded, 'Historias interactivas', 'Tú eliges qué hace el personaje y la historia cambia.'),
-                    ]),
-                    GrupoTarjetas('Útiles', _c2, Icons.volunteer_activism_rounded, [
-                      TarjetaInfo(Icons.storefront_rounded, 'Cuentas de la tiendita', 'Suma lo que se vende en el día.'),
-                      TarjetaInfo(Icons.alarm_rounded, 'Recordatorio de tareas', 'Te avisa cuando toca hacer la tarea.'),
-                      TarjetaInfo(Icons.water_drop_rounded, 'Alarma para regar', 'Avisa cuando la tierra de las plantas está seca.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Ahora crea tu animación!',
-                )),
         PasoBio('Estudio de animación', TipoPasoBio.juego, 'p5_m2_anim', (a) => EstudioAnimacion(actividad: a, color: _c2)),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'p5_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    faseRelacionar(const [
-                      ('Secuencia', 'Las acciones van una tras otra.'),
-                      ('Repetir', 'Hace que el baile se repita.'),
-                      ('Decidir', 'La historia cambia según lo que elijas.'),
-                      ('Variable', 'Guarda los puntos del juego.'),
-                    ], color: _c2, instruccion: 'Relaciona cada idea con su uso en un proyecto.'),
-                  ],
-                  mensajeFinal: 'Sabes qué usar para crear tus proyectos.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Programa un robot',
-      emoji: '🤖',
-      color: _c3,
-      intro: 'Los robots hacen tareas en fábricas, hospitales y casas. ¡Programa uno para que haga su trabajo!',
-      mensajeFinal: '¡Tu robot terminó su tarea!',
-      pasos: [
         PasoBio(
             'El robot ayudante',
             TipoPasoBio.simulacion,
@@ -358,19 +306,19 @@ final proTema5 = TemaBio(
                   ],
                 )),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'p5_m3_video',
-            (a) => video(a,
-                clave: 'errores_3', titulo: 'Video: crea y mejora', tema: 'cómo crear, probar y mejorar programas', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'p5_m3_mini',
+            'p5_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    faseRelacionar(const [
+                      ('Secuencia', 'Las acciones van una tras otra.'),
+                      ('Repetir', 'Hace que el baile se repita.'),
+                      ('Decidir', 'La historia cambia según lo que elijas.'),
+                      ('Variable', 'Guarda los puntos del juego.'),
+                    ], color: _c2, instruccion: 'Relaciona cada idea con su uso en un proyecto.'),
                     fasePreguntas(const [
                       PreguntaQuiz(
                         pregunta: '¿Qué hace un robot cuando recibe un programa?',
@@ -386,7 +334,7 @@ final proTema5 = TemaBio(
                       ),
                     ], color: _c3),
                   ],
-                  mensajeFinal: 'Sabes programar robots.',
+                  mensajeFinal: 'Sabes qué usar para crear tus proyectos.',
                 )),
       ],
     ),
@@ -398,6 +346,12 @@ final proTema5 = TemaBio(
       intro: '¡Llegó la Feria de Proyectos! Presenta tu trabajo, explica tu código a Zati y ayuda a mejorar los proyectos de tus compañeros.',
       mensajeFinal: '¡Fuiste estrella de la feria!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'p5_m3_video',
+            (a) => video(a,
+                clave: 'errores_3', titulo: 'Video: crea y mejora', tema: 'cómo crear, probar y mejorar programas', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Presenta tu proyecto',
             TipoPasoBio.reto,
@@ -445,18 +399,6 @@ final proTema5 = TemaBio(
                     ),
                   ],
                   mensajeFinal: '¡Presentaste muy bien tu proyecto!',
-                )),
-        PasoBio(
-            'Mejora los proyectos',
-            TipoPasoBio.laboratorio,
-            'p5_int_caza',
-            (a) => cazar(
-                  a,
-                  seccion: 'Integradora',
-                  titulo: 'Mejora los proyectos',
-                  color: const Color(0xFFD84315),
-                  programas: programasFeria,
-                  mensajeFinal: 'Ayudaste a tus compañeros a mejorar sus proyectos.',
                 )),
         PasoBio(
             'El logo de la feria',

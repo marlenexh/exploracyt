@@ -55,8 +55,8 @@ final proTema1 = TemaBio(
       subtitulo: '¿Qué es programar?',
       emoji: '💻',
       color: _c1,
-      intro: 'Las computadoras son muy rápidas, pero no piensan solas: hacen exactamente lo que alguien les ordena. ¡Descubre quién les da las órdenes!',
-      mensajeFinal: '¡Ya sabes qué es programar!',
+      intro: 'Descubre qué es programar y piensa como programador: divide los problemas y crea algoritmos.',
+      mensajeFinal: '¡Ya piensas como programador!',
       pasos: [
         PasoBio(
             '¿Qué es programar?',
@@ -72,7 +72,6 @@ final proTema1 = TemaBio(
                     'Un programa es una lista de instrucciones que una computadora sigue para hacer una tarea. Programar es escribir esas instrucciones.',
                     'Los programas hacen funcionar los videojuegos, las apps del celular, los semáforos y hasta las lavadoras. Sin programas, la computadora no sabría qué hacer.',
                     'El programador es la persona que piensa los pasos y los escribe en un lenguaje que la computadora entiende. Después, la computadora los hace uno por uno: los ejecuta.',
-                    'Un buen programa es claro, no tiene pasos de sobra y cumple su objetivo. ¡Así lo hacen los programadores de verdad!',
                   ],
                   izquierda: const [
                     Parte('programador', 'Programador', '(quien da las órdenes)', '🧑‍💻', _c1,
@@ -91,56 +90,57 @@ final proTema1 = TemaBio(
                   mensajeFinal: '¡Ahora descubre dónde hay programas!',
                 )),
         PasoBio(
-            '¿Dónde hay programas?',
+            'Los 4 superpoderes',
             TipoPasoBio.explicacion,
-            'p1_m1_tarj',
-            (a) => tarjetas(
+            'p1_m3_exp',
+            (a) => explicacion(
                   a,
-                  seccion: '2. A tu alrededor',
-                  titulo: '¿Dónde hay programas?',
-                  color: _c1,
-                  textoZati: 'Los programas están en muchos aparatos que usas todos los días. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('En casa', Color(0xFFEF6C00), Icons.home_rounded, [
-                      TarjetaInfo(Icons.tv_rounded, 'Televisión', 'Un programa cambia de canal cuando presionas el control.'),
-                      TarjetaInfo(Icons.local_laundry_service_rounded, 'Lavadora', 'Su programa decide cuánto tiempo lavar y enjuagar.'),
-                      TarjetaInfo(Icons.microwave_rounded, 'Microondas', 'Cuenta el tiempo y se apaga solo.'),
-                    ]),
-                    GrupoTarjetas('En tu mano', _c1, Icons.smartphone_rounded, [
-                      TarjetaInfo(Icons.sports_esports_rounded, 'Videojuegos', 'Cada movimiento del personaje está programado.'),
-                      TarjetaInfo(Icons.apps_rounded, 'Apps', 'Mapas, mensajes y cámara son programas.'),
-                      TarjetaInfo(Icons.calculate_rounded, 'Calculadora', 'Sigue instrucciones para hacer operaciones.'),
-                    ]),
-                    GrupoTarjetas('En la ciudad', Color(0xFF00897B), Icons.location_city_rounded, [
-                      TarjetaInfo(Icons.traffic_rounded, 'Semáforos', 'Un programa cambia las luces a tiempo.'),
-                      TarjetaInfo(Icons.atm_rounded, 'Cajero', 'Revisa tu tarjeta y entrega el dinero.'),
-                      TarjetaInfo(Icons.elevator_rounded, 'Elevador', 'Decide a qué piso ir primero.'),
-                    ]),
+                  seccion: '1. Pensamiento computacional',
+                  titulo: 'Pensar como programador',
+                  color: _c3,
+                  il: ilPensamiento,
+                  textos: const [
+                    'Pensar como programador se llama pensamiento computacional. Sirve en la computadora… ¡y en la vida diaria!',
+                    'Tiene 4 superpoderes. Descomponer: partir un problema grande en partes pequeñas (los programadores le dicen “divide y vencerás”). Patrones: encontrar lo que se repite.',
+                    'Abstraer: quedarte solo con lo importante. Algoritmo: escribir los pasos en orden.',
                   ],
-                  mensajeFinal: '¡Hay programas en todas partes!',
+                  izquierda: const [
+                    Parte('descomposicion', 'Descomponer', '(partir el problema)', '🧩', Color(0xFF1E88E5),
+                        'Un problema grande se divide en problemas pequeños, más fáciles de resolver.'),
+                    Parte('abstraccion', 'Abstraer', '(lo importante)', '🗺️', Color(0xFF43A047),
+                        'Quedarse con lo importante, como un mapa que solo muestra las calles.'),
+                  ],
+                  derecha: const [
+                    Parte('patrones', 'Patrones', '(lo que se repite)', '🔁', Color(0xFFEC407A), 'Encontrar lo que se repite ayuda a resolver más rápido.'),
+                    Parte('algoritmo', 'Algoritmo', '(los pasos)', '📜', Color(0xFFFFAB19), 'Escribir la solución como pasos ordenados.'),
+                  ],
+                  resaltar: const {
+                    1: {'descomposicion', 'patrones'},
+                    2: {'abstraccion', 'algoritmo'},
+                  },
+                  mensajeFinal: '¡Ahora usa tus superpoderes!',
                 )),
         PasoBio(
-            '¿Sigue un programa?',
-            TipoPasoBio.laboratorio,
-            'p1_m1_clas',
-            (a) => clasificar(
+            'Algoritmo para ir a la escuela',
+            TipoPasoBio.juego,
+            'p1_m3_ord',
+            (a) => ordenar(
                   a,
-                  seccion: '3. Clasifica',
-                  titulo: '¿Sigue un programa?',
-                  color: _c1,
-                  instruccion: 'Arrastra cada objeto al grupo correcto.',
-                  grupos: const [GrupoClasificar('Sigue un programa', '💻', _c1), GrupoClasificar('No tiene programa', '🪨', Color(0xFF8D6E63))],
-                  items: const [
-                    ItemClasificar('📱', 'Celular', 0, 'Todo en el celular funciona con programas.'),
-                    ItemClasificar('🚦', 'Semáforo', 0, 'Un programa controla sus luces.'),
-                    ItemClasificar('🎮', 'Videoconsola', 0, 'Los juegos son programas.'),
-                    ItemClasificar('🤖', 'Robot', 0, 'Un robot sigue su programa.'),
-                    ItemClasificar('✏️', 'Lápiz', 1, 'El lápiz no tiene circuitos ni programas.'),
-                    ItemClasificar('🪑', 'Silla', 1, 'Una silla no sigue instrucciones.'),
-                    ItemClasificar('📕', 'Libro de papel', 1, 'El libro de papel no tiene programa.'),
-                    ItemClasificar('⚽', 'Balón', 1, 'Un balón no tiene programa.'),
+                  seccion: '4. Ordena',
+                  titulo: 'Algoritmo para ir a la escuela',
+                  color: _c3,
+                  instruccion: 'Ordena los pasos del algoritmo para ir a la escuela.',
+                  pasos: const [
+                    ('⏰', 'Me despierto'),
+                    ('🛏️', 'Me levanto de la cama'),
+                    ('👕', 'Me visto'),
+                    ('🥣', 'Desayuno'),
+                    ('🪥', 'Me lavo los dientes'),
+                    ('🎒', 'Tomo mi mochila'),
+                    ('🚶', 'Camino a la escuela'),
                   ],
-                  mensajeFinal: 'Los aparatos electrónicos siguen programas que alguien escribió.',
+                  explicacion: 'Cada paso va en su lugar: así funciona un algoritmo.',
+                  mensajeFinal: '¡Escribiste un algoritmo de la vida diaria!',
                 )),
         PasoBio(
             'Pon a prueba lo que aprendiste',
@@ -152,20 +152,9 @@ final proTema1 = TemaBio(
                   fases: [
                     faseEtiquetar(ilProgramar, const {'programador': 'Programador', 'algoritmo': 'Algoritmo', 'programa': 'Programa', 'resultado': 'Ejecución'},
                         color: _c1),
-                    faseRelacionar(const [
-                      ('Programa', 'Instrucciones que sigue la computadora.'),
-                      ('Programador', 'Persona que escribe el programa.'),
-                      ('Lenguaje de programación', 'Reglas para escribir instrucciones a la computadora.'),
-                      ('Ejecutar', 'Cuando la computadora sigue el programa.'),
-                    ], color: _c1, instruccion: 'Relaciona cada palabra con su significado.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Puede una computadora hacer algo que nadie le programó?',
-                        opciones: ['No, solo sigue las instrucciones de su programa', 'Sí, piensa sola', 'Solo si está encendida mucho tiempo'],
-                        correcta: 0,
-                        explicacion: 'La computadora hace exactamente lo que dice su programa.',
-                      ),
-                    ], color: _c1),
+                    faseEtiquetar(
+                        ilPensamiento, const {'descomposicion': 'Descomponer', 'patrones': 'Patrones', 'abstraccion': 'Abstraer', 'algoritmo': 'Algoritmo'},
+                        color: _c3, instruccion: 'Nombra cada superpoder del pensamiento computacional.'),
                   ],
                   mensajeFinal: 'Sabes qué es un programa y qué hace un programador.',
                 )),
@@ -193,7 +182,6 @@ final proTema1 = TemaBio(
                     'Una computadora tiene dos partes que trabajan en equipo: el hardware y el software.',
                     'El hardware es todo lo que puedes tocar. Por los dispositivos de entrada, como el teclado y el ratón, le das datos; por los de salida, como la pantalla y la bocina, te muestra resultados. En el gabinete están el procesador, el “cerebro” que hace las cuentas, y la memoria, que guarda la información.',
                     'El software son los programas: no se pueden tocar, ¡pero le dicen al hardware qué hacer! Hay dos tipos: el sistema operativo, que organiza toda la computadora, y las aplicaciones, como los juegos, el navegador o el programa de dibujo.',
-                    'Es como tú: tu cuerpo es el hardware y lo que sabes hacer, como leer o jugar, es el software. Uno sin el otro no sirve.',
                   ],
                   izquierda: const [
                     Parte('monitor', 'Pantalla', '(hardware)', '🖥️', Color(0xFF1E88E5), 'Muestra imágenes, letras y videos.'),
@@ -211,35 +199,6 @@ final proTema1 = TemaBio(
                     2: {'software'},
                   },
                   mensajeFinal: '¡Ahora encuéntralos a tu alrededor!',
-                )),
-        PasoBio(
-            'A tu alrededor',
-            TipoPasoBio.explicacion,
-            'p1_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Ejemplos',
-                  titulo: 'Hardware y software a tu alrededor',
-                  color: _c2,
-                  textoZati: 'Muchos aparatos tienen hardware y software. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Hardware: se toca', Color(0xFF1E88E5), Icons.memory_rounded, [
-                      TarjetaInfo(Icons.mouse_rounded, 'Ratón', 'Lo mueves con la mano para señalar en la pantalla.'),
-                      TarjetaInfo(Icons.print_rounded, 'Impresora', 'Pasa a papel lo que ves en la pantalla.'),
-                      TarjetaInfo(Icons.headphones_rounded, 'Audífonos', 'Te dejan escuchar el sonido.'),
-                    ]),
-                    GrupoTarjetas('Software: no se toca', Color(0xFF8E24AA), Icons.apps_rounded, [
-                      TarjetaInfo(Icons.sports_esports_rounded, 'Videojuegos', 'Son programas: alguien escribió sus reglas.'),
-                      TarjetaInfo(Icons.map_rounded, 'App de mapas', 'Un programa que te dice por dónde ir.'),
-                      TarjetaInfo(Icons.brush_rounded, 'Programa de dibujo', 'Te deja pintar en la pantalla.'),
-                    ]),
-                    GrupoTarjetas('Trabajan juntos', Color(0xFF00897B), Icons.handshake_rounded, [
-                      TarjetaInfo(Icons.smart_toy_rounded, 'Robots', 'Su cuerpo es hardware y su programa es software.'),
-                      TarjetaInfo(Icons.smartphone_rounded, 'Celular', 'La pantalla y la batería son hardware; las apps, software.'),
-                      TarjetaInfo(Icons.local_laundry_service_rounded, 'Lavadora', 'El tambor es hardware; el programa que elige el tiempo, software.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡El hardware y el software siempre trabajan en equipo!',
                 )),
         PasoBio(
             '¿Hardware o software?',
@@ -304,126 +263,13 @@ final proTema1 = TemaBio(
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Pensamiento computacional',
-      emoji: '🧩',
-      color: _c3,
-      intro: 'Los programadores tienen una forma especial de pensar para resolver problemas. ¡Conoce sus superpoderes y escribe tu primer algoritmo!',
-      mensajeFinal: '¡Ya piensas como programador!',
+      titulo: 'Integradora',
+      subtitulo: 'Crea tu héroe',
+      emoji: '🏆',
+      color: Color(0xFFC2185B),
+      intro: '¡Último desafío! Crea al héroe que te acompañará en todo el reino y guíalo con tus primeras instrucciones.',
+      mensajeFinal: '¡Tu héroe ya conoce la primera aldea!',
       pasos: [
-        PasoBio(
-            'Los 4 superpoderes',
-            TipoPasoBio.explicacion,
-            'p1_m3_exp',
-            (a) => explicacion(
-                  a,
-                  seccion: '1. Pensamiento computacional',
-                  titulo: 'Pensar como programador',
-                  color: _c3,
-                  il: ilPensamiento,
-                  textos: const [
-                    'Pensar como programador se llama pensamiento computacional. Sirve en la computadora… ¡y en la vida diaria!',
-                    'Tiene 4 superpoderes. Descomponer: partir un problema grande en partes pequeñas (los programadores le dicen “divide y vencerás”). Patrones: encontrar lo que se repite.',
-                    'Abstraer: quedarte solo con lo importante. Algoritmo: escribir los pasos en orden.',
-                    'Para organizar una fiesta: la partes (comida, música, invitaciones), ves que todas las invitaciones son iguales, no te preocupas por el color del lápiz y haces una lista de pasos.',
-                  ],
-                  izquierda: const [
-                    Parte('descomposicion', 'Descomponer', '(partir el problema)', '🧩', Color(0xFF1E88E5),
-                        'Un problema grande se divide en problemas pequeños, más fáciles de resolver.'),
-                    Parte('abstraccion', 'Abstraer', '(lo importante)', '🗺️', Color(0xFF43A047),
-                        'Quedarse con lo importante, como un mapa que solo muestra las calles.'),
-                  ],
-                  derecha: const [
-                    Parte('patrones', 'Patrones', '(lo que se repite)', '🔁', Color(0xFFEC407A), 'Encontrar lo que se repite ayuda a resolver más rápido.'),
-                    Parte('algoritmo', 'Algoritmo', '(los pasos)', '📜', Color(0xFFFFAB19), 'Escribir la solución como pasos ordenados.'),
-                  ],
-                  resaltar: const {
-                    1: {'descomposicion', 'patrones'},
-                    2: {'abstraccion', 'algoritmo'},
-                  },
-                  mensajeFinal: '¡Ahora usa tus superpoderes!',
-                )),
-        PasoBio(
-            '¿Qué superpoder es?',
-            TipoPasoBio.laboratorio,
-            'p1_m3_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Qué superpoder usas?',
-                  color: _c3,
-                  instruccion: 'Arrastra cada ejemplo al superpoder que usa.',
-                  grupos: const [
-                    GrupoClasificar('Descomponer', '🧩', Color(0xFF1E88E5)),
-                    GrupoClasificar('Patrones', '🔁', Color(0xFFEC407A)),
-                    GrupoClasificar('Abstraer', '🗺️', Color(0xFF43A047)),
-                    GrupoClasificar('Algoritmo', '📜', Color(0xFFFFAB19)),
-                  ],
-                  items: const [
-                    ItemClasificar('🧹', 'Dividir la limpieza del salón por equipos', 0, 'Partes un problema grande en tareas pequeñas.'),
-                    ItemClasificar('🍕', 'Separar una pizza en rebanadas para repartir', 0, 'Partes el todo en partes.'),
-                    ItemClasificar('🎵', 'Notar que el coro de la canción se repite', 1, 'Encuentras lo que se repite.'),
-                    ItemClasificar('🔢', 'Ver que 2, 4, 6, 8 aumenta de 2 en 2', 1, 'Descubres un patrón.'),
-                    ItemClasificar('🚌', 'Usar un mapa de la ruta sin dibujar las casas', 2, 'Solo importan las calles y las paradas.'),
-                    ItemClasificar('⚽', 'Para jugar fútbol no importa el color de los tenis', 2, 'Ignoras detalles que no cambian el problema.'),
-                    ItemClasificar('🍳', 'Escribir la receta paso a paso', 3, 'Una receta es un algoritmo.'),
-                    ItemClasificar('🧭', 'Dar instrucciones para llegar a la escuela', 3, 'Son pasos ordenados.'),
-                  ],
-                  mensajeFinal: '¡Usas los 4 superpoderes del pensamiento computacional!',
-                )),
-        PasoBio(
-            '¿Qué es un algoritmo?',
-            TipoPasoBio.explicacion,
-            'p1_m3_alg',
-            (a) => explicacion(
-                  a,
-                  seccion: '3. Algoritmos',
-                  titulo: '¿Qué es un algoritmo?',
-                  color: _c3,
-                  il: ilAlgoritmo,
-                  textos: const [
-                    'Un algoritmo es una lista de pasos, en orden, para resolver un problema. Su nombre viene de al-Juarismi, un matemático que hace más de mil años escribió los pasos para sumar, restar, multiplicar y dividir.',
-                    'Un buen algoritmo es preciso: cada paso es claro y va en su orden (“avanza 3 pasos” sí se entiende; “camina un poco”, no). Es definido: si lo sigues dos veces, da el mismo resultado. Y es finito: empieza en “Inicio” y termina en “Fin”.',
-                    'Todo algoritmo tiene entrada, proceso y salida. En una receta, los ingredientes son la entrada, cocinar es el proceso y el platillo listo es la salida.',
-                    'Tu camino a la escuela es un algoritmo: me despierto, me visto, desayuno, me lavo los dientes y salgo. ¡Ordénalo tú!',
-                  ],
-                  izquierda: const [
-                    Parte('inicio', 'Inicio', '(el comienzo)', '🟢', Color(0xFF43A047), 'Todo algoritmo comienza con “Inicio”.'),
-                    Parte('paso', 'Preciso', '(pasos claros)', '🎯', Color(0xFF1E88E5),
-                        'Cada paso dice exactamente qué hacer. Si lo sigues dos veces, da el mismo resultado.'),
-                  ],
-                  derecha: const [
-                    Parte('orden', 'Orden', '(uno tras otro)', '🔢', Color(0xFFFFAB19), 'Los pasos se hacen en orden.'),
-                    Parte('fin', 'Fin', '(finito: termina)', '🔴', Color(0xFFE53935), 'Todo algoritmo termina: tiene un número de pasos que se acaba.'),
-                  ],
-                  resaltar: const {
-                    1: {'paso', 'orden', 'fin'},
-                    2: {'inicio', 'fin'},
-                  },
-                  mensajeFinal: '¡Ahora ordena un algoritmo!',
-                )),
-        PasoBio(
-            'Algoritmo para ir a la escuela',
-            TipoPasoBio.juego,
-            'p1_m3_ord',
-            (a) => ordenar(
-                  a,
-                  seccion: '4. Ordena',
-                  titulo: 'Algoritmo para ir a la escuela',
-                  color: _c3,
-                  instruccion: 'Ordena los pasos del algoritmo para ir a la escuela.',
-                  pasos: const [
-                    ('⏰', 'Me despierto'),
-                    ('🛏️', 'Me levanto de la cama'),
-                    ('👕', 'Me visto'),
-                    ('🥣', 'Desayuno'),
-                    ('🪥', 'Me lavo los dientes'),
-                    ('🎒', 'Tomo mi mochila'),
-                    ('🚶', 'Camino a la escuela'),
-                  ],
-                  explicacion: 'Cada paso va en su lugar: así funciona un algoritmo.',
-                  mensajeFinal: '¡Escribiste un algoritmo de la vida diaria!',
-                )),
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
@@ -433,50 +279,6 @@ final proTema1 = TemaBio(
                 titulo: 'Video: resolver problemas',
                 tema: 'cómo resolver problemas paso a paso',
                 siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'p1_m3_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c3,
-                  fases: [
-                    faseEtiquetar(
-                        ilPensamiento, const {'descomposicion': 'Descomponer', 'patrones': 'Patrones', 'abstraccion': 'Abstraer', 'algoritmo': 'Algoritmo'},
-                        color: _c3, instruccion: 'Nombra cada superpoder del pensamiento computacional.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Cuál instrucción entiende mejor una computadora?',
-                        opciones: ['Avanza 3 pasos', 'Camina un poco', 'Ve por ahí'],
-                        correcta: 0,
-                        explicacion: 'Un paso claro no deja dudas.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: 'Vas a hacer un álbum de 30 páginas y lo divides en 5 partes con un compañero. ¿Qué superpoder usas?',
-                        opciones: ['Descomponer', 'Abstraer', 'Patrones'],
-                        correcta: 0,
-                        explicacion: 'Partes un problema grande en partes pequeñas.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: 'Un algoritmo que nunca llega a “Fin”, ¿es un buen algoritmo?',
-                        opciones: ['No: un algoritmo debe terminar', 'Sí: entre más largo, mejor', 'Sí, si tiene colores'],
-                        correcta: 0,
-                        explicacion: 'Todo algoritmo debe ser finito: tiene que terminar.',
-                      ),
-                    ], color: _c3),
-                  ],
-                  mensajeFinal: 'Conoces el pensamiento computacional y los algoritmos.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Integradora',
-      subtitulo: 'Crea tu héroe',
-      emoji: '🏆',
-      color: Color(0xFFC2185B),
-      intro: '¡Último desafío! Crea al héroe que te acompañará en todo el reino y guíalo con tus primeras instrucciones.',
-      mensajeFinal: '¡Tu héroe ya conoce la primera aldea!',
-      pasos: [
         PasoBio('Crea a tu héroe', TipoPasoBio.juego, 'p1_int_heroe', (a) => CrearHeroe(actividad: a, color: const Color(0xFFC2185B))),
         PasoBio(
             'La primera aldea',

@@ -78,7 +78,7 @@ void main() {
   testWidgets('Crear el héroe termina la actividad', (tester) async {
     _pantalla(tester);
     final tema = temasPro[1]!;
-    final paso = tema.misiones[3].pasos.firstWhere((p) => p.id == 'p1_int_heroe');
+    final paso = tema.misiones.last.pasos.firstWhere((p) => p.id == 'p1_int_heroe');
     final p = ProgresoJuego();
     await tester.pumpWidget(_lanzar(tema, paso.pantalla(paso.id), p));
     await _cuadros(tester, 6);
@@ -92,7 +92,7 @@ void main() {
   testWidgets('La tienda del héroe: comprar la lista y luego gastar todo', (tester) async {
     _pantalla(tester);
     final tema = temasPro[2]!;
-    final paso = tema.misiones[3].pasos.firstWhere((p) => p.id == 'p2_int_tienda');
+    final paso = tema.misiones.last.pasos.firstWhere((p) => p.id == 'p2_int_tienda');
     final p = ProgresoJuego();
     await tester.pumpWidget(_lanzar(tema, paso.pantalla(paso.id), p));
     await _cuadros(tester, 6);

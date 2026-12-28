@@ -119,25 +119,6 @@ final proTema2 = TemaBio(
       pasos: [
         PasoBio('Una orden, muchos lenguajes', TipoPasoBio.explicacion, 'p2_m1_leng', (a) => LenguajesIlustrados(actividad: a, color: _c1)),
         PasoBio(
-            'Memorama de lenguajes',
-            TipoPasoBio.juego,
-            'p2_m1_mem',
-            (a) => memorama(
-                  a,
-                  titulo: 'Memorama de lenguajes',
-                  color: _c1,
-                  instruccion: 'Encuentra cada lenguaje con lo que hace mejor.',
-                  pares: const [
-                    ('🐍', 'Python', 'Ciencia e inteligencia artificial'),
-                    ('🌐', 'JavaScript', 'Páginas de internet'),
-                    ('⚙️', 'C++', 'Videojuegos grandes y robots'),
-                    ('🧩', 'Bloques', 'Para empezar sin escribir'),
-                    ('📄', 'Código', 'Instrucciones escritas'),
-                    ('0️⃣', 'Lenguaje máquina', 'Ceros y unos'),
-                  ],
-                  mensajeFinal: '¡Conoces varios lenguajes de programación!',
-                )),
-        PasoBio(
             '¿Para la computadora o para personas?',
             TipoPasoBio.laboratorio,
             'p2_m1_clas',
@@ -198,8 +179,8 @@ final proTema2 = TemaBio(
       subtitulo: 'Las variables',
       emoji: '📦',
       color: _c2,
-      intro: '¿Cómo recuerda un videojuego tus puntos? ¡Los guarda en cajas llamadas variables!',
-      mensajeFinal: '¡Ya sabes usar variables!',
+      intro: 'Guarda números y palabras en cajas con nombre y cambia sus valores.',
+      mensajeFinal: '¡Sabes usar variables y cambiar sus valores!',
       pasos: [
         PasoBio(
             'Cajas con nombre',
@@ -215,7 +196,6 @@ final proTema2 = TemaBio(
                     'Los programas necesitan recordar cosas: tus puntos, tus vidas o tu nombre. Para eso usan variables.',
                     'Una variable es como una caja con etiqueta: la etiqueta es su nombre y adentro se guarda un dato.',
                     'Puede guardar números, como vidas = 3, o palabras, como nombre = "Luna". Las palabras van entre comillas.',
-                    '¡Y su valor puede cambiar! Cuando atrapas una estrella: puntos = puntos + 5. Si un dato nunca cambia, como los 7 días de la semana, se llama constante.',
                   ],
                   izquierda: const [
                     Parte('etiqueta', 'Nombre', '(la etiqueta)', '🏷️', Color(0xFFFFA000), 'Así se llama la variable: «puntos».'),
@@ -245,95 +225,6 @@ final proTema2 = TemaBio(
                   mensajeFinal: 'Viste cómo las variables guardan datos y cómo cambian con cada línea del programa.',
                 )),
         PasoBio(
-            '¿Número o palabra?',
-            TipoPasoBio.juego,
-            'p2_m2_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '3. Clasifica',
-                  titulo: '¿Número o palabra?',
-                  color: _c2,
-                  instruccion: 'Cada dato va en una caja. ¿Es un número o una palabra?',
-                  grupos: const [GrupoClasificar('Número', '🔢', Color(0xFFE65100)), GrupoClasificar('Palabra', '🔤', _c3)],
-                  items: const [
-                    ItemClasificar('❤️', 'vidas = 3', 0, '3 es un número.'),
-                    ItemClasificar('⭐', 'puntos = 100', 0, '100 es un número.'),
-                    ItemClasificar('🪙', 'monedas = 0', 0, '0 también es un número.'),
-                    ItemClasificar('🎂', 'edad = 11', 0, 'La edad es un número.'),
-                    ItemClasificar('🦸', 'nombre = "Luna"', 1, 'Va entre comillas: es una palabra.'),
-                    ItemClasificar('🎨', 'color = "rojo"', 1, 'Es una palabra.'),
-                    ItemClasificar('🏆', 'mensaje = "¡Ganaste!"', 1, 'Es texto.'),
-                    ItemClasificar('🐶', 'mascota = "Chispa"', 1, 'Es un nombre: una palabra.'),
-                  ],
-                  mensajeFinal: 'Las variables guardan números o palabras (las palabras van entre comillas).',
-                )),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'p2_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    faseEtiquetar(ilVariables, const {'etiqueta': 'Nombre', 'valor': 'Valor', 'numero': 'Número', 'texto': 'Palabra'},
-                        color: _c2, instruccion: 'Nombra las partes de las variables.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: 'Si puntos = 7 y luego puntos = puntos + 3, ¿cuánto vale puntos?',
-                        opciones: ['10', '7', '3'],
-                        correcta: 0,
-                        explicacion: '7 + 3 = 10: la caja guarda el valor nuevo.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: 'Los meses del año siempre son 12. ¿Qué es ese dato?',
-                        opciones: ['Una constante: no cambia', 'Una variable que cambia en cada juego', 'Un error'],
-                        correcta: 0,
-                        explicacion: 'Las constantes no cambian; las variables, sí.',
-                      ),
-                    ], color: _c2),
-                  ],
-                  mensajeFinal: 'Sabes qué es una variable y cómo cambia.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Cambia los valores',
-      emoji: '🔄',
-      color: _c3,
-      intro: 'Los programas reciben datos, los cambian y te muestran el resultado. ¡Haz cuentas como una computadora!',
-      mensajeFinal: '¡Ya entiendes la entrada, el proceso y la salida!',
-      pasos: [
-        PasoBio(
-            'Entrada, proceso y salida',
-            TipoPasoBio.explicacion,
-            'p2_m3_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. El viaje de los datos',
-                  titulo: 'Entrada, proceso y salida',
-                  color: _c3,
-                  textoZati: 'Los programas reciben datos (entrada), hacen algo con ellos (proceso) y te muestran el resultado (salida). Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Entrada: le das datos', Color(0xFF1E88E5), Icons.input_rounded, [
-                      TarjetaInfo(Icons.keyboard_rounded, 'Escribir en el teclado', 'Le das letras y números a la computadora.'),
-                      TarjetaInfo(Icons.mic_rounded, 'Hablarle al micrófono', 'Tu voz también es un dato.'),
-                      TarjetaInfo(Icons.gamepad_rounded, 'Presionar un botón', 'El control le avisa al juego qué quieres hacer.'),
-                    ]),
-                    GrupoTarjetas('Proceso: los cambia', Color(0xFFFFA000), Icons.settings_rounded, [
-                      TarjetaInfo(Icons.calculate_rounded, 'Hacer cuentas', 'Sumar puntos o restar monedas.'),
-                      TarjetaInfo(Icons.compare_arrows_rounded, 'Comparar', 'Revisar si ya ganaste.'),
-                      TarjetaInfo(Icons.save_rounded, 'Guardar en una variable', 'Poner el dato nuevo en su caja.'),
-                    ]),
-                    GrupoTarjetas('Salida: te muestra', Color(0xFF43A047), Icons.output_rounded, [
-                      TarjetaInfo(Icons.monitor_rounded, 'La pantalla', 'Ves tus puntos o un mensaje.'),
-                      TarjetaInfo(Icons.volume_up_rounded, 'La bocina', 'Escuchas un sonido de victoria.'),
-                      TarjetaInfo(Icons.print_rounded, 'La impresora', 'Sale tu trabajo en papel.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Los datos entran, se procesan y salen!',
-                )),
-        PasoBio(
             'Cuentas de computadora',
             TipoPasoBio.laboratorio,
             'p2_m3_traza',
@@ -346,35 +237,23 @@ final proTema2 = TemaBio(
                   mensajeFinal: 'Cambiaste valores, diste datos de entrada y viste la salida en la pantalla. ¡Como un programador!',
                 )),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'p2_m3_video',
-            (a) => video(a,
-                clave: 'datos_3', titulo: 'Video: las variables', tema: 'cómo los programas guardan y cambian datos', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'p2_m3_mini',
+            'p2_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    faseEtiquetar(ilVariables, const {'etiqueta': 'Nombre', 'valor': 'Valor', 'numero': 'Número', 'texto': 'Palabra'},
+                        color: _c2, instruccion: 'Nombra las partes de las variables.'),
                     faseRelacionar(const [
                       ('Entrada', 'El dato que le das al programa.'),
                       ('Proceso', 'Lo que el programa hace con el dato.'),
                       ('Salida', 'El resultado que te muestra.'),
                       ('Variable', 'La caja donde se guarda el dato.'),
                     ], color: _c3, instruccion: 'Relaciona cada palabra.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: 'monedas = 12 y luego monedas = monedas − 5. ¿Cuánto vale monedas?',
-                        opciones: ['7', '17', '12'],
-                        correcta: 0,
-                        explicacion: '12 − 5 = 7.',
-                      ),
-                    ], color: _c3),
                   ],
-                  mensajeFinal: 'Sabes cambiar los valores de las variables.',
+                  mensajeFinal: 'Sabes qué es una variable y cómo cambia.',
                 )),
       ],
     ),
@@ -386,6 +265,12 @@ final proTema2 = TemaBio(
       intro: '¡Último desafío! Tu héroe va de compras. Cada compra cambia la variable «monedas».',
       mensajeFinal: '¡Tu héroe está listo para la aventura!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'p2_m3_video',
+            (a) => video(a,
+                clave: 'datos_3', titulo: 'Video: las variables', tema: 'cómo los programas guardan y cambian datos', siguiente: '¡Último reto de la misión!')),
         PasoBio('La tienda del héroe', TipoPasoBio.juego, 'p2_int_tienda', (a) => TiendaHeroe(actividad: a, color: const Color(0xFF00897B))),
         PasoBio(
             'Supercerebro de datos',

@@ -94,11 +94,11 @@ final proTema3 = TemaBio(
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: 'Si… entonces',
+      subtitulo: 'Si… entonces, si no',
       emoji: '❓',
       color: _c1,
-      intro: 'Si el semáforo está en rojo, entonces te detienes. ¡Así deciden también los programas!',
-      mensajeFinal: '¡Tus programas ya pueden decidir!',
+      intro: 'Los programas eligen un camino u otro según lo que pasa. ¡Ayuda a tu héroe a decidir!',
+      mensajeFinal: '¡Tu programa ya sabe tomar decisiones!',
       pasos: [
         PasoBio(
             'Las decisiones',
@@ -114,7 +114,6 @@ final proTema3 = TemaBio(
                     'Un programa puede elegir qué hacer. Para eso revisa una condición: una pregunta que solo puede ser verdadera o falsa.',
                     'Si la condición es verdadera, hace unas instrucciones. Si no, puede hacer otras.',
                     'Ejemplo: si tu calificación es 70 o más, el programa dice “Aprobado”; si no, dice “Reprobado”.',
-                    'Hay decisiones simples (si…), dobles (si… si no) y múltiples (según sea…), que eligen entre muchos caminos. ¡Tú usas decisiones todo el tiempo!',
                   ],
                   izquierda: const [
                     Parte('condicion', 'Condición', '(¿verdadero o falso?)', '❓', Color(0xFF00897B),
@@ -131,29 +130,6 @@ final proTema3 = TemaBio(
                     2: {'ejemplo'},
                   },
                   mensajeFinal: '¡Ahora revisa condiciones!',
-                )),
-        PasoBio(
-            '¿Verdadero o falso?',
-            TipoPasoBio.laboratorio,
-            'p3_m1_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Condiciones',
-                  titulo: '¿La condición se cumple?',
-                  color: _c1,
-                  instruccion: 'Lee cada condición con su dato y decide si es verdadera o falsa.',
-                  grupos: const [GrupoClasificar('Verdadera ✅', '✅', Color(0xFF43A047)), GrupoClasificar('Falsa ❌', '❌', Color(0xFFE53935))],
-                  items: const [
-                    ItemClasificar('📝', '¿calificación ≥ 70? La calificación es 85', 0, '85 es mayor que 70.'),
-                    ItemClasificar('🌡️', '¿hace calor? Hay 35 grados', 0, '35 grados es mucho calor.'),
-                    ItemClasificar('🔑', '¿la clave es “sol”? Escribiste “sol”', 0, 'Son iguales.'),
-                    ItemClasificar('🎮', '¿vidas = 0? Te quedan 0 vidas', 0, 'Se cumple: fin del juego.'),
-                    ItemClasificar('📝', '¿calificación ≥ 70? La calificación es 60', 1, '60 es menor que 70.'),
-                    ItemClasificar('🌧️', '¿está lloviendo? Hay sol', 1, 'No se cumple.'),
-                    ItemClasificar('🔢', '¿número < 5? El número es 9', 1, '9 no es menor que 5.'),
-                    ItemClasificar('⭐', '¿puntos = 10? Tienes 7', 1, 'Todavía no llega a 10.'),
-                  ],
-                  mensajeFinal: 'Las condiciones siempre son verdaderas o falsas.',
                 )),
         PasoBio(
             'El día de tu héroe',
@@ -193,62 +169,6 @@ final proTema3 = TemaBio(
                     ),
                   ],
                   mensajeFinal: '¡Tu héroe tomó buenas decisiones!',
-                )),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'p3_m1_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c1,
-                  fases: [
-                    faseEtiquetar(ilDecision, const {'condicion': 'Condición', 'verdadero': 'Camino “sí”', 'falso': 'Camino “no”'}, color: _c1),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '“Si tienes 10 puntos o más, ganas.” Tienes 12 puntos. ¿Ganas?',
-                        opciones: ['Sí', 'No', 'Depende del color'],
-                        correcta: 0,
-                        explicacion: '12 es mayor que 10: la condición es verdadera.',
-                      ),
-                    ], color: _c1),
-                  ],
-                  mensajeFinal: 'Sabes qué es una condición.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 2',
-      subtitulo: 'Si… si no',
-      emoji: '🔀',
-      color: _c2,
-      intro: 'Muchas máquinas tienen sensores y deciden entre dos caminos: si pasa algo, hacen una cosa; si no, otra.',
-      mensajeFinal: '¡Sabes elegir entre dos caminos!',
-      pasos: [
-        PasoBio(
-            'Máquinas que deciden',
-            TipoPasoBio.explicacion,
-            'p3_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. A tu alrededor',
-                  titulo: 'Máquinas que deciden',
-                  color: _c2,
-                  textoZati: 'Estas máquinas usan “si… si no” todo el tiempo. Toca cada tarjeta para descubrir cómo deciden.',
-                  grupos: const [
-                    GrupoTarjetas('En la calle', Color(0xFF00897B), Icons.location_city_rounded, [
-                      TarjetaInfo(Icons.door_sliding_rounded, 'Puerta automática', 'Si alguien se acerca, se abre; si no, se queda cerrada.'),
-                      TarjetaInfo(Icons.lightbulb_rounded, 'Lámpara de la calle', 'Si está oscuro, se enciende; si no, se apaga.'),
-                    ]),
-                    GrupoTarjetas('En casa', Color(0xFFEF6C00), Icons.home_rounded, [
-                      TarjetaInfo(Icons.cleaning_services_rounded, 'Robot aspiradora', 'Si choca con algo, gira; si no, sigue derecho.'),
-                      TarjetaInfo(Icons.thermostat_rounded, 'Refrigerador', 'Si está muy caliente adentro, enfría; si no, descansa.'),
-                    ]),
-                    GrupoTarjetas('En los juegos', _c2, Icons.sports_esports_rounded, [
-                      TarjetaInfo(Icons.favorite_rounded, 'Las vidas', 'Si llegan a 0, se acaba el juego; si no, sigues jugando.'),
-                      TarjetaInfo(Icons.lock_rounded, 'La contraseña', 'Si es correcta, entras; si no, te pide otra vez.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Las decisiones están en todas partes!',
                 )),
         PasoBio(
             'El robot aspiradora',
@@ -301,32 +221,25 @@ final proTema3 = TemaBio(
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'p3_m2_mini',
+            'p3_m1_mini',
             (a) => miniMision(
                   a,
-                  color: _c2,
+                  color: _c1,
                   fases: [
+                    faseEtiquetar(ilDecision, const {'condicion': 'Condición', 'verdadero': 'Camino “sí”', 'falso': 'Camino “no”'}, color: _c1),
                     faseRelacionar(const [
                       ('Condición', 'Una pregunta que es verdadera o falsa.'),
                       ('si', 'Lo que se hace cuando es verdadera.'),
                       ('si no', 'Lo que se hace cuando es falsa.'),
                       ('Sensor', 'Le dice a la máquina lo que pasa a su alrededor.'),
                     ], color: _c2, instruccion: 'Relaciona cada palabra.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '“Si está oscuro, enciende la luz; si no, apágala.” Es mediodía y hay mucho sol. ¿Qué pasa?',
-                        opciones: ['Se apaga la luz', 'Se enciende la luz', 'Parpadea'],
-                        correcta: 0,
-                        explicacion: 'No está oscuro: se hace lo del “si no”.',
-                      ),
-                    ], color: _c2),
                   ],
-                  mensajeFinal: 'Sabes usar “si… si no”.',
+                  mensajeFinal: 'Sabes qué es una condición.',
                 )),
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
+      titulo: 'Misión 2',
       subtitulo: 'Decisiones con variables',
       emoji: '🧠',
       color: _c3,
@@ -384,8 +297,6 @@ final proTema3 = TemaBio(
                   programas: programasDecisiones,
                   mensajeFinal: 'El programa revisó sus variables y eligió un camino. ¡Así deciden los videojuegos!',
                 )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'p3_m3_video',
-            (a) => video(a, clave: 'decide_3', titulo: 'Video: las decisiones', tema: 'cómo deciden los programas', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -421,6 +332,8 @@ final proTema3 = TemaBio(
       intro: '¡Último desafío! Tu héroe llega al cruce de caminos. Programa sus decisiones para llegar al castillo.',
       mensajeFinal: '¡Tu héroe llegó al castillo!',
       pasos: [
+        PasoBio('Video del tema', TipoPasoBio.video, 'p3_m3_video',
+            (a) => video(a, clave: 'decide_3', titulo: 'Video: las decisiones', tema: 'cómo deciden los programas', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'El cruce de caminos',
             TipoPasoBio.reto,

@@ -55,7 +55,6 @@ final proTema4 = TemaBio(
                     'Un ciclo (también se llama bucle) hace las mismas instrucciones varias veces.',
                     'Con “repetir 10 veces: saltar”, tu personaje salta 10 veces y tú solo escribiste dos bloques.',
                     'Cada vuelta se llama iteración. Antes de cada vuelta, el ciclo revisa si debe seguir; cuando termina, el programa continúa con lo que sigue. Si nunca termina, es un ciclo infinito.',
-                    'Los ciclos también cuentan y suman: “repetir 5 veces: puntos = puntos + 1” junta un punto en cada vuelta. Dar 10 vueltas a la cancha o lavar cada plato… ¡son ciclos de la vida diaria!',
                   ],
                   izquierda: const [
                     Parte('regreso', 'Otra vuelta', '(regresa)', '🔁', Color(0xFF7E57C2), 'Después de las instrucciones, regresa al inicio del ciclo.'),
@@ -142,8 +141,8 @@ final proTema4 = TemaBio(
       subtitulo: 'Repetir hasta que',
       emoji: '🔄',
       color: _c2,
-      intro: 'A veces no sabes cuántas veces repetir. Entonces repites… ¡hasta que pase algo!',
-      mensajeFinal: '¡Tus ciclos saben cuándo parar!',
+      intro: 'Repite hasta llegar a la meta y combina ciclos con decisiones.',
+      mensajeFinal: '¡Dominas los ciclos!',
       pasos: [
         PasoBio(
             'Hasta llegar',
@@ -179,83 +178,6 @@ final proTema4 = TemaBio(
                   ],
                 )),
         PasoBio('Robot en 3D', TipoPasoBio.simulacion, 'p4_m2_3d', (a) => SimRobot3D(actividad: a, color: _c2)),
-        PasoBio(
-            'El ciclo de los zapatos',
-            TipoPasoBio.juego,
-            'p4_m2_ord',
-            (a) => ordenar(
-                  a,
-                  seccion: 'Ordena',
-                  titulo: 'Comprar zapatos',
-                  color: _c2,
-                  instruccion: 'Ordena los pasos: repites hasta encontrar los zapatos que te quedan.',
-                  pasos: const [
-                    ('🟢', 'Llego a la zapatería'),
-                    ('🔄', 'Repito hasta encontrar los zapatos:'),
-                    ('👟', 'Elijo unos zapatos'),
-                    ('🦶', 'Me los pruebo'),
-                    ('🛍️', 'Si me quedan, los compro'),
-                    ('🔴', 'Me voy feliz a casa'),
-                  ],
-                  explicacion: 'Los pasos de en medio se repiten hasta comprar los zapatos.',
-                  mensajeFinal: '¡Ordenaste un ciclo de la vida diaria!',
-                )),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'p4_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Cuándo usas “repetir hasta que” en lugar de “repetir 5 veces”?',
-                        opciones: ['Cuando no sabes cuántas veces', 'Cuando sabes que son 5', 'Nunca'],
-                        correcta: 0,
-                        explicacion: 'El ciclo se detiene cuando pasa algo, no cuando cuenta.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: '¿Qué pasa si un ciclo nunca encuentra cuándo parar?',
-                        opciones: ['Se repite para siempre', 'Se detiene solo', 'Se borra'],
-                        correcta: 0,
-                        explicacion: 'Se llama ciclo infinito. ¡Es un bug común!',
-                      ),
-                    ], color: _c2),
-                  ],
-                  mensajeFinal: 'Sabes repetir hasta que pase algo.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Repetir y decidir',
-      emoji: '🧠',
-      color: _c3,
-      intro: 'Los programas más inteligentes repiten y deciden al mismo tiempo. ¡Haz que el robot encuentre el camino solo!',
-      mensajeFinal: '¡Tu robot piensa solo!',
-      pasos: [
-        PasoBio(
-            '¿Repetir o decidir?',
-            TipoPasoBio.laboratorio,
-            'p4_m3_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '1. Clasifica',
-                  titulo: '¿Repetir o decidir?',
-                  color: _c3,
-                  instruccion: 'Arrastra cada situación a lo que necesita: repetir o decidir.',
-                  grupos: const [GrupoClasificar('Repetir 🔁', '🔁', Color(0xFFFFAB19)), GrupoClasificar('Decidir 🔀', '🔀', Color(0xFF00897B))],
-                  items: const [
-                    ItemClasificar('🏃', 'Dar 10 vueltas a la cancha', 0, 'Se repite 10 veces.'),
-                    ItemClasificar('🍽️', 'Lavar platos hasta que no queden sucios', 0, 'Se repite hasta que pasa algo.'),
-                    ItemClasificar('🎵', 'Cantar el coro 3 veces', 0, 'Se repite.'),
-                    ItemClasificar('🌧️', 'Si llueve, llevar paraguas', 1, 'Depende de una condición.'),
-                    ItemClasificar('🚦', 'Si el semáforo está en rojo, detenerse', 1, 'Es una decisión.'),
-                    ItemClasificar('🔑', 'Si la contraseña es correcta, entrar', 1, 'Decide si deja entrar.'),
-                  ],
-                  mensajeFinal: 'Repetir: hacer varias veces. Decidir: elegir un camino.',
-                )),
         PasoBio(
             'El robot que piensa',
             TipoPasoBio.simulacion,
@@ -301,38 +223,35 @@ final proTema4 = TemaBio(
                   ],
                 )),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'p4_m3_video',
-            (a) => video(a,
-                clave: 'repite_3',
-                titulo: 'Video: repetir y decidir',
-                tema: 'cómo repetir y decidir al mismo tiempo',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'p4_m3_mini',
+            'p4_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    fasePreguntas(const [
+                      PreguntaQuiz(
+                        pregunta: '¿Cuándo usas “repetir hasta que” en lugar de “repetir 5 veces”?',
+                        opciones: ['Cuando no sabes cuántas veces', 'Cuando sabes que son 5', 'Nunca'],
+                        correcta: 0,
+                        explicacion: 'El ciclo se detiene cuando pasa algo, no cuando cuenta.',
+                      ),
+                      PreguntaQuiz(
+                        pregunta: '¿Qué pasa si un ciclo nunca encuentra cuándo parar?',
+                        opciones: ['Se repite para siempre', 'Se detiene solo', 'Se borra'],
+                        correcta: 0,
+                        explicacion: 'Se llama ciclo infinito. ¡Es un bug común!',
+                      ),
+                    ], color: _c2),
                     faseRelacionar(const [
                       ('repetir', 'Hace algo un número fijo de veces.'),
                       ('mientras', 'Repite hasta que pase algo.'),
                       ('si', 'Hace algo solo si se cumple la condición.'),
                       ('si no', 'Lo que se hace cuando NO se cumple.'),
                     ], color: _c3, instruccion: 'Relaciona cada bloque con lo que hace.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: 'puntos empieza en 0. Luego: repetir 3 veces: puntos = puntos + 2. ¿Cuánto vale puntos al final?',
-                        opciones: ['6', '2', '3'],
-                        correcta: 0,
-                        explicacion: 'Cada vuelta suma 2: 0 + 2 + 2 + 2 = 6.',
-                      ),
-                    ], color: _c3),
                   ],
-                  mensajeFinal: 'Combinas repetir y decidir.',
+                  mensajeFinal: 'Sabes repetir hasta que pase algo.',
                 )),
       ],
     ),
@@ -344,6 +263,15 @@ final proTema4 = TemaBio(
       intro: '¡Último desafío! Escribe UN programa que lleve a tu héroe por el laberinto, recoja las gemas y llegue a la salida.',
       mensajeFinal: '¡Tu héroe escapó del laberinto!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'p4_m3_video',
+            (a) => video(a,
+                clave: 'repite_3',
+                titulo: 'Video: repetir y decidir',
+                tema: 'cómo repetir y decidir al mismo tiempo',
+                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Piensa antes de programar',
             TipoPasoBio.reto,
