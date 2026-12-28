@@ -692,13 +692,13 @@ class Home extends StatelessWidget {
                           ],
                         ),
                         child: SizedBox(
-                          height: ancho ? 405 : 180, //alto del panel
+                          height: ancho ? 505 : 180, //alto del panel
                           child: GridView(
                             padding: EdgeInsets.zero,
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
-                              mainAxisExtent: ancho ? 190 : 83, //tamaño de tarjetas de materias
+                              mainAxisExtent: ancho ? 240 : 83, //tamaño de tarjetas de materias
                               mainAxisSpacing: ancho ? 15 : 9, //espacio entre tarjetas vertical
                               crossAxisSpacing: ancho ? 12 : 7, //espacio horizontal
                             ),
