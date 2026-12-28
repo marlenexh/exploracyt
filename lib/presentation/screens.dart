@@ -11,7 +11,6 @@ import 'quimica/quimica_screen.dart';
 import 'fisica/fisica_screen.dart';
 import 'ia/ia_screen.dart';
 
-
 class RutaMundo extends StatelessWidget {
   final Mundo m;
   const RutaMundo(this.m, {super.key});
@@ -45,7 +44,9 @@ class RutaMundo extends StatelessWidget {
                 ]),
                 Text(m.subtitulo, style: const TextStyle(fontSize: 16)),
                 const SizedBox(height: 10),
-                ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: hechos / 5, minHeight: 14, color: C.sol, backgroundColor: Colors.white24)),
+                ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(value: hechos / 5, minHeight: 14, color: C.sol, backgroundColor: Colors.white24)),
                 const SizedBox(height: 4),
                 Text('$hechos de 5 temas completados', style: const TextStyle(fontWeight: FontWeight.w700)),
                 for (final t in m.temas) ...[
@@ -100,7 +101,11 @@ class _Nodo extends StatelessWidget {
     final circ = Container(
       width: 84,
       height: 84,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: color, border: Border.all(color: Colors.white, width: 4), boxShadow: const [BoxShadow(color: Colors.black45, offset: Offset(0, 6))]),
+      decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: color,
+          border: Border.all(color: Colors.white, width: 4),
+          boxShadow: const [BoxShadow(color: Colors.black45, offset: Offset(0, 6))]),
       child: Icon(icono, size: 44, color: Colors.white),
     );
     return Padding(
@@ -114,7 +119,12 @@ class _Nodo extends StatelessWidget {
           child: SizedBox(
             width: 150,
             child: Column(children: [
-              if (actual) Container(margin: const EdgeInsets.only(bottom: 6), padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: C.sol, borderRadius: BorderRadius.circular(12)), child: const Text('¡EMPIEZA!', style: TextStyle(color: C.tinta, fontFamily: 'LilitaOne'))),
+              if (actual)
+                Container(
+                    margin: const EdgeInsets.only(bottom: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: C.sol, borderRadius: BorderRadius.circular(12)),
+                    child: const Text('¡EMPIEZA!', style: TextStyle(color: C.tinta, fontFamily: 'LilitaOne'))),
               actual ? Pulse(child: circ) : circ,
               const SizedBox(height: 6),
               Text(etiqueta, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),

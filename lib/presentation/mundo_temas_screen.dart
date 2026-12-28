@@ -90,7 +90,8 @@ class MundoTemasScreen extends StatelessWidget {
                               fit: BoxFit.scaleDown,
                               alignment: Alignment.centerLeft,
                               child: Text('${mundo.nombre} · ${mundo.subtitulo}',
-                                  style: const TextStyle(fontFamily: 'LilitaOne', fontSize: 28, color: Colors.white, shadows: [Shadow(blurRadius: 6, offset: Offset(0, 2))])),
+                                  style: const TextStyle(
+                                      fontFamily: 'LilitaOne', fontSize: 28, color: Colors.white, shadows: [Shadow(blurRadius: 6, offset: Offset(0, 2))])),
                             ),
                             Text(descripcion,
                                 maxLines: 2,
@@ -175,7 +176,8 @@ class TarjetaTemaMundo extends StatelessWidget {
             const SizedBox(height: 3),
             Text(insignia ? '🏅 ${info.badge}' : 'Misiones: $hechas de 4',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: 'Fredoka', fontSize: 12, fontWeight: FontWeight.w700, color: insignia ? const Color(0xFFB8860B) : const Color(0xFF546E7A))),
+                style: TextStyle(
+                    fontFamily: 'Fredoka', fontSize: 12, fontWeight: FontWeight.w700, color: insignia ? const Color(0xFFB8860B) : const Color(0xFF546E7A))),
           ],
         ),
       ),

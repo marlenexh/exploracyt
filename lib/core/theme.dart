@@ -8,7 +8,7 @@ class C {
   static const madera = Color(0xFF8B5A2B);
   static const hoja = Color(0xFF58B368);
   static const cielo = Color(0xFF4FB3E8);
-  static const tinta = Color(0xFF12304A); 
+  static const tinta = Color(0xFF12304A);
 }
 
 ThemeData buildTheme() => ThemeData(

@@ -1,4 +1,3 @@
-
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -19,11 +18,9 @@ import 'biology/tema_bio_screen.dart';
 // =====================================================
 
 class BiologyAssets {
-  static const String zati =
-      'assets/images/biology/zati.png';
+  static const String zati = 'assets/images/biology/zati.png';
 
-  static const String logo =
-      'assets/images/biology/biology_logo.png';
+  static const String logo = 'assets/images/biology/biology_logo.png';
 
   static const List<String> pedestals = [
     'assets/images/biology/pedestal_body.png',
@@ -47,8 +44,7 @@ class BiologyLabScreen extends StatefulWidget {
   });
 
   @override
-  State<BiologyLabScreen> createState() =>
-      _BiologyLabScreenState();
+  State<BiologyLabScreen> createState() => _BiologyLabScreenState();
 }
 
 class _BiologyLabScreenState extends State<BiologyLabScreen> {
@@ -202,8 +198,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
   // Hover animation
   static const double hoverScale = 1.12;
 
-  static const Duration animationDuration =
-      Duration(milliseconds: 260);
+  static const Duration animationDuration = Duration(milliseconds: 260);
 
   int? hoveredPedestal;
 
@@ -211,8 +206,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
   // TOPIC PROGRESS
   // ===================================================
 
-  bool isTopicCompleted(Tema topic) =>
-      isTopicInvestigated(topic, store.completadas);
+  bool isTopicCompleted(Tema topic) => isTopicInvestigated(topic, store.completadas);
 
   // ===================================================
   // TOPIC NAVIGATION
@@ -265,13 +259,9 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
               final safeTop = MediaQuery.paddingOf(context).top;
 
               // Responsive scene dimensions
-              final sceneHeight = isMobile
-                  ? math.min(265.0, screenHeight * 0.46)
-                  : math.min(420.0, screenHeight * 0.60);
+              final sceneHeight = isMobile ? math.min(265.0, screenHeight * 0.46) : math.min(420.0, screenHeight * 0.60);
 
-              final sceneBottom = isMobile
-                  ? screenHeight * 0.08
-                  : screenHeight * 0.17;
+              final sceneBottom = isMobile ? screenHeight * 0.08 : screenHeight * 0.17;
 
               return Stack(
                 fit: StackFit.expand,
@@ -410,25 +400,17 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
         // INDIVIDUAL PEDESTAL DIMENSIONS
         // ==================================
 
-        final widths = isMobile
-            ? mobilePedestalWidths
-            : desktopPedestalWidths;
+        final widths = isMobile ? mobilePedestalWidths : desktopPedestalWidths;
 
-        final heights = isMobile
-            ? mobilePedestalHeights
-            : desktopPedestalHeights;
+        final heights = isMobile ? mobilePedestalHeights : desktopPedestalHeights;
 
         // ==================================
         // INDIVIDUAL PEDESTAL POSITIONS
         // ==================================
 
-        final pedestalOffsetX = isMobile
-            ? mobilePedestalOffsetX
-            : desktopPedestalOffsetX;
+        final pedestalOffsetX = isMobile ? mobilePedestalOffsetX : desktopPedestalOffsetX;
 
-        final pedestalOffsetY = isMobile
-            ? mobilePedestalOffsetY
-            : desktopPedestalOffsetY;
+        final pedestalOffsetY = isMobile ? mobilePedestalOffsetY : desktopPedestalOffsetY;
 
         final topicCount = math.min(
           widget.mundo.temas.length,
@@ -443,9 +425,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
         // ZATI DIMENSIONS
         // ==================================
 
-        final zatiHeight = isMobile
-            ? mobileZatiHeight
-            : desktopZatiHeight;
+        final zatiHeight = isMobile ? mobileZatiHeight : desktopZatiHeight;
 
         final zatiWidth = zatiHeight * 0.65;
 
@@ -459,12 +439,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
         final slotWidth = widths.reduce(math.max);
         final slotHeight = heights.reduce(math.max);
 
-        final naturalWidth =
-            sidePadding * 2 +
-            zatiWidth +
-            zatiGap +
-            topicCount * slotWidth +
-            math.max(0, topicCount - 1) * pedestalGap;
+        final naturalWidth = sidePadding * 2 + zatiWidth + zatiGap + topicCount * slotWidth + math.max(0, topicCount - 1) * pedestalGap;
 
         // ==================================
         // RESPONSIVE SCALE
@@ -479,8 +454,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
 
         final heightScale = math.min(
           1.0,
-          (availableHeight - bottomOffset - 8) /
-              slotHeight,
+          (availableHeight - bottomOffset - 8) / slotHeight,
         );
 
         final fitScale = math.max(
@@ -500,11 +474,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
         // ROW DIMENSIONS
         // ==================================
 
-        final rowWidth =
-            characterWidth +
-            scaledZatiGap +
-            topicCount * scaledSlotWidth +
-            math.max(0, topicCount - 1) * scaledGap;
+        final rowWidth = characterWidth + scaledZatiGap + topicCount * scaledSlotWidth + math.max(0, topicCount - 1) * scaledGap;
 
         final contentWidth = math.max(
           availableWidth,
@@ -517,13 +487,9 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
         // ZATI POSITION
         // ==================================
 
-        final zatiOffsetX = isMobile
-            ? mobileZatiOffsetX
-            : desktopZatiOffsetX;
+        final zatiOffsetX = isMobile ? mobileZatiOffsetX : desktopZatiOffsetX;
 
-        final zatiOffsetY = isMobile
-            ? mobileZatiOffsetY
-            : desktopZatiOffsetY;
+        final zatiOffsetY = isMobile ? mobileZatiOffsetY : desktopZatiOffsetY;
 
         // ==================================
         // PEDESTAL BASE POSITIONS
@@ -531,11 +497,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
 
         final pedestalPositions = List<double>.generate(
           topicCount,
-          (index) =>
-              startX +
-              characterWidth +
-              scaledZatiGap +
-              index * (scaledSlotWidth + scaledGap),
+          (index) => startX + characterWidth + scaledZatiGap + index * (scaledSlotWidth + scaledGap),
         );
 
         // ==================================
@@ -556,8 +518,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
 
                 Positioned(
                   left: startX + zatiOffsetX * fitScale,
-                  bottom:
-                      bottomOffset + zatiOffsetY * fitScale,
+                  bottom: bottomOffset + zatiOffsetY * fitScale,
                   width: characterWidth,
                   height: characterHeight,
                   child: IgnorePointer(
@@ -593,9 +554,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
                 // Changing one pedestal does not
                 // automatically reposition the others.
 
-                for (int index = 0;
-                    index < topicCount;
-                    index++)
+                for (int index = 0; index < topicCount; index++)
                   Positioned(
                     key: ValueKey('pedestal-slot-$index'),
 
@@ -609,9 +568,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
                     left: pedestalPositions[index] +
 
                         // Center image in its slot
-                        (scaledSlotWidth -
-                                widths[index] * fitScale) /
-                            2 +
+                        (scaledSlotWidth - widths[index] * fitScale) / 2 +
 
                         // Individual horizontal offset
                         pedestalOffsetX[index] * fitScale,
@@ -623,8 +580,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
                     // Positive = up
                     // Negative = down
 
-                    bottom: bottomOffset +
-                        pedestalOffsetY[index] * fitScale,
+                    bottom: bottomOffset + pedestalOffsetY[index] * fitScale,
 
                     // ============================
                     // INDIVIDUAL WIDTH
@@ -691,9 +647,7 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
               duration: animationDuration,
               curve: Curves.easeOutCubic,
               child: AnimatedSlide(
-                offset: isHovered
-                    ? const Offset(0, -0.045)
-                    : Offset.zero,
+                offset: isHovered ? const Offset(0, -0.045) : Offset.zero,
                 duration: animationDuration,
                 curve: Curves.easeOutCubic,
                 child: Transform.scale(
@@ -983,8 +937,7 @@ class _SpeechBubblePainter extends CustomPainter {
 
     canvas.drawPath(
       bubble,
-      Paint()
-        ..color = const Color(0xF7FFFFFF),
+      Paint()..color = const Color(0xF7FFFFFF),
     );
 
     canvas.drawPath(
@@ -1021,17 +974,13 @@ class BiologyTopicScreen extends StatelessWidget {
   static const List<String> descriptions = [
     'Descubre cómo trabajan el corazón, '
         'los pulmones y las defensas de tu cuerpo.',
-
     'Investiga las células y conoce las '
         'pequeñas estructuras que forman '
         'a los seres vivos.',
-
     'Aprende cómo los alimentos ayudan '
         'a tu cuerpo a crecer y tener energía.',
-
     'Explora cómo viven, crecen y se '
         'desarrollan los seres vivos.',
-
     'Descubre los ecosistemas y la '
         'diversidad de vida que nos rodea.',
   ];
@@ -1136,7 +1085,6 @@ class BiologyTopicScreen extends StatelessWidget {
     );
   }
 }
-
 
 /// Botón del Laboratorio de la Vida en el mapa de Biología.
 class BotonLaboratorioBio extends StatelessWidget {

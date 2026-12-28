@@ -26,7 +26,14 @@ Color colorDe(TipoBloque t) => switch (t) {
 
 /// Actividad: programar al robot para superar uno o varios niveles.
 class ProgramaRobot extends StatefulWidget {
-  const ProgramaRobot({super.key, required this.actividad, required this.seccion, required this.titulo, required this.color, required this.niveles, required this.mensajeFinal});
+  const ProgramaRobot(
+      {super.key,
+      required this.actividad,
+      required this.seccion,
+      required this.titulo,
+      required this.color,
+      required this.niveles,
+      required this.mensajeFinal});
   final String actividad, seccion, titulo, mensajeFinal;
   final Color color;
   final List<NivelRobot> niveles;
@@ -308,7 +315,8 @@ class ProgramaRobotState extends State<ProgramaRobot> {
       velo: 0.08,
       colorVelo: widget.color,
       children: [
-        encabezadoEle(widget.seccion, widget.niveles.length > 1 ? '${widget.titulo} · Nivel ${_n + 1} de ${widget.niveles.length}' : widget.titulo, widget.color),
+        encabezadoEle(
+            widget.seccion, widget.niveles.length > 1 ? '${widget.titulo} · Nivel ${_n + 1} de ${widget.niveles.length}' : widget.titulo, widget.color),
         Positioned(left: 8, top: 60, width: 230, height: 160, child: GloboZatiEle(_mensaje, tam: 12.5)),
         Positioned(
           left: 8,
@@ -332,7 +340,8 @@ class ProgramaRobotState extends State<ProgramaRobot> {
                     ),
                 const Padding(
                   padding: EdgeInsets.only(top: 2),
-                  child: Text('Toca un bloque para ponerlo donde está la línea amarilla del programa.', style: TextStyle(fontSize: 11, height: 1.15, color: Colors.black54)),
+                  child: Text('Toca un bloque para ponerlo donde está la línea amarilla del programa.',
+                      style: TextStyle(fontSize: 11, height: 1.15, color: Colors.black54)),
                 ),
               ]),
             ),
@@ -345,14 +354,18 @@ class ProgramaRobotState extends State<ProgramaRobot> {
           width: 286,
           height: 352,
           child: Container(
-            decoration: BoxDecoration(color: const Color(0xFFF9F9FB), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFB0BEC5), width: 2)),
+            decoration: BoxDecoration(
+                color: const Color(0xFFF9F9FB), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFB0BEC5), width: 2)),
             child: Column(children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: const BoxDecoration(color: Color(0xFFE3E8EF), borderRadius: BorderRadius.vertical(top: Radius.circular(12))),
                 child: Row(children: [
                   Text('Programa · $total bloque${total == 1 ? '' : 's'}${nivel.maxBloques != null ? ' (máx. ${nivel.maxBloques})' : ''}',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: nivel.maxBloques != null && total > nivel.maxBloques! ? ColoresJuego.incorrecto : const Color(0xFF455A64))),
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: nivel.maxBloques != null && total > nivel.maxBloques! ? ColoresJuego.incorrecto : const Color(0xFF455A64))),
                   const Spacer(),
                   _Mini(Icons.arrow_upward_rounded, 'Subir bloque', _sel == null ? null : () => mover(-1)),
                   _Mini(Icons.arrow_downward_rounded, 'Bajar bloque', _sel == null ? null : () => mover(1)),
@@ -388,7 +401,9 @@ class ProgramaRobotState extends State<ProgramaRobot> {
               child: BotonJuego(texto: 'Ejecutar', icono: Icons.play_arrow_rounded, color: const Color(0xFF2DB84C), onTap: _completo ? null : ejecutar),
             ),
             const SizedBox(width: 8),
-            Tooltip(message: 'Reiniciar robot', child: BotonJuego(texto: 'Reiniciar', icono: Icons.replay_rounded, color: const Color(0xFF78909C), onTap: reiniciar)),
+            Tooltip(
+                message: 'Reiniciar robot',
+                child: BotonJuego(texto: 'Reiniciar', icono: Icons.replay_rounded, color: const Color(0xFF78909C), onTap: reiniciar)),
             const SizedBox(width: 8),
             Tooltip(message: 'Borrar todo', child: BotonJuego(texto: '', icono: Icons.delete_sweep_rounded, color: const Color(0xFFE57373), onTap: borrarTodo)),
           ]),
@@ -403,7 +418,10 @@ class ProgramaRobotState extends State<ProgramaRobot> {
   Widget _fila(_Fila f, int? activo) {
     final b = f.b;
     final cursor = f.cursorAntes
-        ? Container(height: 4, margin: EdgeInsets.only(left: 12.0 * f.nivel, bottom: 2), decoration: BoxDecoration(color: const Color(0xFFFFD600), borderRadius: BorderRadius.circular(2)))
+        ? Container(
+            height: 4,
+            margin: EdgeInsets.only(left: 12.0 * f.nivel, bottom: 2),
+            decoration: BoxDecoration(color: const Color(0xFFFFD600), borderRadius: BorderRadius.circular(2)))
         : null;
     if (f.indice == -1) return cursor ?? const SizedBox();
     Widget contenido;
@@ -475,7 +493,8 @@ class _PiezaBloque extends StatelessWidget {
         decoration: BoxDecoration(
           color: activo ? aclarar(color, 0.35) : color,
           borderRadius: sombrero ? const BorderRadius.vertical(top: Radius.circular(14), bottom: Radius.circular(6)) : BorderRadius.circular(7),
-          border: Border.all(color: seleccionado ? const Color(0xFF212121) : (activo ? Colors.white : oscurecer(color, 0.2)), width: seleccionado || activo ? 2.5 : 1.2),
+          border: Border.all(
+              color: seleccionado ? const Color(0xFF212121) : (activo ? Colors.white : oscurecer(color, 0.2)), width: seleccionado || activo ? 2.5 : 1.2),
           boxShadow: [BoxShadow(color: oscurecer(color, 0.35), offset: const Offset(0, 2))],
         ),
         child: Text(texto, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Colors.white)),
@@ -548,7 +567,8 @@ class _PintorMundo extends CustomPainter {
           final ch = nivel.celda(x, y);
           if (ch == '#') {
             c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(cel * 0.15)), relleno(const Color(0xFF5D6D7E)));
-            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(r.left, r.top, r.width, r.height * 0.3), Radius.circular(cel * 0.15)), relleno(const Color(0xFF66BB6A)));
+            c.drawRRect(
+                RRect.fromRectAndRadius(Rect.fromLTWH(r.left, r.top, r.width, r.height * 0.3), Radius.circular(cel * 0.15)), relleno(const Color(0xFF66BB6A)));
           } else {
             c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(cel * 0.12)), relleno((x + y).isEven ? const Color(0xFFFFF8E1) : const Color(0xFFFFECB3)));
             if (ch == 'M') dibujarEmoji(c, '🏁', r.center, cel * 0.62);

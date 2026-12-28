@@ -29,7 +29,8 @@ class _PMState extends State<PantallaMision> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               const Zati(size: 100),
               const SizedBox(height: 16),
-              const Text('Esta misión aún no está lista.\nSu laboratorio llegará en una próxima fase.', textAlign: TextAlign.center, style: TextStyle(fontSize: 20)),
+              const Text('Esta misión aún no está lista.\nSu laboratorio llegará en una próxima fase.',
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 20)),
               const SizedBox(height: 8),
               const Text('Contenido curricular: pendiente de validación', style: TextStyle(fontSize: 16)),
             ]),
@@ -47,7 +48,10 @@ class _PMState extends State<PantallaMision> {
               padding: const EdgeInsets.all(8),
               child: Row(children: [
                 IconButton(tooltip: 'Salir de la misión', iconSize: 30, onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
-                Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: (_p + 1) / pasos.length, minHeight: 14, color: C.verde, backgroundColor: Colors.white24))),
+                Expanded(
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(value: (_p + 1) / pasos.length, minHeight: 14, color: C.verde, backgroundColor: Colors.white24))),
                 const SizedBox(width: 12),
               ]),
             ),
@@ -65,7 +69,8 @@ class _PMState extends State<PantallaMision> {
         const SizedBox(height: 20),
         const Text('¡Que vuelva la luz!', style: TextStyle(fontSize: 32, fontFamily: 'LilitaOne'), textAlign: TextAlign.center),
         const SizedBox(height: 10),
-        const Text('Zati se quedó sin luz en su cabaña. Conecta la pila, el cable y el foco para salvarlo.', style: TextStyle(fontSize: 20), textAlign: TextAlign.center),
+        const Text('Zati se quedó sin luz en su cabaña. Conecta la pila, el cable y el foco para salvarlo.',
+            style: TextStyle(fontSize: 20), textAlign: TextAlign.center),
         const SizedBox(height: 24),
         GameButton('Iniciar misión', color: C.sol, textColor: C.tinta, onTap: _sig),
       ]);
@@ -81,7 +86,8 @@ class _PMState extends State<PantallaMision> {
           Icon(Icons.lightbulb, size: 48, color: C.sol),
         ]),
         const SizedBox(height: 16),
-        const Text('La corriente solo viaja si el camino está cerrado. Si algo se corta, el foco se apaga.', style: TextStyle(fontSize: 20), textAlign: TextAlign.center),
+        const Text('La corriente solo viaja si el camino está cerrado. Si algo se corta, el foco se apaga.',
+            style: TextStyle(fontSize: 20), textAlign: TextAlign.center),
         const SizedBox(height: 8),
         const Text('Ejemplo: el interruptor de tu casa abre o cierra ese camino.', style: TextStyle(fontSize: 18), textAlign: TextAlign.center),
         const SizedBox(height: 24),
@@ -89,13 +95,17 @@ class _PMState extends State<PantallaMision> {
       ]);
 }
 
-Widget _centro(List<Widget> h) => Center(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: Column(mainAxisSize: MainAxisSize.min, children: h))));
+Widget _centro(List<Widget> h) => Center(
+    child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: Column(mainAxisSize: MainAxisSize.min, children: h))));
 
 Widget _pieza(IconData i, String t) => Container(
       width: 96,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(color: C.panel, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.white54, width: 2)),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(i, size: 40, color: Colors.white), Text(t, style: const TextStyle(fontWeight: FontWeight.w800))]),
+      child: Column(
+          mainAxisSize: MainAxisSize.min, children: [Icon(i, size: 40, color: Colors.white), Text(t, style: const TextStyle(fontWeight: FontWeight.w800))]),
     );
 
 /// Laboratorio real: arrastra las piezas a su lugar; al cerrar el circuito el foco se enciende.
@@ -107,7 +117,11 @@ class CircuitLab extends StatefulWidget {
 }
 
 class _CLState extends State<CircuitLab> {
-  static const _def = [('pila', Icons.battery_full, 'Pila', 'Pista: busca la pieza que guarda la energía.'), ('cable', Icons.cable, 'Cable', 'Pista: necesitas algo que lleve la corriente.'), ('foco', Icons.lightbulb, 'Foco', 'Pista: ¿qué pieza produce luz?')];
+  static const _def = [
+    ('pila', Icons.battery_full, 'Pila', 'Pista: busca la pieza que guarda la energía.'),
+    ('cable', Icons.cable, 'Cable', 'Pista: necesitas algo que lleve la corriente.'),
+    ('foco', Icons.lightbulb, 'Foco', 'Pista: ¿qué pieza produce luz?')
+  ];
   final Set<String> _ok = {};
   String _msg = 'Arrastra cada pieza a su lugar.';
   ZatiEstado _z = ZatiEstado.normal;
@@ -124,7 +138,10 @@ class _CLState extends State<CircuitLab> {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 400),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: _listo ? C.sol : Colors.white12, boxShadow: _listo ? [const BoxShadow(color: C.sol, blurRadius: 40, spreadRadius: 8)] : []),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: _listo ? C.sol : Colors.white12,
+                boxShadow: _listo ? [const BoxShadow(color: C.sol, blurRadius: 40, spreadRadius: 8)] : []),
             child: Icon(Icons.lightbulb, size: 64, color: _listo ? Colors.white : Colors.white38),
           ),
         ),
@@ -147,8 +164,15 @@ class _CLState extends State<CircuitLab> {
               builder: (_, __, ___) => Container(
                 width: 104,
                 height: 100,
-                decoration: BoxDecoration(color: _ok.contains(d.$1) ? C.verde.withOpacity(.4) : Colors.white10, borderRadius: BorderRadius.circular(16), border: Border.all(color: Colors.white54, width: 2)),
-                child: _ok.contains(d.$1) ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(d.$2, size: 36), Text('${d.$3} ✓', style: const TextStyle(fontWeight: FontWeight.w800))]) : Center(child: Text('Espacio ${_def.indexOf(d) + 1}', style: const TextStyle(fontSize: 16))),
+                decoration: BoxDecoration(
+                    color: _ok.contains(d.$1) ? C.verde.withOpacity(.4) : Colors.white10,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white54, width: 2)),
+                child: _ok.contains(d.$1)
+                    ? Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [Icon(d.$2, size: 36), Text('${d.$3} ✓', style: const TextStyle(fontWeight: FontWeight.w800))])
+                    : Center(child: Text('Espacio ${_def.indexOf(d) + 1}', style: const TextStyle(fontSize: 16))),
               ),
             ),
         ]),
@@ -161,7 +185,11 @@ class _CLState extends State<CircuitLab> {
           Wrap(spacing: 10, children: [
             for (final d in _def.reversed)
               if (!_ok.contains(d.$1))
-                Draggable<String>(data: d.$1, feedback: Material(color: Colors.transparent, child: _pieza(d.$2, d.$3)), childWhenDragging: Opacity(opacity: .3, child: _pieza(d.$2, d.$3)), child: _pieza(d.$2, d.$3)),
+                Draggable<String>(
+                    data: d.$1,
+                    feedback: Material(color: Colors.transparent, child: _pieza(d.$2, d.$3)),
+                    childWhenDragging: Opacity(opacity: .3, child: _pieza(d.$2, d.$3)),
+                    child: _pieza(d.$2, d.$3)),
           ]),
       ]);
 }
@@ -187,7 +215,8 @@ class _QState extends State<Quiz> {
         const SizedBox(height: 8),
         const Text('¡Gran trabajo! Ahora responde para activar el generador de la cabaña.', style: TextStyle(fontSize: 18), textAlign: TextAlign.center),
         const SizedBox(height: 16),
-        const Text('¿Qué material permite mejor el paso de la electricidad?', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800), textAlign: TextAlign.center),
+        const Text('¿Qué material permite mejor el paso de la electricidad?',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800), textAlign: TextAlign.center),
         const SizedBox(height: 12),
         for (final o in _ops)
           Padding(
@@ -195,24 +224,31 @@ class _QState extends State<Quiz> {
             child: SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 58), alignment: Alignment.centerLeft, side: BorderSide(color: (_bien && o == 'Metal') ? C.verde : Colors.white54, width: 2)),
-                onPressed: (_bien || _mal.contains(o)) ? null : () => setState(() {
-                  _n++;
-                  if (o == 'Metal') {
-                    _bien = true;
-                    _z = ZatiEstado.celebrar;
-                  } else {
-                    _mal.add(o);
-                    _z = ZatiEstado.pensar;
-                  }
-                }),
+                style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 58),
+                    alignment: Alignment.centerLeft,
+                    side: BorderSide(color: (_bien && o == 'Metal') ? C.verde : Colors.white54, width: 2)),
+                onPressed: (_bien || _mal.contains(o))
+                    ? null
+                    : () => setState(() {
+                          _n++;
+                          if (o == 'Metal') {
+                            _bien = true;
+                            _z = ZatiEstado.celebrar;
+                          } else {
+                            _mal.add(o);
+                            _z = ZatiEstado.pensar;
+                          }
+                        }),
                 icon: Icon(_bien && o == 'Metal' ? Icons.check_circle : (_mal.contains(o) ? Icons.cancel : Icons.circle_outlined)),
                 label: Text(o, style: const TextStyle(fontSize: 20)),
               ),
             ),
           ),
         const SizedBox(height: 8),
-        if (_mal.isNotEmpty && !_bien) const Text('Casi. Pista: piensa de qué están hechos por dentro los cables.', style: TextStyle(fontSize: 18, color: C.sol), textAlign: TextAlign.center),
+        if (_mal.isNotEmpty && !_bien)
+          const Text('Casi. Pista: piensa de qué están hechos por dentro los cables.',
+              style: TextStyle(fontSize: 18, color: C.sol), textAlign: TextAlign.center),
         if (_bien) ...[
           const Text('¡Correcto! Los metales son buenos conductores.', style: TextStyle(fontSize: 18, color: C.verde, fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),
@@ -242,7 +278,12 @@ class _RState extends State<Recompensa_> {
 
   @override
   Widget build(BuildContext context) => _centro([
-        TweenAnimationBuilder<double>(tween: Tween(begin: 0, end: 1), duration: const Duration(milliseconds: 800), curve: Curves.elasticOut, builder: (_, v, child) => Transform.scale(scale: v, child: child), child: const Icon(Icons.stars, size: 120, color: C.sol)),
+        TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 800),
+            curve: Curves.elasticOut,
+            builder: (_, v, child) => Transform.scale(scale: v, child: child),
+            child: const Icon(Icons.stars, size: 120, color: C.sol)),
         const Text('¡Misión completada!', style: TextStyle(fontSize: 32, fontFamily: 'LilitaOne'), textAlign: TextAlign.center),
         const SizedBox(height: 8),
         const Text('Has iluminado la cabaña de Zati.', style: TextStyle(fontSize: 20), textAlign: TextAlign.center),
@@ -253,11 +294,15 @@ class _RState extends State<Recompensa_> {
           child: Row(children: [
             const Icon(Icons.smart_toy, size: 44, color: C.cielo),
             const SizedBox(width: 12),
-            Expanded(child: Text('Pieza del robot Zati: ${widget.x.recompensa?.nombre ?? ''}\n${_nueva == null ? '' : (_nueva! ? '¡Nueva pieza!' : 'Ya tenías esta pieza')}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+            Expanded(
+                child: Text(
+                    'Pieza del robot Zati: ${widget.x.recompensa?.nombre ?? ''}\n${_nueva == null ? '' : (_nueva! ? '¡Nueva pieza!' : 'Ya tenías esta pieza')}',
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
           ]),
         ),
         const SizedBox(height: 12),
-        const Text('Aprendiste: un circuito cerrado deja pasar la corriente, y los metales la conducen bien.', style: TextStyle(fontSize: 17), textAlign: TextAlign.center),
+        const Text('Aprendiste: un circuito cerrado deja pasar la corriente, y los metales la conducen bien.',
+            style: TextStyle(fontSize: 17), textAlign: TextAlign.center),
         const SizedBox(height: 20),
         GameButton('Volver al mapa', color: C.sol, textColor: C.tinta, onTap: () => Navigator.pop(context)),
       ]);

@@ -607,8 +607,7 @@ class _TestInteresesScreenState extends State<TestInteresesScreen> {
                                             duration: const Duration(milliseconds: 180),
                                             padding: const EdgeInsets.all(12),
                                             decoration: BoxDecoration(
-                                              color:
-                                                  estaSeleccionada ? const Color(0xFFDCE5FF) : const Color(0xFFF5F7FC),
+                                              color: estaSeleccionada ? const Color(0xFFDCE5FF) : const Color(0xFFF5F7FC),
                                               borderRadius: BorderRadius.circular(16),
                                               border: Border.all(
                                                 color: estaSeleccionada ? const Color(0xFF3D5AFE) : Colors.black12,
@@ -671,14 +670,10 @@ class _TestInteresesScreenState extends State<TestInteresesScreen> {
                                 child: ElevatedButton.icon(
                                   onPressed: seleccion == null ? null : siguiente,
                                   icon: Icon(
-                                    preguntaActual == preguntasIntereses.length - 1
-                                        ? Icons.workspace_premium
-                                        : Icons.arrow_forward,
+                                    preguntaActual == preguntasIntereses.length - 1 ? Icons.workspace_premium : Icons.arrow_forward,
                                   ),
                                   label: Text(
-                                    preguntaActual == preguntasIntereses.length - 1
-                                        ? 'Ver mis resultados'
-                                        : 'Siguiente',
+                                    preguntaActual == preguntasIntereses.length - 1 ? 'Ver mis resultados' : 'Siguiente',
                                   ),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFF3D5AFE),

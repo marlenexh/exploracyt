@@ -57,7 +57,8 @@ class _SimBandasState extends State<SimBandasResistencia> {
       HapticFeedback.heavyImpact();
       setState(() {
         _errores++;
-        _mensaje = 'Tu resistencia mide ${textoOhms(_valor)} y se pide ${textoOhms(meta)}. Recuerda: 1ª y 2ª franja son números y la 3ª dice cuántos ceros van.';
+        _mensaje =
+            'Tu resistencia mide ${textoOhms(_valor)} y se pide ${textoOhms(meta)}. Recuerda: 1ª y 2ª franja son números y la 3ª dice cuántos ceros van.';
       });
     }
   }
@@ -89,7 +90,10 @@ class _SimBandasState extends State<SimBandasResistencia> {
                       width: 38,
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       decoration: BoxDecoration(color: colorBanda(i), borderRadius: BorderRadius.circular(6), border: Border.all(color: Colors.black26)),
-                      child: Text('$i', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, color: i == 0 || i == 1 || i == 7 || i == 2 || i == 6 || i == 5 ? Colors.white : Colors.black)),
+                      child: Text('$i',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontWeight: FontWeight.w700, color: i == 0 || i == 1 || i == 7 || i == 2 || i == 6 || i == 5 ? Colors.white : Colors.black)),
                     ),
                 ]),
                 const SizedBox(height: 6),
@@ -105,7 +109,8 @@ class _SimBandasState extends State<SimBandasResistencia> {
           width: 608,
           height: 350,
           child: Container(
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(18), border: Border.all(color: widget.color, width: 3)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(18), border: Border.all(color: widget.color, width: 3)),
             child: Stack(children: [
               Positioned(
                 left: 0,
@@ -147,7 +152,8 @@ class _SimBandasState extends State<SimBandasResistencia> {
                 left: 0,
                 right: 0,
                 top: 292,
-                child: Text('Tu resistencia: ${textoOhms(_valor)}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                child: Text('Tu resistencia: ${textoOhms(_valor)}',
+                    textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
               ),
             ]),
           ),
@@ -282,7 +288,8 @@ class LabSensoresState extends State<LabSensores> {
           top: 60,
           width: 230,
           height: 200,
-          child: GloboZatiEle(_listo ? '¡Probaste los 4 sensores! Cada uno “siente” algo distinto del ambiente y lo convierte en una señal eléctrica.' : s.explicacion),
+          child: GloboZatiEle(
+              _listo ? '¡Probaste los 4 sensores! Cada uno “siente” algo distinto del ambiente y lo convierte en una señal eléctrica.' : s.explicacion),
         ),
         Positioned(
           left: 8,
@@ -298,7 +305,8 @@ class LabSensoresState extends State<LabSensores> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(hechas[k] ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 18, color: hechas[k] ? ColoresJuego.correcto : Colors.black38),
+                    Icon(hechas[k] ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                        size: 18, color: hechas[k] ? ColoresJuego.correcto : Colors.black38),
                     const SizedBox(width: 4),
                     Expanded(child: Text(s.metas[k], style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600))),
                   ]),
@@ -319,7 +327,8 @@ class LabSensoresState extends State<LabSensores> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: ChipEle(
-                    texto: '${_sensoresLab[i].emoji} ${_sensoresLab[i].nombre}${_logradas.contains('${_sensoresLab[i].id}0') && _logradas.contains('${_sensoresLab[i].id}1') ? ' ✓' : ''}',
+                    texto:
+                        '${_sensoresLab[i].emoji} ${_sensoresLab[i].nombre}${_logradas.contains('${_sensoresLab[i].id}0') && _logradas.contains('${_sensoresLab[i].id}1') ? ' ✓' : ''}',
                     activo: _tab == i,
                     color: widget.color,
                     onTap: () => setState(() => _tab = i),
@@ -344,7 +353,8 @@ class LabSensoresState extends State<LabSensores> {
           width: 596,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(14), border: Border.all(color: widget.color, width: 2)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(14), border: Border.all(color: widget.color, width: 2)),
             child: Row(children: [
               Text(_etiquetaControl(s.id), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               Expanded(
@@ -369,7 +379,10 @@ class LabSensoresState extends State<LabSensores> {
             top: 420,
             child: BotonSiguiente(
               onTap: () => terminarPaso(context,
-                  actividad: widget.actividad, estrellas: 3, titulo: '¡Laboratorio de sensores!', mensaje: 'Los sensores son los “sentidos” de los aparatos electrónicos.'),
+                  actividad: widget.actividad,
+                  estrellas: 3,
+                  titulo: '¡Laboratorio de sensores!',
+                  mensaje: 'Los sensores son los “sentidos” de los aparatos electrónicos.'),
             ),
           ),
         const BotonVolverEscena(),
@@ -432,7 +445,14 @@ class _PintorSensor extends CustomPainter {
         c.drawRect(Rect.fromLTWH(470, 60, 8, s.height - 110), relleno(const Color(0xFF455A64)));
         c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(440, 50, 68, 18), const Radius.circular(8)), relleno(const Color(0xFF37474F)));
         if (Pieza.ohmsLdr(v) > 20000) {
-          c.drawPath(Path()..moveTo(450, 68)..lineTo(410, s.height - 50)..lineTo(540, s.height - 50)..lineTo(498, 68)..close(), relleno(const Color(0x55FFF59D)));
+          c.drawPath(
+              Path()
+                ..moveTo(450, 68)
+                ..lineTo(410, s.height - 50)
+                ..lineTo(540, s.height - 50)
+                ..lineTo(498, 68)
+                ..close(),
+              relleno(const Color(0x55FFF59D)));
           c.drawCircle(const Offset(474, 70), 10, relleno(const Color(0xFFFFF59D)));
         }
         dibujarPiezaEn(c, TipoPieza.ldr, Offset(290, s.height / 2 - 10), 3, luzFoco: 0);
@@ -455,7 +475,12 @@ class _PintorSensor extends CustomPainter {
         c.drawRect(Rect.fromLTWH(0, s.height - 50, s.width, 50), relleno(const Color(0xFFBCAAA4)));
         final pir = const Offset(560, 40);
         final detecta = LabSensoresState._detecta(v);
-        c.drawPath(Path()..moveTo(pir.dx, pir.dy)..lineTo(0.45 * s.width, s.height - 50)..lineTo(0.9 * s.width, s.height - 50)..close(),
+        c.drawPath(
+            Path()
+              ..moveTo(pir.dx, pir.dy)
+              ..lineTo(0.45 * s.width, s.height - 50)
+              ..lineTo(0.9 * s.width, s.height - 50)
+              ..close(),
             relleno((detecta ? const Color(0xFFFF5252) : const Color(0xFF42A5F5)).withValues(alpha: 0.18 + (detecta ? 0.1 * math.sin(t * 10).abs() : 0))));
         dibujarSensor(c, 'movimiento', pir, 1.6, activo: detecta);
         dibujarEmoji(c, '🐈', Offset(30 + v * (s.width - 60), s.height - 80), 60);
@@ -471,7 +496,8 @@ class _PintorSensor extends CustomPainter {
         for (var k = 0; k < 3; k++) {
           final f = (t * 0.9 + k / 3) % 1;
           final px = sensor.dx + 50 + f * (x - sensor.dx - 50);
-          c.drawArc(Rect.fromCircle(center: Offset(px, sensor.dy), radius: 18), -math.pi / 3, 2 * math.pi / 3, false, linea(const Color(0xFF1E88E5).withValues(alpha: 1 - f * 0.6), 3));
+          c.drawArc(Rect.fromCircle(center: Offset(px, sensor.dy), radius: 18), -math.pi / 3, 2 * math.pi / 3, false,
+              linea(const Color(0xFF1E88E5).withValues(alpha: 1 - f * 0.6), 3));
         }
         c.drawLine(Offset(sensor.dx + 40, s.height - 40), Offset(x, s.height - 40), linea(const Color(0xFF263238), 2));
         textoEn(c, '${v.round()} cm', Offset((sensor.dx + 40 + x) / 2, s.height - 28), tam: 16, color: const Color(0xFF263238));
@@ -505,7 +531,11 @@ class SimEngranesState extends State<SimEngranes> {
   int motor = 20, salida = 20;
   bool loca = false;
   final _logros = <int>{};
-  static const _metas = ['La salida gira MÁS RÁPIDO que el motor', 'La salida gira MÁS LENTO (con más fuerza)', 'La salida gira en el MISMO sentido que el motor'];
+  static const _metas = [
+    'La salida gira MÁS RÁPIDO que el motor',
+    'La salida gira MÁS LENTO (con más fuerza)',
+    'La salida gira en el MISMO sentido que el motor'
+  ];
 
   double get relacion => motor / salida;
 
@@ -551,7 +581,8 @@ class SimEngranesState extends State<SimEngranes> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Icon(_logros.contains(k) ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 18, color: _logros.contains(k) ? ColoresJuego.correcto : Colors.black38),
+                    Icon(_logros.contains(k) ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                        size: 18, color: _logros.contains(k) ? ColoresJuego.correcto : Colors.black38),
                     const SizedBox(width: 4),
                     Expanded(child: Text(_metas[k], style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600))),
                   ]),
@@ -576,20 +607,26 @@ class SimEngranesState extends State<SimEngranes> {
           height: 82,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(14), border: Border.all(color: widget.color, width: 2)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.95), borderRadius: BorderRadius.circular(14), border: Border.all(color: widget.color, width: 2)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 const SizedBox(width: 120, child: Text('Engrane del motor:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
                 for (final n in const [10, 20, 30])
-                  Padding(padding: const EdgeInsets.only(right: 4), child: ChipEle(texto: '$n dientes', activo: motor == n, color: const Color(0xFFFFA000), onTap: () => cambiar(m: n))),
+                  Padding(
+                      padding: const EdgeInsets.only(right: 4),
+                      child: ChipEle(texto: '$n dientes', activo: motor == n, color: const Color(0xFFFFA000), onTap: () => cambiar(m: n))),
                 const Spacer(),
-                ChipEle(texto: loca ? '⚙️ Con rueda loca' : '⚙️ Agregar rueda loca', activo: loca, color: const Color(0xFF7E57C2), onTap: () => cambiar(l: !loca)),
+                ChipEle(
+                    texto: loca ? '⚙️ Con rueda loca' : '⚙️ Agregar rueda loca', activo: loca, color: const Color(0xFF7E57C2), onTap: () => cambiar(l: !loca)),
               ]),
               const SizedBox(height: 6),
               Row(children: [
                 const SizedBox(width: 120, child: Text('Engrane de salida:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
                 for (final n in const [10, 20, 30])
-                  Padding(padding: const EdgeInsets.only(right: 4), child: ChipEle(texto: '$n dientes', activo: salida == n, color: const Color(0xFF00897B), onTap: () => cambiar(s: n))),
+                  Padding(
+                      padding: const EdgeInsets.only(right: 4),
+                      child: ChipEle(texto: '$n dientes', activo: salida == n, color: const Color(0xFF00897B), onTap: () => cambiar(s: n))),
               ]),
             ]),
           ),
@@ -600,7 +637,10 @@ class SimEngranesState extends State<SimEngranes> {
             top: 420,
             child: BotonSiguiente(
               onTap: () => terminarPaso(context,
-                  actividad: widget.actividad, estrellas: 3, titulo: '¡Engranes en acción!', mensaje: 'Los engranes están en bicicletas, relojes, licuadoras y robots.'),
+                  actividad: widget.actividad,
+                  estrellas: 3,
+                  titulo: '¡Engranes en acción!',
+                  mensaje: 'Los engranes están en bicicletas, relojes, licuadoras y robots.'),
             ),
           ),
         const BotonVolverEscena(),
@@ -653,8 +693,8 @@ class _PintorEngranes extends CustomPainter {
     sentido(Offset(xb, y), rb, loca, const Color(0xFF00695C));
     textoEn(c, 'Salida', Offset(xb, y + rb + 18), tam: 13, color: const Color(0xFF00695C), fondo: Colors.white);
     if (loca) textoEn(c, 'Rueda loca', Offset(xi, y + ri + 18), tam: 12, color: const Color(0xFF4527A0), fondo: Colors.white);
-    textoEn(c, 'Motor: 60 vueltas/min   →   Salida: ${rpm.round()} vueltas/min', Offset(s.width / 2, s.height - 14), tam: 13,
-        color: Colors.white, fondo: const Color(0xFF1565C0));
+    textoEn(c, 'Motor: 60 vueltas/min   →   Salida: ${rpm.round()} vueltas/min', Offset(s.width / 2, s.height - 14),
+        tam: 13, color: Colors.white, fondo: const Color(0xFF1565C0));
   }
 
   @override

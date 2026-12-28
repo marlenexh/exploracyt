@@ -60,17 +60,14 @@ class _EventosScreenState extends State<EventosScreen> {
   bool _esProximo(EventoCientifico e) {
     final hoy = DateTime.now();
     final fin = e.fechaFin ?? e.fechaInicio;
-    return fin.isAfter(DateTime(hoy.year, hoy.month, hoy.day)
-        .subtract(const Duration(days: 1)));
+    return fin.isAfter(DateTime(hoy.year, hoy.month, hoy.day).subtract(const Duration(days: 1)));
   }
 
   List<EventoCientifico> get eventosFiltrados {
     return eventosCientificos.where((e) {
-      final coincideCategoria = categoriaSeleccionada == 'Todos' ||
-          e.categoria == categoriaSeleccionada;
+      final coincideCategoria = categoriaSeleccionada == 'Todos' || e.categoria == categoriaSeleccionada;
 
-      final coincideBusqueda =
-          e.nombre.toLowerCase().contains(busqueda.toLowerCase()) ||
+      final coincideBusqueda = e.nombre.toLowerCase().contains(busqueda.toLowerCase()) ||
           e.organizador.toLowerCase().contains(busqueda.toLowerCase()) ||
           e.lugar.toLowerCase().contains(busqueda.toLowerCase());
 
@@ -134,7 +131,6 @@ class _EventosScreenState extends State<EventosScreen> {
                 ],
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: TextField(
@@ -151,15 +147,13 @@ class _EventosScreenState extends State<EventosScreen> {
                 ),
               ),
             ),
-
             SizedBox(
               height: 48,
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 scrollDirection: Axis.horizontal,
                 children: categoriasEventos.map((categoria) {
-                  final seleccionada =
-                      categoriaSeleccionada == categoria;
+                  final seleccionada = categoriaSeleccionada == categoria;
 
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -177,7 +171,6 @@ class _EventosScreenState extends State<EventosScreen> {
                 }).toList(),
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
@@ -217,7 +210,6 @@ class _EventosScreenState extends State<EventosScreen> {
                 ],
               ),
             ),
-
             Expanded(
               child: eventos.isEmpty
                   ? _estadoVacio()
@@ -259,8 +251,7 @@ class _EventosScreenState extends State<EventosScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              busqueda.isNotEmpty ||
-                      categoriaSeleccionada != 'Todos'
+              busqueda.isNotEmpty || categoriaSeleccionada != 'Todos'
                   ? 'No encontramos eventos con esos filtros.'
                   : 'Pronto encontrarás aquí eventos reales '
                       'de ciencia y tecnología.',
@@ -394,8 +385,7 @@ class EventoDetalleScreen extends StatelessWidget {
           Text(evento.descripcion),
           const SizedBox(height: 22),
           _dato(Icons.category, 'Categoría', evento.categoria),
-          _dato(Icons.calendar_month, 'Fecha',
-              _fecha(evento.fechaInicio)),
+          _dato(Icons.calendar_month, 'Fecha', _fecha(evento.fechaInicio)),
           _dato(Icons.access_time, 'Horario', evento.horario),
           _dato(Icons.location_on, 'Lugar', evento.lugar),
           _dato(Icons.computer, 'Modalidad', evento.modalidad),
@@ -458,9 +448,18 @@ class EventoDetalleScreen extends StatelessWidget {
 
 String _fecha(DateTime fecha) {
   const meses = [
-    'enero', 'febrero', 'marzo', 'abril',
-    'mayo', 'junio', 'julio', 'agosto',
-    'septiembre', 'octubre', 'noviembre', 'diciembre',
+    'enero',
+    'febrero',
+    'marzo',
+    'abril',
+    'mayo',
+    'junio',
+    'julio',
+    'agosto',
+    'septiembre',
+    'octubre',
+    'noviembre',
+    'diciembre',
   ];
 
   return '${fecha.day} de ${meses[fecha.month - 1]} de ${fecha.year}';

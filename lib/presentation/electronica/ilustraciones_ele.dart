@@ -119,7 +119,13 @@ void _energiaControl(Canvas c, Rect r, double t, String? sel) {
   dibujarPiezaEn(c, TipoPieza.interruptor, _p(r, 0.28, 0.56), 1.4 * s, cerrado: cerrado);
   dibujarPiezaEn(c, TipoPieza.boton, _p(r, 0.72, 0.56), 1.5 * s);
   dibujarPiezaEn(c, TipoPieza.potenciometro, _p(r, 0.5, 0.84), 1.4 * s);
-  for (final (id, x, y) in const [('pila9v', 0.28, 0.2), ('pila3v', 0.72, 0.2), ('interruptor', 0.28, 0.56), ('boton', 0.72, 0.56), ('potenciometro', 0.5, 0.84)]) {
+  for (final (id, x, y) in const [
+    ('pila9v', 0.28, 0.2),
+    ('pila3v', 0.72, 0.2),
+    ('interruptor', 0.28, 0.56),
+    ('boton', 0.72, 0.56),
+    ('potenciometro', 0.5, 0.84)
+  ]) {
     _resalte(c, _p(r, x, y), 48 * s, sel == id, t);
   }
 }
@@ -186,7 +192,13 @@ void _circuitoSimple(Canvas c, Rect r, double t, String? sel) {
       d -= l;
     }
   }
-  for (final (id, p) in [('pila', pila), ('interruptor', sw), ('resistencia', res), ('led', led), ('cable', Offset(pila.dx - 14 * s, r.top + r.height * 0.4))]) {
+  for (final (id, p) in [
+    ('pila', pila),
+    ('interruptor', sw),
+    ('resistencia', res),
+    ('led', led),
+    ('cable', Offset(pila.dx - 14 * s, r.top + r.height * 0.4))
+  ]) {
     _resalte(c, p, 40 * s, sel == id, t);
   }
 }
@@ -318,7 +330,8 @@ void dibujarSensor(Canvas c, String tipo, Offset p, double s, {double t = 0, boo
       if (activo) {
         for (var k = 0; k < 3; k++) {
           final f = (t * 1.2 + k / 3) % 1;
-          c.drawArc(Rect.fromCircle(center: const Offset(0, -10), radius: 14 + f * 30), -math.pi * 0.8, math.pi * 0.6, false, linea(const Color(0xFF29B6F6).withValues(alpha: 1 - f), 2));
+          c.drawArc(Rect.fromCircle(center: const Offset(0, -10), radius: 14 + f * 30), -math.pi * 0.8, math.pi * 0.6, false,
+              linea(const Color(0xFF29B6F6).withValues(alpha: 1 - f), 2));
         }
       }
     case 'tacto':
@@ -362,7 +375,8 @@ void _entradaSalida(Canvas c, Rect r, double t, String? sel) {
   dibujarPiezaEn(c, TipoPieza.zumbador, d, 1.3 * s, suena: true, t: t);
   // Señal viajando
   final u = (t * 0.5) % 1;
-  final q = u < 0.5 ? Offset.lerp(a + Offset(0, 34 * s), b - Offset(0, 48 * s), u * 2)! : Offset.lerp(b + Offset(0, 48 * s), d - Offset(0, 36 * s), (u - 0.5) * 2)!;
+  final q =
+      u < 0.5 ? Offset.lerp(a + Offset(0, 34 * s), b - Offset(0, 48 * s), u * 2)! : Offset.lerp(b + Offset(0, 48 * s), d - Offset(0, 36 * s), (u - 0.5) * 2)!;
   c.drawCircle(q, 6 * s, relleno(const Color(0xFFFFEB3B)));
   textoEn(c, 'ENTRADA', _p(r, 0.17, 0.14), tam: 11 * s, color: const Color(0xFF8E24AA));
   textoEn(c, 'PROCESO', _p(r, 0.15, 0.5), tam: 11 * s, color: const Color(0xFFEF6C00));
@@ -436,8 +450,10 @@ void _motorPartes(Canvas c, Rect r, double t, String? sel) {
   c.drawRRect(RRect.fromRectAndRadius(carc, Radius.circular(24 * s)), relleno(const Color(0xFFCFD8DC)));
   c.drawRRect(RRect.fromRectAndRadius(carc, Radius.circular(24 * s)), linea(const Color(0xFF78909C), 3));
   // Imanes
-  c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(carc.left + 8 * s, carc.top + 20 * s, 36 * s, carc.height - 40 * s), Radius.circular(8 * s)), relleno(const Color(0xFFE53935)));
-  c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(carc.right - 44 * s, carc.top + 20 * s, 36 * s, carc.height - 40 * s), Radius.circular(8 * s)), relleno(const Color(0xFF1E88E5)));
+  c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(carc.left + 8 * s, carc.top + 20 * s, 36 * s, carc.height - 40 * s), Radius.circular(8 * s)),
+      relleno(const Color(0xFFE53935)));
+  c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(carc.right - 44 * s, carc.top + 20 * s, 36 * s, carc.height - 40 * s), Radius.circular(8 * s)),
+      relleno(const Color(0xFF1E88E5)));
   textoEn(c, 'N', Offset(carc.left + 26 * s, cen.dy), tam: 20 * s, color: Colors.white);
   textoEn(c, 'S', Offset(carc.right - 26 * s, cen.dy), tam: 20 * s, color: Colors.white);
   // Bobina girando
@@ -445,7 +461,8 @@ void _motorPartes(Canvas c, Rect r, double t, String? sel) {
   c.save();
   c.translate(cen.dx, cen.dy);
   c.rotate(a);
-  c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 92 * s, height: 30 * s), Radius.circular(10 * s)), relleno(const Color(0xFFB87333)));
+  c.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 92 * s, height: 30 * s), Radius.circular(10 * s)), relleno(const Color(0xFFB87333)));
   for (var k = -4; k <= 4; k++) {
     c.drawLine(Offset(k * 9.0 * s, -15 * s), Offset(k * 9.0 * s, 15 * s), linea(const Color(0xFF8D5524), 2 * s));
   }
@@ -511,7 +528,12 @@ void _mecanismos(Canvas c, Rect r, double t, String? sel) {
   c.drawCircle(m, 22 * s, relleno(const Color(0xFFB0BEC5)));
   c.drawLine(punta, piston, linea(const Color(0xFF6D4C41), 5 * s)..strokeCap = StrokeCap.round);
   c.drawRect(Rect.fromCenter(center: piston + Offset(14 * s, 0), width: 30 * s, height: 20 * s), relleno(const Color(0xFF7E57C2)));
-  for (final (id, p, rad) in [('engranes', Offset((g1.dx + g2.dx) / 2, g1.dy), 60.0), ('poleas', Offset((p1.dx + p2.dx) / 2, p1.dy), 64.0), ('rueda', car, 60.0), ('biela', Offset(m.dx + 34 * s, m.dy), 54.0)]) {
+  for (final (id, p, rad) in [
+    ('engranes', Offset((g1.dx + g2.dx) / 2, g1.dy), 60.0),
+    ('poleas', Offset((p1.dx + p2.dx) / 2, p1.dy), 64.0),
+    ('rueda', car, 60.0),
+    ('biela', Offset(m.dx + 34 * s, m.dy), 54.0)
+  ]) {
     _resalte(c, p, rad * s, sel == id, t);
   }
 }

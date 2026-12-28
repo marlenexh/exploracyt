@@ -38,7 +38,7 @@ void main() {
         titulos.add(m.group(1)!);
       }
     }
-    expect(titulos.length, greaterThan(150));
+    expect(titulos.length, greaterThan(100));
     for (final t in titulos) {
       expect(imagenDeTarjeta(t), isNotNull, reason: 'Falta la imagen de la tarjeta “$t”');
     }

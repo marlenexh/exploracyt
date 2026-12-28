@@ -81,7 +81,8 @@ class _PintorFondoEle extends CustomPainter {
       c.save();
       c.translate(p.dx, p.dy);
       c.rotate(a + math.sin(t * 0.8) * 0.03);
-      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(0, 9 * u), width: 3.2 * u, height: 16 * u), Radius.circular(u)), relleno(const Color(0xFF90A4AE)));
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(0, 9 * u), width: 3.2 * u, height: 16 * u), Radius.circular(u)),
+          relleno(const Color(0xFF90A4AE)));
       c.drawCircle(Offset.zero, 3.6 * u, relleno(const Color(0xFF90A4AE)));
       c.drawCircle(Offset(0, -0.8 * u), 1.8 * u, relleno(const Color(0xFFFFE0B2)));
       c.restore();
@@ -106,7 +107,8 @@ class _PintorFondoEle extends CustomPainter {
     c.drawRect(Rect.fromLTWH(s.width * 0.62, yRep, s.width * 0.36, 2.2 * u), relleno(const Color(0xFF8D6E63)));
     for (var k = 0; k < 4; k++) {
       final r = Rect.fromLTWH(s.width * 0.64 + k * s.width * 0.085, yRep - 9 * u, s.width * 0.07, 9 * u);
-      c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(u)), relleno([const Color(0xFF42A5F5), const Color(0xFFEF5350), const Color(0xFF66BB6A), const Color(0xFFAB47BC)][k]));
+      c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(u)),
+          relleno([const Color(0xFF42A5F5), const Color(0xFFEF5350), const Color(0xFF66BB6A), const Color(0xFFAB47BC)][k]));
       dibujarEmoji(c, ['💡', '🔋', '⚙️', '🔌'][k], r.center, 5 * u);
     }
     // Lámpara colgante
@@ -120,10 +122,19 @@ class _PintorFondoEle extends CustomPainter {
           ..lineTo(lx + 7 * u, s.height * 0.08 + 6 * u)
           ..close(),
         relleno(const Color(0xFF37474F)));
-    c.drawCircle(Offset(lx, s.height * 0.08 + 7 * u), 30 * u, Paint()..shader = RadialGradient(colors: [const Color(0x55FFF59D), const Color(0x00FFF59D)]).createShader(Rect.fromCircle(center: Offset(lx, s.height * 0.08 + 7 * u), radius: 30 * u)));
+    c.drawCircle(
+        Offset(lx, s.height * 0.08 + 7 * u),
+        30 * u,
+        Paint()
+          ..shader = RadialGradient(colors: [const Color(0x55FFF59D), const Color(0x00FFF59D)])
+              .createShader(Rect.fromCircle(center: Offset(lx, s.height * 0.08 + 7 * u), radius: 30 * u)));
     // Mesa
     final mesa = Rect.fromLTWH(0, s.height * 0.74, s.width, s.height * 0.26);
-    c.drawRect(mesa, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFB07A4A), Color(0xFF8A5A33)]).createShader(mesa));
+    c.drawRect(
+        mesa,
+        Paint()
+          ..shader =
+              const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFB07A4A), Color(0xFF8A5A33)]).createShader(mesa));
     c.drawRect(Rect.fromLTWH(0, mesa.top, s.width, 1.6 * u), relleno(const Color(0xFFD7A06B)));
     for (var k = 1; k < 6; k++) {
       c.drawLine(Offset(0, mesa.top + k * mesa.height / 6), Offset(s.width, mesa.top + k * mesa.height / 6 + 2 * u), linea(const Color(0x226D4C41), 0.6 * u));
@@ -157,7 +168,8 @@ class _PintorFondoEle extends CustomPainter {
           final semilla = (i * 31 + cx * 7 + (fy / u).round() * 13) % 17;
           final on = ((t * 0.4 + semilla / 17) % 1) < 0.6;
           if (!on) continue;
-          c.drawRect(Rect.fromLTWH(r.left + 1.6 * u + cx * (w - 3.2 * u) / cols, fy, 1.8 * u, 2.4 * u), relleno(semilla.isEven ? const Color(0xFFFFE082) : const Color(0xFF80DEEA)));
+          c.drawRect(Rect.fromLTWH(r.left + 1.6 * u + cx * (w - 3.2 * u) / cols, fy, 1.8 * u, 2.4 * u),
+              relleno(semilla.isEven ? const Color(0xFFFFE082) : const Color(0xFF80DEEA)));
         }
       }
       x += w;
@@ -170,7 +182,11 @@ class _PintorFondoEle extends CustomPainter {
     for (var k = 0; k < postes.length - 1; k++) {
       final a = Offset(postes[k], yCable), b = Offset(postes[k + 1], yCable);
       final m = Offset((a.dx + b.dx) / 2, yCable + 5 * u);
-      c.drawPath(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(m.dx, m.dy, b.dx, b.dy), cable);
+      c.drawPath(
+          Path()
+            ..moveTo(a.dx, a.dy)
+            ..quadraticBezierTo(m.dx, m.dy, b.dx, b.dy),
+          cable);
       final f = (t * 0.5 + k * 0.23) % 1;
       final q = Offset(a.dx + (b.dx - a.dx) * f, yCable + 2 * u * 4 * f * (1 - f) * 2.5 / 2);
       c.drawCircle(q, 1.4 * u, relleno(const Color(0xFFFFEB3B)));
@@ -200,7 +216,14 @@ class _PintorFondoEle extends CustomPainter {
       c.drawCircle(cen, rr * k / 3, linea(const Color(0x5526C6DA), 0.5 * u));
     }
     final a = t * 1.4;
-    c.drawArc(Rect.fromCircle(center: cen, radius: rr), a, 0.6, true, Paint()..shader = SweepGradient(startAngle: a, endAngle: a + 0.6, colors: const [Color(0x0026C6DA), Color(0x8826C6DA)]).createShader(Rect.fromCircle(center: cen, radius: rr)));
+    c.drawArc(
+        Rect.fromCircle(center: cen, radius: rr),
+        a,
+        0.6,
+        true,
+        Paint()
+          ..shader = SweepGradient(startAngle: a, endAngle: a + 0.6, colors: const [Color(0x0026C6DA), Color(0x8826C6DA)])
+              .createShader(Rect.fromCircle(center: cen, radius: rr)));
     for (final (dx, dy) in const [(0.4, -0.3), (-0.5, 0.1), (0.1, 0.55)]) {
       final p = cen + Offset(dx, dy) * rr;
       final ang = (math.atan2(dy, dx) - a) % (2 * math.pi);
@@ -292,7 +315,13 @@ class _PintorFondoEle extends CustomPainter {
       c.drawLine(fp + Offset(math.cos(a), math.sin(a)) * 8 * u, fp + Offset(math.cos(a), math.sin(a)) * l * 1.3, linea(const Color(0x88FFEB3B), 0.6 * u));
     }
     // Circuito dibujándose
-    final pts = [Offset(s.width * 0.75, s.height * 0.7), Offset(s.width * 0.95, s.height * 0.7), Offset(s.width * 0.95, s.height * 0.92), Offset(s.width * 0.75, s.height * 0.92), Offset(s.width * 0.75, s.height * 0.7)];
+    final pts = [
+      Offset(s.width * 0.75, s.height * 0.7),
+      Offset(s.width * 0.95, s.height * 0.7),
+      Offset(s.width * 0.95, s.height * 0.92),
+      Offset(s.width * 0.75, s.height * 0.92),
+      Offset(s.width * 0.75, s.height * 0.7)
+    ];
     final avance = (t * 0.3) % 1 * 4;
     for (var k = 0; k < 4; k++) {
       final f = (avance - k).clamp(0.0, 1.0);
@@ -326,7 +355,11 @@ class _PintorFondoEle extends CustomPainter {
 
 /// Placa de circuito impreso (fondo del mapa del mundo).
 void pintarPlaca(Canvas c, Size s, double t) {
-  c.drawRect(Offset.zero & s, Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0B5D2E), Color(0xFF0E7A3C), Color(0xFF0A4D27)]).createShader(Offset.zero & s));
+  c.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF0B5D2E), Color(0xFF0E7A3C), Color(0xFF0A4D27)])
+            .createShader(Offset.zero & s));
   final u = s.shortestSide / 100;
   final rnd = math.Random(11);
   final pista = linea(const Color(0x66D4AF37), 0.9 * u)..strokeJoin = StrokeJoin.round;

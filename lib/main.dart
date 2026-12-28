@@ -5,7 +5,6 @@ import 'presentation/brujula/brujula.dart';
 import 'presentation/home_screens.dart';
 import 'presentation/zati_rive.dart';
 
-
 final store = ProgressStore();
 
 Future<void> main() async {

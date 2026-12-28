@@ -101,18 +101,10 @@ const predicciones = <String, Prediccion>{
       'Cada aparato encendido gasta energía. Apagar lo que no usas es la forma más fácil de ahorrar.'),
 
   // ---------------- Electrónica ----------------
-  'e1_m2_bandas': Prediccion(
-      'Las resistencias tienen rayitas de colores. ¿Para qué crees que sirven?',
-      ['Para saber cuánto frenan la corriente', 'Para que se vean bonitas', 'Para saber si están calientes'],
-      'Cada color es un número. Las rayitas dicen el valor de la resistencia: cuánto frena el paso de la corriente.'),
   'e1_m2_taller': Prediccion(
       'Si conectas un LED directo a una pila de 9 V, sin resistencia, ¿qué crees que pasará?',
       ['Se quema porque le llega demasiada corriente', 'Brilla normal para siempre', 'No pasa nada'],
       'El LED es delicado. La resistencia frena la corriente para protegerlo, como un freno de bicicleta.'),
-  'e1_m3_taller': Prediccion(
-      '¿Qué crees que hace el botón o interruptor de una linterna?',
-      ['Abre o cierra el camino de la corriente', 'Guarda la energía', 'Hace que la pila dure para siempre'],
-      'Al cerrar el interruptor el camino queda completo y la luz enciende. Al abrirlo el camino se corta y se apaga.'),
   'e2_m1_taller': Prediccion(
       'Si a un circuito le falta un cable, ¿qué crees que pasará con la luz?',
       ['No enciende, porque el camino está abierto', 'Enciende igual', 'Enciende a la mitad'],
@@ -121,14 +113,6 @@ const predicciones = <String, Prediccion>{
       'Si conectas dos LED uno detrás del otro (en serie) y uno se quema, ¿qué crees que le pasa al otro?',
       ['También se apaga, porque se corta el único camino', 'Brilla más', 'No le pasa nada'],
       'En serie hay un solo camino: si se corta en un lugar, todo se apaga. En paralelo cada uno tiene su propio camino.'),
-  'e2_m3_taller': Prediccion(
-      'Si unes con un cable el + y el − de una pila, sin nada en medio, ¿qué crees que pasará?',
-      ['La pila se calienta: es un cortocircuito', 'La pila se recarga', 'Se enciende una luz'],
-      'La corriente pasa sin freno y la pila se calienta. Es peligroso: en la vida real nunca lo hagas. Aquí es solo una simulación.'),
-  'e3_m2_lab': Prediccion(
-      '¿Cómo crees que una lámpara del parque sabe cuándo encenderse en la noche?',
-      ['Tiene un sensor que detecta la luz', 'Alguien la enciende a mano', 'Adivina la hora'],
-      'Un sensor es como un sentido para las máquinas. El sensor de luz detecta cuando oscurece y enciende la lámpara.'),
   'e3_m2_taller': Prediccion(
       'Con una fotorresistencia (sensor de luz), ¿cuándo crees que el LED brillará más?',
       ['Cuando hay mucha luz', 'Cuando está oscuro', 'Siempre brilla igual'],
@@ -147,12 +131,6 @@ const predicciones = <String, Prediccion>{
       ['Se queda apagada', 'Se enciende', 'Parpadea'], 'La condición «está oscuro» no se cumple de día, así que la lámpara no se enciende.'),
   'e5_m2_prog': Prediccion('Un ventilador automático tiene un sensor de temperatura. ¿Cuándo crees que debe encenderse?',
       ['Cuando hace calor', 'Cuando hace frío', 'Siempre'], 'El sensor mide la temperatura y el programa decide: si hace calor, enciende el ventilador.'),
-  'e5_m3_prog': Prediccion('¿Qué crees que necesita saber la barrera de un estacionamiento para levantarse sola?',
-      ['Que llegó un coche', 'La hora', 'El color del coche'], 'Un sensor detecta que llegó un coche y el programa ordena al motor que levante la barrera.'),
-  'e5_m3_taller': Prediccion(
-      'Al presionar el botón de una alarma deben sonar el zumbador y encenderse un LED a la vez. ¿Cómo crees que se conectan?',
-      ['Cada uno con su propio camino (en paralelo)', 'Uno sin cables', 'No se pueden usar juntos'],
-      'En paralelo cada componente tiene su propio camino desde la pila, así funcionan al mismo tiempo.'),
   'e5_int_prog': Prediccion(
       'En un invernadero automático, si la tierra está muy seca, ¿qué crees que debe hacer el programa?',
       ['Encender la bomba de agua', 'Encender el ventilador', 'Apagar todo'],

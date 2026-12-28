@@ -67,8 +67,7 @@ void _caja(Canvas c, Rect r, Color col, {double radio = 6, Color? borde}) {
   c.drawRRect(
       rr,
       Paint()
-        ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [aclarar(col, 0.18), oscurecer(col, 0.12)])
-            .createShader(r));
+        ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [aclarar(col, 0.18), oscurecer(col, 0.12)]).createShader(r));
   c.drawRRect(rr, linea(borde ?? oscurecer(col, 0.4), 1.6));
 }
 
@@ -135,8 +134,16 @@ void _pila9v(Canvas c) {
 
 void _pila3v(Canvas c) {
   // Cables rojo y negro
-  c.drawPath(Path()..moveTo(-30, -14)..quadraticBezierTo(-30, -32, -14, -36), linea(const Color(0xFFE53935), 3.5));
-  c.drawPath(Path()..moveTo(30, -14)..quadraticBezierTo(30, -32, 14, -36), linea(const Color(0xFF212121), 3.5));
+  c.drawPath(
+      Path()
+        ..moveTo(-30, -14)
+        ..quadraticBezierTo(-30, -32, -14, -36),
+      linea(const Color(0xFFE53935), 3.5));
+  c.drawPath(
+      Path()
+        ..moveTo(30, -14)
+        ..quadraticBezierTo(30, -32, 14, -36),
+      linea(const Color(0xFF212121), 3.5));
   _caja(c, const Rect.fromLTWH(-40, -16, 80, 42), const Color(0xFF37474F), radio: 6);
   for (final y in [-8.0, 9.0]) {
     final r = Rect.fromLTWH(-32, y - 6, 64, 13);
@@ -154,7 +161,12 @@ void _led(Canvas c, Color col, double brillo, bool quemado, double t) {
   _pata(c, const [Offset(9, 0), Offset(9, 8), Offset(14, 14), Offset(9, 20), Offset(9, 30)]);
   if (brillo > 0.02 && !quemado) {
     final r = 26 + 14 * brillo + 2 * math.sin(t * 6);
-    c.drawCircle(const Offset(0, -12), r, Paint()..shader = RadialGradient(colors: [col.withValues(alpha: 0.65 * brillo), col.withValues(alpha: 0)]).createShader(Rect.fromCircle(center: const Offset(0, -12), radius: r)));
+    c.drawCircle(
+        const Offset(0, -12),
+        r,
+        Paint()
+          ..shader = RadialGradient(colors: [col.withValues(alpha: 0.65 * brillo), col.withValues(alpha: 0)])
+              .createShader(Rect.fromCircle(center: const Offset(0, -12), radius: r)));
   }
   final cuerpo = quemado ? const Color(0xFF5D4037) : Color.lerp(col.withValues(alpha: 0.75), aclarar(col, 0.6), brillo)!;
   final domo = Path()
@@ -165,7 +177,8 @@ void _led(Canvas c, Color col, double brillo, bool quemado, double t) {
     ..close();
   c.drawPath(domo, relleno(cuerpo));
   c.drawPath(domo, linea(oscurecer(quemado ? cuerpo : col, 0.35), 1.6));
-  c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-14, 0, 28, 5), const Radius.circular(2)), relleno(quemado ? const Color(0xFF3E2723) : oscurecer(col, 0.1)));
+  c.drawRRect(
+      RRect.fromRectAndRadius(const Rect.fromLTWH(-14, 0, 28, 5), const Radius.circular(2)), relleno(quemado ? const Color(0xFF3E2723) : oscurecer(col, 0.1)));
   c.drawOval(const Rect.fromLTWH(-7, -19, 5, 10), relleno(Colors.white.withValues(alpha: quemado ? 0.1 : 0.55)));
   if (quemado) {
     // Estallido
@@ -225,7 +238,8 @@ void _zumbador(Canvas c, bool suena, double t) {
     for (var k = 0; k < 3; k++) {
       final f = (t * 1.6 + k / 3) % 1;
       final r = 22 + f * 22;
-      c.drawArc(Rect.fromCircle(center: const Offset(0, -2), radius: r), -math.pi * 0.85, math.pi * 0.7, false, linea(const Color(0xFF7E57C2).withValues(alpha: 1 - f), 2.5));
+      c.drawArc(Rect.fromCircle(center: const Offset(0, -2), radius: r), -math.pi * 0.85, math.pi * 0.7, false,
+          linea(const Color(0xFF7E57C2).withValues(alpha: 1 - f), 2.5));
     }
   }
   c.drawCircle(const Offset(0, -2), 20, relleno(const Color(0xFF212121)));
@@ -239,10 +253,8 @@ void _motor(Canvas c, double giro) {
   _pata(c, const [Offset(-12, 18), Offset(-12, 34)]);
   _pata(c, const [Offset(12, 18), Offset(12, 34)]);
   final r = const Rect.fromLTWH(-22, -16, 44, 36);
-  c.drawRRect(
-      RRect.fromRectAndRadius(r, const Radius.circular(8)),
-      Paint()
-        ..shader = const LinearGradient(colors: [Color(0xFF90A4AE), Color(0xFFECEFF1), Color(0xFF78909C)]).createShader(r));
+  c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(8)),
+      Paint()..shader = const LinearGradient(colors: [Color(0xFF90A4AE), Color(0xFFECEFF1), Color(0xFF78909C)]).createShader(r));
   c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(8)), linea(const Color(0xFF546E7A), 1.5));
   c.drawRect(const Rect.fromLTWH(-22, 12, 44, 6), relleno(const Color(0xFFE65100)));
   // Eje y hélice
@@ -268,11 +280,22 @@ void _foco(Canvas c, double luz) {
   _pata(c, const [Offset(10, 18), Offset(10, 32)]);
   if (luz > 0.02) {
     final r = 30 + 18 * luz;
-    c.drawCircle(const Offset(0, -12), r, Paint()..shader = RadialGradient(colors: [const Color(0xFFFFF59D).withValues(alpha: 0.85 * luz), const Color(0x00FFF59D)]).createShader(Rect.fromCircle(center: const Offset(0, -12), radius: r)));
+    c.drawCircle(
+        const Offset(0, -12),
+        r,
+        Paint()
+          ..shader = RadialGradient(colors: [const Color(0xFFFFF59D).withValues(alpha: 0.85 * luz), const Color(0x00FFF59D)])
+              .createShader(Rect.fromCircle(center: const Offset(0, -12), radius: r)));
   }
   c.drawCircle(const Offset(0, -12), 17, relleno(Color.lerp(const Color(0xCCE3F2FD), const Color(0xFFFFF176), luz)!));
   c.drawCircle(const Offset(0, -12), 17, linea(const Color(0xFF90A4AE), 1.5));
-  c.drawPath(Path()..moveTo(-5, 2)..lineTo(-5, -10)..quadraticBezierTo(0, -20, 5, -10)..lineTo(5, 2), linea(Color.lerp(const Color(0xFF795548), const Color(0xFFFF6F00), luz)!, 1.6));
+  c.drawPath(
+      Path()
+        ..moveTo(-5, 2)
+        ..lineTo(-5, -10)
+        ..quadraticBezierTo(0, -20, 5, -10)
+        ..lineTo(5, 2),
+      linea(Color.lerp(const Color(0xFF795548), const Color(0xFFFF6F00), luz)!, 1.6));
   _caja(c, const Rect.fromLTWH(-9, 3, 18, 15), const Color(0xFFB0BEC5), radio: 3);
   c.drawLine(const Offset(-9, 8), const Offset(9, 8), linea(const Color(0xFF78909C), 1));
   c.drawLine(const Offset(-9, 13), const Offset(9, 13), linea(const Color(0xFF78909C), 1));
@@ -313,10 +336,18 @@ void _pot(Canvas c, double pos) {
 
 /// Dibuja una pieza suelta en un rectángulo (para ilustraciones y tarjetas).
 void dibujarPiezaEn(Canvas c, TipoPieza tipo, Offset centro, double escala,
-    {double brillo = 0, ColorLed color = ColorLed.rojo, double ohms = 220, bool cerrado = false, double giro = 0, double luzFoco = 0, bool suena = false, double t = 0}) {
+    {double brillo = 0,
+    ColorLed color = ColorLed.rojo,
+    double ohms = 220,
+    bool cerrado = false,
+    double giro = 0,
+    double luzFoco = 0,
+    bool suena = false,
+    double t = 0}) {
   c.save();
   c.translate(centro.dx, centro.dy);
   c.scale(escala);
-  dibujarPieza(c, Pieza('_', tipo, Offset.zero, ohms: ohms, colorLed: color, cerrado: cerrado), brillo: brillo, giro: giro, luzFoco: luzFoco, suena: suena, t: t);
+  dibujarPieza(c, Pieza('_', tipo, Offset.zero, ohms: ohms, colorLed: color, cerrado: cerrado),
+      brillo: brillo, giro: giro, luzFoco: luzFoco, suena: suena, t: t);
   c.restore();
 }
