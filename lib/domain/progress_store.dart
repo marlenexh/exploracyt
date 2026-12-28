@@ -9,7 +9,6 @@ class ProgressStore extends ChangeNotifier {
   static const _v = 'v1';
   late SharedPreferences _p;
   String nombre = '';
-  int grado = 5;
   String? ultimaMision;
   bool sonido = true, musica = true, textoGrande = false, reducirAnim = false;
   String avatar = 'zati';
@@ -32,7 +31,6 @@ class ProgressStore extends ChangeNotifier {
   Future<void> cargar() async {
     _p = await SharedPreferences.getInstance();
     nombre = _p.getString('$_v.nombre') ?? '';
-    grado = _p.getInt('$_v.grado') ?? 5;
     ultimaMision = _p.getString('$_v.ultima');
     if (_p.containsKey('$_v.monedas')) await _p.remove('$_v.monedas');
     sonido = _p.getBool('$_v.sonido') ?? true;
@@ -55,23 +53,19 @@ class ProgressStore extends ChangeNotifier {
     }
   }
 
-  Future<void> registrar(String n, int g) async {
+  Future<void> registrar(String n) async {
     nombre = n.trim();
-    grado = g;
     await _p.setString('$_v.nombre', nombre);
-    await _p.setInt('$_v.grado', g);
     notifyListeners();
   }
 
-  Future<void> actualizarPerfil(String n, int g, {required bool son, required bool mus, required bool grande, required bool reducir}) async {
+  Future<void> actualizarPerfil(String n, {required bool son, required bool mus, required bool grande, required bool reducir}) async {
     nombre = n.trim().isEmpty ? nombre : n.trim();
-    grado = g;
     sonido = son;
     musica = mus;
     textoGrande = grande;
     reducirAnim = reducir;
     await _p.setString('$_v.nombre', nombre);
-    await _p.setInt('$_v.grado', g);
     await _p.setBool('$_v.sonido', son);
     await _p.setBool('$_v.musica', mus);
     await _p.setBool('$_v.textoGrande', grande);
@@ -89,7 +83,6 @@ class ProgressStore extends ChangeNotifier {
   Future<void> reiniciar() async {
     await _p.clear();
     nombre = '';
-    grado = 5;
     ultimaMision = null;
     sonido = musica = true;
     textoGrande = reducirAnim = false;

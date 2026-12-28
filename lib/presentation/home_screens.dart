@@ -63,7 +63,6 @@ class Bienvenida extends StatefulWidget {
 
 class _BienvenidaState extends State<Bienvenida> {
   final _n = TextEditingController();
-  int _g = 5;
 
   @override
   void dispose() {
@@ -131,21 +130,6 @@ class _BienvenidaState extends State<Bienvenida> {
                                       border: OutlineInputBorder(),
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
-                                  SegmentedButton<int>(
-                                    segments: const [
-                                      ButtonSegment(
-                                        value: 5,
-                                        label: Text('5.º grado'),
-                                      ),
-                                      ButtonSegment(
-                                        value: 6,
-                                        label: Text('6.º grado'),
-                                      ),
-                                    ],
-                                    selected: {_g},
-                                    onSelectionChanged: (s) => setState(() => _g = s.first),
-                                  ),
                                 ],
                               ),
                             ),
@@ -167,7 +151,7 @@ class _BienvenidaState extends State<Bienvenida> {
                                   return;
                                 }
 
-                                await store.registrar(_n.text, _g);
+                                await store.registrar(_n.text);
 
                                 if (context.mounted) {
                                   Navigator.pushAndRemoveUntil(
@@ -448,7 +432,6 @@ class Home extends StatelessWidget {
   void _ajustes(BuildContext context) {
     final n = TextEditingController(text: store.nombre);
 
-    var g = store.grado;
     var son = store.sonido;
     var mus = store.musica;
     var grande = store.textoGrande;
@@ -478,21 +461,6 @@ class Home extends StatelessWidget {
                       labelText: 'Tu nombre',
                       prefixIcon: Icon(Icons.person),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  SegmentedButton<int>(
-                    segments: const [
-                      ButtonSegment(
-                        value: 5,
-                        label: Text('5.º grado'),
-                      ),
-                      ButtonSegment(
-                        value: 6,
-                        label: Text('6.º grado'),
-                      ),
-                    ],
-                    selected: {g},
-                    onSelectionChanged: (s) => set(() => g = s.first),
                   ),
                   SwitchListTile(
                     secondary: const Icon(Icons.volume_up),
@@ -615,7 +583,6 @@ class Home extends StatelessWidget {
               onPressed: () {
                 store.actualizarPerfil(
                   n.text,
-                  g,
                   son: son,
                   mus: mus,
                   grande: grande,
@@ -649,44 +616,6 @@ class Home extends StatelessWidget {
                         )
                       : (box.maxWidth * .4).clamp(120.0, 260.0);
 
-                  // Etiqueta del grado.
-                  final gradoBadge = Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12, //tamaño de icono de grado
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: C.tinta,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: C.sol, width: 2),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Colors.black26,
-                          blurRadius: 5,
-                          offset: Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.school,
-                          color: C.sol,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          '${store.grado}° grado',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-
                   // Diseño de escritorio: Zati aparece sobre el globo.
                   final personaje = Column(
                     mainAxisSize: MainAxisSize.min,
@@ -704,17 +633,6 @@ class Home extends StatelessWidget {
                           ),
                           child: ComicSpeechBubble(
                             text: '¡Hola, ${store.nombre}! ¿Qué quieres descubrir hoy?',
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Transform.translate(
-                        offset: const Offset(0, -35), // Sube el grado
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 12),
-                            child: gradoBadge,
                           ),
                         ),
                       ),
@@ -774,13 +692,13 @@ class Home extends StatelessWidget {
                           ],
                         ),
                         child: SizedBox(
-                          height: ancho ? 505 : 180, //alto del panel
+                          height: ancho ? 405 : 180, //alto del panel
                           child: GridView(
                             padding: EdgeInsets.zero,
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
-                              mainAxisExtent: ancho ? 240 : 83, //tamaño de tarjetas de materias
+                              mainAxisExtent: ancho ? 190 : 83, //tamaño de tarjetas de materias
                               mainAxisSpacing: ancho ? 15 : 9, //espacio entre tarjetas vertical
                               crossAxisSpacing: ancho ? 12 : 7, //espacio horizontal
                             ),
@@ -823,15 +741,26 @@ class Home extends StatelessWidget {
                           children: [
                             Pulse(
                               child: GameButton(
-                                '¡JUGAR!',
-                                icon: Icons.play_arrow,
+                                'Descubre tu vocación',
+                                icon: Icons.explore,
                                 color: C.sol,
                                 textColor: C.tinta,
                                 onTap: () => Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (_) => const IntroduccionHistoria(),
+                                    builder: (_) => const VocacionScreen(),
                                   ),
+                                ),
+                              ),
+                            ),
+                            GameButton(
+                              'Explorar los mundos',
+                              icon: Icons.public,
+                              color: C.tinta,
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const IntroduccionHistoria(),
                                 ),
                               ),
                             ),
@@ -848,17 +777,6 @@ class Home extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                            GameButton(
-                              'Vocación',
-                              icon: Icons.explore,
-                              color: C.tinta,
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const VocacionScreen(),
-                                ),
-                              ),
-                            ),
                           ],
                         ),
                       ),
@@ -1025,18 +943,6 @@ class Home extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: 4),
-                              Transform.translate(
-                                offset: const Offset(0, -2), // Sube el grado en celular
-                                child: Align(
-                                  alignment: Alignment.centerRight,
-                                  child: Transform.scale(
-                                    scale: 0.86,
-                                    alignment: Alignment.centerRight,
-                                    child: gradoBadge,
-                                  ),
-                                ),
-                              ),
                               const SizedBox(height: 2),
                               Align(
                                 alignment: Alignment.centerLeft,
@@ -1088,9 +994,9 @@ class Home extends StatelessWidget {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      panel,
-                                      const SizedBox(height: 12), //espacio entre panel y botones de abajo
                                       botones,
+                                      const SizedBox(height: 12), //espacio entre botones y panel
+                                      panel,
                                     ],
                                   ),
                                 ),
@@ -1103,14 +1009,10 @@ class Home extends StatelessWidget {
                             children: [
                               personajeMovil,
                               const SizedBox(height: 3),
+                              // Primero la vocación y los mundos; abajo, el avance por materia.
+                              botones,
+                              const SizedBox(height: 6),
                               panel,
-                              const SizedBox(height: 2),
-
-                              // Botones centrados y un poco más arriba en móvil.
-                              Transform.translate(
-                                offset: const Offset(0, -9),
-                                child: botones,
-                              ),
                             ],
                           ),
                       ],
