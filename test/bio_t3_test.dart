@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:explora_ciencia/data/bio_topics.dart';
+
 import 'package:explora_ciencia/presentation/biology/tema1/progreso.dart';
 import 'package:explora_ciencia/presentation/biology/tema_bio_screen.dart' show temasBio;
 import 'package:explora_ciencia/presentation/biology/temas/aventura_cuidado.dart';
@@ -13,15 +15,12 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Tema 3: pasos nuevos en su lugar', () {
+  test('Tema 3: dos misiones y la integradora', () {
     final t3 = temasBio[3]!;
-    final m1 = t3.misiones[0].pasos.map((p) => p.id).toList();
-    expect(m1.indexOf('t3_m1_lab'), m1.indexOf('t3_m1_clas') + 1);
-    expect(m1.indexOf('t3_m1_juego'), m1.indexOf('t3_m1_lab') + 1);
-    final m2 = t3.misiones[1].pasos.map((p) => p.id).toList();
-    expect(m2.take(4), ['t3_m2_exp', 't3_m2_jarra', 't3_m2_plato', 't3_m2_clas']);
-    expect(t3.misiones[2].pasos.map((p) => p.titulo), contains('Elige tu aventura: cuida a Nutri'));
-    expect(t3.misiones[3].pasos.first.titulo, 'Reto: Chef Científico');
+    expect(t3.misiones.map((m) => m.subtitulo), bioTopics[3]!.missions);
+    expect(t3.misiones[0].pasos.map((p) => p.id), ['t3_m1_exp', 't3_m1_lab', 't3_m1_mini']);
+    expect(t3.misiones[1].pasos.map((p) => p.id), ['t3_m2_exp', 't3_m2_plato', 't3_m3_ord', 't3_m2_mini']);
+    expect(t3.misiones[2].pasos.map((p) => p.id), ['t3_int_sit', 't3_m3_video', 't3_int_quiz']);
   });
 
   test('Escáner nutricional: hay que descubrir los 7 nutrientes', () {

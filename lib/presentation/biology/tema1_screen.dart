@@ -39,10 +39,7 @@ class _Tema1ScreenState extends State<Tema1Screen> {
     ProgresoJuego progreso;
     try {
       final guardado = prefs.getString(Tema1Screen.claveProgreso);
-      progreso = guardado == null
-          ? ProgresoJuego()
-          : ProgresoJuego.fromJson(
-              jsonDecode(guardado) as Map<String, dynamic>);
+      progreso = guardado == null ? ProgresoJuego() : ProgresoJuego.fromJson(jsonDecode(guardado) as Map<String, dynamic>);
     } catch (_) {
       progreso = ProgresoJuego();
     }

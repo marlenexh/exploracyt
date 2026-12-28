@@ -21,11 +21,9 @@ double latido(double t, {double bpm = 72}) {
 }
 
 /// Respiración: 0 = exhalado, 1 = inhalado. Periodo en segundos.
-double respiracion(double t, {double periodo = 4.5}) =>
-    (1 - math.cos(2 * math.pi * t / periodo)) / 2;
+double respiracion(double t, {double periodo = 4.5}) => (1 - math.cos(2 * math.pi * t / periodo)) / 2;
 
-bool inhalando(double t, {double periodo = 4.5}) =>
-    math.sin(2 * math.pi * t / periodo) > 0;
+bool inhalando(double t, {double periodo = 4.5}) => math.sin(2 * math.pi * t / periodo) > 0;
 
 Malla mallaCorazon() => Malla.esfera(lat: 18, lon: 24).deformar((p) {
       var x = p.x, y = p.y, z = p.z;
@@ -63,9 +61,7 @@ Malla mallaGloboRojo() => Malla.esfera(lat: 14, lon: 22).deformar((p) {
     });
 
 Malla mallaGloboBlanco() => Malla.esfera(lat: 16, lon: 22).deformar((p) {
-      final r = 1 +
-          0.08 * math.sin(p.x * 9) * math.sin(p.y * 8) +
-          0.06 * math.cos(p.z * 11);
+      final r = 1 + 0.08 * math.sin(p.x * 9) * math.sin(p.y * 8) + 0.06 * math.cos(p.z * 11);
       return p * r;
     });
 
@@ -181,8 +177,7 @@ Escena3D escenaCorazon({required double Function() bpm}) {
       final v = bpm() / 72;
       for (var c = 0; c < cuerpoSangre.length; c++) {
         final camino = cuerpoSangre[c];
-        final color =
-            c == 0 ? const Color(0xFFFF5252) : const Color(0xFF7986CB);
+        final color = c == 0 ? const Color(0xFFFF5252) : const Color(0xFF7986CB);
         for (var i = 0; i < 7; i++) {
           final s = (t * 0.25 * v + i / 7) % 1.0;
           ps.add(Particula3D(puntoEnCamino(camino, s), color, 0.07));
@@ -275,10 +270,7 @@ Escena3D escenaPulmones({required double Function() periodo}) {
       ),
       Objeto3D(
         id: 'bronquios',
-        malla: Malla.tubo(bronqDer, 0.09, segmentos: 10)
-            .unir(Malla.tubo(bronqIzq, 0.085, segmentos: 10))
-            .unir(ramas(1))
-            .unir(ramas(-1)),
+        malla: Malla.tubo(bronqDer, 0.09, segmentos: 10).unir(Malla.tubo(bronqIzq, 0.085, segmentos: 10)).unir(ramas(1)).unir(ramas(-1)),
         color: const Color(0xFFC5CAE9),
         pulso: (t) => 0.96 + 0.05 * resp(t),
       ),
@@ -525,8 +517,7 @@ Escena3D escenaInmune() {
         escala: const V3(0.85, 0.85, 0.85),
         posicion: const V3(-1.1, -0.2, 0),
         giro: (t) => V3(0, t * 0.3, 0),
-        desplazamiento: (t) =>
-            V3(0.25 * math.sin(t * 0.4), 0.1 * math.sin(t * 0.7), 0),
+        desplazamiento: (t) => V3(0.25 * math.sin(t * 0.4), 0.1 * math.sin(t * 0.7), 0),
         pulso: (t) => 1 + 0.03 * math.sin(t * 2.5),
       ),
       Objeto3D(
@@ -544,8 +535,7 @@ Escena3D escenaInmune() {
         color: const Color(0xFFCE93D8),
         escala: const V3(0.18, 0.08, 0.14),
         posicion: const V3(-0.4, -1.4, 0.6),
-        desplazamiento: (t) =>
-            V3(0.3 * math.sin(t * 0.5), 0.1 * math.cos(t * 0.8), 0),
+        desplazamiento: (t) => V3(0.3 * math.sin(t * 0.5), 0.1 * math.cos(t * 0.8), 0),
         giro: (t) => V3(t * 0.8, 0, t * 0.4),
       ),
     ],
@@ -577,10 +567,7 @@ Escena3D escenaPartesCorazon({
     lon: 18,
   ).deformar((p) => V3(p.x * (1 + 0.08 * math.sin(p.y * 6)), p.y, p.z));
 
-  const dirAD = V3(-1, 0.8, 0.2),
-      dirAI = V3(1, 0.8, -0.2),
-      dirVD = V3(-1, -0.6, 0.4),
-      dirVI = V3(1, -0.7, 0);
+  const dirAD = V3(-1, 0.8, 0.2), dirAI = V3(1, 0.8, -0.2), dirVD = V3(-1, -0.6, 0.4), dirVI = V3(1, -0.7, 0);
 
   final aorta = curva(const [
     V3(0.22, 0.05, -0.05),
@@ -662,19 +649,13 @@ Escena3D escenaPartesCorazon({
             .escalar(const V3(0.24, 0.05, 0.24))
             .mover(const V3(-0.4, 0.12, 0.1))
             .unir(
-              Malla.esfera(lat: 8, lon: 14)
-                  .escalar(const V3(0.24, 0.05, 0.24))
-                  .mover(const V3(0.42, 0.14, -0.05)),
+              Malla.esfera(lat: 8, lon: 14).escalar(const V3(0.24, 0.05, 0.24)).mover(const V3(0.42, 0.14, -0.05)),
             )
             .unir(
-              Malla.esfera(lat: 8, lon: 12)
-                  .escalar(const V3(0.14, 0.04, 0.14))
-                  .mover(const V3(0.2, 0.12, -0.05)),
+              Malla.esfera(lat: 8, lon: 12).escalar(const V3(0.14, 0.04, 0.14)).mover(const V3(0.2, 0.12, -0.05)),
             )
             .unir(
-              Malla.esfera(lat: 8, lon: 12)
-                  .escalar(const V3(0.14, 0.04, 0.14))
-                  .mover(const V3(-0.15, 0.1, 0.33)),
+              Malla.esfera(lat: 8, lon: 12).escalar(const V3(0.14, 0.04, 0.14)).mover(const V3(-0.15, 0.1, 0.33)),
             ),
         color: const Color(0xFFFFD54F),
         brillo: 0.5,
@@ -688,9 +669,7 @@ Escena3D escenaPartesCorazon({
       ),
       Objeto3D(
         id: 'pulmonar',
-        malla: Malla.tubo(pulmonar, 0.14, segmentos: 12)
-            .unir(Malla.tubo(pulmIzq, 0.1, segmentos: 10))
-            .unir(Malla.tubo(pulmDer, 0.1, segmentos: 10)),
+        malla: Malla.tubo(pulmonar, 0.14, segmentos: 12).unir(Malla.tubo(pulmIzq, 0.1, segmentos: 10)).unir(Malla.tubo(pulmDer, 0.1, segmentos: 10)),
         color: const Color(0xFF7E57C2),
         desplazamiento: mover(dirVD),
       ),

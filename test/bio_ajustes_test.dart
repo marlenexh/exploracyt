@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:explora_ciencia/data/bio_topics.dart';
+
 import 'package:explora_ciencia/presentation/biology/tema1/contenido.dart';
 import 'package:explora_ciencia/presentation/biology/tema1/escenario.dart' show partesDeTexto;
 import 'package:explora_ciencia/presentation/biology/tema1/misiones.dart';
@@ -33,17 +35,13 @@ void main() {
     expect(partesDeTexto(largo).length, greaterThan(1));
   });
 
-  test('Tema 1: la integradora empieza con el equipo de órganos y sistemas', () {
-    final m1 = misionesTema1.first.pasos.map((p) => p.actividad);
-    expect(m1, isNot(contains(Actividades.tourIntro)));
-    expect(misionesTema1.last.pasos.first.actividad, Actividades.tourIntro);
-    final cap = capitulosTour.firstWhere((c) => c.id == Actividades.tourIntro);
-    final titulos = cap.escenas.map((e) => e.titulo).toList();
-    expect(titulos, containsAll(['Los órganos principales', 'Sistemas que trabajan en equipo', '¿Cómo se complementan?']));
-    expect(titulos, isNot(contains('¡A restaurar la Estación!')));
-    expect(titulos, isNot(contains('De la célula al organismo')));
-    // El paso 4 de la Misión 2 ahora vive dentro del laboratorio de respiración.
-    expect(misionesTema1[1].pasos.map((p) => p.actividad), isNot(contains(Actividades.m2Respiracion)));
+  test('Tema 1: misiones cortas y la integradora con la situación', () {
+    expect(misionesTema1.map((m) => m.pasos.map((p) => p.actividad).toList()).toList(), [
+      [Actividades.m1Circulatorio, Actividades.m1Video, Actividades.m1Lab, Actividades.m1Mini],
+      [Actividades.m2Explicacion, Actividades.m2Video, Actividades.m2Lab, Actividades.m2Mini],
+      [Actividades.m3Explicacion, Actividades.m3Video, Actividades.m3Flame, Actividades.m3Mini],
+      [Actividades.intSituacion, Actividades.retoArma, Actividades.retoQuiz],
+    ]);
   });
 
   test('Cada pregunta del Supercerebro tiene su animación', () {
@@ -65,12 +63,12 @@ void main() {
     expect(m.bichos.isEmpty || m.bichos.last.vel > primero, isTrue);
   });
 
-  test('Tema 2 · Misión 2: célula animal, 3D, microscopio, ejemplos y rompecabezas', () {
+  test('Tema 2: dos misiones y la integradora', () {
     final t2 = temasBio[2]!;
-    expect(t2.misiones.first.pasos.map((p) => p.id), isNot(contains('t2_m1_micro')));
-    final ids = t2.misiones[1].pasos.map((p) => p.id).toList();
-    expect(ids.take(3), ['t2_m2_exp', 't2_m2_animal', 't2_m2_clas']);
-    expect(ids, containsAll(['t2_m2_micro', 't2_m2_mem', 't2_m2_mini']));
+    expect(t2.misiones.map((m) => m.subtitulo), bioTopics[2]!.missions);
+    expect(t2.misiones[0].pasos.map((p) => p.id), ['t2_m1_exp', 't2_m1_juego', 't2_m1_mini']);
+    expect(t2.misiones[1].pasos.map((p) => p.id), ['t2_m2_clas', 't2_m2_micro', 't2_m3_clas', 't2_m2_mini']);
+    expect(t2.misiones[2].pasos.map((p) => p.id), ['t2_int_celula', 't2_m3_video', 't2_int_quiz']);
   });
 
   testWidgets('Ejemplos de células: se ven todos y se juega “¿Animal o vegetal?”', (tester) async {

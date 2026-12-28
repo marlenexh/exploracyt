@@ -56,8 +56,7 @@ class PantallaRetos extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const BurbujaCora(
-            texto:
-                '¡Hora de poner a prueba todo lo que aprendiste! Cada reto da hasta 3 estrellas.',
+            texto: '¡Hora de poner a prueba todo lo que aprendiste! Cada reto da hasta 3 estrellas.',
           ),
           const SizedBox(height: 16),
           for (final it in items) ...[
@@ -210,9 +209,7 @@ class _RetoQuizState extends State<RetoQuiz> {
                   children: [
                     for (var v = 0; v < 3; v++)
                       Icon(
-                        v < _vidas
-                            ? Icons.favorite_rounded
-                            : Icons.favorite_border_rounded,
+                        v < _vidas ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                         color: ColoresJuego.circulatorio,
                       ),
                     const Spacer(),
@@ -297,28 +294,22 @@ class _RetoQuizState extends State<RetoQuiz> {
                 if (_elegida != null) ...[
                   const SizedBox(height: 6),
                   BurbujaCora(
-                    emocion: _elegida == q.correcta
-                        ? EmocionCora.feliz
-                        : EmocionCora.triste,
-                    texto:
-                        '${_elegida == q.correcta ? '¡Correcto! ' : _elegida == -1 ? '¡Se acabó el tiempo! ' : '¡Ups! '}${q.explicacion}',
+                    emocion: _elegida == q.correcta ? EmocionCora.feliz : EmocionCora.triste,
+                    texto: '${_elegida == q.correcta ? '¡Correcto! ' : _elegida == -1 ? '¡Se acabó el tiempo! ' : '¡Ups! '}${q.explicacion}',
                   ),
                   const SizedBox(height: 12),
                   FilledButton(
                     style: FilledButton.styleFrom(backgroundColor: _color),
                     onPressed: _siguiente,
                     child: Text(
-                      _vidas <= 0 || _i == _preguntas.length - 1
-                          ? 'Ver resultado'
-                          : 'Siguiente',
+                      _vidas <= 0 || _i == _preguntas.length - 1 ? 'Ver resultado' : 'Siguiente',
                     ),
                   ),
                 ],
               ],
             ),
           ),
-          if (_elegida != null && _elegida == q.correcta)
-            Positioned.fill(child: ExplosionConfeti(key: ValueKey('q$_i'))),
+          if (_elegida != null && _elegida == q.correcta) Positioned.fill(child: ExplosionConfeti(key: ValueKey('q$_i'))),
         ],
       ),
     );
@@ -340,8 +331,7 @@ class _RetoArmaCuerpoState extends State<RetoArmaCuerpo> {
   int _errores = 0;
   String? _mensaje;
   final _reloj = Stopwatch()..start();
-  late final List<PosicionOrgano> _bandeja = List.of(posicionesOrganos)
-    ..shuffle();
+  late final List<PosicionOrgano> _bandeja = List.of(posicionesOrganos)..shuffle();
 
   void _soltar(PosicionOrgano destino, String id) {
     if (destino.id == id) {
@@ -353,8 +343,7 @@ class _RetoArmaCuerpoState extends State<RetoArmaCuerpo> {
     } else {
       setState(() {
         _errores++;
-        _mensaje =
-            'Ahí no va ${infoOrganos[id]!.nombre.toLowerCase()}. Pista: ${_pista(id)}';
+        _mensaje = 'Ahí no va ${infoOrganos[id]!.nombre.toLowerCase()}. Pista: ${_pista(id)}';
       });
     }
   }
@@ -407,11 +396,9 @@ class _RetoArmaCuerpoState extends State<RetoArmaCuerpo> {
                         height: o.tamano.height * caja.height,
                       ),
                       child: DragTarget<String>(
-                        onWillAcceptWithDetails: (_) =>
-                            !_colocados.contains(o.id),
+                        onWillAcceptWithDetails: (_) => !_colocados.contains(o.id),
                         onAcceptWithDetails: (d) => _soltar(o, d.data),
-                        builder: (context, candidatos, _) => _colocados
-                                .contains(o.id)
+                        builder: (context, candidatos, _) => _colocados.contains(o.id)
                             ? const SizedBox.shrink()
                             : DecoratedBox(
                                 decoration: BoxDecoration(
@@ -453,9 +440,7 @@ class _RetoArmaCuerpoState extends State<RetoArmaCuerpo> {
                   child: _Ficha(o),
                 ),
           ];
-          final burbuja = _mensaje == null
-              ? null
-              : BurbujaCora(texto: _mensaje!, tamCora: 52);
+          final burbuja = _mensaje == null ? null : BurbujaCora(texto: _mensaje!, tamCora: 52);
           if (total.maxWidth > total.maxHeight * 1.2) {
             return Row(
               children: [
@@ -670,13 +655,10 @@ class _RetoRutaState extends State<RetoRuta> {
       final estrellas = total <= rutas ? 3 : (total <= rutas * 2 ? 2 : 1);
       await otorgarEstrellas(
         context,
-        actividad:
-            widget.nivel == 1 ? Actividades.retoRutaAire : Actividades.retoRuta,
+        actividad: widget.nivel == 1 ? Actividades.retoRutaAire : Actividades.retoRuta,
         estrellas: estrellas,
         titulo: '¡Experto en rutas!',
-        mensaje: rutas == 1
-            ? 'Ordenaste la ruta en $total ${total == 1 ? 'intento' : 'intentos'}.'
-            : 'Ordenaste las dos rutas en $total intentos.',
+        mensaje: rutas == 1 ? 'Ordenaste la ruta en $total ${total == 1 ? 'intento' : 'intentos'}.' : 'Ordenaste las dos rutas en $total intentos.',
       );
       if (mounted) Navigator.of(context).pop();
     }
@@ -710,11 +692,7 @@ class _RetoRutaState extends State<RetoRuta> {
                 for (var i = 0; i < _orden.length; i++)
                   Card(
                     key: ValueKey(_orden[i]),
-                    color: !_revisado
-                        ? Colors.white
-                        : (_orden[i] == correcto[i]
-                            ? const Color(0xFFE8F5E9)
-                            : const Color(0xFFFFEBEE)),
+                    color: !_revisado ? Colors.white : (_orden[i] == correcto[i] ? const Color(0xFFE8F5E9) : const Color(0xFFFFEBEE)),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -778,8 +756,7 @@ class RetoDefensa extends StatefulWidget {
   State<RetoDefensa> createState() => _RetoDefensaState();
 }
 
-class _RetoDefensaState extends State<RetoDefensa>
-    with SingleTickerProviderStateMixin {
+class _RetoDefensaState extends State<RetoDefensa> with SingleTickerProviderStateMixin {
   static const _duracion = 45.0;
   final _rnd = math.Random();
   late final Ticker _ticker;
@@ -825,25 +802,16 @@ class _RetoDefensaState extends State<RetoDefensa>
   void _generar() {
     final dificultad = 1 + _t / _duracion * 1.6;
     final r = _rnd.nextDouble();
-    final tipo = r < 0.28
-        ? _TipoEnte.globuloRojo
-        : (r < 0.64 ? _TipoEnte.bacteria : _TipoEnte.virus);
+    final tipo = r < 0.28 ? _TipoEnte.globuloRojo : (r < 0.64 ? _TipoEnte.bacteria : _TipoEnte.virus);
     final ang = _rnd.nextDouble() * 2 * math.pi;
-    final inicio =
-        const Offset(0.5, 0.5) + Offset(math.cos(ang), math.sin(ang)) * 0.75;
+    final inicio = const Offset(0.5, 0.5) + Offset(math.cos(ang), math.sin(ang)) * 0.75;
     final haciaCentro = (const Offset(0.5, 0.5) - inicio);
     final vel = tipo == _TipoEnte.globuloRojo
         ? Offset(math.cos(ang + 1.6), math.sin(ang + 1.6)) * 0.09
-        : haciaCentro /
-            haciaCentro.distance *
-            (0.07 + 0.03 * _rnd.nextDouble()) *
-            dificultad;
-    final pos = tipo == _TipoEnte.globuloRojo
-        ? Offset(0.15 + _rnd.nextDouble() * 0.7, 0.15 + _rnd.nextDouble() * 0.7)
-        : inicio;
+        : haciaCentro / haciaCentro.distance * (0.07 + 0.03 * _rnd.nextDouble()) * dificultad;
+    final pos = tipo == _TipoEnte.globuloRojo ? Offset(0.15 + _rnd.nextDouble() * 0.7, 0.15 + _rnd.nextDouble() * 0.7) : inicio;
     _entes.add(_Ente(tipo, pos, vel));
-    _proximo = _t +
-        (1.1 - 0.5 * (dificultad - 1) / 1.6) * (0.6 + _rnd.nextDouble() * 0.6);
+    _proximo = _t + (1.1 - 0.5 * (dificultad - 1) / 1.6) * (0.6 + _rnd.nextDouble() * 0.6);
   }
 
   void _paso(Duration d) {
@@ -933,16 +901,12 @@ class _RetoDefensaState extends State<RetoDefensa>
     _terminado = true;
     _ticker.stop();
     final gano = _vidas > 0;
-    final estrellas = !gano
-        ? (_eliminados >= 10 ? 1 : 0)
-        : (_vidas >= 4 && _errores <= 1 ? 3 : (_vidas >= 2 ? 2 : 1));
+    final estrellas = !gano ? (_eliminados >= 10 ? 1 : 0) : (_vidas >= 4 && _errores <= 1 ? 3 : (_vidas >= 2 ? 2 : 1));
     await otorgarEstrellas(
       context,
       actividad: Actividades.retoDefensa,
       estrellas: estrellas,
-      titulo: gano
-          ? '¡Defendiste el cuerpo!'
-          : 'Los microbios llegaron a la célula',
+      titulo: gano ? '¡Defendiste el cuerpo!' : 'Los microbios llegaron a la célula',
       mensaje: 'Eliminaste $_eliminados microbios y obtuviste $_puntos puntos. '
           '${_errores > 0 ? 'Atacaste $_errores glóbulos rojos por error: ¡el sistema inmune debe distinguir lo propio de lo extraño!' : '¡No atacaste a ninguna célula propia!'}',
     );
@@ -960,9 +924,7 @@ class _RetoDefensaState extends State<RetoDefensa>
               children: [
                 for (var v = 0; v < 5; v++)
                   Icon(
-                    v < _vidas
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
+                    v < _vidas ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                     color: ColoresJuego.circulatorio,
                     size: 22,
                   ),
@@ -1037,17 +999,14 @@ class _RetoDefensaState extends State<RetoDefensa>
                                         const SizedBox(height: 14),
                                         FilledButton.icon(
                                           style: FilledButton.styleFrom(
-                                            backgroundColor:
-                                                ColoresJuego.inmune,
+                                            backgroundColor: ColoresJuego.inmune,
                                           ),
                                           onPressed: _comenzar,
                                           icon: const Icon(
                                             Icons.play_arrow_rounded,
                                           ),
                                           label: Text(
-                                            _terminado
-                                                ? 'Jugar otra vez'
-                                                : '¡A defender!',
+                                            _terminado ? 'Jugar otra vez' : '¡A defender!',
                                           ),
                                         ),
                                       ],
@@ -1086,9 +1045,7 @@ class _RetoDefensaState extends State<RetoDefensa>
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFFFFA000),
                     ),
-                    onPressed: _carga >= 1 && _jugando
-                        ? () => setState(_lanzarAnticuerpos)
-                        : null,
+                    onPressed: _carga >= 1 && _jugando ? () => setState(_lanzarAnticuerpos) : null,
                     icon: const Text(
                       'Y',
                       style: TextStyle(
@@ -1178,8 +1135,7 @@ class _PintorDefensa extends CustomPainter {
         d.$3 ? '+10' : '¡Ay!',
         p - Offset(0, 30 * d.$2 + 20),
         tam: 16,
-        color: (d.$3 ? ColoresJuego.correcto : ColoresJuego.incorrecto)
-            .withValues(alpha: a),
+        color: (d.$3 ? ColoresJuego.correcto : ColoresJuego.incorrecto).withValues(alpha: a),
       );
     }
   }

@@ -14,11 +14,7 @@ Tema _t(String w, int n, String titulo) {
   if (id == 'bio-t1') {
     return Tema(id, titulo, [
       for (final mission in bodyMissions)
-        Mision(mission.id, mission.title,
-            implementada: true,
-            recompensa: mission.badge == null
-                ? null
-                : Recompensa(mission.badgeId!, mission.badge!)),
+        Mision(mission.id, mission.title, implementada: true, recompensa: mission.badge == null ? null : Recompensa(mission.badgeId!, mission.badge!)),
     ]);
   }
   final info = switch (w) {
@@ -34,9 +30,7 @@ Tema _t(String w, int n, String titulo) {
     final ids = info.missionIds;
     return Tema(id, titulo, [
       for (var i = 0; i < ids.length; i++)
-        Mision(ids[i], info.missions[i],
-            implementada: true,
-            recompensa: i == ids.length - 1 ? Recompensa(info.badgeId, info.badge) : null),
+        Mision(ids[i], info.missions[i], implementada: true, recompensa: i == ids.length - 1 ? Recompensa(info.badgeId, info.badge) : null),
     ]);
   }
   return Tema(id, titulo, [Mision('$id-m1', 'Misión 1: $titulo')]);
@@ -70,26 +64,47 @@ String nombreRecompensa(String id) {
   return null;
 }
 
-List<Tema> _temas(String w, List<String> ts) =>
-    [for (var i = 0; i < ts.length; i++) _t(w, i + 1, ts[i])];
+List<Tema> _temas(String w, List<String> ts) => [for (var i = 0; i < ts.length; i++) _t(w, i + 1, ts[i])];
 
 final mundos = <Mundo>[
-  Mundo('bio', 'Biología', 'Laboratorio de la Vida', Icons.eco, const Color.fromARGB(255, 0, 187, 45), _temas('bio', [
-    'El cuerpo humano y sus sistemas', 'El mundo de las células', 'Alimentación saludable',
-    'La vida a nuestro alrededor', 'Biodiversidad y medio ambiente'])),
-  Mundo('qui', 'Química', 'El laboratorio de los materiales misteriosos', Icons.science, const Color.fromARGB(255, 141, 19, 255), _temas('qui', [
-    'El mundo de los materiales', 'Los gases y sus propiedades', 'Todo se transforma',
-    'Cocción y descomposición de los alimentos', 'Combustión y oxidación'])),
-  Mundo('fis', 'Física', 'El valle de las fuerzas y la energía', Icons.bubble_chart, const Color.fromARGB(255, 2, 108, 255), _temas('fis', [
-    'El magnetismo y sus misterios', 'La gravedad en acción', 'Calor y energía térmica',
-    'La energía que nos rodea', 'Explorando el Sistema Solar'])),
-  Mundo('ele', 'Electrónica', 'La ciudad de los circuitos', Icons.memory, const Color.fromARGB(255, 255, 174, 0), _temas('ele', [
-    'Conoce los componentes', 'Conecta y enciende', 'Detectives electrónicos',
-    'Máquinas en movimiento', 'Crea tu invento'])),
-  Mundo('ia', 'Inteligencia Artificial', 'La estación de las máquinas inteligentes', Icons.psychology, const Color.fromARGB(255, 255, 18, 188), _temas('ia', [
-    'Máquinas inteligentes', 'Encuentra el patrón', 'Enseña a una máquina',
-    'Inteligencia en acción', 'Usa la IA con cuidado'])),
-  Mundo('pro', 'Programación', 'El reino de los algoritmos', Icons.code, const Color.fromARGB(255, 26, 145, 172), _temas('pro', [
-    'Piensa como programador', 'Sigue las instrucciones', 'Programa con bloques',
-    'Repite y decide', 'Encuentra el error'])),
+  Mundo(
+      'bio',
+      'Biología',
+      'Laboratorio de la Vida',
+      Icons.eco,
+      const Color.fromARGB(255, 0, 187, 45),
+      _temas('bio', [
+        'El cuerpo humano y sus sistemas',
+        'El mundo de las células',
+        'Alimentación saludable',
+        'La vida a nuestro alrededor',
+        'Biodiversidad y medio ambiente'
+      ])),
+  Mundo(
+      'qui',
+      'Química',
+      'El laboratorio de los materiales misteriosos',
+      Icons.science,
+      const Color.fromARGB(255, 141, 19, 255),
+      _temas('qui', [
+        'El mundo de los materiales',
+        'Los gases y sus propiedades',
+        'Todo se transforma',
+        'Cocción y descomposición de los alimentos',
+        'Combustión y oxidación'
+      ])),
+  Mundo(
+      'fis',
+      'Física',
+      'El valle de las fuerzas y la energía',
+      Icons.bubble_chart,
+      const Color.fromARGB(255, 2, 108, 255),
+      _temas('fis',
+          ['El magnetismo y sus misterios', 'La gravedad en acción', 'Calor y energía térmica', 'La energía que nos rodea', 'Explorando el Sistema Solar'])),
+  Mundo('ele', 'Electrónica', 'La ciudad de los circuitos', Icons.memory, const Color.fromARGB(255, 255, 174, 0),
+      _temas('ele', ['Conoce los componentes', 'Conecta y enciende', 'Detectives electrónicos', 'Máquinas en movimiento', 'Crea tu invento'])),
+  Mundo('ia', 'Inteligencia Artificial', 'La estación de las máquinas inteligentes', Icons.psychology, const Color.fromARGB(255, 255, 18, 188),
+      _temas('ia', ['Máquinas inteligentes', 'Encuentra el patrón', 'Enseña a una máquina', 'Inteligencia en acción', 'Usa la IA con cuidado'])),
+  Mundo('pro', 'Programación', 'El reino de los algoritmos', Icons.code, const Color.fromARGB(255, 26, 145, 172),
+      _temas('pro', ['Piensa como programador', 'Sigue las instrucciones', 'Programa con bloques', 'Repite y decide', 'Encuentra el error'])),
 ];

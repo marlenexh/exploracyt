@@ -98,7 +98,7 @@ void main() {
     expect(find.textContaining('Primero completa'), findsOneWidget);
   });
 
-  testWidgets('La misión 1 empieza con “El cuerpo humano y sus sistemas”', (
+  testWidgets('La misión 1 empieza con el sistema circulatorio', (
     tester,
   ) async {
     _telefono(tester);
@@ -106,7 +106,7 @@ void main() {
     await _cuadros(tester, 20);
     await tester.tap(find.text('Misión 1'));
     await _cuadros(tester, 20);
-    expect(find.byType(PantallaCuerpoHumano), findsOneWidget);
+    expect(find.byType(PantallaCirculatorioExplicacion), findsOneWidget);
   });
 
   test('Las misiones se desbloquean en orden', () {
@@ -437,14 +437,9 @@ void main() {
 
   test('La misión 1 sigue el orden de los bocetos', () {
     expect(misionesTema1.first.pasos.map((x) => x.actividad).toList(), [
-      Actividades.m1Cuerpo,
       Actividades.m1Circulatorio,
-      Actividades.m1Vasos,
-      Actividades.m1Viaje,
       Actividades.m1Video,
-      Actividades.m1Sim3d,
       Actividades.m1Lab,
-      Actividades.m1Juego,
       Actividades.m1Mini,
     ]);
   });

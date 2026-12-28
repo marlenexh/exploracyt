@@ -12,12 +12,10 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Tema 2 · Misión 3 e integradora tienen los pasos nuevos', () {
+  test('Tema 2: la integradora empieza con la célula y termina con el Supercerebro', () {
     final t2 = temasBio[2]!;
-    final m3 = t2.misiones[2].pasos.map((p) => p.id).toList();
-    expect(m3, containsAllInOrder(['t2_m3_exp', 't2_m3_clas', 't2_m3_lab', 't2_m3_video', 't2_m3_juego', 't2_m3_mini']));
-    expect(t2.misiones[3].pasos.first.id, 't2_int_celula');
-    expect(t2.misiones[3].pasos.last.titulo, contains('Supercerebro'));
+    expect(t2.misiones.last.pasos.first.id, 't2_int_celula');
+    expect(t2.misiones.last.pasos.last.titulo, contains('Supercerebro'));
   });
 
   test('Juego de plataformas: hay que juntar los seres correctos para pasar de nivel', () {

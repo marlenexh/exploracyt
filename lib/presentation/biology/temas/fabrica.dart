@@ -157,7 +157,8 @@ Widget miniMision(String actividad, {required Color color, required List<FaseMin
 const _rEtiquetar = Rect.fromLTWH(400, 70, 250, 380);
 
 /// Nombrar las partes de una ilustración arrastrando tarjetas.
-FaseMini faseEtiquetar(Ilustracion il, Map<String, String> nombres, {required Color color, String instruccion = 'Identifica y nombra las partes: arrastra cada nombre a su lugar.'}) {
+FaseMini faseEtiquetar(Ilustracion il, Map<String, String> nombres,
+    {required Color color, String instruccion = 'Identifica y nombra las partes: arrastra cada nombre a su lugar.'}) {
   const r = _rEtiquetar;
   final izquierda = <String>[], derecha = <String>[];
   for (final id in nombres.keys) {

@@ -107,7 +107,7 @@ class TemaBio {
   /// Emojis que aparecen en el panel "Misión del tema".
   final List<String> emojisPanel;
 
-  /// 3 misiones + actividad integradora (en ese orden).
+  /// Misiones + actividad integradora (en ese orden).
   final List<MisionBio> misiones;
 
   /// clave → archivo o URL del video (para PantallaVideoTema).
@@ -746,7 +746,8 @@ class PantallaInsigniaBio extends StatelessWidget {
       colorVelo: const Color(0xFF3B2A6B),
       children: [
         const Positioned.fill(child: LluviaConfeti(cantidad: 80)),
-        Positioned(left: 0, right: 0, top: 6, child: Center(child: BannerTitulo('¡Completaste el Tema ${tema.numero}!', tam: 26, color: const Color(0xFFFF8A00)))),
+        Positioned(
+            left: 0, right: 0, top: 6, child: Center(child: BannerTitulo('¡Completaste el Tema ${tema.numero}!', tam: 26, color: const Color(0xFFFF8A00)))),
         const Positioned(left: 20, top: 150, child: SizedBox(width: 200, height: 300, child: ZatiMascota(tam: 300))),
         Positioned(
           left: 240,
@@ -795,12 +796,14 @@ class PantallaInsigniaBio extends StatelessWidget {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFFFC107), width: 4)),
+                decoration:
+                    BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFFFC107), width: 4)),
                 child: Column(
                   children: [
                     Text('${nombre == null || nombre.isEmpty ? 'Ganaste' : '$nombre, ganaste'} la insignia',
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                    Text(tema.insignia, textAlign: TextAlign.center, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFE67E00))),
+                    Text(tema.insignia,
+                        textAlign: TextAlign.center, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w700, color: Color(0xFFE67E00))),
                     Text('⭐ ${tema.misiones.fold(0, (a, m) => a + m.estrellas(p))} de ${tema.estrellasPosibles} estrellas',
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   ],

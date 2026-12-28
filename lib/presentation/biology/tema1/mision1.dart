@@ -25,8 +25,7 @@ import '../../ciencia/barajar.dart';
 /// cuerpohumano → sistemacirculatorio_explicacion1 → vasos_sanguineos →
 /// circulacion → video → laboratorio (3D + reto + dato) → mini misión.
 
-int _estrellasExploracion(int vistos, int total) =>
-    vistos >= total ? 3 : (vistos * 2 >= total ? 2 : 1);
+int _estrellasExploracion(int vistos, int total) => vistos >= total ? 3 : (vistos * 2 >= total ? 2 : 1);
 
 Future<void> _terminarPaso(
   BuildContext context, {
@@ -128,20 +127,13 @@ class _PantallaCuerpoHumanoState extends State<PantallaCuerpoHumano> {
   ];
 
   static const _detalles = {
-    'nariz':
-        'Por la nariz entra el aire. Sus pelitos y su moco atrapan el polvo y los microbios.',
-    'traquea':
-        'Tubo con anillos que lleva el aire de la garganta hasta los pulmones.',
-    'pulmones':
-        'Se inflan como globos. Ahí el oxígeno pasa a la sangre y sale el dióxido de carbono (CO₂).',
-    'defensas':
-        'Los glóbulos blancos y los ganglios forman tu sistema inmunológico: ¡un ejército que te cuida!',
-    'corazon':
-        'Es un músculo del tamaño de tu puño que bombea la sangre sin descansar.',
-    'arterias':
-        'Tubitos que llevan la sangre con oxígeno desde el corazón a todo el cuerpo.',
-    'venas':
-        'Tubitos que regresan la sangre al corazón para que vuelva a empezar su viaje.',
+    'nariz': 'Por la nariz entra el aire. Sus pelitos y su moco atrapan el polvo y los microbios.',
+    'traquea': 'Tubo con anillos que lleva el aire de la garganta hasta los pulmones.',
+    'pulmones': 'Se inflan como globos. Ahí el oxígeno pasa a la sangre y sale el dióxido de carbono (CO₂).',
+    'defensas': 'Los glóbulos blancos y los ganglios forman tu sistema inmunológico: ¡un ejército que te cuida!',
+    'corazon': 'Es un músculo del tamaño de tu puño que bombea la sangre sin descansar.',
+    'arterias': 'Tubitos que llevan la sangre con oxígeno desde el corazón a todo el cuerpo.',
+    'venas': 'Tubitos que regresan la sangre al corazón para que vuelva a empezar su viaje.',
   };
 
   static final _caja = Rect.fromCenter(
@@ -206,8 +198,7 @@ class _PantallaCuerpoHumanoState extends State<PantallaCuerpoHumano> {
       children: [
         Positioned.fill(
           child: Reloj(
-            builder: (_, t) =>
-                CustomPaint(painter: _PintorNinoSistemas(t, _caja)),
+            builder: (_, t) => CustomPaint(painter: _PintorNinoSistemas(t, _caja)),
           ),
         ),
         Conectores(lineas, animar: _pestana == 2),
@@ -291,8 +282,7 @@ class _PantallaCuerpoHumanoState extends State<PantallaCuerpoHumano> {
                 4 + _partes.length,
               ),
               titulo: '¡Conoces tu cuerpo!',
-              mensaje:
-                  'Ya sabes que tu cuerpo es un gran equipo de sistemas. ¡Ahora vamos con el sistema circulatorio!',
+              mensaje: 'Ya sabes que tu cuerpo es un gran equipo de sistemas. ¡Ahora vamos con el sistema circulatorio!',
             ),
           ),
         ),
@@ -351,8 +341,7 @@ class _PintorNinoSistemas extends CustomPainter {
         width: w * 0.24,
         height: w * 0.24,
       ),
-      latido:
-          math.exp(-math.pow((((t * 1.2) % 1) - 0.15) / 0.07, 2)).toDouble(),
+      latido: math.exp(-math.pow((((t * 1.2) % 1) - 0.15) / 0.07, 2)).toDouble(),
     );
     // Ganglios
     for (final g in const [
@@ -500,12 +489,10 @@ class _TresSistemas extends StatelessWidget {
 class PantallaCirculatorioExplicacion extends StatefulWidget {
   const PantallaCirculatorioExplicacion({super.key});
   @override
-  State<PantallaCirculatorioExplicacion> createState() =>
-      _PantallaCirculatorioExplicacionState();
+  State<PantallaCirculatorioExplicacion> createState() => _PantallaCirculatorioExplicacionState();
 }
 
-class _PantallaCirculatorioExplicacionState
-    extends State<PantallaCirculatorioExplicacion> {
+class _PantallaCirculatorioExplicacionState extends State<PantallaCirculatorioExplicacion> {
   int _pestana = 0;
   final _vistas = <int>{0};
   final _descubiertas = <String>{};
@@ -647,7 +634,8 @@ class _PantallaCirculatorioExplicacionState
             ancho: 102,
             resaltar: _pestana == 2,
             oculta: !_descubiertas.contains('corazon'),
-            onTap: () => _descubrir('corazon', 'Corazón', 'Es un músculo del tamaño de tu puño. Se aprieta y empuja la sangre: ¡eso es un latido!', ColoresJuego.circulatorio),
+            onTap: () => _descubrir(
+                'corazon', 'Corazón', 'Es un músculo del tamaño de tu puño. Se aprieta y empuja la sangre: ¡eso es un latido!', ColoresJuego.circulatorio),
           ),
         ),
         Positioned(
@@ -689,74 +677,74 @@ class _PantallaCirculatorioExplicacionState
           ),
         // Tu pulso (solo en “En la vida diaria”)
         if (_pestana == 3)
-        Positioned(
-          left: 584,
-          top: 62,
-          width: 134,
-          height: 300,
-          child: PanelInfo(
-            titulo: 'Tu pulso: la señal de tu corazón',
-            icono: Icons.monitor_heart_rounded,
-            color: const Color(0xFF8B5CF6),
-            resaltar: _pestana == 3,
-            child: Reloj(
-              builder: (_, t) => Column(
-                children: [
-                  const Text(
-                    'Puedes sentirlo en tu muñeca o en tu cuello.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 13, height: 1.15),
-                  ),
-                  const SizedBox(height: 4),
-                  Expanded(
-                    child: Center(
-                      child: AspectRatio(
-                        aspectRatio: 1.25,
-                        child: CustomPaint(
-                          painter: PintorMuneca(t),
-                          size: Size.infinite,
+          Positioned(
+            left: 584,
+            top: 62,
+            width: 134,
+            height: 300,
+            child: PanelInfo(
+              titulo: 'Tu pulso: la señal de tu corazón',
+              icono: Icons.monitor_heart_rounded,
+              color: const Color(0xFF8B5CF6),
+              resaltar: _pestana == 3,
+              child: Reloj(
+                builder: (_, t) => Column(
+                  children: [
+                    const Text(
+                      'Puedes sentirlo en tu muñeca o en tu cuello.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, height: 1.15),
+                    ),
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1.25,
+                          child: CustomPaint(
+                            painter: PintorMuneca(t),
+                            size: Size.infinite,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const Text(
-                    'En la muñeca',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: AspectRatio(
-                        aspectRatio: 1.25,
-                        child: CustomPaint(
-                          painter: PintorCuello(t),
-                          size: Size.infinite,
+                    const Text(
+                      'En la muñeca',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1.25,
+                          child: CustomPaint(
+                            painter: PintorCuello(t),
+                            size: Size.infinite,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const Text(
-                    'En el cuello',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-                  ),
-                ],
+                    const Text(
+                      'En el cuello',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         // Ejercicio (solo en “En la vida diaria”)
         if (_pestana == 3)
-        Positioned(
-          left: 724,
-          top: 62,
-          width: 132,
-          height: 300,
-          child: PanelInfo(
-            titulo: '¿Cómo cambia con el ejercicio?',
-            color: const Color(0xFF00A6FB),
-            resaltar: _pestana == 3,
-            child: const _CambioEjercicio(),
+          Positioned(
+            left: 724,
+            top: 62,
+            width: 132,
+            height: 300,
+            child: PanelInfo(
+              titulo: '¿Cómo cambia con el ejercicio?',
+              color: const Color(0xFF00A6FB),
+              resaltar: _pestana == 3,
+              child: const _CambioEjercicio(),
+            ),
           ),
-        ),
         Positioned(
           left: 290,
           top: 380,
@@ -776,8 +764,7 @@ class _PantallaCirculatorioExplicacionState
               actividad: Actividades.m1Circulatorio,
               estrellas: _estrellasExploracion(_vistas.length, 4),
               titulo: '¡Sistema circulatorio!',
-              mensaje:
-                  'Ya sabes qué es, para qué sirve y cómo funciona. ¡Vamos a conocer el corazón y los vasos sanguíneos!',
+              mensaje: 'Ya sabes qué es, para qué sirve y cómo funciona. ¡Vamos a conocer el corazón y los vasos sanguíneos!',
             ),
           ),
         ),
@@ -829,10 +816,7 @@ class _CambioEjercicio extends StatelessWidget {
                 ),
                 Reloj(
                   builder: (_, t) {
-                    final b = math
-                        .pow(math.max(0, math.sin(t * bpm / 60 * math.pi * 2)),
-                            8)
-                        .toDouble();
+                    final b = math.pow(math.max(0, math.sin(t * bpm / 60 * math.pi * 2)), 8).toDouble();
                     return Transform.scale(
                       scale: 1 + 0.3 * b,
                       child: const Icon(
@@ -847,8 +831,7 @@ class _CambioEjercicio extends StatelessWidget {
             ),
             Text(
               titulo,
-              style:
-                  const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
             ),
             Text(
               lpm,
@@ -904,8 +887,7 @@ class _CambioEjercicio extends StatelessWidget {
 class PantallaVasosSanguineos extends StatefulWidget {
   const PantallaVasosSanguineos({super.key});
   @override
-  State<PantallaVasosSanguineos> createState() =>
-      _PantallaVasosSanguineosState();
+  State<PantallaVasosSanguineos> createState() => _PantallaVasosSanguineosState();
 }
 
 class _PantallaVasosSanguineosState extends State<PantallaVasosSanguineos> {
@@ -916,8 +898,7 @@ class _PantallaVasosSanguineosState extends State<PantallaVasosSanguineos> {
   final _partesVistas = <String>{};
   String? _parteElegida;
 
-  static const _textoZati =
-      'El corazón y los vasos sanguíneos forman un circuito por donde viaja la sangre.\n\n'
+  static const _textoZati = 'El corazón y los vasos sanguíneos forman un circuito por donde viaja la sangre.\n\n'
       'Mira los 4 pasos de la derecha y toca cada parte para ver su información.';
 
   // (parte, color, texto)
@@ -980,10 +961,8 @@ class _PantallaVasosSanguineosState extends State<PantallaVasosSanguineos> {
   ];
 
   static const _detalles = {
-    'corazon':
-        'Es el centro del sistema circulatorio. Es un músculo hueco que funciona como bomba: late unas 70 a 110 veces por minuto en un niño en reposo.',
-    'arterias':
-        'Tienen paredes gruesas y fuertes porque la sangre sale del corazón con mucha fuerza. La más grande se llama aorta.',
+    'corazon': 'Es el centro del sistema circulatorio. Es un músculo hueco que funciona como bomba: late unas 70 a 110 veces por minuto en un niño en reposo.',
+    'arterias': 'Tienen paredes gruesas y fuertes porque la sangre sale del corazón con mucha fuerza. La más grande se llama aorta.',
     'capilares':
         'Son los vasos más pequeños: unen las arterias con las venas. Sus paredes son tan delgadas que el oxígeno y los nutrientes pasan a las células.',
     'venas':
@@ -1149,7 +1128,8 @@ class _PantallaVasosSanguineosState extends State<PantallaVasosSanguineos> {
                         const SizedBox(height: 4),
                         Expanded(
                           child: Center(
-                            child: Text(_pasos[_paso].$3, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14.5, height: 1.2, fontWeight: FontWeight.w600)),
+                            child: Text(_pasos[_paso].$3,
+                                textAlign: TextAlign.center, style: const TextStyle(fontSize: 14.5, height: 1.2, fontWeight: FontWeight.w600)),
                           ),
                         ),
                       ]),
@@ -1199,8 +1179,7 @@ class _PantallaVasosSanguineosState extends State<PantallaVasosSanguineos> {
                     8,
                   ),
                   titulo: '¡Ya conoces los vasos sanguíneos!',
-                  mensaje:
-                      'Corazón, arterias, capilares y venas: ¡ya conoces todo el camino! Ahora veamos el viaje de la sangre.',
+                  mensaje: 'Corazón, arterias, capilares y venas: ¡ya conoces todo el camino! Ahora veamos el viaje de la sangre.',
                 ),
               ),
             ],
@@ -1221,14 +1200,12 @@ class PantallaViajeSangre extends StatefulWidget {
   State<PantallaViajeSangre> createState() => _PantallaViajeSangreState();
 }
 
-class _PantallaViajeSangreState extends State<PantallaViajeSangre>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _anim =
-      AnimationController(vsync: this, duration: const Duration(seconds: 12))
-        ..addListener(() => setState(() {}))
-        ..addStatusListener((s) {
-          if (s == AnimationStatus.completed && _anim.value >= 1) setState(() => _vista = true);
-        });
+class _PantallaViajeSangreState extends State<PantallaViajeSangre> with SingleTickerProviderStateMixin {
+  late final AnimationController _anim = AnimationController(vsync: this, duration: const Duration(seconds: 12))
+    ..addListener(() => setState(() {}))
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed && _anim.value >= 1) setState(() => _vista = true);
+    });
   bool _vista = false;
 
   /// Paso del viaje que se está mostrando (-1 = todavía no empieza).
@@ -1255,13 +1232,11 @@ class _PantallaViajeSangreState extends State<PantallaViajeSangre>
     super.dispose();
   }
 
-  int get _fase =>
-      _anim.isAnimating ? (_anim.value * 4).floor().clamp(0, 3) : -1;
+  int get _fase => _anim.isAnimating ? (_anim.value * 4).floor().clamp(0, 3) : -1;
 
   @override
   Widget build(BuildContext context) {
-    Widget calloutCompleto(int i, double left, double top, double ancho, Color color) =>
-        Positioned(
+    Widget calloutCompleto(int i, double left, double top, double ancho, Color color) => Positioned(
           left: left,
           top: top,
           width: ancho,
@@ -1355,53 +1330,52 @@ class _PantallaViajeSangreState extends State<PantallaViajeSangre>
         callout(2, 586, 56, 268, rojoArteria),
         callout(3, 712, 176, 142, const Color(0xFF8B5CF6)),
         if (_vista)
-        Positioned(
-          left: 56,
-          top: 384,
-          width: 580,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF6A3FC8), Color(0xFF8B5CF6)],
+          Positioned(
+            left: 56,
+            top: 384,
+            width: 580,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF6A3FC8), Color(0xFF8B5CF6)],
+                ),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: Colors.white, width: 3),
               ),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: Colors.white, width: 3),
-            ),
-            child: const Row(
-              children: [
-                SizedBox(
-                  width: 46,
-                  height: 46,
-                  child: IconoOrgano('pulmones', tam: 46),
-                ),
-                SizedBox(width: 8),
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text:
-                              '¡El sistema circulatorio y el respiratorio trabajan en equipo!\n',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14.5,
-                          ),
-                        ),
-                        TextSpan(
-                          text:
-                              'Los pulmones meten el oxígeno a la sangre y la sangre lo lleva a tus células. Luego se lleva el CO₂ para que lo saques al respirar.',
-                          style: TextStyle(fontSize: 12.5),
-                        ),
-                      ],
-                    ),
-                    style: TextStyle(color: Colors.white, height: 1.2),
+              child: const Row(
+                children: [
+                  SizedBox(
+                    width: 46,
+                    height: 46,
+                    child: IconoOrgano('pulmones', tam: 46),
                   ),
-                ),
-              ],
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '¡El sistema circulatorio y el respiratorio trabajan en equipo!\n',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.5,
+                            ),
+                          ),
+                          TextSpan(
+                            text:
+                                'Los pulmones meten el oxígeno a la sangre y la sangre lo lleva a tus células. Luego se lleva el CO₂ para que lo saques al respirar.',
+                            style: TextStyle(fontSize: 12.5),
+                          ),
+                        ],
+                      ),
+                      style: TextStyle(color: Colors.white, height: 1.2),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
         Positioned(
           left: 660,
           top: 372,
@@ -1429,9 +1403,8 @@ class _PantallaViajeSangreState extends State<PantallaViajeSangre>
               actividad: Actividades.m1Viaje,
               estrellas: _vista ? 3 : 2,
               titulo: '¡Qué gran viaje!',
-              mensaje: _vista
-                  ? 'Seguiste a la sangre por todo su recorrido. ¡Ahora veamos un video!'
-                  : 'Tip: sigue los 4 pasos del viaje para ganar 3 estrellas.',
+              mensaje:
+                  _vista ? 'Seguiste a la sangre por todo su recorrido. ¡Ahora veamos un video!' : 'Tip: sigue los 4 pasos del viaje para ganar 3 estrellas.',
             ),
           ),
         ),
@@ -1602,7 +1575,7 @@ class PantallaVideoTema extends StatefulWidget {
     this.titulo = 'Video: el sistema circulatorio',
     this.actividad = Actividades.m1Video,
     this.tema = 'cómo viaja la sangre por tu cuerpo',
-    this.siguiente = '¡Ahora vamos a ver el corazón en 3D!',
+    this.siguiente = '¡Ahora mide tu frecuencia cardiaca en el laboratorio!',
   });
   final String clave;
   final String titulo;
@@ -1674,16 +1647,12 @@ class _PantallaVideoTemaState extends State<PantallaVideoTema> {
         return;
       }
     }
-    final ctrl = fuente.startsWith('http')
-        ? VideoPlayerController.networkUrl(Uri.parse(fuente))
-        : VideoPlayerController.asset(fuente);
+    final ctrl = fuente.startsWith('http') ? VideoPlayerController.networkUrl(Uri.parse(fuente)) : VideoPlayerController.asset(fuente);
     try {
       await ctrl.initialize().timeout(const Duration(seconds: 20));
       ctrl.addListener(() {
         final v = ctrl.value;
-        if (!_visto &&
-            v.duration > Duration.zero &&
-            v.position.inMilliseconds >= v.duration.inMilliseconds * 0.8) {
+        if (!_visto && v.duration > Duration.zero && v.position.inMilliseconds >= v.duration.inMilliseconds * 0.8) {
           setState(() => _visto = true);
         } else if (mounted) {
           setState(() {});
@@ -1736,8 +1705,7 @@ class _PantallaVideoTemaState extends State<PantallaVideoTema> {
     _saliendo = false;
   }
 
-  String _tiempo(Duration d) =>
-      '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+  String _tiempo(Duration d) => '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -1819,9 +1787,7 @@ class _PantallaVideoTemaState extends State<PantallaVideoTema> {
                   IconButton(
                     color: Colors.white,
                     icon: Icon(
-                      val.isPlaying
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
+                      val.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                     ),
                     onPressed: () => val.isPlaying ? v.pause() : v.play(),
                   ),
@@ -1934,13 +1900,10 @@ class PantallaSim3DCorazon extends StatefulWidget {
   State<PantallaSim3DCorazon> createState() => _PantallaSim3DCorazonState();
 }
 
-class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _reloj =
-      AnimationController(vsync: this, duration: const Duration(days: 1));
+class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon> with SingleTickerProviderStateMixin {
+  late final AnimationController _reloj = AnimationController(vsync: this, duration: const Duration(days: 1));
   final _cache = CacheSeleccion();
-  late final Escena3D _escena =
-      escenaPartesCorazon(separar: () => _separar, bpm: () => 60);
+  late final Escena3D _escena = escenaPartesCorazon(separar: () => _separar, bpm: () => 60);
   double _t = 0, _ultimo = 0, _yaw = 0.3, _pitch = 0.05, _separar = 0.5;
   bool _autoGiro = true, _nombres = true;
   String? _sel;
@@ -1989,12 +1952,8 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
       colorVelo: const Color(0xFF3D5AFE),
       children: [
         const BotonVolverEscena(),
-        const Positioned(
-            left: 64, top: 14, child: EtiquetaSeccion('Simulación 3D')),
-        const Positioned(
-            left: 250,
-            top: 4,
-            child: BannerTitulo('Las partes del corazón', tam: 24)),
+        const Positioned(left: 64, top: 14, child: EtiquetaSeccion('Simulación 3D')),
+        const Positioned(left: 250, top: 4, child: BannerTitulo('Las partes del corazón', tam: 24)),
         Positioned(
           left: 10,
           top: 64,
@@ -2039,9 +1998,7 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
                   child: Column(
                     children: [
                       BotonRedondo(
-                        icono: _autoGiro
-                            ? Icons.pause_rounded
-                            : Icons.threesixty_rounded,
+                        icono: _autoGiro ? Icons.pause_rounded : Icons.threesixty_rounded,
                         tam: 40,
                         etiqueta: 'Girar',
                         color: const Color(0xFF4361EE),
@@ -2049,9 +2006,7 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
                       ),
                       const SizedBox(height: 6),
                       BotonRedondo(
-                        icono: _nombres
-                            ? Icons.label_rounded
-                            : Icons.label_off_rounded,
+                        icono: _nombres ? Icons.label_rounded : Icons.label_off_rounded,
                         tam: 40,
                         etiqueta: 'Nombres',
                         color: const Color(0xFF4361EE),
@@ -2072,16 +2027,11 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.open_with_rounded,
-                            size: 18, color: Color(0xFF4361EE)),
+                        const Icon(Icons.open_with_rounded, size: 18, color: Color(0xFF4361EE)),
                         const SizedBox(width: 4),
-                        const Text('Separar partes',
-                            style: TextStyle(
-                                fontWeight: FontWeight.w700, fontSize: 13.5)),
+                        const Text('Separar partes', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
                         Expanded(
-                          child: Slider(
-                              value: _separar,
-                              onChanged: (v) => setState(() => _separar = v)),
+                          child: Slider(value: _separar, onChanged: (v) => setState(() => _separar = v)),
                         ),
                       ],
                     ),
@@ -2124,9 +2074,7 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
             child: const Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(
-                      text: '💡 Dato interesante: ',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
+                  TextSpan(text: '💡 Dato interesante: ', style: TextStyle(fontWeight: FontWeight.w700)),
                   TextSpan(
                     text:
                         'en un solo día tu corazón late unas 100,000 veces y bombea más de 7,000 litros de sangre. ¡Eso llenaría unos 350 garrafones de agua!',
@@ -2142,11 +2090,7 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
           top: 396,
           child: Text(
             'Partes descubiertas: ${_descubiertas.length}/${nombresPartes.length}',
-            style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-                shadows: [Shadow(blurRadius: 4)]),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)]),
           ),
         ),
         Positioned(
@@ -2158,12 +2102,9 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
                 ? () => _terminarPaso(
                       context,
                       actividad: Actividades.m1Sim3d,
-                      estrellas: _descubiertas.length >= nombresPartes.length
-                          ? 3
-                          : (_descubiertas.length >= 8 ? 2 : 1),
+                      estrellas: _descubiertas.length >= nombresPartes.length ? 3 : (_descubiertas.length >= 8 ? 2 : 1),
                       titulo: '¡Conoces el corazón por dentro!',
-                      mensaje:
-                          'Descubriste ${_descubiertas.length} partes del corazón. ¡Ahora al laboratorio de la frecuencia cardiaca!',
+                      mensaje: 'Descubriste ${_descubiertas.length} partes del corazón. ¡Ahora al laboratorio de la frecuencia cardiaca!',
                     )
                 : null,
           ),
@@ -2175,11 +2116,7 @@ class _PantallaSim3DCorazonState extends State<PantallaSim3DCorazon>
             width: 130,
             child: Text(
               'Descubre al menos $_minimo partes',
-              style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  shadows: [Shadow(blurRadius: 4)]),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)]),
             ),
           ),
       ],
@@ -2284,9 +2221,7 @@ class _MedidorPulsoState extends State<MedidorPulso> {
           const SizedBox(height: 8),
         ],
         BotonJuego(
-          texto: _resultado == null
-              ? 'Comenzar a contar (15 s)'
-              : 'Medir otra vez',
+          texto: _resultado == null ? 'Comenzar a contar (15 s)' : 'Medir otra vez',
           icono: Icons.timer_rounded,
           color: widget.color,
           onTap: _iniciar,
@@ -2314,20 +2249,8 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
   bool _intento = false, _primer = false;
   Timer? _timer;
 
-  static const _etapas = [
-    'Pregunta',
-    'Simula',
-    'En reposo',
-    '¡Muévete!',
-    'Después',
-    'Analiza',
-    'Concluye'
-  ];
-  static const _hipotesisOpc = [
-    'Va a aumentar',
-    'Va a disminuir',
-    'Se quedará igual'
-  ];
+  static const _etapas = ['Pregunta', 'Simula', 'En reposo', '¡Muévete!', 'Después', 'Analiza', 'Concluye'];
+  static const _hipotesisOpc = ['Va a aumentar', 'Va a disminuir', 'Se quedará igual'];
   static const _pregunta = PreguntaQuiz(
     pregunta: '¿Por qué aumenta la frecuencia cardiaca al hacer ejercicio?',
     opciones: [
@@ -2336,8 +2259,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
       'Porque los pulmones dejan de funcionar',
     ],
     correcta: 0,
-    explicacion:
-        'Al moverte, tus músculos trabajan más y necesitan más oxígeno y energía.',
+    explicacion: 'Al moverte, tus músculos trabajan más y necesitan más oxígeno y energía.',
   );
 
   static const _textosZati = [
@@ -2370,11 +2292,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
     });
   }
 
-  Widget _medir(
-      {required int? valor,
-      required ValueChanged<int> onValor,
-      required int ejemplo,
-      required Color color}) {
+  Widget _medir({required int? valor, required ValueChanged<int> onValor, required int ejemplo, required Color color}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -2383,12 +2301,10 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
         TextButton.icon(
           onPressed: () => onValor(ejemplo),
           icon: const Icon(Icons.help_outline_rounded, size: 18),
-          label:
-              Text('No logro sentir mi pulso: usar un ejemplo ($ejemplo lpm)'),
+          label: Text('No logro sentir mi pulso: usar un ejemplo ($ejemplo lpm)'),
         ),
         if (valor != null) ...[
-          Text('Registrado: $valor latidos por minuto',
-              style: TextStyle(fontWeight: FontWeight.w700, color: color)),
+          Text('Registrado: $valor latidos por minuto', style: TextStyle(fontWeight: FontWeight.w700, color: color)),
           const SizedBox(height: 6),
           BotonJuego(
             texto: 'Guardar y seguir',
@@ -2408,20 +2324,12 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Pregunta de investigación:',
-                style: TextStyle(
-                    fontWeight: FontWeight.w700, color: moradoBanner)),
-            const Text(
-                '¿Qué le pasa a tu frecuencia cardiaca cuando haces ejercicio?',
-                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+            const Text('Pregunta de investigación:', style: TextStyle(fontWeight: FontWeight.w700, color: moradoBanner)),
+            const Text('¿Qué le pasa a tu frecuencia cardiaca cuando haces ejercicio?', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
-            const Text(
-                'La frecuencia cardiaca es el número de veces que late tu corazón en un minuto (lpm).',
-                style: TextStyle(fontSize: 13.5)),
+            const Text('La frecuencia cardiaca es el número de veces que late tu corazón en un minuto (lpm).', style: TextStyle(fontSize: 13.5)),
             const SizedBox(height: 10),
-            const Text('Mi hipótesis:',
-                style: TextStyle(
-                    fontWeight: FontWeight.w700, color: moradoBanner)),
+            const Text('Mi hipótesis:', style: TextStyle(fontWeight: FontWeight.w700, color: moradoBanner)),
             const SizedBox(height: 4),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2432,9 +2340,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                     child: BotonOpcion(
                       letra: 'ABC'[i],
                       texto: _hipotesisOpc[i],
-                      estado: _hipotesis == i
-                          ? EstadoOpcion.correcta
-                          : EstadoOpcion.normal,
+                      estado: _hipotesis == i ? EstadoOpcion.correcta : EstadoOpcion.normal,
                       onTap: () => setState(() => _hipotesis = i),
                     ),
                   ),
@@ -2457,30 +2363,20 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
       case 1:
         return _SimFrecuencia(onListo: () => setState(() => _etapa = 2));
       case 2:
-        return _medir(
-            valor: _reposo,
-            onValor: (v) => setState(() => _reposo = v),
-            ejemplo: 84,
-            color: const Color(0xFF00A6FB));
+        return _medir(valor: _reposo, onValor: (v) => setState(() => _reposo = v), ejemplo: 84, color: const Color(0xFF00A6FB));
       case 3:
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Reloj(builder: (_, t) {
-              final salto =
-                  _timer?.isActive == true ? (math.sin(t * 9)).abs() * 26 : 0.0;
+              final salto = _timer?.isActive == true ? (math.sin(t * 9)).abs() * 26 : 0.0;
               return Transform.translate(
                 offset: Offset(0, -salto),
-                child: const Icon(Icons.sports_gymnastics_rounded,
-                    size: 100, color: Color(0xFFFF6B3D)),
+                child: const Icon(Icons.sports_gymnastics_rounded, size: 100, color: Color(0xFFFF6B3D)),
               );
             }),
             if (_timer?.isActive == true)
-              Text('$_segMover s',
-                  style: const TextStyle(
-                      fontSize: 38,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFFFF6B3D)))
+              Text('$_segMover s', style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w700, color: Color(0xFFFF6B3D)))
             else
               BotonJuego(
                 texto: '¡Empezar a moverme!',
@@ -2498,11 +2394,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
           ],
         );
       case 4:
-        return _medir(
-            valor: _despues,
-            onValor: (v) => setState(() => _despues = v),
-            ejemplo: 128,
-            color: const Color(0xFFFF6B3D));
+        return _medir(valor: _despues, onValor: (v) => setState(() => _despues = v), ejemplo: 128, color: const Color(0xFFFF6B3D));
       case 5:
         final r = _reposo ?? 0, d = _despues ?? 0;
         final (min, max) = _rango;
@@ -2510,11 +2402,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-                width: 190,
-                height: 200,
-                child: CustomPaint(
-                    painter: _PintorComparar(r.toDouble(), d.toDouble()))),
+            SizedBox(width: 190, height: 200, child: CustomPaint(painter: _PintorComparar(r.toDouble(), d.toDouble()))),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -2522,16 +2410,12 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    d > r
-                        ? 'Tu frecuencia subió de $r a $d lpm (+${d - r}).'
-                        : 'Tu frecuencia no subió. ¿Te moviste lo suficiente?',
-                    style: const TextStyle(
-                        fontSize: 15.5, fontWeight: FontWeight.w700),
+                    d > r ? 'Tu frecuencia subió de $r a $d lpm (+${d - r}).' : 'Tu frecuencia no subió. ¿Te moviste lo suficiente?',
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),
                   Wrap(spacing: 4, runSpacing: 4, children: [
-                    const Text('Mi edad:',
-                        style: TextStyle(fontWeight: FontWeight.w700)),
+                    const Text('Mi edad:', style: TextStyle(fontWeight: FontWeight.w700)),
                     for (var e = 8; e <= 14; e++)
                       ChoiceChip(
                         label: Text('$e'),
@@ -2540,11 +2424,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                         onSelected: (_) => setState(() => _edad = e),
                       ),
                   ]),
-                  SizedBox(
-                      height: 110,
-                      child: CustomPaint(
-                          painter: _PintorMedidor(min, max, 220 - _edad, r),
-                          size: Size.infinite)),
+                  SizedBox(height: 110, child: CustomPaint(painter: _PintorMedidor(min, max, 220 - _edad, r), size: Size.infinite)),
                   Text(
                     'En reposo lo normal para tu edad es de $min a $max lpm. '
                     '${enRango ? '¡Tu medida está dentro de lo normal!' : 'Tu medida quedó fuera: puede que hayas contado de más o de menos.'}',
@@ -2552,10 +2432,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                   ),
                   const SizedBox(height: 6),
                   BotonJuego(
-                      texto: 'Sacar conclusión',
-                      icono: Icons.arrow_forward_rounded,
-                      color: const Color(0xFF2DB84C),
-                      onTap: () => setState(() => _etapa = 6)),
+                      texto: 'Sacar conclusión', icono: Icons.arrow_forward_rounded, color: const Color(0xFF2DB84C), onTap: () => setState(() => _etapa = 6)),
                 ],
               ),
             ),
@@ -2570,17 +2447,12 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
           children: [
             Text(
               _hipotesis == 0
-                  ? (subio
-                      ? '✅ ¡Tu hipótesis se comprobó! La frecuencia cardiaca aumentó.'
-                      : '🤔 Esperabas que aumentara, pero en tu medición no subió.')
+                  ? (subio ? '✅ ¡Tu hipótesis se comprobó! La frecuencia cardiaca aumentó.' : '🤔 Esperabas que aumentara, pero en tu medición no subió.')
                   : '🔎 Tu hipótesis era “${_hipotesisOpc[_hipotesis ?? 0].toLowerCase()}”, pero los datos muestran que con el ejercicio la frecuencia aumenta. ¡Así aprenden los científicos!',
-              style:
-                  const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text(_pregunta.pregunta,
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            Text(_pregunta.pregunta, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             for (final (posI, i) in ordenOpciones(_pregunta.pregunta, 3).indexed)
               Padding(
@@ -2588,11 +2460,7 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                 child: BotonOpcion(
                   letra: 'ABC'[posI],
                   texto: _pregunta.opciones[i],
-                  estado: _respuesta == i
-                      ? (i == _pregunta.correcta
-                          ? EstadoOpcion.correcta
-                          : EstadoOpcion.incorrecta)
-                      : EstadoOpcion.normal,
+                  estado: _respuesta == i ? (i == _pregunta.correcta ? EstadoOpcion.correcta : EstadoOpcion.incorrecta) : EstadoOpcion.normal,
                   onTap: acerto
                       ? null
                       : () => setState(() {
@@ -2605,15 +2473,8 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                 ),
               ),
             if (_respuesta != null)
-              Text(
-                  acerto
-                      ? '✅ ${_pregunta.explicacion}'
-                      : '🤔 ¡Inténtalo otra vez!',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: acerto
-                          ? ColoresJuego.correcto
-                          : ColoresJuego.incorrecto)),
+              Text(acerto ? '✅ ${_pregunta.explicacion}' : '🤔 ¡Inténtalo otra vez!',
+                  style: TextStyle(fontWeight: FontWeight.w600, color: acerto ? ColoresJuego.correcto : ColoresJuego.incorrecto)),
           ],
         );
     }
@@ -2627,13 +2488,8 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
       colorVelo: ColoresJuego.circulatorio,
       children: [
         const BotonVolverEscena(),
-        const Positioned(
-            left: 64, top: 14, child: EtiquetaSeccion('Laboratorio')),
-        const Positioned(
-            left: 250,
-            top: 4,
-            child: BannerTitulo('Tu frecuencia cardiaca',
-                tam: 24, color: Color(0xFFE0284D))),
+        const Positioned(left: 64, top: 14, child: EtiquetaSeccion('Laboratorio')),
+        const Positioned(left: 250, top: 4, child: BannerTitulo('Tu frecuencia cardiaca', tam: 24, color: Color(0xFFE0284D))),
         Positioned(
           left: 236,
           top: 64,
@@ -2646,22 +2502,14 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                     margin: const EdgeInsets.symmetric(horizontal: 2),
                     padding: const EdgeInsets.symmetric(vertical: 5),
                     decoration: BoxDecoration(
-                      color: i == _etapa
-                          ? ColoresJuego.circulatorio
-                          : (i < _etapa
-                              ? const Color(0xFFFFC2D1)
-                              : Colors.white),
+                      color: i == _etapa ? ColoresJuego.circulatorio : (i < _etapa ? const Color(0xFFFFC2D1) : Colors.white),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: Colors.white, width: 2),
                     ),
                     child: Text(
                       '${i + 1}. ${_etapas[i]}',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color:
-                              i == _etapa ? Colors.white : ColoresJuego.texto),
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: i == _etapa ? Colors.white : ColoresJuego.texto),
                     ),
                   ),
                 ),
@@ -2706,13 +2554,11 @@ class _PantallaLabFrecuenciaState extends State<PantallaLabFrecuencia> {
                 actividad: Actividades.m1Lab,
                 estrellas: 1 + (_hipotesis == 0 ? 1 : 0) + (_primer ? 1 : 0),
                 titulo: '¡Experimento completado!',
-                mensaje:
-                    'Comprobaste que al hacer ejercicio tu corazón late más rápido para llevar más oxígeno a tus músculos.',
+                mensaje: 'Comprobaste que al hacer ejercicio tu corazón late más rápido para llevar más oxígeno a tus músculos.',
               ),
             ),
           ),
-        if (acerto)
-          Positioned.fill(child: ExplosionConfeti(key: const ValueKey('lab'))),
+        if (acerto) Positioned.fill(child: ExplosionConfeti(key: const ValueKey('lab'))),
       ],
     );
   }
@@ -2765,8 +2611,7 @@ class _SimFrecuenciaState extends State<_SimFrecuencia> {
                     ),
                     child: Column(children: [
                       Icon(_act[i].$1, color: i == _sel ? Colors.white : ColoresJuego.circulatorio),
-                      Text(_act[i].$2,
-                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: i == _sel ? Colors.white : ColoresJuego.texto)),
+                      Text(_act[i].$2, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: i == _sel ? Colors.white : ColoresJuego.texto)),
                     ]),
                   ),
                 ),
@@ -2800,7 +2645,8 @@ class _SimFrecuenciaState extends State<_SimFrecuencia> {
           ]);
         }),
       ),
-      Text('$nombre: ≈ $lpm latidos por minuto', textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: ColoresJuego.circulatorio)),
+      Text('$nombre: ≈ $lpm latidos por minuto',
+          textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: ColoresJuego.circulatorio)),
       Text(texto, textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5)),
       const SizedBox(height: 6),
       // Comparación de lo que ya se vio
@@ -2858,10 +2704,12 @@ class _PintorElectro extends CustomPainter {
       final p = Offset(x, s.height * (0.58 + y * 0.45));
       x == 0 ? camino.moveTo(p.dx, p.dy) : camino.lineTo(p.dx, p.dy);
     }
-    c.drawPath(camino, Paint()
-      ..color = const Color(0xFF69F0AE)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5);
+    c.drawPath(
+        camino,
+        Paint()
+          ..color = const Color(0xFF69F0AE)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5);
   }
 
   @override
@@ -2918,8 +2766,7 @@ class _PintorMedidor extends CustomPainter {
     final centro = Offset(s.width / 2, s.height * 0.82);
     final r = math.min(s.width * 0.38, s.height * 0.7);
     const inicio = 40.0, fin = 220.0;
-    double ang(num v) =>
-        math.pi + (v.clamp(inicio, fin) - inicio) / (fin - inicio) * math.pi;
+    double ang(num v) => math.pi + (v.clamp(inicio, fin) - inicio) / (fin - inicio) * math.pi;
     final rect = Rect.fromCircle(center: centro, radius: r);
     void zona(num a, num b, Color col) => c.drawArc(
           rect,
@@ -2984,13 +2831,10 @@ class _PintorMedidor extends CustomPainter {
 class PantallaMiniMisionCirculatorio extends StatefulWidget {
   const PantallaMiniMisionCirculatorio({super.key});
   @override
-  State<PantallaMiniMisionCirculatorio> createState() =>
-      _PantallaMiniMisionCirculatorioState();
+  State<PantallaMiniMisionCirculatorio> createState() => _PantallaMiniMisionCirculatorioState();
 }
 
-class _PantallaMiniMisionCirculatorioState
-    extends State<PantallaMiniMisionCirculatorio>
-    with SingleTickerProviderStateMixin {
+class _PantallaMiniMisionCirculatorioState extends State<PantallaMiniMisionCirculatorio> with SingleTickerProviderStateMixin {
   // Ranuras: (respuesta correcta, punto del dibujo)
   static const _ranuras = [
     ('venas', PuntosNino.venaCuello),
@@ -3021,8 +2865,7 @@ class _PantallaMiniMisionCirculatorioState
           'Para digerir la comida',
         ],
         correcta: 0,
-        explicacion:
-            'El corazón es una bomba que empuja la sangre sin descansar.',
+        explicacion: 'El corazón es una bomba que empuja la sangre sin descansar.',
       ),
     ),
     (
@@ -3035,8 +2878,7 @@ class _PantallaMiniMisionCirculatorioState
           'Para defendernos de los microbios',
         ],
         correcta: 1,
-        explicacion:
-            'Las arterias salen del corazón y reparten la sangre con oxígeno.',
+        explicacion: 'Las arterias salen del corazón y reparten la sangre con oxígeno.',
       ),
     ),
     (
@@ -3062,8 +2904,7 @@ class _PantallaMiniMisionCirculatorioState
           'Para producir la voz',
         ],
         correcta: 0,
-        explicacion:
-            'En los capilares la sangre deja oxígeno y nutrientes y recoge los desechos.',
+        explicacion: 'En los capilares la sangre deja oxígeno y nutrientes y recoge los desechos.',
       ),
     ),
   ];
@@ -3133,9 +2974,7 @@ class _PantallaMiniMisionCirculatorioState
         _incorrectas
           ..clear()
           ..addAll(mal);
-        _mensaje = mal.length == 1
-            ? 'Casi: 1 tarjeta no está en su lugar. ¡Inténtalo otra vez!'
-            : '${mal.length} tarjetas no están en su lugar. ¡Tú puedes!';
+        _mensaje = mal.length == 1 ? 'Casi: 1 tarjeta no está en su lugar. ¡Inténtalo otra vez!' : '${mal.length} tarjetas no están en su lugar. ¡Tú puedes!';
       });
       Future.delayed(const Duration(milliseconds: 900), () {
         if (!mounted) return;
@@ -3150,23 +2989,17 @@ class _PantallaMiniMisionCirculatorioState
   }
 
   Future<void> _terminar() async {
-    final estrellas = math.max(
-        1,
-        (_erroresUnir == 0 ? 1 : 0) +
-            (_primerIntento == 4 ? 1 : 0) +
-            (_erroresAcciones == 0 ? 1 : 0));
+    final estrellas = math.max(1, (_erroresUnir == 0 ? 1 : 0) + (_primerIntento == 4 ? 1 : 0) + (_erroresAcciones == 0 ? 1 : 0));
     await _terminarPaso(
       context,
       actividad: Actividades.m1Mini,
       estrellas: estrellas,
       titulo: '¡Mini misión cumplida!',
-      mensaje:
-          'Uniste cada parte con su nombre y sabes para qué sirve. ¡Ya dominas el sistema circulatorio!',
+      mensaje: 'Uniste cada parte con su nombre y sabes para qué sirve. ¡Ya dominas el sistema circulatorio!',
     );
   }
 
-  Widget _tarjeta(String id, {double tam = 108, bool arrastrando = false}) =>
-      Container(
+  Widget _tarjeta(String id, {double tam = 108, bool arrastrando = false}) => Container(
         width: tam,
         height: tam,
         padding: const EdgeInsets.all(6),
@@ -3176,8 +3009,7 @@ class _PantallaMiniMisionCirculatorioState
           border: Border.all(color: Colors.white, width: 3),
           boxShadow: [
             const BoxShadow(color: Color(0x553B2A6B), offset: Offset(0, 4)),
-            if (arrastrando)
-              const BoxShadow(color: Color(0x553B2A6B), blurRadius: 16),
+            if (arrastrando) const BoxShadow(color: Color(0x553B2A6B), blurRadius: 16),
           ],
         ),
         child: Column(
@@ -3202,8 +3034,7 @@ class _PantallaMiniMisionCirculatorioState
     final hijos = <Widget>[
       Positioned.fill(
         child: Reloj(
-          builder: (_, t) =>
-              CustomPaint(painter: PintorNinoCirculatorio(t, _caja)),
+          builder: (_, t) => CustomPaint(painter: PintorNinoCirculatorio(t, _caja)),
         ),
       ),
       Conectores([
@@ -3217,8 +3048,7 @@ class _PantallaMiniMisionCirculatorioState
     ];
     for (var i = 0; i < 4; i++) {
       final colocado = _colocadas[i];
-      final estado =
-          _correctas.contains(i) ? 1 : (_incorrectas.contains(i) ? -1 : 0);
+      final estado = _correctas.contains(i) ? 1 : (_incorrectas.contains(i) ? -1 : 0);
       hijos.add(
         Positioned(
           left: 430,
@@ -3227,11 +3057,7 @@ class _PantallaMiniMisionCirculatorioState
             animation: _temblor,
             builder: (_, child) => Transform.translate(
               offset: Offset(
-                estado == -1
-                    ? math.sin(_temblor.value * math.pi * 6) *
-                        8 *
-                        (1 - _temblor.value)
-                    : 0,
+                estado == -1 ? math.sin(_temblor.value * math.pi * 6) * 8 * (1 - _temblor.value) : 0,
                 0,
               ),
               child: child,
@@ -3245,18 +3071,14 @@ class _PantallaMiniMisionCirculatorioState
                 _mensaje = null;
               }),
               builder: (context, candidatos, _) => GestureDetector(
-                onTap: colocado != null && !_correctas.contains(i)
-                    ? () => setState(() => _colocadas[i] = null)
-                    : null,
+                onTap: colocado != null && !_correctas.contains(i) ? () => setState(() => _colocadas[i] = null) : null,
                 child: CustomPaint(
                   painter: _PintorRanura(
                     color: estado == 1
                         ? ColoresJuego.correcto
                         : estado == -1
                             ? ColoresJuego.incorrecto
-                            : (candidatos.isNotEmpty
-                                ? const Color(0xFFFFAA00)
-                                : moradoBanner),
+                            : (candidatos.isNotEmpty ? const Color(0xFFFFAA00) : moradoBanner),
                     punteada: colocado == null,
                   ),
                   child: Container(
@@ -3268,9 +3090,7 @@ class _PantallaMiniMisionCirculatorioState
                           ? Colors.white.withValues(
                               alpha: candidatos.isNotEmpty ? 0.95 : 0.75,
                             )
-                          : (estado == 1
-                              ? const Color(0xFFE6F8EA)
-                              : Colors.white),
+                          : (estado == 1 ? const Color(0xFFE6F8EA) : Colors.white),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: colocado == null
@@ -3452,9 +3272,7 @@ class _PantallaMiniMisionCirculatorioState
           height: 185,
           child: ZatiMascota(
             tam: 185,
-            emocion: _incorrectas.isNotEmpty
-                ? EmocionCora.pensando
-                : EmocionCora.feliz,
+            emocion: _incorrectas.isNotEmpty ? EmocionCora.pensando : EmocionCora.feliz,
           ),
         ),
       ),
@@ -3486,8 +3304,7 @@ class _PantallaMiniMisionCirculatorioState
     if (_fase3) {
       hijos.add(CapaAcciones(
         titulo: 'Cuida tu corazón',
-        instruccion:
-            'Toca todas las acciones que ayudan a cuidar tu corazón y tu sistema circulatorio, y después presiona “Comprobar”.',
+        instruccion: 'Toca todas las acciones que ayudan a cuidar tu corazón y tu sistema circulatorio, y después presiona “Comprobar”.',
         color: ColoresJuego.circulatorio,
         acciones: accionesCorazon,
         onTerminar: (e) {
@@ -3556,16 +3373,11 @@ class _PantallaMiniMisionCirculatorioState
                           child: BotonOpcion(
                             letra: 'ABCD'[posI],
                             texto: q.opciones[i],
-                            estado: _elegida == i
-                                ? (i == q.correcta
-                                    ? EstadoOpcion.correcta
-                                    : EstadoOpcion.incorrecta)
-                                : EstadoOpcion.normal,
+                            estado: _elegida == i ? (i == q.correcta ? EstadoOpcion.correcta : EstadoOpcion.incorrecta) : EstadoOpcion.normal,
                             onTap: acerto
                                 ? null
                                 : () => setState(() {
-                                      if (!_intentadas.contains(_pregunta) &&
-                                          i == q.correcta) {
+                                      if (!_intentadas.contains(_pregunta) && i == q.correcta) {
                                         _primerIntento++;
                                       }
                                       _intentadas.add(_pregunta);
@@ -3575,14 +3387,10 @@ class _PantallaMiniMisionCirculatorioState
                         ),
                       if (_elegida != null)
                         Text(
-                          acerto
-                              ? '✅ ${q.explicacion}'
-                              : '🤔 ¡Inténtalo otra vez!',
+                          acerto ? '✅ ${q.explicacion}' : '🤔 ¡Inténtalo otra vez!',
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: acerto
-                                ? ColoresJuego.correcto
-                                : ColoresJuego.incorrecto,
+                            color: acerto ? ColoresJuego.correcto : ColoresJuego.incorrecto,
                           ),
                         ),
                       if (acerto)
@@ -3591,9 +3399,7 @@ class _PantallaMiniMisionCirculatorioState
                           child: Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: BotonJuego(
-                              texto: _pregunta < 3
-                                  ? 'Siguiente pregunta'
-                                  : 'Terminar mini misión',
+                              texto: _pregunta < 3 ? 'Siguiente pregunta' : 'Terminar mini misión',
                               icono: Icons.arrow_forward_rounded,
                               color: ColoresJuego.correcto,
                               onTap: () {
@@ -3656,30 +3462,20 @@ class _PintorRanura extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PintorRanura old) =>
-      old.color != color || old.punteada != punteada;
+  bool shouldRepaint(_PintorRanura old) => old.color != color || old.punteada != punteada;
 }
 
 const accionesCorazon = [
-  Accion(
-      Icons.directions_run_rounded,
-      'Hacer ejercicio o jugar activamente',
-      true,
+  Accion(Icons.directions_run_rounded, 'Hacer ejercicio o jugar activamente', true,
       'El ejercicio fortalece el músculo del corazón y ayuda a que la sangre circule mejor.'),
-  Accion(Icons.eco_rounded, 'Comer frutas y verduras', true,
-      'Sus vitaminas y fibra ayudan a mantener sanos el corazón y los vasos sanguíneos.'),
-  Accion(Icons.water_drop_rounded, 'Tomar agua simple', true,
-      'El agua forma parte de la sangre y le ayuda a circular.'),
-  Accion(Icons.bedtime_rounded, 'Dormir de 9 a 11 horas', true,
-      'Mientras duermes, tu corazón descansa y late más despacio.'),
-  Accion(Icons.icecream_rounded, 'Comer muchos dulces y frituras', false,
-      'El exceso de azúcar, sal y grasa puede dañar los vasos sanguíneos con el tiempo.'),
-  Accion(Icons.weekend_rounded, 'Pasar horas sentado frente a pantallas', false,
-      'Moverse poco debilita el corazón. ¡Haz pausas activas!'),
+  Accion(Icons.eco_rounded, 'Comer frutas y verduras', true, 'Sus vitaminas y fibra ayudan a mantener sanos el corazón y los vasos sanguíneos.'),
+  Accion(Icons.water_drop_rounded, 'Tomar agua simple', true, 'El agua forma parte de la sangre y le ayuda a circular.'),
+  Accion(Icons.bedtime_rounded, 'Dormir de 9 a 11 horas', true, 'Mientras duermes, tu corazón descansa y late más despacio.'),
+  Accion(Icons.icecream_rounded, 'Comer muchos dulces y frituras', false, 'El exceso de azúcar, sal y grasa puede dañar los vasos sanguíneos con el tiempo.'),
+  Accion(Icons.weekend_rounded, 'Pasar horas sentado frente a pantallas', false, 'Moverse poco debilita el corazón. ¡Haz pausas activas!'),
   Accion(Icons.videogame_asset_rounded, 'Desvelarse jugando videojuegos', false,
       'Dormir poco cansa al corazón: en la noche necesita latir más despacio para descansar.'),
-  Accion(Icons.local_drink_rounded, 'Tomar refrescos todos los días', false,
-      'Tienen mucha azúcar. Es mejor tomar agua.'),
+  Accion(Icons.local_drink_rounded, 'Tomar refrescos todos los días', false, 'Tienen mucha azúcar. Es mejor tomar agua.'),
 ];
 
 /// Una pista corta y animada que invita a tocar (en lugar de mucho texto).

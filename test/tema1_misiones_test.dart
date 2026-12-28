@@ -333,21 +333,8 @@ void main() {
       expect(find.text('Misión 1'), findsOneWidget);
       await tester.tap(find.text('Misión 1'));
       await _cuadros(tester, 20);
-      expect(find.byType(PantallaCuerpoHumano), findsOneWidget);
-      // Abre y cierra una ventana dentro del juego girado
-      await tester.tap(find.byTooltip('Siguiente'));
-      await _cuadros(tester, 10);
+      expect(find.byType(PantallaCirculatorioExplicacion), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
   }
-
-  testWidgets('Pantalla de la simulación del corazón se abre en la misión 1', (tester) async {
-    _pantalla(tester, const Size(844, 390));
-    final paso = misionesTema1.first.pasos.firstWhere((x) => x.actividad == Actividades.m1Sim3d);
-    expect(paso.tipo, TipoPaso.sim3d);
-    await tester.pumpWidget(_envolver(paso.pantalla()));
-    await _cuadros(tester, 6);
-    expect(find.byType(PantallaSim3DCorazon), findsOneWidget);
-    await tester.pumpWidget(const SizedBox());
-  });
 }

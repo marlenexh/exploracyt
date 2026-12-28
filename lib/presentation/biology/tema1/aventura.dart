@@ -332,22 +332,16 @@ class PintorEstacion extends CustomPainter {
     for (var i = 0; i < 3; i++) {
       final p = Silueta.punto(caja, puntos[i]);
       final encendido = i < restaurados;
-      final k =
-          encendido ? 1.0 : (0.4 + 0.6 * (math.sin(t * 6 + i) > 0 ? 1 : 0));
+      final k = encendido ? 1.0 : (0.4 + 0.6 * (math.sin(t * 6 + i) > 0 ? 1 : 0));
       c.drawCircle(
         p,
         caja.width * 0.09,
-        Paint()
-          ..color = (encendido ? colores[i] : const Color(0xFFFF5252))
-              .withValues(alpha: 0.35 * k),
+        Paint()..color = (encendido ? colores[i] : const Color(0xFFFF5252)).withValues(alpha: 0.35 * k),
       );
       c.drawCircle(
         p,
         caja.width * 0.045,
-        Paint()
-          ..color = encendido
-              ? colores[i]
-              : const Color(0xFFFF5252).withValues(alpha: k),
+        Paint()..color = encendido ? colores[i] : const Color(0xFFFF5252).withValues(alpha: k),
       );
     }
     // Línea de escaneo
@@ -421,9 +415,7 @@ class EncabezadoAventura extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Entrada(
                   desde: const Offset(0, -40),
-                  child: letrero
-                      ? LetreroMadera(titulo)
-                      : BannerTitulo(titulo, tam: 24),
+                  child: letrero ? LetreroMadera(titulo) : BannerTitulo(titulo, tam: 24),
                 ),
               ),
             ),
@@ -444,33 +436,35 @@ class FondoBosque extends StatelessWidget {
   Widget build(BuildContext context) {
     final estilo = FondoJuego.maybeOf(context);
     return Stack(
-        children: [
-          Positioned.fill(
-            child: estilo != null ? estilo.fondo(context) : Image.asset(
-              rutaFondoTema1,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0xFF8FD3FF),
-                      Color(0xFFB8E68A),
-                      Color(0xFF6DBA4A),
-                    ],
+      children: [
+        Positioned.fill(
+          child: estilo != null
+              ? estilo.fondo(context)
+              : Image.asset(
+                  rutaFondoTema1,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0xFF8FD3FF),
+                          Color(0xFFB8E68A),
+                          Color(0xFF6DBA4A),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
+        ),
+        if (velo > 0)
+          Positioned.fill(
+            child: ColoredBox(color: Colors.white.withValues(alpha: velo)),
           ),
-          if (velo > 0)
-            Positioned.fill(
-              child: ColoredBox(color: Colors.white.withValues(alpha: velo)),
-            ),
-          Positioned.fill(child: child),
-        ],
-      );
+        Positioned.fill(child: child),
+      ],
+    );
   }
 }
 
@@ -621,10 +615,7 @@ class _PanelMisionTema extends StatelessWidget {
                   builder: (context) {
                     final p = ProgresoScope.of(context);
                     return EstacionCuerpo(
-                      restaurados: misionesTema1
-                          .take(3)
-                          .where((m) => m.completa(p))
-                          .length,
+                      restaurados: misionesTema1.take(3).where((m) => m.completa(p)).length,
                     );
                   },
                 ),
@@ -733,8 +724,7 @@ class _TarjetaMision extends StatefulWidget {
   State<_TarjetaMision> createState() => _TarjetaMisionState();
 }
 
-class _TarjetaMisionState extends State<_TarjetaMision>
-    with SingleTickerProviderStateMixin {
+class _TarjetaMisionState extends State<_TarjetaMision> with SingleTickerProviderStateMixin {
   late final AnimationController _temblor = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 450),
@@ -818,9 +808,7 @@ class _TarjetaMisionState extends State<_TarjetaMision>
                   child: Opacity(
                     opacity: bloqueada ? 0.75 : 1,
                     child: Movimiento(
-                      tipo: widget.indice == 0
-                          ? TipoMovimiento.latir
-                          : TipoMovimiento.flotar,
+                      tipo: widget.indice == 0 ? TipoMovimiento.latir : TipoMovimiento.flotar,
                       fase: widget.indice.toDouble(),
                       intensidad: bloqueada ? 0 : 1,
                       child: IconoMision(m.icono),
@@ -1121,8 +1109,7 @@ class _PantallaMisionState extends State<PantallaMision> {
       Future.delayed(const Duration(milliseconds: 900), () async {
         if (!mounted) return;
         final i = misionesTema1.indexOf(widget.mision);
-        final siguiente =
-            i + 1 < misionesTema1.length ? misionesTema1[i + 1] : null;
+        final siguiente = i + 1 < misionesTema1.length ? misionesTema1[i + 1] : null;
         await mostrarCelebracion(
           context,
           titulo: '¡Misión cumplida!',
@@ -1131,8 +1118,7 @@ class _PantallaMisionState extends State<PantallaMision> {
           estrellas: 3,
         );
         if (siguiente == null && mounted) {
-          await abrirPantalla(context, const PantallaInsigniaFinal(),
-              conFondo: false);
+          await abrirPantalla(context, const PantallaInsigniaFinal(), conFondo: false);
         }
       });
     }
@@ -1162,8 +1148,7 @@ class _PantallaMisionState extends State<PantallaMision> {
                 builder: (context, cons) {
                   final horizontal = cons.maxWidth > cons.maxHeight * 1.2;
                   final pasos = ListView.separated(
-                    scrollDirection:
-                        horizontal ? Axis.horizontal : Axis.vertical,
+                    scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
                     padding: const EdgeInsets.fromLTRB(8, 10, 16, 14),
                     itemCount: m.pasos.length,
                     separatorBuilder: (_, __) => horizontal
@@ -1177,13 +1162,9 @@ class _PantallaMisionState extends State<PantallaMision> {
                         : const SizedBox(height: 10),
                     itemBuilder: (context, i) {
                       final paso = m.pasos[i];
-                      final abierto = desbloquear ||
-                          i == 0 ||
-                          p.estrellasDe(m.pasos[i - 1].actividad) > 0;
+                      final abierto = desbloquear || i == 0 || p.estrellasDe(m.pasos[i - 1].actividad) > 0;
                       return SizedBox(
-                        width: horizontal
-                            ? math.min(190, cons.maxWidth * 0.24)
-                            : null,
+                        width: horizontal ? math.min(190, cons.maxWidth * 0.24) : null,
                         height: horizontal ? null : 110,
                         child: _TarjetaPaso(
                           paso: paso,
@@ -1542,10 +1523,7 @@ class PantallaLogrosAventura extends StatelessWidget {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(22),
                               border: Border.all(
-                                color:
-                                    p.insignias.contains(insigniasJuego[i].id)
-                                        ? insigniasJuego[i].color
-                                        : Colors.white,
+                                color: p.insignias.contains(insigniasJuego[i].id) ? insigniasJuego[i].color : Colors.white,
                                 width: 3,
                               ),
                             ),
@@ -1553,22 +1531,16 @@ class PantallaLogrosAventura extends StatelessWidget {
                               children: [
                                 CircleAvatar(
                                   radius: 26,
-                                  backgroundColor:
-                                      p.insignias.contains(insigniasJuego[i].id)
-                                          ? insigniasJuego[i].color
-                                          : const Color(0xFFE6E3F0),
+                                  backgroundColor: p.insignias.contains(insigniasJuego[i].id) ? insigniasJuego[i].color : const Color(0xFFE6E3F0),
                                   child: Icon(
-                                    p.insignias.contains(insigniasJuego[i].id)
-                                        ? insigniasJuego[i].icono
-                                        : Icons.lock_rounded,
+                                    p.insignias.contains(insigniasJuego[i].id) ? insigniasJuego[i].icono : Icons.lock_rounded,
                                     color: Colors.white,
                                   ),
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         insigniasJuego[i].nombre,

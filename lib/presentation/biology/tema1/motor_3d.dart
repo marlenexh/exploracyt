@@ -67,8 +67,7 @@ class Malla {
     );
   }
 
-  static Malla unirTodas(List<Malla> mallas) =>
-      mallas.reduce((a, b) => a.unir(b));
+  static Malla unirTodas(List<Malla> mallas) => mallas.reduce((a, b) => a.unir(b));
 
   /// Esfera unitaria.
   factory Malla.esfera({int lat = 12, int lon = 18}) {
@@ -126,8 +125,7 @@ class Malla {
       nn = nn.unitario();
       normalPrevia = nn;
       final bb = t.cross(nn).unitario();
-      final r =
-          radioFinal < 0 ? radio : radio + (radioFinal - radio) * (i / (n - 1));
+      final r = radioFinal < 0 ? radio : radio + (radioFinal - radio) * (i / (n - 1));
       for (var j = 0; j < segmentos; j++) {
         final ang = 2 * math.pi * j / segmentos;
         v.add(camino[i] + (nn * math.cos(ang) + bb * math.sin(ang)) * r);
@@ -136,8 +134,7 @@ class Malla {
     for (var i = 0; i < n - 1; i++) {
       for (var j = 0; j < segmentos; j++) {
         final a = i * segmentos + j, b = i * segmentos + (j + 1) % segmentos;
-        final d = (i + 1) * segmentos + j,
-            e = (i + 1) * segmentos + (j + 1) % segmentos;
+        final d = (i + 1) * segmentos + j, e = (i + 1) * segmentos + (j + 1) % segmentos;
         c.add([a, b, d]);
         c.add([b, e, d]);
       }
@@ -165,11 +162,7 @@ List<V3> curva(List<V3> p, {int pasos = 8}) {
     for (var s = 0; s < pasos; s++) {
       final t = s / pasos, t2 = t * t, t3 = t2 * t;
       r.add(
-        (p1 * 2 +
-                (p2 - p0) * t +
-                (p0 * 2 - p1 * 5 + p2 * 4 - p3) * t2 +
-                (p1 * 3 - p0 - p2 * 3 + p3) * t3) *
-            0.5,
+        (p1 * 2 + (p2 - p0) * t + (p0 * 2 - p1 * 5 + p2 * 4 - p3) * t2 + (p1 * 3 - p0 - p2 * 3 + p3) * t3) * 0.5,
       );
     }
   }
@@ -298,8 +291,7 @@ class CacheSeleccion {
   }
 
   static bool _dentro(Offset p, Offset a, Offset b, Offset c) {
-    double s(Offset p1, Offset p2, Offset p3) =>
-        (p1.dx - p3.dx) * (p2.dy - p3.dy) - (p2.dx - p3.dx) * (p1.dy - p3.dy);
+    double s(Offset p1, Offset p2, Offset p3) => (p1.dx - p3.dx) * (p2.dy - p3.dy) - (p2.dx - p3.dx) * (p1.dy - p3.dy);
     final d1 = s(p, a, b), d2 = s(p, b, c), d3 = s(p, c, a);
     final neg = d1 < 0 || d2 < 0 || d3 < 0;
     final pos = d1 > 0 || d2 > 0 || d3 > 0;

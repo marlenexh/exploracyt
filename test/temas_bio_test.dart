@@ -98,16 +98,16 @@ const _tamanos = [Size(844, 390), Size(1280, 800)];
 void main() {
   setUpAll(_cargarFuentes);
 
-  test('Los temas 2 a 5 tienen 3 misiones + integradora y ids únicos', () {
+  test('Los temas 2 a 5 tienen 2 misiones + integradora y ids únicos', () {
     expect(temasBio.keys, [2, 3, 4, 5]);
     for (final tema in temasBio.values) {
-      expect(tema.misiones.length, 4, reason: tema.titulo);
+      expect(tema.misiones.length, 3, reason: tema.titulo);
       final ids = [
         for (final m in tema.misiones)
           for (final p in m.pasos) p.id
       ];
       expect(ids.toSet().length, ids.length, reason: 'ids repetidos en ${tema.titulo}');
-      for (final m in tema.misiones.take(3)) {
+      for (final m in tema.misiones.take(2)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
       // Un solo video complementario por tema (el que tiene enlace).
@@ -130,9 +130,9 @@ void main() {
     ]);
     for (var n = 2; n <= 5; n++) {
       final t = bio.temas[n - 1];
-      expect(t.misiones.length, 4);
+      expect(t.misiones.length, 3);
       expect(t.misiones.every((m) => m.implementada), isTrue);
-      expect(t.misiones.take(3).every((m) => m.recompensa == null), isTrue);
+      expect(t.misiones.take(2).every((m) => m.recompensa == null), isTrue);
       expect(t.misiones.last.recompensa?.id, 'bio-t$n-integration-badge');
       expect(nombreRecompensa('bio-t$n-integration-badge'), bioTopics[n]!.badge);
     }
@@ -150,7 +150,7 @@ void main() {
       for (final m in tema.misiones) {
         expect(find.textContaining(m.subtitulo), findsWidgets, reason: m.subtitulo);
       }
-      expect(find.byIcon(Icons.lock_rounded), findsNWidgets(3));
+      expect(find.byIcon(Icons.lock_rounded), findsNWidgets(2));
     });
 
     for (final tam in _tamanos) {
@@ -218,6 +218,6 @@ void main() {
     // cambió por el laboratorio con microscopio. En el Tema 3, la clasificación
     // de la M2 es ahora una búsqueda del tesoro, el orden del día de la M3 es
     // “Elige tu aventura” y la situación de la integradora es el reto de chef.
-    expect(hechas, 10); // Temas 4 y 5 reorganizados en cuatro misiones
+    expect(hechas, 2); // Con dos misiones por tema quedan menos actividades de este tipo
   });
 }

@@ -41,33 +41,22 @@ Offset puntoResp(Rect r, String id) {
   return Offset(r.left + f.dx * r.width, r.top + f.dy * r.height);
 }
 
-void dibujarSistemaRespiratorio(Canvas c, Rect r, double t,
-    {double inflado = 0.5, String? resaltar, bool alveolos = true}) {
+void dibujarSistemaRespiratorio(Canvas c, Rect r, double t, {double inflado = 0.5, String? resaltar, bool alveolos = true}) {
   final w = r.width, h = r.height;
   Offset p(double x, double y) => Offset(r.left + x * w, r.top + y * h);
   if (resaltar != null && puntosRespiratorio.containsKey(resaltar)) {
-    c.drawCircle(
-        puntoResp(r, resaltar),
-        w * 0.14 * (1 + 0.08 * math.sin(t * 5)),
-        Paint()..color = const Color(0x66FFEB3B));
+    c.drawCircle(puntoResp(r, resaltar), w * 0.14 * (1 + 0.08 * math.sin(t * 5)), Paint()..color = const Color(0x66FFEB3B));
   }
   // Pulmones (incluyen tráquea baja y bronquios)
   final lado = math.min(w * 1.0, h * 0.56) * (0.94 + 0.08 * inflado);
-  DibujoOrganos.pulmones(
-      c, Rect.fromCenter(center: p(0.5, 0.69), width: lado, height: lado),
-      inflado: inflado);
+  DibujoOrganos.pulmones(c, Rect.fromCenter(center: p(0.5, 0.69), width: lado, height: lado), inflado: inflado);
   // Bronquiolos (ramitas)
   final ramita = linea(const Color(0xFFB8455B), w * 0.012);
   for (final lado2 in [-1.0, 1.0]) {
     final b = p(0.5 + lado2 * 0.15, 0.6);
     for (var k = 0; k < 4; k++) {
       final a = math.pi / 2 + lado2 * (0.3 + k * 0.28);
-      c.drawLine(
-          b,
-          b +
-              Offset(math.cos(a) * w * 0.12 * lado2.sign * -1,
-                  math.sin(a) * w * 0.14),
-          ramita);
+      c.drawLine(b, b + Offset(math.cos(a) * w * 0.12 * lado2.sign * -1, math.sin(a) * w * 0.14), ramita);
     }
   }
   // Cabeza
@@ -76,14 +65,9 @@ void dibujarSistemaRespiratorio(Canvas c, Rect r, double t,
   c.drawCircle(cabeza, rc, Paint()..color = ColoresJuego.piel);
   c.drawCircle(cabeza, rc, linea(const Color(0xFFE0A88A), 2));
   c.drawArc(
-      Rect.fromCircle(center: cabeza + Offset(0, -rc * 0.1), radius: rc * 1.05),
-      math.pi * 1.05,
-      math.pi * 0.9,
-      true,
-      Paint()..color = const Color(0xFF6D3B1F));
+      Rect.fromCircle(center: cabeza + Offset(0, -rc * 0.1), radius: rc * 1.05), math.pi * 1.05, math.pi * 0.9, true, Paint()..color = const Color(0xFF6D3B1F));
   for (final dx in [-0.35, 0.35]) {
-    c.drawCircle(cabeza + Offset(dx * rc, -rc * 0.12), rc * 0.1,
-        Paint()..color = const Color(0xFF3B2416));
+    c.drawCircle(cabeza + Offset(dx * rc, -rc * 0.12), rc * 0.1, Paint()..color = const Color(0xFF3B2416));
   }
   final nariz = Path()
     ..moveTo(cabeza.dx, cabeza.dy - rc * 0.05)
@@ -91,33 +75,19 @@ void dibujarSistemaRespiratorio(Canvas c, Rect r, double t,
     ..lineTo(cabeza.dx + rc * 0.16, cabeza.dy + rc * 0.22)
     ..close();
   c.drawPath(nariz, Paint()..color = const Color(0xFFF4B393));
-  c.drawArc(
-      Rect.fromCenter(
-          center: cabeza + Offset(0, rc * 0.5),
-          width: rc * 0.5,
-          height: rc * 0.25),
-      0,
-      math.pi,
-      false,
-      linea(const Color(0xFFB0473A), 2));
+  c.drawArc(Rect.fromCenter(center: cabeza + Offset(0, rc * 0.5), width: rc * 0.5, height: rc * 0.25), 0, math.pi, false, linea(const Color(0xFFB0473A), 2));
   // Faringe, laringe y tráquea
   final via = Path()
     ..moveTo(cabeza.dx, cabeza.dy + rc * 0.2)
-    ..quadraticBezierTo(
-        cabeza.dx + rc * 0.25, p(0.5, 0.235).dy, cabeza.dx, p(0.5, 0.3).dy)
+    ..quadraticBezierTo(cabeza.dx + rc * 0.25, p(0.5, 0.235).dy, cabeza.dx, p(0.5, 0.3).dy)
     ..lineTo(cabeza.dx, p(0.5, 0.5).dy);
   c.drawPath(via, linea(const Color(0xFFC5CAE9), w * 0.07));
   c.drawPath(via, linea(const Color(0xFFE8EAF6), w * 0.045));
   for (var i = 0; i < 6; i++) {
     final y = p(0.5, 0.34 + i * 0.025).dy;
-    c.drawLine(Offset(cabeza.dx - w * 0.03, y), Offset(cabeza.dx + w * 0.03, y),
-        linea(const Color(0xFF9FA8DA), 1.6));
+    c.drawLine(Offset(cabeza.dx - w * 0.03, y), Offset(cabeza.dx + w * 0.03, y), linea(const Color(0xFF9FA8DA), 1.6));
   }
-  c.drawRRect(
-      RRect.fromRectAndRadius(
-          Rect.fromCenter(
-              center: p(0.5, 0.3), width: w * 0.12, height: h * 0.04),
-          const Radius.circular(6)),
+  c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: p(0.5, 0.3), width: w * 0.12, height: h * 0.04), const Radius.circular(6)),
       Paint()..color = const Color(0xFFB39DDB));
   // Diafragma
   final yTop = p(0.5, 0.92 + 0.03 * inflado).dy, yBorde = p(0.5, 0.97).dy;
@@ -125,8 +95,7 @@ void dibujarSistemaRespiratorio(Canvas c, Rect r, double t,
     ..moveTo(p(0.08, 0).dx, yBorde)
     ..quadraticBezierTo(p(0.5, 0).dx, yTop - h * 0.06, p(0.92, 0).dx, yBorde)
     ..lineTo(p(0.92, 0).dx, yBorde + h * 0.025)
-    ..quadraticBezierTo(
-        p(0.5, 0).dx, yTop - h * 0.035, p(0.08, 0).dx, yBorde + h * 0.025)
+    ..quadraticBezierTo(p(0.5, 0).dx, yTop - h * 0.035, p(0.08, 0).dx, yBorde + h * 0.025)
     ..close();
   c.drawPath(dia, Paint()..color = const Color(0xFFC0504D));
   // Alvéolos (lupa)
@@ -135,17 +104,9 @@ void dibujarSistemaRespiratorio(Canvas c, Rect r, double t,
     final rl = w * 0.12;
     c.drawLine(p(0.7, 0.72), lupa, linea(const Color(0xFF7E57C2), 2));
     c.drawCircle(lupa, rl, Paint()..color = Colors.white);
-    for (final o in const [
-      Offset(-0.35, -0.3),
-      Offset(0.3, -0.3),
-      Offset(0, 0.05),
-      Offset(-0.35, 0.35),
-      Offset(0.35, 0.35)
-    ]) {
-      c.drawCircle(lupa + o * rl, rl * 0.32 * (0.95 + 0.05 * inflado),
-          Paint()..color = const Color(0xFFF8BBD0));
-      c.drawCircle(
-          lupa + o * rl, rl * 0.32, linea(const Color(0xFFEC407A), 1.2));
+    for (final o in const [Offset(-0.35, -0.3), Offset(0.3, -0.3), Offset(0, 0.05), Offset(-0.35, 0.35), Offset(0.35, 0.35)]) {
+      c.drawCircle(lupa + o * rl, rl * 0.32 * (0.95 + 0.05 * inflado), Paint()..color = const Color(0xFFF8BBD0));
+      c.drawCircle(lupa + o * rl, rl * 0.32, linea(const Color(0xFFEC407A), 1.2));
     }
     c.drawCircle(lupa, rl, linea(const Color(0xFF7E57C2), 3));
   }
@@ -158,9 +119,7 @@ class PintorRespiratorio extends CustomPainter {
   final String? resaltar;
   final double periodo;
   @override
-  void paint(Canvas c, Size s) => dibujarSistemaRespiratorio(c, r, t,
-      inflado: (1 - math.cos(2 * math.pi * t / periodo)) / 2,
-      resaltar: resaltar);
+  void paint(Canvas c, Size s) => dibujarSistemaRespiratorio(c, r, t, inflado: (1 - math.cos(2 * math.pi * t / periodo)) / 2, resaltar: resaltar);
   @override
   bool shouldRepaint(PintorRespiratorio old) => true;
 }
@@ -178,10 +137,7 @@ class PantallaRespiratorioExplicacion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    EtiquetaExplicacion e(String id, String titulo, String sub, Offset pos,
-            IconData ic, String detalle,
-            {Color color = _azul}) =>
-        EtiquetaExplicacion(
+    EtiquetaExplicacion e(String id, String titulo, String sub, Offset pos, IconData ic, String detalle, {Color color = _azul}) => EtiquetaExplicacion(
           id: id,
           titulo: titulo,
           subtitulo: sub,
@@ -208,70 +164,28 @@ class PantallaRespiratorioExplicacion extends StatelessWidget {
         2: {'diafragma', 'alveolos', 'traquea'},
         3: {'nariz', 'laringe'},
       },
-      pintor: (t, pestana, sel) => PintorRespiratorio(t, _rExplicacion,
-          resaltar: sel, periodo: pestana == 3 ? 2.5 : 4.5),
+      pintor: (t, pestana, sel) => PintorRespiratorio(t, _rExplicacion, resaltar: sel, periodo: pestana == 3 ? 2.5 : 4.5),
       etiquetas: [
-        e(
-            'nariz',
-            'Nariz',
-            '(entrada del aire)',
-            const Offset(244, 66),
-            Icons.air_rounded,
+        e('nariz', 'Nariz', '(entrada del aire)', const Offset(244, 66), Icons.air_rounded,
             'El aire entra por la nariz. Sus pelitos y su moco atrapan polvo y microbios, y además lo calientan y humedecen.'),
-        e(
-            'laringe',
-            'Laringe',
-            '(aquí está tu voz)',
-            const Offset(244, 150),
-            Icons.record_voice_over_rounded,
+        e('laringe', 'Laringe', '(aquí está tu voz)', const Offset(244, 150), Icons.record_voice_over_rounded,
             'En la laringe están las cuerdas vocales: vibran cuando pasa el aire y así produces tu voz.'),
-        e(
-            'traquea',
-            'Tráquea',
-            '(tubo con anillos)',
-            const Offset(244, 232),
-            Icons.linear_scale_rounded,
+        e('traquea', 'Tráquea', '(tubo con anillos)', const Offset(244, 232), Icons.linear_scale_rounded,
             'Tubo reforzado con anillos de cartílago que lleva el aire hacia el pecho y no deja que se aplaste.'),
-        e(
-            'pulmones',
-            'Pulmones',
-            '(se llenan de aire)',
-            const Offset(244, 318),
-            Icons.bubble_chart_rounded,
+        e('pulmones', 'Pulmones', '(se llenan de aire)', const Offset(244, 318), Icons.bubble_chart_rounded,
             'Dos órganos esponjosos que se inflan como globos. Ahí ocurre el intercambio de gases.'),
-        e(
-            'faringe',
-            'Faringe',
-            '(la garganta)',
-            const Offset(660, 78),
-            Icons.swap_vert_rounded,
+        e('faringe', 'Faringe', '(la garganta)', const Offset(660, 78), Icons.swap_vert_rounded,
             'Tubo detrás de la nariz y la boca. Por ella pasan el aire y también la comida.'),
-        e(
-            'bronquios',
-            'Bronquios',
-            '(dos ramas)',
-            const Offset(660, 170),
-            Icons.call_split_rounded,
+        e('bronquios', 'Bronquios', '(dos ramas)', const Offset(660, 170), Icons.call_split_rounded,
             'La tráquea se divide en dos bronquios, uno para cada pulmón, y se ramifican en bronquiolos.'),
-        e(
-            'alveolos',
-            'Alvéolos',
-            '(bolsitas de aire)',
-            const Offset(660, 262),
-            Icons.scatter_plot_rounded,
+        e('alveolos', 'Alvéolos', '(bolsitas de aire)', const Offset(660, 262), Icons.scatter_plot_rounded,
             'Millones de bolsitas al final de los bronquiolos. Ahí el oxígeno pasa a la sangre.',
             color: const Color(0xFFEC407A)),
-        e(
-            'diafragma',
-            'Diafragma',
-            '(músculo para respirar)',
-            const Offset(660, 352),
-            Icons.expand_rounded,
+        e('diafragma', 'Diafragma', '(músculo para respirar)', const Offset(660, 352), Icons.expand_rounded,
             'Músculo con forma de cúpula debajo de los pulmones. Baja al inhalar y sube al exhalar.',
             color: const Color(0xFFC0504D)),
       ],
-      mensajeFinal:
-          'Ya conoces las partes del sistema respiratorio. ¡Sigamos el viaje del aire!',
+      mensajeFinal: 'Ya conoces las partes del sistema respiratorio. ¡Sigamos el viaje del aire!',
     );
   }
 }
@@ -283,8 +197,7 @@ class PantallaRespiratorioExplicacion extends StatelessWidget {
 class PantallaIntercambioGases extends StatefulWidget {
   const PantallaIntercambioGases({super.key});
   @override
-  State<PantallaIntercambioGases> createState() =>
-      _PantallaIntercambioGasesState();
+  State<PantallaIntercambioGases> createState() => _PantallaIntercambioGasesState();
 }
 
 class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
@@ -294,22 +207,10 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
   bool _intento = false, _primer = false;
 
   static const _pasos = [
-    (
-      'El aire llega',
-      'Al inhalar, el aire llega hasta los alvéolos: bolsitas con paredes delgadísimas. Ese aire trae mucho oxígeno (O₂).'
-    ),
-    (
-      'El oxígeno entra',
-      'El oxígeno atraviesa la pared del alvéolo y la del capilar, que están pegaditas, y entra a la sangre.'
-    ),
-    (
-      'Los glóbulos lo llevan',
-      'Los glóbulos rojos atrapan el oxígeno y se ponen de un rojo brillante. ¡La sangre lo lleva a todo el cuerpo!'
-    ),
-    (
-      'El CO₂ sale',
-      'El dióxido de carbono (CO₂) hace el viaje contrario: sale de la sangre al alvéolo, y lo sacas al exhalar.'
-    ),
+    ('El aire llega', 'Al inhalar, el aire llega hasta los alvéolos: bolsitas con paredes delgadísimas. Ese aire trae mucho oxígeno (O₂).'),
+    ('El oxígeno entra', 'El oxígeno atraviesa la pared del alvéolo y la del capilar, que están pegaditas, y entra a la sangre.'),
+    ('Los glóbulos lo llevan', 'Los glóbulos rojos atrapan el oxígeno y se ponen de un rojo brillante. ¡La sangre lo lleva a todo el cuerpo!'),
+    ('El CO₂ sale', 'El dióxido de carbono (CO₂) hace el viaje contrario: sale de la sangre al alvéolo, y lo sacas al exhalar.'),
   ];
 
   static const _pregunta = PreguntaQuiz(
@@ -320,8 +221,7 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
       'Porque los huesos los aplastan',
     ],
     correcta: 0,
-    explicacion:
-        'En el alvéolo hay más oxígeno que en la sangre, así que el oxígeno pasa a la sangre. Con el CO₂ pasa al revés.',
+    explicacion: 'En el alvéolo hay más oxígeno que en la sangre, así que el oxígeno pasa a la sangre. Con el CO₂ pasa al revés.',
   );
 
   @override
@@ -338,27 +238,17 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
           height: 360,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(26),
-            child: Reloj(
-                builder: (_, t) => CustomPaint(
-                    painter: _PintorIntercambio(t, _paso),
-                    size: Size.infinite)),
+            child: Reloj(builder: (_, t) => CustomPaint(painter: _PintorIntercambio(t, _paso), size: Size.infinite)),
           ),
         ),
         const BotonVolverEscena(),
-        const Positioned(
-            left: 64,
-            top: 14,
-            child: EtiquetaSeccion('3. Intercambio de gases')),
-        const Positioned(
-            left: 330,
-            top: 4,
-            child: BannerTitulo('¿Cómo se intercambian los gases?', tam: 22)),
+        const Positioned(left: 64, top: 14, child: EtiquetaSeccion('3. Intercambio de gases')),
+        const Positioned(left: 330, top: 4, child: BannerTitulo('¿Cómo se intercambian los gases?', tam: 22)),
         const Positioned(
           left: 0,
           top: 62,
           child: ZatiConGlobo(
-            texto:
-                'En los pulmones ocurre algo increíble: el aire y la sangre cambian gases. Sigue los 4 pasos y mira la animación.',
+            texto: 'En los pulmones ocurre algo increíble: el aire y la sangre cambian gases. Sigue los 4 pasos y mira la animación.',
             tamZati: 170,
             anchoGlobo: 236,
             altoGlobo: 170,
@@ -377,11 +267,7 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
             color: _azul,
             child: Column(
               children: [
-                Expanded(
-                    child: SingleChildScrollView(
-                        child: Text(_pasos[_paso].$2,
-                            style:
-                                const TextStyle(fontSize: 14, height: 1.3)))),
+                Expanded(child: SingleChildScrollView(child: Text(_pasos[_paso].$2, style: const TextStyle(fontSize: 14, height: 1.3)))),
                 PuntosAvance(
                   total: 4,
                   actual: _paso,
@@ -421,16 +307,12 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
             width: 380,
             child: Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFF8B5CF6), width: 3)),
+              decoration:
+                  BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFF8B5CF6), width: 3)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(_pregunta.pregunta,
-                      style: const TextStyle(
-                          fontSize: 14.5, fontWeight: FontWeight.w700)),
+                  Text(_pregunta.pregunta, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   for (final (posI, i) in ordenOpciones(_pregunta.pregunta, 3).indexed)
                     Padding(
@@ -438,11 +320,7 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
                       child: BotonOpcion(
                         letra: 'ABC'[posI],
                         texto: _pregunta.opciones[i],
-                        estado: _respuesta == i
-                            ? (i == _pregunta.correcta
-                                ? EstadoOpcion.correcta
-                                : EstadoOpcion.incorrecta)
-                            : EstadoOpcion.normal,
+                        estado: _respuesta == i ? (i == _pregunta.correcta ? EstadoOpcion.correcta : EstadoOpcion.incorrecta) : EstadoOpcion.normal,
                         onTap: acerto
                             ? null
                             : () => setState(() {
@@ -468,8 +346,7 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
                       actividad: Actividades.m2Intercambio,
                       estrellas: 2 + (_primer ? 1 : 0),
                       titulo: '¡Intercambio completado!',
-                      mensaje:
-                          'El oxígeno entra a la sangre y el CO₂ sale al aire. ¡Ahora veamos cómo cambia tu respiración!',
+                      mensaje: 'El oxígeno entra a la sangre y el CO₂ sale al aire. ¡Ahora veamos cómo cambia tu respiración!',
                     )
                 : null,
           ),
@@ -479,14 +356,8 @@ class _PantallaIntercambioGasesState extends State<PantallaIntercambioGases> {
             left: 250,
             top: 432,
             child: Text(
-              _vistos.length < 4
-                  ? 'Mira los 4 pasos para continuar.'
-                  : 'Responde la pregunta para continuar.',
-              style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  shadows: [Shadow(blurRadius: 4)]),
+              _vistos.length < 4 ? 'Mira los 4 pasos para continuar.' : 'Responde la pregunta para continuar.',
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)]),
             ),
           ),
       ],
@@ -505,25 +376,19 @@ class _PintorIntercambio extends CustomPainter {
     // Alvéolo
     final alv = Offset(w * 0.33, h * 0.42);
     final ra = h * 0.27 * (1 + 0.04 * math.sin(t * 1.5));
-    c.drawLine(Offset(w * 0.02, h * 0.02), alv + Offset(-ra * 0.6, -ra * 0.6),
-        linea(const Color(0xFFF8BBD0), h * 0.1));
+    c.drawLine(Offset(w * 0.02, h * 0.02), alv + Offset(-ra * 0.6, -ra * 0.6), linea(const Color(0xFFF8BBD0), h * 0.1));
     c.drawCircle(alv, ra, Paint()..color = const Color(0xFFFCE4EC));
     c.drawCircle(alv, ra, linea(const Color(0xFFEC407A), paso == 1 ? 5 : 3));
-    textoEn(c, 'Alvéolo', alv + Offset(0, -ra - 10),
-        tam: 13, color: const Color(0xFFAD1457), fondo: Colors.white);
+    textoEn(c, 'Alvéolo', alv + Offset(0, -ra - 10), tam: 13, color: const Color(0xFFAD1457), fondo: Colors.white);
     // Capilar
     final cap = Rect.fromLTWH(w * 0.66, -10, w * 0.2, h + 20);
-    c.drawRRect(RRect.fromRectAndRadius(cap, Radius.circular(w * 0.1)),
-        Paint()..color = const Color(0xFFFFCDD2));
-    c.drawRRect(RRect.fromRectAndRadius(cap, Radius.circular(w * 0.1)),
-        linea(const Color(0xFFE57373), 2));
-    textoEn(c, 'Capilar', Offset(cap.center.dx, h * 0.06),
-        tam: 13, color: const Color(0xFFC62828), fondo: Colors.white);
+    c.drawRRect(RRect.fromRectAndRadius(cap, Radius.circular(w * 0.1)), Paint()..color = const Color(0xFFFFCDD2));
+    c.drawRRect(RRect.fromRectAndRadius(cap, Radius.circular(w * 0.1)), linea(const Color(0xFFE57373), 2));
+    textoEn(c, 'Capilar', Offset(cap.center.dx, h * 0.06), tam: 13, color: const Color(0xFFC62828), fondo: Colors.white);
     for (var i = 0; i < 5; i++) {
       final y = ((t * 0.12 + i / 5) % 1.0);
       final ox = paso >= 2 ? ((y - 0.15) / 0.6).clamp(0.0, 1.0) : 0.1;
-      final rojo =
-          Color.lerp(const Color(0xFF7E57C2), const Color(0xFFE53935), ox)!;
+      final rojo = Color.lerp(const Color(0xFF7E57C2), const Color(0xFFE53935), ox)!;
       final p = Offset(cap.center.dx, y * h);
       c.drawCircle(p, h * 0.045, Paint()..color = rojo);
       c.drawCircle(p, h * 0.022, Paint()..color = oscurecer(rojo, 0.2));
@@ -532,29 +397,20 @@ class _PintorIntercambio extends CustomPainter {
     for (var i = 0; i < 6; i++) {
       final u = (t * 0.35 + i / 6) % 1.0;
       if (paso == 0) {
-        final p = Offset.lerp(
-            Offset(w * 0.05, h * 0.05),
-            alv +
-                Offset(
-                    math.cos(i * 1.0) * ra * 0.5, math.sin(i * 1.0) * ra * 0.5),
-            u)!;
+        final p = Offset.lerp(Offset(w * 0.05, h * 0.05), alv + Offset(math.cos(i * 1.0) * ra * 0.5, math.sin(i * 1.0) * ra * 0.5), u)!;
         burbujaGas(c, p, h * 0.03, true);
       } else {
-        final o2 = Offset.lerp(alv + Offset(ra * 0.3, -ra * 0.4 + i * 6),
-            Offset(cap.center.dx, h * 0.3 + i * 8), u)!;
+        final o2 = Offset.lerp(alv + Offset(ra * 0.3, -ra * 0.4 + i * 6), Offset(cap.center.dx, h * 0.3 + i * 8), u)!;
         burbujaGas(c, o2, h * 0.03, true);
       }
       if (paso >= 3) {
-        final co2 = Offset.lerp(Offset(cap.center.dx, h * 0.62 + i * 6),
-            alv + Offset(ra * 0.3, ra * 0.3), u)!;
+        final co2 = Offset.lerp(Offset(cap.center.dx, h * 0.62 + i * 6), alv + Offset(ra * 0.3, ra * 0.3), u)!;
         burbujaGas(c, co2, h * 0.032, false);
       }
     }
-    textoEn(c, 'O₂ → sangre', Offset(w * 0.52, h * 0.24),
-        tam: 12.5, color: const Color(0xFF1565C0), fondo: Colors.white);
+    textoEn(c, 'O₂ → sangre', Offset(w * 0.52, h * 0.24), tam: 12.5, color: const Color(0xFF1565C0), fondo: Colors.white);
     if (paso >= 3) {
-      textoEn(c, 'CO₂ → aire', Offset(w * 0.52, h * 0.78),
-          tam: 12.5, color: const Color(0xFF546E7A), fondo: Colors.white);
+      textoEn(c, 'CO₂ → aire', Offset(w * 0.52, h * 0.78), tam: 12.5, color: const Color(0xFF546E7A), fondo: Colors.white);
     }
   }
 
@@ -573,52 +429,20 @@ class PantallaComoCambiaRespiracion extends StatefulWidget {
   /// siguiente experimento.
   final VoidCallback? alTerminar;
   @override
-  State<PantallaComoCambiaRespiracion> createState() =>
-      _PantallaComoCambiaRespiracionState();
+  State<PantallaComoCambiaRespiracion> createState() => _PantallaComoCambiaRespiracionState();
 }
 
-class _PantallaComoCambiaRespiracionState
-    extends State<PantallaComoCambiaRespiracion> {
+class _PantallaComoCambiaRespiracionState extends State<PantallaComoCambiaRespiracion> {
   int _sel = 1;
   final _vistas = <int>{1};
 
   static const _situaciones = [
-    (
-      Icons.bedtime_rounded,
-      'Dormir',
-      14,
-      'Al dormir tu cuerpo descansa y gasta poca energía: respiras despacio y profundo.'
-    ),
-    (
-      Icons.menu_book_rounded,
-      'Leer sentado',
-      20,
-      'En reposo un niño respira unas 18 a 24 veces por minuto.'
-    ),
-    (
-      Icons.directions_walk_rounded,
-      'Caminar',
-      26,
-      'Tus piernas trabajan y piden más oxígeno: respiras un poco más rápido.'
-    ),
-    (
-      Icons.directions_run_rounded,
-      'Correr',
-      42,
-      'Tus músculos necesitan mucho oxígeno y producen más CO₂: ¡respiras rápido y profundo!'
-    ),
-    (
-      Icons.sentiment_very_dissatisfied_rounded,
-      'Un susto',
-      32,
-      'Cuando te asustas o te emocionas, tu cuerpo se prepara para actuar y respiras más rápido.'
-    ),
-    (
-      Icons.landscape_rounded,
-      'Subir una montaña',
-      34,
-      'En lo alto de una montaña el aire tiene menos oxígeno, así que respiras más veces.'
-    ),
+    (Icons.bedtime_rounded, 'Dormir', 14, 'Al dormir tu cuerpo descansa y gasta poca energía: respiras despacio y profundo.'),
+    (Icons.menu_book_rounded, 'Leer sentado', 20, 'En reposo un niño respira unas 18 a 24 veces por minuto.'),
+    (Icons.directions_walk_rounded, 'Caminar', 26, 'Tus piernas trabajan y piden más oxígeno: respiras un poco más rápido.'),
+    (Icons.directions_run_rounded, 'Correr', 42, 'Tus músculos necesitan mucho oxígeno y producen más CO₂: ¡respiras rápido y profundo!'),
+    (Icons.sentiment_very_dissatisfied_rounded, 'Un susto', 32, 'Cuando te asustas o te emocionas, tu cuerpo se prepara para actuar y respiras más rápido.'),
+    (Icons.landscape_rounded, 'Subir una montaña', 34, 'En lo alto de una montaña el aire tiene menos oxígeno, así que respiras más veces.'),
   ];
 
   @override
@@ -630,20 +454,13 @@ class _PantallaComoCambiaRespiracionState
       colorVelo: _azul,
       children: [
         const BotonVolverEscena(),
-        Positioned(
-            left: 64,
-            top: 14,
-            child: EtiquetaSeccion(widget.alTerminar == null ? '4. Tu respiración' : 'Laboratorio · Observa')),
-        const Positioned(
-            left: 320,
-            top: 4,
-            child: BannerTitulo('¿Cómo cambia tu respiración?', tam: 22)),
+        Positioned(left: 64, top: 14, child: EtiquetaSeccion(widget.alTerminar == null ? '4. Tu respiración' : 'Laboratorio · Observa')),
+        const Positioned(left: 320, top: 4, child: BannerTitulo('¿Cómo cambia tu respiración?', tam: 22)),
         const Positioned(
           left: 0,
           top: 62,
           child: ZatiConGlobo(
-            texto:
-                'Tu respiración no siempre es igual: cambia según lo que haces y lo que sientes. ¡Toca cada situación!',
+            texto: 'Tu respiración no siempre es igual: cambia según lo que haces y lo que sientes. ¡Toca cada situación!',
             tamZati: 165,
             anchoGlobo: 236,
             altoGlobo: 160,
@@ -657,35 +474,23 @@ class _PantallaComoCambiaRespiracionState
           width: 300,
           height: 360,
           child: Container(
-            decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
-                border: Border.all(color: _azul, width: 4)),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(26), border: Border.all(color: _azul, width: 4)),
             child: Column(
               children: [
                 Expanded(
                   child: Reloj(
                     builder: (_, t) => CustomPaint(
                       size: Size.infinite,
-                      painter: PintorRespiratorio(
-                          t, const Rect.fromLTWH(40, 6, 210, 290),
-                          periodo: periodo),
+                      painter: PintorRespiratorio(t, const Rect.fromLTWH(40, 6, 210, 290), periodo: periodo),
                     ),
                   ),
                 ),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 6),
-                  decoration: const BoxDecoration(
-                      color: _azul,
-                      borderRadius:
-                          BorderRadius.vertical(bottom: Radius.circular(20))),
+                  decoration: const BoxDecoration(color: _azul, borderRadius: BorderRadius.vertical(bottom: Radius.circular(20))),
                   child: Text('🌬️ ≈ $rpm respiraciones por minuto',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 16)),
+                      textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16)),
                 ),
               ],
             ),
@@ -707,32 +512,21 @@ class _PantallaComoCambiaRespiracionState
                   }),
                   child: Container(
                     width: 144,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
                     decoration: BoxDecoration(
                       color: i == _sel ? _azul : Colors.white,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          color: _vistas.contains(i) ? _azul : Colors.black12,
-                          width: 2),
+                      border: Border.all(color: _vistas.contains(i) ? _azul : Colors.black12, width: 2),
                     ),
                     child: Row(
                       children: [
-                        Icon(_situaciones[i].$1,
-                            color: i == _sel ? Colors.white : _azul, size: 24),
+                        Icon(_situaciones[i].$1, color: i == _sel ? Colors.white : _azul, size: 24),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(_situaciones[i].$2,
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13.5,
-                                  color: i == _sel
-                                      ? Colors.white
-                                      : ColoresJuego.texto)),
+                              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: i == _sel ? Colors.white : ColoresJuego.texto)),
                         ),
-                        if (_vistas.contains(i) && i != _sel)
-                          const Icon(Icons.check_circle_rounded,
-                              size: 16, color: ColoresJuego.correcto),
+                        if (_vistas.contains(i) && i != _sel) const Icon(Icons.check_circle_rounded, size: 16, color: ColoresJuego.correcto),
                       ],
                     ),
                   ),
@@ -749,9 +543,7 @@ class _PantallaComoCambiaRespiracionState
             titulo: nombre,
             icono: icono,
             color: const Color(0xFF8B5CF6),
-            child: SingleChildScrollView(
-                child: Text(texto,
-                    style: const TextStyle(fontSize: 14.5, height: 1.3))),
+            child: SingleChildScrollView(child: Text(texto, style: const TextStyle(fontSize: 14.5, height: 1.3))),
           ),
         ),
         Positioned(
@@ -759,11 +551,7 @@ class _PantallaComoCambiaRespiracionState
           top: 432,
           child: Text(
             'Situaciones vistas: ${_vistas.length}/${_situaciones.length}',
-            style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-                shadows: [Shadow(blurRadius: 4)]),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)]),
           ),
         ),
         Positioned(
@@ -771,15 +559,14 @@ class _PantallaComoCambiaRespiracionState
           top: 422,
           child: BotonSiguiente(
             texto: widget.alTerminar == null ? 'Siguiente' : 'Al experimento',
-            onTap: widget.alTerminar ?? () => terminarPaso(
-              context,
-              actividad: Actividades.m2Respiracion,
-              estrellas:
-                  estrellasPorExploracion(_vistas.length, _situaciones.length),
-              titulo: '¡Tu respiración cambia!',
-              mensaje:
-                  'Respiras más rápido cuando tu cuerpo necesita más oxígeno. ¡Ahora veamos cómo influye el ambiente!',
-            ),
+            onTap: widget.alTerminar ??
+                () => terminarPaso(
+                      context,
+                      actividad: Actividades.m2Respiracion,
+                      estrellas: estrellasPorExploracion(_vistas.length, _situaciones.length),
+                      titulo: '¡Tu respiración cambia!',
+                      mensaje: 'Respiras más rápido cuando tu cuerpo necesita más oxígeno. ¡Ahora veamos cómo influye el ambiente!',
+                    ),
           ),
         ),
       ],
@@ -802,37 +589,23 @@ class PantallaAmbienteRespiracion extends StatelessWidget {
         textoZati:
             'El aire que respiras no siempre está limpio. Lo que hay a tu alrededor puede ayudar o dañar a tus pulmones. Toca cada tarjeta para descubrir cómo.',
         grupos: [
-          GrupoTarjetas('Te ayudan a respirar mejor', ColoresJuego.correcto,
-              Icons.thumb_up_rounded, [
-            TarjetaInfo(Icons.park_rounded, 'Árboles y plantas',
-                'Producen oxígeno y limpian el aire. ¡Cuídalos y siembra uno!'),
-            TarjetaInfo(Icons.sports_soccer_rounded, 'Jugar al aire libre',
-                'En parques con árboles el aire suele estar más limpio.'),
-            TarjetaInfo(Icons.window_rounded, 'Ventilar tu casa',
-                'Abrir las ventanas cambia el aire y saca el polvo y los microbios.'),
-            TarjetaInfo(Icons.smoke_free_rounded, 'Lugares sin humo',
-                'Así tus pulmones no reciben sustancias dañinas.'),
+          GrupoTarjetas('Te ayudan a respirar mejor', ColoresJuego.correcto, Icons.thumb_up_rounded, [
+            TarjetaInfo(Icons.park_rounded, 'Árboles y plantas', 'Producen oxígeno y limpian el aire. ¡Cuídalos y siembra uno!'),
+            TarjetaInfo(Icons.sports_soccer_rounded, 'Jugar al aire libre', 'En parques con árboles el aire suele estar más limpio.'),
+            TarjetaInfo(Icons.window_rounded, 'Ventilar tu casa', 'Abrir las ventanas cambia el aire y saca el polvo y los microbios.'),
+            TarjetaInfo(Icons.smoke_free_rounded, 'Lugares sin humo', 'Así tus pulmones no reciben sustancias dañinas.'),
           ]),
-          GrupoTarjetas('Dañan o dificultan tu respiración',
-              ColoresJuego.incorrecto, Icons.warning_rounded, [
-            TarjetaInfo(Icons.smoking_rooms_rounded, 'Humo de cigarro',
-                'Daña los alvéolos y los bronquios, aunque solo lo respires cerca de alguien.'),
+          GrupoTarjetas('Dañan o dificultan tu respiración', ColoresJuego.incorrecto, Icons.warning_rounded, [
+            TarjetaInfo(Icons.smoking_rooms_rounded, 'Humo de cigarro', 'Daña los alvéolos y los bronquios, aunque solo lo respires cerca de alguien.'),
+            TarjetaInfo(Icons.directions_car_rounded, 'Humo de autos y fábricas', 'La contaminación irrita los pulmones y puede causar tos y asma.'),
             TarjetaInfo(
-                Icons.directions_car_rounded,
-                'Humo de autos y fábricas',
-                'La contaminación irrita los pulmones y puede causar tos y asma.'),
-            TarjetaInfo(Icons.local_fire_department_rounded, 'Quemar basura',
-                'El humo de la quema y de los incendios tiene partículas que dañan los pulmones.'),
-            TarjetaInfo(Icons.grain_rounded, 'Polvo y polen',
-                'Pueden causar estornudos y alergias. Tu nariz los atrapa, ¡por eso estornudas!'),
-            TarjetaInfo(Icons.ac_unit_rounded, 'Aire muy frío',
-                'Puede irritar la garganta. Cubrir nariz y boca con una bufanda ayuda.'),
-            TarjetaInfo(Icons.landscape_rounded, 'Mucha altura',
-                'En lo alto de las montañas hay menos oxígeno y te cansas más rápido.'),
+                Icons.local_fire_department_rounded, 'Quemar basura', 'El humo de la quema y de los incendios tiene partículas que dañan los pulmones.'),
+            TarjetaInfo(Icons.grain_rounded, 'Polvo y polen', 'Pueden causar estornudos y alergias. Tu nariz los atrapa, ¡por eso estornudas!'),
+            TarjetaInfo(Icons.ac_unit_rounded, 'Aire muy frío', 'Puede irritar la garganta. Cubrir nariz y boca con una bufanda ayuda.'),
+            TarjetaInfo(Icons.landscape_rounded, 'Mucha altura', 'En lo alto de las montañas hay menos oxígeno y te cansas más rápido.'),
           ]),
         ],
-        mensajeFinal:
-            '¡Ya sabes cómo el ambiente cambia tu respiración! Hora del video.',
+        mensajeFinal: '¡Ya sabes cómo el ambiente cambia tu respiración! Hora del video.',
       );
 }
 
@@ -875,18 +648,14 @@ class EtiquetarPartes extends StatefulWidget {
   State<EtiquetarPartes> createState() => _EtiquetarPartesState();
 }
 
-class _EtiquetarPartesState extends State<EtiquetarPartes>
-    with SingleTickerProviderStateMixin {
-  late final List<String?> _colocadas =
-      List.filled(widget.ranuras.length, null);
+class _EtiquetarPartesState extends State<EtiquetarPartes> with SingleTickerProviderStateMixin {
+  late final List<String?> _colocadas = List.filled(widget.ranuras.length, null);
   final _correctas = <int>{};
   final _malas = <int>{};
   int _errores = 0;
   bool _listo = false;
-  late final List<String> _orden = [for (final r in widget.ranuras) r.id]
-    ..shuffle(math.Random(7));
-  late final AnimationController _temblor = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 450));
+  late final List<String> _orden = [for (final r in widget.ranuras) r.id]..shuffle(math.Random(7));
+  late final AnimationController _temblor = AnimationController(vsync: this, duration: const Duration(milliseconds: 450));
 
   @override
   void dispose() {
@@ -934,15 +703,9 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
           color: const Color(0xFFFFF8E6),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: widget.color, width: 2),
-          boxShadow: [
-            BoxShadow(
-                color: Colors.black.withValues(alpha: flotando ? 0.3 : 0.15),
-                blurRadius: flotando ? 12 : 3,
-                offset: const Offset(0, 2))
-          ],
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: flotando ? 0.3 : 0.15), blurRadius: flotando ? 12 : 3, offset: const Offset(0, 2))],
         ),
-        child: TextoSinCortar(widget.nombres[id]!,
-            tam: 14.5, alineacion: TextAlign.center, color: ColoresJuego.texto),
+        child: TextoSinCortar(widget.nombres[id]!, tam: 14.5, alineacion: TextAlign.center, color: ColoresJuego.texto),
       );
 
   @override
@@ -957,14 +720,7 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
         children: [
           Positioned.fill(child: widget.fondo),
           Conectores([
-            for (final r in widget.ranuras)
-              (
-                r.pos.dx > r.punto.dx
-                    ? r.pos + const Offset(0, 20)
-                    : r.pos + const Offset(130, 20),
-                r.punto,
-                widget.color
-              ),
+            for (final r in widget.ranuras) (r.pos.dx > r.punto.dx ? r.pos + const Offset(0, 20) : r.pos + const Offset(130, 20), r.punto, widget.color),
           ], animar: false),
           for (var i = 0; i < widget.ranuras.length; i++) _ranura(i),
           Positioned.fromRect(
@@ -988,29 +744,17 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
                         dragAnchorStrategy: pointerDragAnchorStrategy,
                         feedback: Material(
                           color: Colors.transparent,
-                          child: Transform.translate(
-                              offset: const Offset(-59, -18),
-                              child: _tarjeta(id, flotando: true)),
+                          child: Transform.translate(offset: const Offset(-59, -18), child: _tarjeta(id, flotando: true)),
                         ),
-                        childWhenDragging:
-                            Opacity(opacity: 0.3, child: _tarjeta(id)),
+                        childWhenDragging: Opacity(opacity: 0.3, child: _tarjeta(id)),
                         child: _tarjeta(id),
                       ),
                     if (disponibles.isEmpty && !_listo)
                       Tooltip(
                         message: 'Comprobar etiquetas',
-                        child: BotonJuego(
-                            texto: 'Comprobar',
-                            icono: Icons.check_circle_rounded,
-                            color: const Color(0xFFF5B400),
-                            onTap: _comprobar),
+                        child: BotonJuego(texto: 'Comprobar', icono: Icons.check_circle_rounded, color: const Color(0xFFF5B400), onTap: _comprobar),
                       ),
-                    if (_listo)
-                      const Text('¡Todo correcto! 🎉',
-                          style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: ColoresJuego.correcto)),
+                    if (_listo) const Text('¡Todo correcto! 🎉', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ColoresJuego.correcto)),
                   ],
                 ),
               ),
@@ -1025,22 +769,14 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
     final r = widget.ranuras[i];
     final colocado = _colocadas[i];
     final estado = _correctas.contains(i) ? 1 : (_malas.contains(i) ? -1 : 0);
-    final color = estado == 1
-        ? ColoresJuego.correcto
-        : (estado == -1 ? ColoresJuego.incorrecto : widget.color);
+    final color = estado == 1 ? ColoresJuego.correcto : (estado == -1 ? ColoresJuego.incorrecto : widget.color);
     return Positioned(
       left: r.pos.dx,
       top: r.pos.dy,
       child: AnimatedBuilder(
         animation: _temblor,
         builder: (_, child) => Transform.translate(
-          offset: Offset(
-              estado == -1
-                  ? math.sin(_temblor.value * math.pi * 6) *
-                      8 *
-                      (1 - _temblor.value)
-                  : 0,
-              0),
+          offset: Offset(estado == -1 ? math.sin(_temblor.value * math.pi * 6) * 8 * (1 - _temblor.value) : 0, 0),
           child: child,
         ),
         child: DragTarget<String>(
@@ -1051,23 +787,15 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
             _colocadas[i] = d.data;
           }),
           builder: (context, candidatos, _) => GestureDetector(
-            onTap: colocado != null && !_correctas.contains(i)
-                ? () => setState(() => _colocadas[i] = null)
-                : null,
+            onTap: colocado != null && !_correctas.contains(i) ? () => setState(() => _colocadas[i] = null) : null,
             child: Container(
               width: 130,
               height: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: colocado == null
-                    ? Colors.white
-                        .withValues(alpha: candidatos.isNotEmpty ? 1 : 0.8)
-                    : aclarar(color, 0.85),
+                color: colocado == null ? Colors.white.withValues(alpha: candidatos.isNotEmpty ? 1 : 0.8) : aclarar(color, 0.85),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                    color:
-                        candidatos.isNotEmpty ? const Color(0xFFFFAA00) : color,
-                    width: colocado == null ? 2 : 3),
+                border: Border.all(color: candidatos.isNotEmpty ? const Color(0xFFFFAA00) : color, width: colocado == null ? 2 : 3),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1076,26 +804,14 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
                     Padding(
                       padding: const EdgeInsets.only(right: 4),
                       child: CircleAvatar(
-                          radius: 10,
-                          backgroundColor: color,
-                          child: Text('${r.numero}',
-                              style: const TextStyle(
-                                  fontSize: 11, color: Colors.white))),
+                          radius: 10, backgroundColor: color, child: Text('${r.numero}', style: const TextStyle(fontSize: 11, color: Colors.white))),
                     ),
                   Flexible(
-                    child: Text(
-                        colocado == null ? '?' : widget.nombres[colocado]!,
+                    child: Text(colocado == null ? '?' : widget.nombres[colocado]!,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w700,
-                            color: colocado == null
-                                ? Colors.black26
-                                : ColoresJuego.texto)),
+                        style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: colocado == null ? Colors.black26 : ColoresJuego.texto)),
                   ),
-                  if (estado == 1)
-                    const Icon(Icons.check_circle_rounded,
-                        size: 18, color: ColoresJuego.correcto),
+                  if (estado == 1) const Icon(Icons.check_circle_rounded, size: 18, color: ColoresJuego.correcto),
                 ],
               ),
             ),
@@ -1112,11 +828,7 @@ class _EtiquetarPartesState extends State<EtiquetarPartes>
 
 class RelacionarFunciones extends StatefulWidget {
   const RelacionarFunciones(
-      {super.key,
-      required this.parejas,
-      required this.onCompleto,
-      this.color = _azul,
-      this.titulo = 'Relaciona cada parte con su función'});
+      {super.key, required this.parejas, required this.onCompleto, this.color = _azul, this.titulo = 'Relaciona cada parte con su función'});
   final List<(String, String)> parejas;
   final ValueChanged<int> onCompleto;
   final Color color;
@@ -1126,8 +838,7 @@ class RelacionarFunciones extends StatefulWidget {
 }
 
 class _RelacionarFuncionesState extends State<RelacionarFunciones> {
-  late final List<int> _derecha = List.generate(widget.parejas.length, (i) => i)
-    ..shuffle(math.Random(5));
+  late final List<int> _derecha = List.generate(widget.parejas.length, (i) => i)..shuffle(math.Random(5));
   final Map<int, int> _uniones = {}; // parte -> función
   int? _parte;
   final _bien = <int>{};
@@ -1172,22 +883,14 @@ class _RelacionarFuncionesState extends State<RelacionarFunciones> {
             top: 66,
             width: 600,
             child: Text(_mensaje ?? 'Toca una parte y después toca su función.',
-                style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                    shadows: [Shadow(blurRadius: 4)])),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)])),
           ),
           Positioned.fill(
             child: IgnorePointer(
               child: CustomPaint(
                 painter: _PintorUniones([
                   for (final e in _uniones.entries)
-                    (
-                      Offset(420, 100 + e.key * alto + alto / 2),
-                      Offset(480,
-                          100 + _derecha.indexOf(e.value) * alto + alto / 2)
-                    ),
+                    (Offset(420, 100 + e.key * alto + alto / 2), Offset(480, 100 + _derecha.indexOf(e.value) * alto + alto / 2)),
                 ], widget.color),
               ),
             ),
@@ -1199,13 +902,8 @@ class _RelacionarFuncionesState extends State<RelacionarFunciones> {
               width: 170,
               height: alto - 6,
               child: Rebote(
-                onTap:
-                    _bien.contains(i) ? null : () => setState(() => _parte = i),
-                child: _caja(
-                    widget.parejas[i].$1,
-                    _bien.contains(i) ? ColoresJuego.correcto : widget.color,
-                    _parte == i,
-                    grande: true),
+                onTap: _bien.contains(i) ? null : () => setState(() => _parte = i),
+                child: _caja(widget.parejas[i].$1, _bien.contains(i) ? ColoresJuego.correcto : widget.color, _parte == i, grande: true),
               ),
             ),
           for (var j = 0; j < n; j++)
@@ -1215,15 +913,8 @@ class _RelacionarFuncionesState extends State<RelacionarFunciones> {
               width: 374,
               height: alto - 6,
               child: Rebote(
-                onTap: _bien.contains(_derecha[j])
-                    ? null
-                    : () => _tocarFuncion(_derecha[j]),
-                child: _caja(
-                    widget.parejas[_derecha[j]].$2,
-                    _bien.contains(_derecha[j])
-                        ? ColoresJuego.correcto
-                        : const Color(0xFF8B5CF6),
-                    false),
+                onTap: _bien.contains(_derecha[j]) ? null : () => _tocarFuncion(_derecha[j]),
+                child: _caja(widget.parejas[_derecha[j]].$2, _bien.contains(_derecha[j]) ? ColoresJuego.correcto : const Color(0xFF8B5CF6), false),
               ),
             ),
         ],
@@ -1231,8 +922,7 @@ class _RelacionarFuncionesState extends State<RelacionarFunciones> {
     );
   }
 
-  Widget _caja(String texto, Color color, bool activa, {bool grande = false}) =>
-      AnimatedContainer(
+  Widget _caja(String texto, Color color, bool activa, {bool grande = false}) => AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 10),
         alignment: grande ? Alignment.center : Alignment.centerLeft,
@@ -1245,10 +935,7 @@ class _RelacionarFuncionesState extends State<RelacionarFunciones> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: grande ? TextAlign.center : TextAlign.left,
-            style: TextStyle(
-                fontSize: grande ? 16 : 13,
-                fontWeight: grande ? FontWeight.w700 : FontWeight.w600,
-                height: 1.1)),
+            style: TextStyle(fontSize: grande ? 16 : 13, fontWeight: grande ? FontWeight.w700 : FontWeight.w600, height: 1.1)),
       );
 }
 
@@ -1313,8 +1000,7 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
       'Porque los pulmones se hicieron más pequeños',
     ],
     correcta: 0,
-    explicacion:
-        'Al moverte, tu cuerpo usa más oxígeno; por eso respiras más rápido para obtenerlo y sacar el CO₂.',
+    explicacion: 'Al moverte, tu cuerpo usa más oxígeno; por eso respiras más rápido para obtenerlo y sacar el CO₂.',
   );
 
   @override
@@ -1390,8 +1076,8 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
                   Icon(Icons.help_rounded, color: _azul, size: 30),
                   SizedBox(width: 8),
                   Expanded(
-                    child: Text('Pregunta: ¿tu respiración cambia según lo que haces?',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: _azul)),
+                    child:
+                        Text('Pregunta: ¿tu respiración cambia según lo que haces?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: _azul)),
                   ),
                 ]),
                 const SizedBox(height: 10),
@@ -1448,16 +1134,10 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
     if (_etapa == -2) return _pantallaHipotesis();
     if (_etapa == -1) return PantallaComoCambiaRespiracion(alTerminar: () => setState(() => _etapa = 0));
     final hijos = <Widget>[];
-    final titulos = [
-      '1. Arma el recorrido',
-      '2. Simula la respiración',
-      '3. Compara y analiza'
-    ];
+    final titulos = ['1. Arma el recorrido', '2. Simula la respiración', '3. Compara y analiza'];
     if (_etapa == 0) {
       hijos.add(EtiquetarPartes(
-        fondo: Reloj(
-            builder: (_, t) =>
-                CustomPaint(painter: PintorRespiratorio(t, _rLab))),
+        fondo: Reloj(builder: (_, t) => CustomPaint(painter: PintorRespiratorio(t, _rLab))),
         color: _azul,
         nombres: const {
           'nariz': 'Nariz',
@@ -1469,23 +1149,13 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
           'alveolos': 'Alvéolos',
         },
         ranuras: [
-          Ranura('nariz', const Offset(226, 80), puntoResp(_rLab, 'nariz'),
-              numero: 1),
-          Ranura('faringe', const Offset(226, 136), puntoResp(_rLab, 'faringe'),
-              numero: 2),
-          Ranura('laringe', const Offset(226, 192), puntoResp(_rLab, 'laringe'),
-              numero: 3),
-          Ranura('traquea', const Offset(226, 248), puntoResp(_rLab, 'traquea'),
-              numero: 4),
-          Ranura('bronquios', const Offset(626, 186),
-              puntoResp(_rLab, 'bronquios'),
-              numero: 5),
-          Ranura('bronquiolos', const Offset(626, 254),
-              puntoResp(_rLab, 'bronquiolos'),
-              numero: 6),
-          Ranura(
-              'alveolos', const Offset(626, 322), puntoResp(_rLab, 'alveolos'),
-              numero: 7),
+          Ranura('nariz', const Offset(226, 80), puntoResp(_rLab, 'nariz'), numero: 1),
+          Ranura('faringe', const Offset(226, 136), puntoResp(_rLab, 'faringe'), numero: 2),
+          Ranura('laringe', const Offset(226, 192), puntoResp(_rLab, 'laringe'), numero: 3),
+          Ranura('traquea', const Offset(226, 248), puntoResp(_rLab, 'traquea'), numero: 4),
+          Ranura('bronquios', const Offset(626, 186), puntoResp(_rLab, 'bronquios'), numero: 5),
+          Ranura('bronquiolos', const Offset(626, 254), puntoResp(_rLab, 'bronquiolos'), numero: 6),
+          Ranura('alveolos', const Offset(626, 322), puntoResp(_rLab, 'alveolos'), numero: 7),
         ],
         bandeja: const Rect.fromLTWH(10, 310, 350, 160),
         onCompleto: (e) => setState(() {
@@ -1501,10 +1171,7 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
           width: 340,
           height: 400,
           child: Container(
-            decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
-                border: Border.all(color: _azul, width: 4)),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(26), border: Border.all(color: _azul, width: 4)),
             child: Reloj(
               builder: (_, t) => CustomPaint(
                 painter: _PintorSimulacion(t, _aire, _inhalando),
@@ -1521,9 +1188,7 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               PanelInfo(
-                titulo: _inhalando
-                    ? 'Inhalando…'
-                    : (_aire > 0.05 ? 'Exhalando…' : 'Listo para respirar'),
+                titulo: _inhalando ? 'Inhalando…' : (_aire > 0.05 ? 'Exhalando…' : 'Listo para respirar'),
                 icono: Icons.air_rounded,
                 color: _azul,
                 child: Text(
@@ -1535,21 +1200,14 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
               ),
               const SizedBox(height: 10),
               Text('Aire en los pulmones: ${(_aire * 100).round()} %',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                      shadows: [Shadow(blurRadius: 4)])),
+                  style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)])),
               const SizedBox(height: 4),
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                      value: _aire, minHeight: 14, color: _azul)),
+              ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: _aire, minHeight: 14, color: _azul)),
               const SizedBox(height: 10),
               Listener(
                 onPointerDown: (_) {
                   setState(() => _inhalando = true);
-                  _timer ??= Timer.periodic(
-                      const Duration(milliseconds: 50), (_) => _simTick());
+                  _timer ??= Timer.periodic(const Duration(milliseconds: 50), (_) => _simTick());
                 },
                 onPointerUp: (_) => setState(() => _inhalando = false),
                 onPointerCancel: (_) => setState(() => _inhalando = false),
@@ -1562,24 +1220,14 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
                       borderRadius: BorderRadius.circular(22),
                       border: Border.all(color: _azul, width: 3),
                     ),
-                    child: Text(
-                        _inhalando
-                            ? 'Inhalando…'
-                            : 'Mantén presionado: INHALAR',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                            color: _inhalando ? Colors.white : _azul)),
+                    child: Text(_inhalando ? 'Inhalando…' : 'Mantén presionado: INHALAR',
+                        textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: _inhalando ? Colors.white : _azul)),
                   ),
                 ),
               ),
               const SizedBox(height: 8),
               Text('Respiraciones completas: $_respiraciones/3',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                      shadows: [Shadow(blurRadius: 4)])),
+                  style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.white, shadows: [Shadow(blurRadius: 4)])),
               const SizedBox(height: 8),
               if (_respiraciones >= 3)
                 BotonJuego(
@@ -1604,10 +1252,7 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
         height: 350,
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: _azul, width: 4)),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24), border: Border.all(color: _azul, width: 4)),
           child: Center(child: SingleChildScrollView(child: _comparar())),
         ),
       ));
@@ -1624,10 +1269,8 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
       children: [
         ...hijos,
         const BotonVolverEscena(),
-        const Positioned(
-            left: 64, top: 14, child: EtiquetaSeccion('Laboratorio')),
-        Positioned(
-            left: 300, top: 4, child: BannerTitulo(titulos[_etapa], tam: 22)),
+        const Positioned(left: 64, top: 14, child: EtiquetaSeccion('Laboratorio')),
+        Positioned(left: 300, top: 4, child: BannerTitulo(titulos[_etapa], tam: 22)),
         Positioned(
           left: 0,
           top: 62,
@@ -1649,11 +1292,9 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
               onTap: () => terminarPaso(
                 context,
                 actividad: Actividades.m2Lab,
-                estrellas:
-                    1 + (_erroresRecorrido == 0 ? 1 : 0) + (_primer ? 1 : 0),
+                estrellas: 1 + (_erroresRecorrido == 0 ? 1 : 0) + (_primer ? 1 : 0),
                 titulo: '¡Laboratorio completado!',
-                mensaje:
-                    'Armaste el recorrido del aire, simulaste la respiración y comprobaste que respiras más rápido al moverte.',
+                mensaje: 'Armaste el recorrido del aire, simulaste la respiración y comprobaste que respiras más rápido al moverte.',
               ),
             ),
           ),
@@ -1662,20 +1303,13 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
   }
 
   Widget _comparar() {
-    Widget medir(
-            int? valor, String titulo, VoidCallback alGuardar, int ejemplo) =>
-        Column(
+    Widget medir(int? valor, String titulo, VoidCallback alGuardar, int ejemplo) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(titulo,
-                textAlign: TextAlign.center,
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            Text(titulo, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             if (_restante > 0) ...[
-              Text('$_restante s · $_cuenta respiraciones',
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w700)),
+              Text('$_restante s · $_cuenta respiraciones', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               Tooltip(
                 message: 'Contar respiración',
@@ -1691,32 +1325,12 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
                 ),
               ),
             ] else ...[
-              if (valor != null)
-                Text('$valor respiraciones por minuto',
-                    style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        color: _azul)),
+              if (valor != null) Text('$valor respiraciones por minuto', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: _azul)),
               const SizedBox(height: 6),
-              Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    BotonJuego(
-                        texto: valor == null
-                            ? 'Contar 30 segundos'
-                            : 'Contar otra vez',
-                        icono: Icons.timer_rounded,
-                        color: _azul,
-                        onTap: _contar),
-                    if (valor != null)
-                      BotonJuego(
-                          texto: 'Guardar',
-                          icono: Icons.check_rounded,
-                          color: const Color(0xFF2DB84C),
-                          onTap: alGuardar),
-                  ]),
+              Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
+                BotonJuego(texto: valor == null ? 'Contar 30 segundos' : 'Contar otra vez', icono: Icons.timer_rounded, color: _azul, onTap: _contar),
+                if (valor != null) BotonJuego(texto: 'Guardar', icono: Icons.check_rounded, color: const Color(0xFF2DB84C), onTap: alGuardar),
+              ]),
               TextButton(
                 onPressed: () => setState(() {
                   if (_sub == 0) {
@@ -1732,60 +1346,36 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
         );
     switch (_sub) {
       case 0:
-        return medir(
-            _rReposo,
-            'En reposo: siéntate tranquilo y cuenta cuántas veces inhalas en 30 segundos.',
-            () => setState(() => _sub = 1),
-            20);
+        return medir(_rReposo, 'En reposo: siéntate tranquilo y cuenta cuántas veces inhalas en 30 segundos.', () => setState(() => _sub = 1), 20);
       case 1:
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.sports_gymnastics_rounded,
-                size: 90, color: Color(0xFFFF6B3D)),
-            const Text('Ahora salta en tu lugar durante 30 segundos.',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            const Icon(Icons.sports_gymnastics_rounded, size: 90, color: Color(0xFFFF6B3D)),
+            const Text('Ahora salta en tu lugar durante 30 segundos.', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            BotonJuego(
-                texto: 'Ya me moví',
-                icono: Icons.arrow_forward_rounded,
-                color: const Color(0xFFFF6B3D),
-                onTap: () => setState(() => _sub = 2)),
+            BotonJuego(texto: 'Ya me moví', icono: Icons.arrow_forward_rounded, color: const Color(0xFFFF6B3D), onTap: () => setState(() => _sub = 2)),
           ],
         );
       case 2:
-        return medir(
-            _rDespues,
-            'Después de moverte: cuenta otra vez tus respiraciones durante 30 segundos.',
-            () => setState(() => _sub = 3),
-            36);
+        return medir(_rDespues, 'Después de moverte: cuenta otra vez tus respiraciones durante 30 segundos.', () => setState(() => _sub = 3), 36);
       default:
         final r = _rReposo ?? 0, d = _rDespues ?? 0;
         final acerto = _respuesta == _pregunta.correcta;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-                width: 180,
-                height: 200,
-                child: CustomPaint(
-                    painter: _PintorBarras2(r.toDouble(), d.toDouble()))),
+            SizedBox(width: 180, height: 200, child: CustomPaint(painter: _PintorBarras2(r.toDouble(), d.toDouble()))),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                      d > r
-                          ? 'Pasaste de $r a $d respiraciones por minuto.'
-                          : 'Tus respiraciones no aumentaron. ¿Te moviste lo suficiente?',
-                      style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w700)),
+                  Text(d > r ? 'Pasaste de $r a $d respiraciones por minuto.' : 'Tus respiraciones no aumentaron. ¿Te moviste lo suficiente?',
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
-                  Text(_pregunta.pregunta,
-                      style: const TextStyle(
-                          fontSize: 14.5, fontWeight: FontWeight.w700)),
+                  Text(_pregunta.pregunta, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   for (final (posI, i) in ordenOpciones(_pregunta.pregunta, 3).indexed)
                     Padding(
@@ -1793,11 +1383,7 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
                       child: BotonOpcion(
                         letra: 'ABC'[posI],
                         texto: _pregunta.opciones[i],
-                        estado: _respuesta == i
-                            ? (i == _pregunta.correcta
-                                ? EstadoOpcion.correcta
-                                : EstadoOpcion.incorrecta)
-                            : EstadoOpcion.normal,
+                        estado: _respuesta == i ? (i == _pregunta.correcta ? EstadoOpcion.correcta : EstadoOpcion.incorrecta) : EstadoOpcion.normal,
                         onTap: acerto
                             ? null
                             : () => setState(() {
@@ -1810,23 +1396,15 @@ class _PantallaLabRespiracionState extends State<PantallaLabRespiracion> {
                       ),
                     ),
                   if (_respuesta != null)
-                    Text(
-                        acerto
-                            ? '✅ ${_pregunta.explicacion}'
-                            : '🤔 ¡Inténtalo otra vez!',
-                        style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: acerto
-                                ? ColoresJuego.correcto
-                                : ColoresJuego.incorrecto)),
+                    Text(acerto ? '✅ ${_pregunta.explicacion}' : '🤔 ¡Inténtalo otra vez!',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: acerto ? ColoresJuego.correcto : ColoresJuego.incorrecto)),
                   // Conclusión: ¿se comprobó la hipótesis?
                   if (acerto && _hipotesis != null)
                     Container(
                       margin: const EdgeInsets.only(top: 6),
                       padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                          color: _hipotesis == 0 ? const Color(0xFFE8F5E9) : const Color(0xFFFFF3E0), borderRadius: BorderRadius.circular(12)),
+                      decoration:
+                          BoxDecoration(color: _hipotesis == 0 ? const Color(0xFFE8F5E9) : const Color(0xFFFFF3E0), borderRadius: BorderRadius.circular(12)),
                       child: Text(
                           _hipotesis == 0
                               ? '🔬 Conclusión: tu hipótesis se comprobó. Respiras más rápido cuando te mueves.'
@@ -1856,8 +1434,7 @@ class _PintorSimulacion extends CustomPainter {
       for (final lado in [-1.0, 1.0]) {
         final p = Path()
           ..moveTo(s.width / 2 + lado * 8, y)
-          ..quadraticBezierTo(s.width / 2 + lado * s.width * 0.46 * abre,
-              y - 18, s.width / 2 + lado * s.width * 0.42 * abre, y + 26);
+          ..quadraticBezierTo(s.width / 2 + lado * s.width * 0.46 * abre, y - 18, s.width / 2 + lado * s.width * 0.42 * abre, y + 26);
         c.drawPath(p, linea(const Color(0xFFE6D3C3), 7));
       }
     }
@@ -1868,13 +1445,11 @@ class _PintorSimulacion extends CustomPainter {
       for (var i = 0; i < 6; i++) {
         var u = (t * 1.3 + i / 6) % 1.0;
         if (!entra) u = 1 - u;
-        final p = Offset(s.width / 2 + math.sin(i * 2.0) * 5,
-            r.top + r.height * (0.02 + 0.45 * u));
+        final p = Offset(s.width / 2 + math.sin(i * 2.0) * 5, r.top + r.height * (0.02 + 0.45 * u));
         burbujaGas(c, p, 9, entra);
       }
     }
-    textoEn(c, entra ? 'El diafragma baja ↓' : 'El diafragma sube ↑',
-        Offset(s.width / 2, s.height - 12),
+    textoEn(c, entra ? 'El diafragma baja ↓' : 'El diafragma sube ↑', Offset(s.width / 2, s.height - 12),
         tam: 13, color: Colors.white, fondo: entra ? _azul : Colors.blueGrey);
   }
 
@@ -1888,25 +1463,17 @@ class _PintorBarras2 extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     final base = s.height - 28;
-    c.drawLine(
-        Offset(0, base), Offset(s.width, base), linea(Colors.black26, 2));
+    c.drawLine(Offset(0, base), Offset(s.width, base), linea(Colors.black26, 2));
     final maximo = math.max(50.0, math.max(a, b) + 10);
-    final datos = [
-      ('En reposo', a, _azul),
-      ('Después', b, const Color(0xFFFF6B3D))
-    ];
+    final datos = [('En reposo', a, _azul), ('Después', b, const Color(0xFFFF6B3D))];
     for (var i = 0; i < 2; i++) {
       final (n, v, col) = datos[i];
       final h = v / maximo * (base - 30);
       final x = s.width * (0.12 + i * 0.46);
       c.drawRRect(
-          RRect.fromRectAndCorners(
-              Rect.fromLTWH(x, base - h, s.width * 0.32, h),
-              topLeft: const Radius.circular(10),
-              topRight: const Radius.circular(10)),
+          RRect.fromRectAndCorners(Rect.fromLTWH(x, base - h, s.width * 0.32, h), topLeft: const Radius.circular(10), topRight: const Radius.circular(10)),
           Paint()..color = col);
-      textoEn(c, '${v.round()}', Offset(x + s.width * 0.16, base - h - 12),
-          tam: 16, color: col);
+      textoEn(c, '${v.round()}', Offset(x + s.width * 0.16, base - h - 12), tam: 16, color: col);
       textoEn(c, n, Offset(x + s.width * 0.16, base + 13), tam: 12);
     }
   }
@@ -1922,33 +1489,23 @@ class _PintorBarras2 extends CustomPainter {
 const _rMini = Rect.fromLTWH(372, 64, 230, 380);
 
 const accionesRespiratorio = [
-  Accion(Icons.park_rounded, 'Jugar al aire libre en lugares con árboles', true,
-      'El aire limpio y el ejercicio fortalecen tus pulmones.'),
-  Accion(Icons.smoke_free_rounded, 'Alejarse del humo de cigarro', true,
-      'El humo daña los alvéolos aunque no seas tú quien fuma.'),
-  Accion(Icons.air_rounded, 'Respirar por la nariz', true,
-      'La nariz filtra, calienta y humedece el aire.'),
-  Accion(Icons.masks_rounded, 'Taparse al toser o estornudar', true,
-      'Con el codo o un pañuelo evitas contagiar a otras personas.'),
-  Accion(Icons.local_fire_department_rounded, 'Quemar basura', false,
-      'El humo de la basura tiene sustancias que dañan los pulmones.'),
-  Accion(Icons.smoking_rooms_rounded, 'Estar cerca de quien fuma', false,
-      'Respirar ese humo también daña tus pulmones.'),
-  Accion(Icons.window_rounded, 'Mantener la casa siempre cerrada y con polvo',
-      false, 'Ventilar y limpiar ayuda a respirar aire más limpio.'),
-  Accion(Icons.ac_unit_rounded, 'Salir al frío sin cubrirse nariz y boca',
-      false, 'El aire muy frío puede irritar tu garganta.'),
+  Accion(Icons.park_rounded, 'Jugar al aire libre en lugares con árboles', true, 'El aire limpio y el ejercicio fortalecen tus pulmones.'),
+  Accion(Icons.smoke_free_rounded, 'Alejarse del humo de cigarro', true, 'El humo daña los alvéolos aunque no seas tú quien fuma.'),
+  Accion(Icons.air_rounded, 'Respirar por la nariz', true, 'La nariz filtra, calienta y humedece el aire.'),
+  Accion(Icons.masks_rounded, 'Taparse al toser o estornudar', true, 'Con el codo o un pañuelo evitas contagiar a otras personas.'),
+  Accion(Icons.local_fire_department_rounded, 'Quemar basura', false, 'El humo de la basura tiene sustancias que dañan los pulmones.'),
+  Accion(Icons.smoking_rooms_rounded, 'Estar cerca de quien fuma', false, 'Respirar ese humo también daña tus pulmones.'),
+  Accion(Icons.window_rounded, 'Mantener la casa siempre cerrada y con polvo', false, 'Ventilar y limpiar ayuda a respirar aire más limpio.'),
+  Accion(Icons.ac_unit_rounded, 'Salir al frío sin cubrirse nariz y boca', false, 'El aire muy frío puede irritar tu garganta.'),
 ];
 
 class PantallaMiniMisionRespiratorio extends StatefulWidget {
   const PantallaMiniMisionRespiratorio({super.key});
   @override
-  State<PantallaMiniMisionRespiratorio> createState() =>
-      _PantallaMiniMisionRespiratorioState();
+  State<PantallaMiniMisionRespiratorio> createState() => _PantallaMiniMisionRespiratorioState();
 }
 
-class _PantallaMiniMisionRespiratorioState
-    extends State<PantallaMiniMisionRespiratorio> {
+class _PantallaMiniMisionRespiratorioState extends State<PantallaMiniMisionRespiratorio> {
   int _fase = 0;
   int _errores = 0;
 
@@ -1964,9 +1521,7 @@ class _PantallaMiniMisionRespiratorioState
     switch (_fase) {
       case 0:
         hijos.add(EtiquetarPartes(
-          fondo: Reloj(
-              builder: (_, t) =>
-                  CustomPaint(painter: PintorRespiratorio(t, _rMini))),
+          fondo: Reloj(builder: (_, t) => CustomPaint(painter: PintorRespiratorio(t, _rMini))),
           nombres: const {
             'nariz': 'Nariz',
             'faringe': 'Faringe',
@@ -1979,20 +1534,13 @@ class _PantallaMiniMisionRespiratorioState
           },
           ranuras: [
             Ranura('nariz', const Offset(226, 92), puntoResp(_rMini, 'nariz')),
-            Ranura('faringe', const Offset(626, 110),
-                puntoResp(_rMini, 'faringe')),
-            Ranura('laringe', const Offset(226, 146),
-                puntoResp(_rMini, 'laringe')),
-            Ranura('traquea', const Offset(626, 178),
-                puntoResp(_rMini, 'traquea')),
-            Ranura('bronquios', const Offset(626, 246),
-                puntoResp(_rMini, 'bronquios')),
-            Ranura('pulmones', const Offset(226, 200),
-                puntoResp(_rMini, 'pulmones')),
-            Ranura('alveolos', const Offset(626, 314),
-                puntoResp(_rMini, 'alveolos')),
-            Ranura('diafragma', const Offset(626, 392),
-                puntoResp(_rMini, 'diafragma')),
+            Ranura('faringe', const Offset(626, 110), puntoResp(_rMini, 'faringe')),
+            Ranura('laringe', const Offset(226, 146), puntoResp(_rMini, 'laringe')),
+            Ranura('traquea', const Offset(626, 178), puntoResp(_rMini, 'traquea')),
+            Ranura('bronquios', const Offset(626, 246), puntoResp(_rMini, 'bronquios')),
+            Ranura('pulmones', const Offset(226, 200), puntoResp(_rMini, 'pulmones')),
+            Ranura('alveolos', const Offset(626, 314), puntoResp(_rMini, 'alveolos')),
+            Ranura('diafragma', const Offset(626, 392), puntoResp(_rMini, 'diafragma')),
           ],
           bandeja: const Rect.fromLTWH(10, 250, 350, 220),
           onCompleto: (e) => setState(() {
@@ -2017,8 +1565,7 @@ class _PantallaMiniMisionRespiratorioState
       default:
         hijos.add(CapaAcciones(
           titulo: 'Cuida tu sistema respiratorio',
-          instruccion:
-              'Toca todas las acciones que ayudan a cuidar tu sistema respiratorio y presiona “Comprobar”.',
+          instruccion: 'Toca todas las acciones que ayudan a cuidar tu sistema respiratorio y presiona “Comprobar”.',
           color: _azul,
           acciones: accionesRespiratorio,
           onTerminar: (e) => terminarPaso(
@@ -2026,8 +1573,7 @@ class _PantallaMiniMisionRespiratorioState
             actividad: Actividades.m2Mini,
             estrellas: (_errores + e) == 0 ? 3 : ((_errores + e) <= 3 ? 2 : 1),
             titulo: '¡Pusiste a prueba lo que aprendiste!',
-            mensaje:
-                'Nombraste las partes del sistema respiratorio, conoces su función y sabes cómo cuidarlo.',
+            mensaje: 'Nombraste las partes del sistema respiratorio, conoces su función y sabes cómo cuidarlo.',
           ),
         ));
     }
@@ -2037,28 +1583,16 @@ class _PantallaMiniMisionRespiratorioState
       children: [
         ...hijos,
         const BotonVolverEscena(),
-        const Positioned(
-            left: 64, top: 14, child: EtiquetaSeccion('Mini misión')),
-        const Positioned(
-            left: 270,
-            top: 4,
-            child: BannerTitulo('Pon a prueba lo que aprendiste', tam: 22)),
+        const Positioned(left: 64, top: 14, child: EtiquetaSeccion('Mini misión')),
+        const Positioned(left: 270, top: 4, child: BannerTitulo('Pon a prueba lo que aprendiste', tam: 22)),
         if (_fase < 2)
           Positioned(
             left: 8,
             top: 66,
             width: 214,
-            child: GloboTexto(
-                colita: false,
-                child: Text(_textos[_fase],
-                    style: const TextStyle(fontSize: 14.5, height: 1.25))),
+            child: GloboTexto(colita: false, child: Text(_textos[_fase], style: const TextStyle(fontSize: 14.5, height: 1.25))),
           ),
-        if (_fase == 1)
-          const Positioned(
-              left: 20,
-              top: 270,
-              child: SizedBox(
-                  width: 150, height: 200, child: ZatiMascota(tam: 200))),
+        if (_fase == 1) const Positioned(left: 20, top: 270, child: SizedBox(width: 150, height: 200, child: ZatiMascota(tam: 200))),
       ],
     );
   }

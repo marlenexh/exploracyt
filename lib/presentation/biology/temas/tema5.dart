@@ -33,9 +33,9 @@ final tema5 = TemaBio(
   emojisPanel: const ['🦎', '🌵', '🐢', '🦜', '🌳'],
   // En el orden de las misiones (el paso de video se oculta si no tiene enlace).
   videos: const {
-    'ecosistemas_3': 'assets/videos/ecosistemas_biodiversidad.mp4',
     'ecosistemas_1': 'assets/videos/ecosistemas_medio_ambiente.mp4',
     'ecosistemas_2': 'assets/videos/ecosistemas_problemas.mp4',
+    'ecosistemas_3': 'assets/videos/ecosistemas_biodiversidad.mp4',
     'ecosistemas_4': 'assets/videos/ecosistemas_sustentable.mp4',
   },
   misiones: [
@@ -75,70 +75,7 @@ final tema5 = TemaBio(
                   ],
                   mensajeFinal: '¡La biodiversidad está en todas partes!',
                 )),
-        PasoBio('¿Cuántas especies conocemos?', TipoPasoBio.simulacion, 't5_m1_sim', (a) => SimContadorEspecies(actividad: a, color: _c1)),
-        PasoBio(
-            '¿De qué reino es?',
-            TipoPasoBio.juego,
-            't5_m1_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Animal, planta, hongo o bacteria?',
-                  color: _c1,
-                  instruccion: 'Arrastra cada ser vivo a su grupo.',
-                  grupos: const [
-                    GrupoClasificar('Animales', '🐾', Color(0xFFEC407A)),
-                    GrupoClasificar('Plantas', '🌿', Color(0xFF43A047)),
-                    GrupoClasificar('Hongos', '🍄', Color(0xFF8D6E63)),
-                    GrupoClasificar('Bacterias', '🦠', Color(0xFF7E57C2)),
-                  ],
-                  items: const [
-                    ItemClasificar('🦜', 'Guacamaya', 0, 'Es un ave: un animal.'),
-                    ItemClasificar('🐞', 'Catarina', 0, 'Los insectos son animales.'),
-                    ItemClasificar('🌵', 'Nopal', 1, 'El nopal es una planta.'),
-                    ItemClasificar('🌽', 'Maíz', 1, 'El maíz es una planta domesticada en México.'),
-                    ItemClasificar('🍄', 'Champiñón', 2, 'Es un hongo.'),
-                    ItemClasificar('🍞', 'Levadura del pan', 2, 'La levadura es un hongo diminuto.'),
-                    ItemClasificar('🥛', 'Bacterias del yogur', 3, 'Convierten la leche en yogur.'),
-                    ItemClasificar('🦠', 'Bacteria del suelo', 3, 'Ayudan a descomponer restos.'),
-                  ],
-                  mensajeFinal: 'Animales, plantas, hongos y bacterias forman la biodiversidad.',
-                )),
         PasoBio('Laboratorio: México megadiverso', TipoPasoBio.laboratorio, 't5_m1_lab', (a) => LabMegadiverso(actividad: a, color: _c1)),
-        PasoBio(
-            '¿Por qué conservarla?',
-            TipoPasoBio.explicacion,
-            't5_m1_imp',
-            (a) => tarjetas(
-                  a,
-                  seccion: '3. Su importancia',
-                  titulo: '¿Por qué conservar la biodiversidad?',
-                  color: _c1,
-                  textoZati: 'La biodiversidad es importante para la naturaleza y para la vida de las personas. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Importancia natural', Color(0xFF43A047), Icons.eco_rounded, [
-                      TarjetaInfo(Icons.link_rounded, 'Todo está conectado', 'Si desaparece una especie, otras que dependen de ella también sufren.'),
-                      TarjetaInfo(Icons.emoji_nature_rounded, 'Polinización', 'Abejas, colibríes y murciélagos ayudan a que haya frutos.'),
-                      TarjetaInfo(Icons.landscape_rounded, 'Suelo fértil', 'Hongos y bacterias convierten restos en nutrientes.'),
-                    ]),
-                    GrupoTarjetas('Importancia para las personas', Color(0xFFFFA726), Icons.groups_rounded, [
-                      TarjetaInfo(Icons.restaurant_rounded, 'Alimentos', 'Maíz, frijol, chile, cacao, jitomate y aguacate se domesticaron en México.'),
-                      TarjetaInfo(Icons.healing_rounded, 'Medicinas', 'Muchas medicinas vienen de plantas, hongos y bacterias.'),
-                      TarjetaInfo(Icons.carpenter_rounded, 'Materiales', 'Madera, algodón, fibras y resinas para construir y vestir.'),
-                      TarjetaInfo(Icons.hiking_rounded, 'Trabajo y turismo', 'El ecoturismo y la pesca responsable dan empleo a muchas comunidades.'),
-                    ]),
-                  ],
-                  mensajeFinal: 'Conservar la biodiversidad es cuidar nuestra comida, nuestra salud y nuestro futuro.',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            't5_m1_video',
-            (a) => video(a,
-                clave: 'ecosistemas_3',
-                titulo: 'Video: la biodiversidad',
-                tema: 'la biodiversidad y por qué es importante',
-                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -174,156 +111,14 @@ final tema5 = TemaBio(
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'El medio ambiente y sus servicios',
+      subtitulo: 'El ambiente y sus problemas',
       emoji: '🌳',
       color: _c2,
-      intro: 'El medio ambiente une a la naturaleza con las personas. ¡Descubre todo lo que la biodiversidad hace por nosotros!',
-      mensajeFinal: '¡Ya conoces el medio ambiente y sus servicios!',
+      intro: 'El ambiente nos da agua, aire y alimento, pero tiene problemas. ¡Investígalos!',
+      mensajeFinal: '¡Entiendes cómo nos ayuda el ambiente y qué lo daña!',
       pasos: [
-        PasoBio(
-            '¿Qué es el medio ambiente?',
-            TipoPasoBio.explicacion,
-            't5_m2_exp',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Medio ambiente',
-                  titulo: '¿Qué es el medio ambiente?',
-                  color: _c2,
-                  textoZati:
-                      'El medio ambiente es el conjunto de componentes naturales (seres vivos, agua, aire, suelo, Sol y clima) que interactúan con los componentes sociales. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Factores biológicos', Color(0xFF43A047), Icons.pets_rounded, [
-                      TarjetaInfo(Icons.diversity_3_rounded, 'Seres vivos', 'Plantas, animales, hongos, bacterias… y personas.'),
-                    ]),
-                    GrupoTarjetas('Factores físicos', Color(0xFF1E88E5), Icons.landscape_rounded, [
-                      TarjetaInfo(Icons.water_drop_rounded, 'Agua', 'Indispensable para toda la vida.'),
-                      TarjetaInfo(Icons.air_rounded, 'Aire', 'Tiene el oxígeno que respiramos.'),
-                      TarjetaInfo(Icons.grass_rounded, 'Suelo', 'Donde crecen las plantas.'),
-                      TarjetaInfo(Icons.wb_sunny_rounded, 'Sol', 'Da luz y calor.'),
-                      TarjetaInfo(Icons.thermostat_rounded, 'Clima', 'Temperatura y lluvias de cada lugar.'),
-                    ]),
-                    GrupoTarjetas('Componentes sociales', Color(0xFFFFA726), Icons.groups_rounded, [
-                      TarjetaInfo(Icons.festival_rounded, 'Cultura', 'Lo que hacemos y aprendemos en comunidad.'),
-                      TarjetaInfo(Icons.storefront_rounded, 'Economía', 'Cómo producimos y compramos.'),
-                      TarjetaInfo(Icons.biotech_rounded, 'Ciencia y tecnología', 'Inventos e investigaciones que cambian el entorno.'),
-                      TarjetaInfo(Icons.gavel_rounded, 'Política', 'Leyes y acuerdos para cuidar el ambiente.'),
-                    ]),
-                  ],
-                  mensajeFinal: 'Naturaleza y sociedad están unidas: lo que hacemos afecta al medio ambiente.',
-                )),
-        PasoBio(
-            '¿Natural o social?',
-            TipoPasoBio.juego,
-            't5_m2_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Qué componente es?',
-                  color: _c2,
-                  instruccion: 'Arrastra cada elemento a su grupo.',
-                  grupos: const [
-                    GrupoClasificar('Factor biológico', '🐾', Color(0xFF43A047)),
-                    GrupoClasificar('Factor físico', '⛰️', Color(0xFF1E88E5)),
-                    GrupoClasificar('Componente social', '🏛️', Color(0xFFFFA726)),
-                  ],
-                  items: const [
-                    ItemClasificar('🦉', 'Búho', 0, 'Es un ser vivo.'),
-                    ItemClasificar('🌳', 'Encino', 0, 'Es una planta: un ser vivo.'),
-                    ItemClasificar('🌧️', 'Lluvia', 1, 'Es parte del clima.'),
-                    ItemClasificar('🪨', 'Suelo', 1, 'Es un factor físico.'),
-                    ItemClasificar('☀️', 'Sol', 1, 'Da luz y calor.'),
-                    ItemClasificar('📜', 'Ley para proteger bosques', 2, 'Es parte de la política.'),
-                    ItemClasificar('🏪', 'Mercado del pueblo', 2, 'Es parte de la economía.'),
-                    ItemClasificar('🔬', 'Investigación científica', 2, 'Es ciencia y tecnología.'),
-                  ],
-                  mensajeFinal: 'Los componentes naturales y sociales interactúan en el medio ambiente.',
-                )),
         PasoBio('Un bosque que trabaja', TipoPasoBio.simulacion, 't5_m2_sim', (a) => SimServiciosAmbientales(actividad: a, color: _c2)),
-        PasoBio('Laboratorio: la lluvia y las plantas', TipoPasoBio.laboratorio, 't5_m2_lab', (a) => LabLluviaSuelo(actividad: a, color: _c2)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            't5_m2_video',
-            (a) => video(a,
-                clave: 'ecosistemas_1',
-                titulo: 'Video: el medio ambiente',
-                tema: 'el medio ambiente y sus servicios',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            't5_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    faseRelacionar(const [
-                      ('Producción de oxígeno', 'Las plantas lo liberan para que respiremos.'),
-                      ('Control de plagas', 'Aves y murciélagos comen insectos de los cultivos.'),
-                      ('Abastecimiento de agua', 'Los bosques atrapan la lluvia y llenan ríos.'),
-                      ('Materias primas', 'Madera, fibras y frutos que usamos.'),
-                    ], color: _c2, instruccion: 'Relaciona cada servicio ambiental con su ejemplo.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Qué forma el medio ambiente?',
-                        opciones: ['Componentes naturales y sociales que interactúan', 'Solo los árboles', 'Solo las ciudades'],
-                        correcta: 0,
-                        explicacion: 'Naturaleza y sociedad forman el medio ambiente.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: '¿Por qué los manglares protegen a la costa?',
-                        opciones: ['Frenan el agua y el viento de los huracanes', 'Porque son de colores', 'No la protegen'],
-                        correcta: 0,
-                        explicacion: 'Moderan el impacto de los fenómenos naturales.',
-                      ),
-                    ], color: _c2),
-                  ],
-                  mensajeFinal: 'Conoces el medio ambiente y los servicios que nos da la biodiversidad.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Problemas ambientales',
-      emoji: '🌡️',
-      color: _c3,
-      intro: 'Algunas actividades humanas dañan la biodiversidad y nuestra salud. Investiga sus causas y consecuencias.',
-      mensajeFinal: '¡Ya sabes analizar los problemas ambientales!',
-      pasos: [
-        PasoBio(
-            'La pérdida de biodiversidad',
-            TipoPasoBio.explicacion,
-            't5_m3_exp',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Problemas',
-                  titulo: 'Actividades humanas y pérdida de biodiversidad',
-                  color: _c3,
-                  textoZati: 'Cuando la biodiversidad se pierde, se afecta la salud de las personas y el funcionamiento de los ecosistemas. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Causas', Color(0xFFE53935), Icons.warning_rounded, [
-                      TarjetaInfo(Icons.forest_rounded, 'Tala de árboles', 'Se destruye el hogar de muchas especies.'),
-                      TarjetaInfo(Icons.factory_rounded, 'Contaminación', 'Basura, humo y aguas sucias dañan aire, agua y suelo.'),
-                      TarjetaInfo(Icons.phishing_rounded, 'Caza y pesca ilegal', 'Se sacan más animales de los que pueden nacer.'),
-                      TarjetaInfo(Icons.bug_report_rounded, 'Especies invasoras', 'Seres vivos de otros lugares que desplazan a los de aquí.'),
-                      TarjetaInfo(Icons.thermostat_rounded, 'Cambio climático', 'El planeta se calienta por exceso de gases.'),
-                    ]),
-                    GrupoTarjetas('Consecuencias en la salud', Color(0xFF1E88E5), Icons.health_and_safety_rounded, [
-                      TarjetaInfo(Icons.masks_rounded, 'Aire sucio', 'Más tos, asma y enfermedades respiratorias.'),
-                      TarjetaInfo(Icons.water_drop_rounded, 'Agua contaminada', 'Infecciones del estómago y de la piel.'),
-                      TarjetaInfo(Icons.emoji_nature_rounded, 'Menos polinizadores', 'Menos frutas y verduras para comer.'),
-                    ]),
-                    GrupoTarjetas('En riesgo en México', Color(0xFF7E57C2), Icons.crisis_alert_rounded, [
-                      TarjetaInfo(Icons.water_rounded, 'Ajolote', 'Su lago está contaminado.'),
-                      TarjetaInfo(Icons.waves_rounded, 'Vaquita marina', 'Muere atrapada en redes.'),
-                      TarjetaInfo(Icons.pets_rounded, 'Jaguar', 'Pierde la selva donde vive.'),
-                    ]),
-                  ],
-                  mensajeFinal: 'Las actividades humanas pueden dañar la biodiversidad y nuestra salud.',
-                )),
         PasoBio('El efecto invernadero', TipoPasoBio.simulacion, 't5_m3_sim', (a) => SimInvernadero(actividad: a, color: _c3)),
-        PasoBio('Laboratorio: investiga tu comunidad', TipoPasoBio.laboratorio, 't5_m3_lab', (a) => LabComunidad(actividad: a, color: _c3)),
-        PasoBio('Causa y consecuencia', TipoPasoBio.juego, 't5_m3_juego', (a) => JuegoCausaConsecuencia(actividad: a, color: _c3)),
         PasoBio(
             'Limpia el río',
             TipoPasoBio.juego,
@@ -348,89 +143,38 @@ final tema5 = TemaBio(
                   mensajeFinal: '¡El río está más limpio!',
                 )),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            't5_m3_video',
-            (a) => video(a,
-                clave: 'ecosistemas_2',
-                titulo: 'Video: problemas ambientales',
-                tema: 'los problemas ambientales y el cambio climático',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            't5_m3_mini',
+            't5_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    faseRelacionar(const [
+                      ('Producción de oxígeno', 'Las plantas lo liberan para que respiremos.'),
+                      ('Control de plagas', 'Aves y murciélagos comen insectos de los cultivos.'),
+                      ('Abastecimiento de agua', 'Los bosques atrapan la lluvia y llenan ríos.'),
+                      ('Materias primas', 'Madera, fibras y frutos que usamos.'),
+                    ], color: _c2, instruccion: 'Relaciona cada servicio ambiental con su ejemplo.'),
                     faseRelacionar(const [
                       ('Efecto invernadero', 'Proceso natural que mantiene la Tierra tibia.'),
                       ('Cambio climático', 'Calentamiento del planeta por exceso de gases.'),
                       ('Especie invasora', 'Ser vivo de otro lugar que desplaza a los nativos.'),
                       ('Salud ambiental', 'Agua, aire y suelo limpios para vivir bien.'),
                     ], color: _c3, instruccion: 'Relaciona cada palabra con su significado.'),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿El efecto invernadero es malo?',
-                        opciones: ['No: es natural y permite la vida; el problema es su exceso', 'Sí, siempre', 'No existe'],
-                        correcta: 0,
-                        explicacion: 'Sin él la Tierra estaría a −18 °C.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: '¿Qué aumenta los gases de efecto invernadero?',
-                        opciones: ['Quemar combustibles y talar bosques', 'Plantar árboles', 'Caminar a la escuela'],
-                        correcta: 0,
-                        explicacion: 'Autos, fábricas, quema de basura y tala liberan gases.',
-                      ),
-                    ], color: _c3),
                   ],
-                  mensajeFinal: 'Sabes analizar problemas ambientales, sus causas y consecuencias.',
+                  mensajeFinal: 'Conoces el medio ambiente y los servicios que nos da la biodiversidad.',
                 )),
       ],
     ),
     MisionBio(
-      titulo: 'Misión 4',
+      titulo: 'Integradora',
       subtitulo: 'Cuidamos nuestro planeta',
-      emoji: '♻️',
+      emoji: '🏆',
       color: _c4,
       intro: 'Es hora de actuar: descubre cómo se cuida la biodiversidad en México y practica un estilo de vida sustentable.',
       mensajeFinal: '¡Eres Protector de la Biodiversidad!',
       pasos: [
-        PasoBio(
-            '¿Cómo cuidamos la biodiversidad?',
-            TipoPasoBio.explicacion,
-            't5_m4_exp',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Acciones',
-                  titulo: 'Cuidar la biodiversidad',
-                  color: _c4,
-                  textoZati:
-                      'En México hay estrategias nacionales y prácticas locales para cuidar la biodiversidad. Y tú puedes ayudar con el consumo responsable. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Estrategias nacionales', Color(0xFF1E88E5), Icons.account_balance_rounded, [
-                      TarjetaInfo(
-                          Icons.shield_rounded, 'Áreas naturales protegidas', 'Lugares cuidados por ley, como la Reserva de la Mariposa Monarca o Sian Ka’an.'),
-                      TarjetaInfo(Icons.event_busy_rounded, 'Vedas', 'Temporadas en que no se puede pescar o cazar una especie para que se recupere.'),
-                      TarjetaInfo(Icons.park_rounded, 'Reforestación', 'Plantar árboles nativos donde se perdieron.'),
-                    ]),
-                    GrupoTarjetas('Prácticas locales', Color(0xFF43A047), Icons.home_rounded, [
-                      TarjetaInfo(Icons.grass_rounded, 'Milpa', 'Maíz, frijol y calabaza juntos cuidan el suelo.'),
-                      TarjetaInfo(Icons.water_rounded, 'Chinampas', 'Huertos sobre el agua de Xochimilco, hogar del ajolote.'),
-                      TarjetaInfo(Icons.yard_rounded, 'Huertos escolares', 'Cultivar y atraer polinizadores en la escuela.'),
-                    ]),
-                    GrupoTarjetas('Consumo responsable', Color(0xFFFFA726), Icons.shopping_bag_rounded, [
-                      TarjetaInfo(Icons.block_rounded, 'Rechazar', 'Decir no a lo que no necesitas, como popotes.'),
-                      TarjetaInfo(Icons.trending_down_rounded, 'Reducir', 'Usar menos agua, energía y plástico.'),
-                      TarjetaInfo(Icons.autorenew_rounded, 'Reutilizar', 'Dar otro uso a frascos, cajas y ropa.'),
-                      TarjetaInfo(Icons.recycling_rounded, 'Reciclar', 'Separar para que los materiales se vuelvan a usar.'),
-                    ]),
-                  ],
-                  mensajeFinal: 'Cuidar la naturaleza es cuidar el bienestar común.',
-                )),
-        PasoBio('Mi casa sustentable', TipoPasoBio.simulacion, 't5_m4_sim', (a) => CasaSustentable(actividad: a, color: _c4)),
-        PasoBio('Laboratorio: mi huella de consumo', TipoPasoBio.laboratorio, 't5_m4_lab', (a) => LabHuella(actividad: a, color: _c4)),
         PasoBio(
             'Separa los residuos',
             TipoPasoBio.juego,
@@ -461,50 +205,12 @@ final tema5 = TemaBio(
         PasoBio(
             'Video del tema',
             TipoPasoBio.video,
-            't5_m4_video',
+            't5_m1_video',
             (a) => video(a,
-                clave: 'ecosistemas_4',
-                titulo: 'Video: vida sustentable',
-                tema: 'cómo cuidar el planeta con el consumo responsable',
-                siguiente: '¡Último reto!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            't5_m4_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c4,
-                  fases: [
-                    faseAcciones(
-                        'Practica el consumo responsable',
-                        'Toca las acciones que favorecen un estilo de vida sustentable y presiona “Comprobar”.',
-                        const [
-                          Accion(Icons.shopping_bag_rounded, 'Llevar bolsa de tela al mercado', true, 'Reduce el plástico.'),
-                          Accion(Icons.water_drop_rounded, 'Cerrar la llave al enjabonarse', true, 'Ahorra agua.'),
-                          Accion(Icons.lightbulb_rounded, 'Apagar la luz al salir', true, 'Ahorra energía.'),
-                          Accion(Icons.compost_rounded, 'Hacer composta con restos de comida', true, 'Abono para plantas y menos basura.'),
-                          Accion(Icons.local_drink_rounded, 'Comprar agua en botella cada día', false, 'Genera mucha basura: mejor un termo.'),
-                          Accion(Icons.local_fire_department_rounded, 'Quemar la basura en el patio', false, 'El humo daña la salud.'),
-                          Accion(Icons.devices_rounded, 'Cambiar de celular cada año aunque funcione', false, 'Genera residuos y gasta recursos.'),
-                        ],
-                        color: _c4),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Qué es un área natural protegida?',
-                        opciones: ['Un lugar cuidado por ley para conservar la biodiversidad', 'Un parque de diversiones', 'Una ciudad nueva'],
-                        correcta: 0,
-                        explicacion: 'Como la Reserva de la Mariposa Monarca.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: '¿Por qué cuidar el ambiente ayuda al bienestar común?',
-                        opciones: ['Porque todos necesitamos aire, agua y alimentos sanos', 'No ayuda', 'Solo ayuda a los animales'],
-                        correcta: 0,
-                        explicacion: 'Una relación armónica con el ambiente nos beneficia a todos.',
-                      ),
-                    ], color: _c4),
-                  ],
-                  mensajeFinal: 'Sabes proponer y practicar acciones de consumo responsable.',
-                )),
+                clave: 'ecosistemas_3',
+                titulo: 'Video: la biodiversidad',
+                tema: 'la biodiversidad y por qué es importante',
+                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Reto final: comunidad sustentable', TipoPasoBio.reto, 't5_m4_reto', (a) => RetoComunidadSustentable(actividad: a, color: const Color(0xFF5E35B1))),
       ],

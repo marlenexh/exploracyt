@@ -6,8 +6,7 @@ enum Validacion { pendiente, verificado }
 class FuenteCurricular {
   final String grados, libro, contenido;
   final Validacion estado;
-  const FuenteCurricular({this.grados = '5.º y 6.º', this.libro = 'Por identificar',
-      this.contenido = 'Por identificar', this.estado = Validacion.pendiente});
+  const FuenteCurricular({this.grados = '5.º y 6.º', this.libro = 'Por identificar', this.contenido = 'Por identificar', this.estado = Validacion.pendiente});
 }
 
 enum TipoPaso { llamada, video, pista, laboratorio, minijuego, reto, retro, recompensa }
@@ -32,8 +31,7 @@ class Mision {
   final Recompensa? recompensa;
   final FuenteCurricular fuente;
   final bool implementada; // false = "pendiente", nunca simulada
-  const Mision(this.id, this.titulo,
-      {this.pasos = const [], this.recompensa, this.fuente = const FuenteCurricular(), this.implementada = false});
+  const Mision(this.id, this.titulo, {this.pasos = const [], this.recompensa, this.fuente = const FuenteCurricular(), this.implementada = false});
 }
 
 class Tema {

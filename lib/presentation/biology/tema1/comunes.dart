@@ -182,10 +182,8 @@ class Trazo {
   Offset o(double fx, double fy) => Offset(x(fx), y(fy));
   void m(double a, double b) => path.moveTo(x(a), y(b));
   void l(double a, double b) => path.lineTo(x(a), y(b));
-  void q(double a, double b, double c, double d) =>
-      path.quadraticBezierTo(x(a), y(b), x(c), y(d));
-  void c(double a, double b, double c, double d, double e, double f) =>
-      path.cubicTo(x(a), y(b), x(c), y(d), x(e), y(f));
+  void q(double a, double b, double c, double d) => path.quadraticBezierTo(x(a), y(b), x(c), y(d));
+  void c(double a, double b, double c, double d, double e, double f) => path.cubicTo(x(a), y(b), x(c), y(d), x(e), y(f));
   void z() => path.close();
 }
 
@@ -247,8 +245,7 @@ class Silueta {
     );
   }
 
-  static Offset punto(Rect caja, Offset f) =>
-      Offset(caja.left + f.dx * caja.width, caja.top + f.dy * caja.height);
+  static Offset punto(Rect caja, Offset f) => Offset(caja.left + f.dx * caja.width, caja.top + f.dy * caja.height);
 
   static Path ruta(Rect b) {
     final w = b.width, h = b.height;
@@ -535,8 +532,7 @@ class _PintorOrgano extends CustomPainter {
   _PintorOrgano(this.id);
   final String id;
   @override
-  void paint(Canvas canvas, Size size) =>
-      DibujoOrganos.dibujar(canvas, Offset.zero & size, id);
+  void paint(Canvas canvas, Size size) => DibujoOrganos.dibujar(canvas, Offset.zero & size, id);
   @override
   bool shouldRepaint(_PintorOrgano old) => old.id != id;
 }
@@ -561,8 +557,7 @@ class CoraMascota extends StatefulWidget {
   State<CoraMascota> createState() => _CoraMascotaState();
 }
 
-class _CoraMascotaState extends State<CoraMascota>
-    with SingleTickerProviderStateMixin {
+class _CoraMascotaState extends State<CoraMascota> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 3200),
@@ -611,8 +606,7 @@ class ZatiMascota extends StatelessWidget {
           fit: BoxFit.contain,
           alignment: Alignment.bottomCenter,
           filterQuality: FilterQuality.medium,
-          errorBuilder: (_, __, ___) =>
-              CustomPaint(painter: PintorCora(0, emocion)),
+          errorBuilder: (_, __, ___) => CustomPaint(painter: PintorCora(0, emocion)),
         ),
       ),
     );
@@ -628,9 +622,7 @@ class PintorCora extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = size.shortestSide * 0.38;
-    final salto = hablando
-        ? (math.sin(t * 2 * math.pi * 8)).abs() * size.height * 0.03
-        : 0.0;
+    final salto = hablando ? (math.sin(t * 2 * math.pi * 8)).abs() * size.height * 0.03 : 0.0;
     final c = Offset(
       size.width / 2,
       size.height / 2 + math.sin(t * 2 * math.pi) * size.height * 0.04 - salto,
@@ -654,9 +646,7 @@ class PintorCora extends CustomPainter {
       c + Offset(-r * 1.25, r * 0.45),
       brazo,
     );
-    final mano = c +
-        Offset(r * 0.92, -r * 0.05) +
-        Offset(math.cos(-0.9 + saludo), math.sin(-0.9 + saludo)) * r * 0.45;
+    final mano = c + Offset(r * 0.92, -r * 0.05) + Offset(math.cos(-0.9 + saludo), math.sin(-0.9 + saludo)) * r * 0.45;
     canvas.drawLine(c + Offset(r * 0.92, -r * 0.05), mano, brazo);
     canvas.drawCircle(mano, r * 0.11, relleno(const Color(0xFFB71C1C)));
     canvas.drawCircle(
@@ -1132,8 +1122,7 @@ Future<void> mostrarCelebracion(
             ),
             ZatiMascota(
               tam: horizontal ? 170 : 125,
-              emocion:
-                  estrellas >= 2 ? EmocionCora.feliz : EmocionCora.pensando,
+              emocion: estrellas >= 2 ? EmocionCora.feliz : EmocionCora.pensando,
               hablando: true,
             ),
           ],
@@ -1153,13 +1142,9 @@ Future<void> mostrarCelebracion(
                 child: Padding(
                   padding: EdgeInsets.only(bottom: i == 1 ? 14 : 0),
                   child: Icon(
-                    i < estrellas
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
+                    i < estrellas ? Icons.star_rounded : Icons.star_outline_rounded,
                     size: i == 1 ? 70 : 54,
-                    color: i < estrellas
-                        ? const Color(0xFFFFC107)
-                        : Colors.black26,
+                    color: i < estrellas ? const Color(0xFFFFC107) : Colors.black26,
                     shadows: i < estrellas
                         ? const [
                             Shadow(
@@ -1332,8 +1317,7 @@ class _PintorRayos extends CustomPainter {
       c.drawPath(
         p,
         relleno(
-          (i.isEven ? const Color(0xFFFFE082) : const Color(0xFFFFF3C4))
-              .withValues(alpha: 0.9),
+          (i.isEven ? const Color(0xFFFFE082) : const Color(0xFFFFF3C4)).withValues(alpha: 0.9),
         ),
       );
     }

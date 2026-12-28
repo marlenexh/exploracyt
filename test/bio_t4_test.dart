@@ -17,18 +17,12 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Tema 4: cuatro misiones y la enciclopedia al final', () {
+  test('Tema 4: dos misiones y la enciclopedia al final', () {
     final t4 = temasBio[4]!;
     expect(t4.misiones.map((m) => m.subtitulo), bioTopics[4]!.missions);
-    final m1 = t4.misiones[0].pasos.map((p) => p.id).toList();
-    expect(m1.take(3), ['t4_m1_exp', 't4_m1_clas', 't4_m1_juego']);
-    expect(m1, containsAll(['t4_m1_flor', 't4_m1_formas', 't4_m1_sim', 't4_m1_lab', 't4_m1_abeja']));
-    expect(t4.misiones.last.pasos.last.id, 't4_m4_enciclopedia');
-    // Todas las misiones tienen simulación o laboratorio y juego
-    for (final m in t4.misiones) {
-      final tipos = m.pasos.map((p) => p.tipo.name).toSet();
-      expect(tipos, containsAll(['laboratorio', 'juego']), reason: m.subtitulo);
-    }
+    expect(t4.misiones[0].pasos.map((p) => p.id), ['t4_m1_flor', 't4_m1_sim', 't4_m1_abeja', 't4_m1_mini']);
+    expect(t4.misiones[1].pasos.map((p) => p.id), ['t4_m2_exp', 't4_m2_clas', 't4_m3_sim', 't4_m2_mini']);
+    expect(t4.misiones[2].pasos.map((p) => p.id), ['t4_m4_exp', 't4_m4_lab', 't4_m2_video', 't4_m4_enciclopedia']);
   });
 
   test('Abeja: el polen solo poliniza flores de la misma especie', () {

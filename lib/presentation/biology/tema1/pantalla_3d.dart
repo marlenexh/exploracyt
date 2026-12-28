@@ -75,8 +75,7 @@ class PantallaSimulacion3D extends StatefulWidget {
   State<PantallaSimulacion3D> createState() => _PantallaSimulacion3DState();
 }
 
-class _PantallaSimulacion3DState extends State<PantallaSimulacion3D>
-    with SingleTickerProviderStateMixin {
+class _PantallaSimulacion3DState extends State<PantallaSimulacion3D> with SingleTickerProviderStateMixin {
   late final AnimationController _reloj = AnimationController(
     vsync: this,
     duration: const Duration(days: 1),
@@ -137,9 +136,7 @@ class _PantallaSimulacion3DState extends State<PantallaSimulacion3D>
     if (id == null) return;
     final m = _modelos[_indice];
     final set = _descubiertos.putIfAbsent(_indice, () => {});
-    if (m.objetivos.contains(id) &&
-        set.add(id) &&
-        set.length == m.objetivos.length) {
+    if (m.objetivos.contains(id) && set.add(id) && set.length == m.objetivos.length) {
       otorgarEstrellas(
         context,
         actividad: m.actividad,
@@ -239,13 +236,11 @@ class _PantallaSimulacion3DState extends State<PantallaSimulacion3D>
                   ),
                   _BotonRedondo(
                     icono: Icons.zoom_in,
-                    onTap: () =>
-                        setState(() => _zoom = math.min(2.6, _zoom * 1.2)),
+                    onTap: () => setState(() => _zoom = math.min(2.6, _zoom * 1.2)),
                   ),
                   _BotonRedondo(
                     icono: Icons.zoom_out,
-                    onTap: () =>
-                        setState(() => _zoom = math.max(0.5, _zoom / 1.2)),
+                    onTap: () => setState(() => _zoom = math.max(0.5, _zoom / 1.2)),
                   ),
                 ],
               ),
@@ -289,9 +284,7 @@ class _PantallaSimulacion3DState extends State<PantallaSimulacion3D>
       child: Padding(
         key: ValueKey(_sel ?? m.nombre),
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-        child: info == null
-            ? BurbujaCora(texto: m.ayuda, tamCora: 52)
-            : _TarjetaInfo(info),
+        child: info == null ? BurbujaCora(texto: m.ayuda, tamCora: 52) : _TarjetaInfo(info),
       ),
     );
     return Scaffold(
@@ -421,8 +414,7 @@ class _BotonRedondo extends StatelessWidget {
           color: activo ? Colors.white : Colors.white24,
           shape: const CircleBorder(),
           child: IconButton(
-            icon:
-                Icon(icono, color: activo ? ColoresJuego.sim3d : Colors.white),
+            icon: Icon(icono, color: activo ? ColoresJuego.sim3d : Colors.white),
             onPressed: onTap,
           ),
         ),
