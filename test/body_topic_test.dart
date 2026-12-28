@@ -20,7 +20,6 @@ void main() {
       final progress = ProgressStore();
       await progress.cargar();
       expect(progress.nombre, 'Luz');
-      expect(progress.grado, 6);
       expect(progress.textoGrande, isTrue);
       expect(progress.recompensas, {'robot-brazo-izq'});
       expect(

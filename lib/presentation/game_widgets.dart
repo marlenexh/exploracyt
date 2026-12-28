@@ -168,7 +168,7 @@ class Hud extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('${store.nombre} · ${store.grado}.º', style: const TextStyle(fontSize: 18, fontFamily: 'LilitaOne'), overflow: TextOverflow.ellipsis),
+                  Text(store.nombre, style: const TextStyle(fontSize: 18, fontFamily: 'LilitaOne'), overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 4),
                   Row(children: [
                     Text('Nivel ${n ~/ 3 + 1}', style: const TextStyle(color: C.sol, fontWeight: FontWeight.w800)),

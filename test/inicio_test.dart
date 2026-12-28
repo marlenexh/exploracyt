@@ -22,8 +22,8 @@ void main() {
       await tester.pumpWidget(MaterialApp(theme: buildTheme(), home: const Home()));
       await cuadros(tester, 6);
       expect(find.text('Eventos'), findsNothing, reason: '$s');
-      expect(find.text('Vocación'), findsOneWidget, reason: '$s');
-      expect(find.text('¡JUGAR!'), findsOneWidget, reason: '$s');
+      expect(find.text('Descubre tu vocación'), findsOneWidget, reason: '$s');
+      expect(find.text('Explorar los mundos'), findsOneWidget, reason: '$s');
       expect(tester.takeException(), isNull);
     }
   });
