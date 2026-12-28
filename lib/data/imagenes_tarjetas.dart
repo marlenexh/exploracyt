@@ -74,7 +74,11 @@ const imagenesTarjetas = <String, String>{
   'Recoger': '🖐️', 'Animaciones': '🎞️', 'Historias interactivas': '📖', 'Robots': '🤖', 'Arrastrar': '👆', 'Encajar': '🧩',
   'Ejecutar': '▶️', 'Cuadrado': '⬜', 'Observa el modelo': '👀', 'Ponte en su lugar': '🤖', 'Prueba de escritorio': '📝',
   'Explícalo en voz alta': '🗣️', 'Prueba con datos': '🧪', 'El orden': '🔢', 'Las condiciones': '❓', 'Los ciclos': '🔁',
-  'La escritura': '✍️',
+  'La escritura': '✍️', 'Ratón': '🖱️', 'Impresora': '🖨️', 'Audífonos': '🎧', 'App de mapas': '🗺️', 'Programa de dibujo': '🎨',
+  'Celular': '📱', 'Escribir en el teclado': '⌨️', 'Hablarle al micrófono': '🎤', 'Presionar un botón': '🔘', 'Hacer cuentas': '➕',
+  'Comparar': '⚖️', 'Guardar en una variable': '📦', 'La pantalla': '🖥️', 'La bocina': '🔊', 'La impresora': '🖨️',
+  'Puerta automática': '🚪', 'Lámpara de la calle': '💡', 'Las vidas': '❤️', 'La contraseña': '🔒', 'Cuentas de la tiendita': '🏪',
+  'Recordatorio de tareas': '⏰', 'Alarma para regar': '🪴',
   // Química
   'El diamante': '💎', 'El plástico': '🧴', 'El vidrio': '🫙', 'El aluminio': '🥫', 'Barro': '🏺', 'Fibras naturales': '🧶',
   'Impermeable': '☔', 'Duro': '🪨', 'Flexible': '🎗️', 'Permeable': '🧽', 'La seda de araña': '🕸️', 'Reciclar': '♻️',

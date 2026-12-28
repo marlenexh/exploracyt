@@ -439,10 +439,10 @@ void _errores(Canvas c, Rect r, double t, String? sel) {
   }
   final lineas = [
     ('inicio', const Color(0xFF80CBC4), null),
-    ('imprimir "Hola', const Color(0xFFFFCC80), 'sintaxis'),
-    ('suma = 2 + 2', const Color(0xFFB3E5FC), null),
-    ('imprimir suma × 2', const Color(0xFFFFCC80), 'logico'),
-    ('total = 10 / 0', const Color(0xFFB3E5FC), 'ejecucion'),
+    ('avanzr', const Color(0xFFFFCC80), 'sintaxis'),
+    ('avanzar', const Color(0xFFB3E5FC), null),
+    ('recoger gema', const Color(0xFFFFCC80), 'logico'),
+    ('dulces = 10 ÷ 0', const Color(0xFFB3E5FC), 'ejecucion'),
     ('fin', const Color(0xFF80CBC4), null),
   ];
   for (var k = 0; k < lineas.length; k++) {
@@ -460,7 +460,7 @@ void _errores(Canvas c, Rect r, double t, String? sel) {
         ondas.relativeLineTo(3 * s, (x ~/ (6 * s)).isEven ? -3 * s : 3 * s);
       }
       c.drawPath(ondas, linea(const Color(0xFFFF5252), 1.5));
-      final et = switch (err) { 'sintaxis' => 'falta "', 'logico' => '¿× 2?', _ => '÷ 0 💥' };
+      final et = switch (err) { 'sintaxis' => '¿avanzr?', 'logico' => '¿aquí?', _ => '÷ 0 💥' };
       textoEn(c, et, Offset(ed.right - 36 * s, y), tam: 10 * s, color: Colors.white, fondo: const Color(0xFFE53935));
       _resalte(c, Offset(ed.left + 30 * s + tp.width / 2, y), 26 * s, sel == err, t);
     }
@@ -478,4 +478,124 @@ const ilErrores = Ilustracion(_errores, {
   'logico': Offset(0.15, 0.41),
   'ejecucion': Offset(0.9, 0.503),
   'depurar': Offset(0.72, 0.86),
+});
+
+// ---------------------------------------------------------------------------
+// Hardware y software
+// ---------------------------------------------------------------------------
+
+void _computadora(Canvas c, Rect r, double t, String? sel) {
+  _hoja(c, r);
+  final s = _s(r);
+  // Monitor (hardware) con apps en la pantalla (software)
+  final mon = Rect.fromCenter(center: _p(r, 0.5, 0.26), width: 200 * s, height: 130 * s);
+  c.drawRRect(RRect.fromRectAndRadius(mon.inflate(7 * s), Radius.circular(12 * s)), relleno(const Color(0xFF37474F)));
+  c.drawRRect(RRect.fromRectAndRadius(mon, Radius.circular(6 * s)), relleno(const Color(0xFF1E88E5)));
+  const apps = ['🎮', '🎨', '🧮', '🎵', '🗺️', '💬'];
+  for (var k = 0; k < apps.length; k++) {
+    final q = Offset(mon.left + (34 + (k % 3) * 66) * s, mon.top + (34 + (k ~/ 3) * 60) * s);
+    final brinca = k == ((t * 1.5).floor() % apps.length);
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: q, width: 44 * s, height: 44 * s), Radius.circular(10 * s)),
+        relleno(Colors.white.withValues(alpha: brinca ? 0.95 : 0.7)));
+    dibujarEmoji(c, apps[k], q - Offset(0, brinca ? 4 * s : 0), 28 * s);
+  }
+  c.drawRect(Rect.fromCenter(center: _p(r, 0.5, 0.465), width: 30 * s, height: 20 * s), relleno(const Color(0xFF546E7A)));
+  c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: _p(r, 0.5, 0.5), width: 90 * s, height: 10 * s), Radius.circular(5 * s)),
+      relleno(const Color(0xFF455A64)));
+  // Gabinete (CPU)
+  final cpu = Rect.fromCenter(center: _p(r, 0.86, 0.62), width: 52 * s, height: 110 * s);
+  c.drawRRect(RRect.fromRectAndRadius(cpu, Radius.circular(8 * s)), relleno(const Color(0xFF455A64)));
+  c.drawCircle(Offset(cpu.center.dx, cpu.top + 18 * s), 6 * s, relleno((t * 2) % 1 < 0.5 ? const Color(0xFF69F0AE) : const Color(0xFF1B5E20)));
+  for (var k = 0; k < 4; k++) {
+    c.drawLine(
+        Offset(cpu.left + 10 * s, cpu.top + (44 + k * 12) * s), Offset(cpu.right - 10 * s, cpu.top + (44 + k * 12) * s), linea(const Color(0xFF263238), 3 * s));
+  }
+  // Teclado
+  final tec = Rect.fromCenter(center: _p(r, 0.42, 0.66), width: 150 * s, height: 46 * s);
+  c.drawRRect(RRect.fromRectAndRadius(tec, Radius.circular(8 * s)), relleno(const Color(0xFF607D8B)));
+  final tecla = ((t * 4).floor()) % 18;
+  for (var k = 0; k < 18; k++) {
+    final q = Rect.fromLTWH(tec.left + (8 + (k % 9) * 15) * s, tec.top + (7 + (k ~/ 9) * 17) * s, 12 * s, 13 * s);
+    c.drawRRect(RRect.fromRectAndRadius(q, Radius.circular(2 * s)), relleno(k == tecla ? const Color(0xFFFFD54F) : const Color(0xFFECEFF1)));
+  }
+  // Ratón
+  final rat = _p(r, 0.2, 0.86);
+  c.drawOval(Rect.fromCenter(center: rat, width: 34 * s, height: 48 * s), relleno(const Color(0xFF78909C)));
+  c.drawLine(rat - Offset(0, 24 * s), rat - Offset(0, 6 * s), linea(const Color(0xFF455A64), 2 * s));
+  c.drawLine(rat - Offset(0, 24 * s), _p(r, 0.3, 0.7), linea(const Color(0xFF455A64), 2 * s));
+  // Bocina
+  final boc = _p(r, 0.62, 0.86);
+  c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: boc, width: 40 * s, height: 56 * s), Radius.circular(6 * s)), relleno(const Color(0xFF455A64)));
+  c.drawCircle(boc, 13 * s, relleno(const Color(0xFF263238)));
+  for (var k = 0; k < 3; k++) {
+    final a = (t * 1.2 + k / 3) % 1;
+    c.drawArc(Rect.fromCircle(center: boc + Offset(18 * s, 0), radius: (8 + a * 22) * s), -0.7, 1.4, false,
+        linea(const Color(0xFF1E88E5).withValues(alpha: 1 - a), 2 * s));
+  }
+  for (final (id, x, y, rad) in const [
+    ('monitor', 0.5, 0.26, 75.0),
+    ('software', 0.5, 0.26, 40.0),
+    ('teclado', 0.42, 0.66, 50.0),
+    ('raton', 0.2, 0.86, 30.0),
+    ('cpu', 0.86, 0.62, 40.0),
+    ('bocina', 0.62, 0.86, 30.0)
+  ]) {
+    _resalte(c, _p(r, x, y), rad * s, sel == id, t);
+  }
+}
+
+const ilComputadora = Ilustracion(_computadora, {
+  'monitor': Offset(0.12, 0.2),
+  'software': Offset(0.5, 0.26),
+  'teclado': Offset(0.42, 0.66),
+  'raton': Offset(0.2, 0.86),
+  'cpu': Offset(0.86, 0.62),
+  'bocina': Offset(0.62, 0.86),
+});
+
+// ---------------------------------------------------------------------------
+// Variables
+// ---------------------------------------------------------------------------
+
+void _caja(Canvas c, Rect q, Color col, String etiqueta, double s) {
+  c.drawRRect(RRect.fromRectAndRadius(q.shift(Offset(0, 5 * s)), Radius.circular(10 * s)), relleno(const Color(0x33000000)));
+  c.drawRRect(RRect.fromRectAndRadius(q, Radius.circular(10 * s)), relleno(Color.lerp(col, Colors.white, 0.75)!));
+  c.drawRRect(RRect.fromRectAndRadius(q, Radius.circular(10 * s)), linea(col, 3 * s));
+  // Etiqueta con el nombre de la variable
+  final et = Rect.fromCenter(center: Offset(q.center.dx, q.top), width: q.width * 0.8, height: 24 * s);
+  c.drawRRect(RRect.fromRectAndRadius(et, Radius.circular(12 * s)), relleno(col));
+  textoEn(c, etiqueta, et.center, tam: 13 * s, color: Colors.white);
+}
+
+void _variables(Canvas c, Rect r, double t, String? sel) {
+  _hoja(c, r);
+  final s = _s(r);
+  // puntos: un número que va cambiando
+  final qp = Rect.fromCenter(center: _p(r, 0.5, 0.2), width: 150 * s, height: 70 * s);
+  _caja(c, qp, const Color(0xFFFFA000), 'puntos', s);
+  final fase = (t * 0.5).floor() % 4;
+  textoEn(c, '${fase * 5}', qp.center + Offset(0, 6 * s), tam: 30 * s, color: const Color(0xFFE65100));
+  final sube = (t * 0.5) % 1;
+  if (sube < 0.5)
+    textoEn(c, '+5 ⭐', qp.centerRight + Offset(26 * s, -20 * s * sube), tam: 13 * s, color: const Color(0xFFE65100).withValues(alpha: 1 - sube * 2));
+  // vidas: corazones
+  final qv = Rect.fromCenter(center: _p(r, 0.5, 0.5), width: 150 * s, height: 70 * s);
+  _caja(c, qv, const Color(0xFFE53935), 'vidas', s);
+  for (var k = 0; k < 3; k++) {
+    dibujarEmoji(c, '❤️', qv.center + Offset((k - 1) * 34 * s, 6 * s), 26 * s * (1 + 0.08 * math.sin(t * 6 + k)));
+  }
+  // nombre: una palabra
+  final qn = Rect.fromCenter(center: _p(r, 0.5, 0.8), width: 150 * s, height: 70 * s);
+  _caja(c, qn, const Color(0xFF8E24AA), 'nombre', s);
+  textoEn(c, '"Luna"', qn.center + Offset(0, 6 * s), tam: 24 * s, color: const Color(0xFF6A1B9A));
+  for (final (id, x, y, rad) in const [('etiqueta', 0.5, 0.06, 40.0), ('valor', 0.5, 0.22, 34.0), ('numero', 0.5, 0.5, 70.0), ('texto', 0.5, 0.8, 70.0)]) {
+    _resalte(c, _p(r, x, y), rad * s, sel == id, t);
+  }
+}
+
+const ilVariables = Ilustracion(_variables, {
+  'etiqueta': Offset(0.5, 0.06),
+  'valor': Offset(0.5, 0.22),
+  'numero': Offset(0.5, 0.5),
+  'texto': Offset(0.5, 0.8),
 });
