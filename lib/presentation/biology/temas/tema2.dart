@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../fondos_bio.dart';
 import '../../minijuegos/juego_celula_viva.dart' show JuegoCelulaViva;
-import '../../minijuegos/minijuegos.dart' show juegoPlataformaCelulas;
 import 'fabrica.dart';
 import 'celulas_3d.dart';
 import 'ejemplos_unipluri.dart';

@@ -54,7 +54,6 @@ final iaTema5 = TemaBio(
                     'La IA no piensa ni siente como una persona: solo encuentra patrones en sus datos. Por eso puede equivocarse, inventar respuestas o no entender bromas y emociones.',
                     'Conocer sus límites nos ayuda a usarla mejor: revisar lo que responde, no creerle todo y decidir nosotros.',
                     'Si sus datos tienen errores o no son variados, la IA aprende cosas injustas: a eso se le llama sesgo. También puede usar mal nuestros datos personales o crear imágenes y noticias falsas.',
-                    'La IA depende de la calidad de sus datos: una IA que solo vio un tipo de ejemplos no sabrá qué hacer con los demás.',
                   ],
                   izquierda: const [
                     Parte('sesgo', 'Sesgo', '(datos injustos)', '⚖️', Color(0xFFF57C00), 'Aprende mal si sus datos no son variados.'),
@@ -73,12 +72,6 @@ final iaTema5 = TemaBio(
                   mensajeFinal: '¡Ahora descubre un sesgo!',
                 )),
         PasoBio('La IA con sesgo', TipoPasoBio.simulacion, 'i5_m1_sim', (a) => SimEntrenar(actividad: a, color: _c1, proyecto: proyectoManzanas, sesgo: true)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i5_m1_video',
-            (a) => video(a,
-                clave: 'cuidado_1', titulo: 'Video: la IA se equivoca', tema: 'límites, errores y sesgos de la IA', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -103,11 +96,11 @@ final iaTema5 = TemaBio(
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'Privacidad y datos personales',
+      subtitulo: 'Privacidad y uso responsable',
       emoji: '🔒',
       color: _c2,
-      intro: 'Tus datos son valiosos. ¡Aprende a protegerlos!',
-      mensajeFinal: '¡Proteges tus datos personales!',
+      intro: 'Cuida tus datos y usa la IA con responsabilidad.',
+      mensajeFinal: '¡Sabes cuidar tus datos y usar la IA con responsabilidad!',
       pasos: [
         PasoBio(
             '¿Lo puedo compartir?',
@@ -130,64 +123,6 @@ final iaTema5 = TemaBio(
                   ],
                   mensajeFinal: 'Tus datos personales te pertenecen: compártelos solo con permiso de un adulto de confianza.',
                 )),
-        PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'i5_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Datos curiosos',
-                  titulo: 'Tus datos valen mucho',
-                  color: _c2,
-                  textoZati: 'Las IA necesitan datos, y muchos son nuestros. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.cloud_rounded, 'La nube', 'Muchos datos se guardan en computadoras lejanas llamadas “la nube”, no en tu teléfono.'),
-                      TarjetaInfo(Icons.face_retouching_natural_rounded, 'Tu cara es un dato',
-                          'El reconocimiento facial convierte tu rostro en números que pueden identificarte.'),
-                      TarjetaInfo(Icons.chat_rounded, 'Los chats con IA', 'Lo que escribes en un chat puede guardarse. No escribas datos personales.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Cuida tus datos!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i5_m2_video',
-            (a) =>
-                video(a, clave: 'cuidado_2', titulo: 'Video: cuida tus datos', tema: 'privacidad y datos personales', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'i5_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    faseAcciones(
-                        'Cuida tu privacidad',
-                        'Toca las acciones seguras y presiona “Comprobar”.',
-                        const [
-                          Accion(Icons.family_restroom_rounded, 'Pedir permiso a un adulto antes de usar una app nueva', true, 'Te ayuda a decidir.'),
-                          Accion(Icons.password_rounded, 'Usar contraseñas difíciles y no compartirlas', true, 'Protege tus cuentas.'),
-                          Accion(Icons.no_photography_rounded, 'Pensarlo antes de subir una foto', true, 'Las fotos pueden identificarte.'),
-                          Accion(Icons.home_rounded, 'Escribir mi dirección en un chat con IA', false, 'Es un dato privado.'),
-                          Accion(Icons.share_rounded, 'Compartir la contraseña con un amigo', false, '¡Es solo tuya!'),
-                        ],
-                        color: _c2),
-                  ],
-                  mensajeFinal: 'Proteges tu privacidad.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Contenido falso y uso responsable',
-      emoji: '🧐',
-      color: _c3,
-      intro: 'La IA puede crear imágenes y textos. ¡Aprende a usarla con honestidad!',
-      mensajeFinal: '¡Usas la IA con responsabilidad!',
-      pasos: [
         PasoBio(
             'Crear con IA',
             TipoPasoBio.explicacion,
@@ -238,22 +173,24 @@ final iaTema5 = TemaBio(
                   mensajeFinal: 'Usar la IA con honestidad y verificando es usarla con responsabilidad.',
                 )),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i5_m3_video',
-            (a) => video(a,
-                clave: 'cuidado_3',
-                titulo: 'Video: usa la IA con responsabilidad',
-                tema: 'contenido falso y uso ético de la IA',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'i5_m3_mini',
+            'i5_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    faseAcciones(
+                        'Cuida tu privacidad',
+                        'Toca las acciones seguras y presiona “Comprobar”.',
+                        const [
+                          Accion(Icons.family_restroom_rounded, 'Pedir permiso a un adulto antes de usar una app nueva', true, 'Te ayuda a decidir.'),
+                          Accion(Icons.password_rounded, 'Usar contraseñas difíciles y no compartirlas', true, 'Protege tus cuentas.'),
+                          Accion(Icons.no_photography_rounded, 'Pensarlo antes de subir una foto', true, 'Las fotos pueden identificarte.'),
+                          Accion(Icons.home_rounded, 'Escribir mi dirección en un chat con IA', false, 'Es un dato privado.'),
+                          Accion(Icons.share_rounded, 'Compartir la contraseña con un amigo', false, '¡Es solo tuya!'),
+                        ],
+                        color: _c2),
                     fasePreguntas(const [
                       PreguntaQuiz(
                           pregunta: 'Ves un video de un famoso diciendo algo muy raro. ¿Qué haces?',
@@ -267,7 +204,7 @@ final iaTema5 = TemaBio(
                           explicacion: 'Tú sigues siendo el autor.'),
                     ], color: _c3),
                   ],
-                  mensajeFinal: 'Usas la IA con responsabilidad.',
+                  mensajeFinal: 'Proteges tu privacidad.',
                 )),
       ],
     ),
@@ -279,6 +216,15 @@ final iaTema5 = TemaBio(
       intro: '¡Último desafío! Ayuda a tu salón a escribir su reglamento para usar IA.',
       mensajeFinal: '¡Tu salón usa la IA con cuidado!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'i5_m3_video',
+            (a) => video(a,
+                clave: 'cuidado_3',
+                titulo: 'Video: usa la IA con responsabilidad',
+                tema: 'contenido falso y uso ético de la IA',
+                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'El reglamento de IA',
             TipoPasoBio.reto,

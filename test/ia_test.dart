@@ -21,6 +21,7 @@ void main() {
     infos: iaTopics,
     titulos: const ['Máquinas inteligentes', 'Encuentra el patrón', 'Enseña a una máquina', 'Inteligencia en acción', 'Usa la IA con cuidado'],
     mapa: (m) => InteligenciaArtificialScreen(mundo: m),
+    misiones: 3,
   );
 
   test('La insignia del laboratorio de IA tiene nombre', () {
