@@ -69,10 +69,10 @@ void main() {
 
   test('Integradora: estructura', () {
     expect(quiTema4.misiones.map((m) => m.subtitulo), quiTopics[4]!.missions);
-    final i = quiTema4.misiones[3];
+    final i = quiTema4.misiones[2];
     expect(i.subtitulo, 'La cocina comunitaria');
     expect(i.intro, startsWith('¡Explorador! Hoy prepararemos una deliciosa comida para nuestra comunidad.'));
-    expect(i.pasos.map((p) => p.id), ['q4_int_juego', 'q4_int_quiz']);
+    expect(i.pasos.map((p) => p.id), ['q4_int_juego', 'q4_m3_video', 'q4_int_quiz']);
   });
 
   test('Cocina: reglas de preparación, cocción y almacenamiento', () {

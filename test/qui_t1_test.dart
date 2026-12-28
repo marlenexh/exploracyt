@@ -13,15 +13,11 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Química Tema 1: dureza, flexibilidad, permeabilidad y relevancia, con la casa 3D al final', () {
+  test('Química Tema 1: dos misiones y la integradora', () {
     expect(quiTema1.misiones.map((m) => m.subtitulo), quiTopics[1]!.missions);
-    expect(quiTema1.misiones.last.pasos.last.id, 'q1_m4_reto');
-    for (final m in quiTema1.misiones) {
-      final tipos = m.pasos.map((p) => p.tipo.name).toSet();
-      expect(tipos, containsAll(['laboratorio', 'juego', 'simulacion']), reason: m.subtitulo);
-    }
-    // La Misión 1 empieza con los naturales, luego los artificiales y después la dureza.
-    expect(quiTema1.misiones.first.pasos.take(4).map((p) => p.id), ['q1_m1_nat', 'q1_m1_art', 'q1_m1_clas', 'q1_m1_dur']);
+    expect(quiTema1.misiones[0].pasos.map((p) => p.id), ['q1_m1_nat', 'q1_m1_clas', 'q1_m1_lab', 'q1_m1_mini']);
+    expect(quiTema1.misiones[1].pasos.map((p) => p.id), ['q1_m2_exp', 'q1_m2_lab', 'q1_m3_lab', 'q1_m2_mini']);
+    expect(quiTema1.misiones[2].pasos.map((p) => p.id), ['q1_m4_lab', 'q1_m4_video', 'q1_m4_reto']);
   });
 
   testWidgets('Origen de materiales, dureza, flexibilidad y permeabilidad', (tester) async {

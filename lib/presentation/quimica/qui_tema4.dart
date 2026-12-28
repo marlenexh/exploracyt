@@ -8,7 +8,6 @@ import 'q4_cocina.dart';
 import 'q4_coccion.dart';
 import 'q4_conservacion.dart';
 import 'q4_conservacion_juegos.dart';
-import 'q4_detectives.dart';
 import 'q4_descomposicion.dart';
 
 /// Química · Tema 4: Cocción y descomposición de los alimentos.
@@ -46,18 +45,8 @@ final quiTema4 = TemaBio(
       mensajeFinal: '¡Cocinas con ciencia!',
       pasos: [
         PasoBio('¿Qué sucede al cocinar?', TipoPasoBio.explicacion, 'q4_m1_exp', (a) => ExplicaCoccion(actividad: a, color: _c1)),
-        PasoBio('Métodos de cocción', TipoPasoBio.explicacion, 'q4_m1_metodos', (a) => MetodosCoccion(actividad: a, color: _c1)),
-        PasoBio('Cambios físicos y químicos', TipoPasoBio.simulacion, 'q4_m1_cambios', (a) => CambiosCoccion(actividad: a, color: _c1)),
-        PasoBio('Factores de la cocción', TipoPasoBio.simulacion, 'q4_m1_factores', (a) => FactoresCoccion(actividad: a, color: _c1)),
         PasoBio('Experimentando con el calor', TipoPasoBio.laboratorio, 'q4_m1_lab', (a) => LabCalor(actividad: a, color: _c1)),
         PasoBio('Chef a tiempo', TipoPasoBio.juego, 'q4_m1_juego', (a) => juegoChefTiempo(a, color: _c1)),
-        PasoBio('Las estaciones de la cocina', TipoPasoBio.juego, 'q4_m1_estaciones', (a) => juegoEstacionesCocina(a, color: _c1)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q4_m1_video',
-            (a) => video(a,
-                clave: 'coccion_1', titulo: 'Video: la cocción', tema: 'cómo el calor transforma los alimentos', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -93,28 +82,15 @@ final quiTema4 = TemaBio(
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'La descomposición',
+      subtitulo: 'Descomposición y conservación',
       emoji: '🦠',
       color: _c2,
-      intro: '¡Un misterio en la cocina! Unas frutas y un pan cambiaron de apariencia. ¿Qué les pasó?',
-      mensajeFinal: '¡Entiendes por qué se descomponen los alimentos y cómo conservarlos!',
+      intro: '¿Por qué se echan a perder los alimentos? ¿Cómo los conservamos? ¡Investiga!',
+      mensajeFinal: '¡Sabes por qué se descomponen los alimentos y cómo conservarlos!',
       pasos: [
-        PasoBio('El misterio de los alimentos', TipoPasoBio.explicacion, 'q4_m2_misterio', (a) => MisterioDescomposicion(actividad: a, color: _c2)),
         PasoBio('¿Qué es la descomposición?', TipoPasoBio.explicacion, 'q4_m2_exp', (a) => MaquinaTiempo(actividad: a, color: _c2)),
-        PasoBio('¿Por qué se descomponen?', TipoPasoBio.simulacion, 'q4_m2_porque', (a) => LupaProcesos(actividad: a, color: _c2)),
-        PasoBio('Los microorganismos', TipoPasoBio.simulacion, 'q4_m2_micro', (a) => MicroscopioVirtual(actividad: a, color: _c2)),
-        PasoBio('Factores de la descomposición', TipoPasoBio.simulacion, 'q4_m2_factores', (a) => FactoresDescomposicion(actividad: a, color: _c2)),
-        PasoBio('Cambios físicos y químicos', TipoPasoBio.explicacion, 'q4_m2_cambios', (a) => CambiosDescomposicion(actividad: a, color: _c2)),
-        PasoBio('Detectives de los alimentos', TipoPasoBio.juego, 'q4_m2_juego', (a) => juegoDetectives(a, color: _c2)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q4_m2_video',
-            (a) => video(a,
-                clave: 'coccion_2',
-                titulo: 'Video: la descomposición',
-                tema: 'microorganismos, temperatura y tiempo',
-                siguiente: '¡Último reto de la misión!')),
+        PasoBio('Las cámaras experimentales', TipoPasoBio.laboratorio, 'q4_m3_lab', (a) => labCamaras(a, color: _c3)),
+        PasoBio('La fábrica de conservación', TipoPasoBio.juego, 'q4_m3_juego', (a) => juegoFabricaConservacion(a, color: _c3)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -128,79 +104,11 @@ final quiTema4 = TemaBio(
                       (fin) => FaseSopaLetras(onCompleto: fin, color: _c2),
                     ),
                     FaseMini(
-                      'Lee cada frase y elige: ¿verdadero o falso?',
-                      (fin) => FaseVerdaderoFalso(
-                        color: _c2,
-                        onCompleto: fin,
-                        afirmaciones: const [
-                          AfirmacionVF('Todos los alimentos se descomponen a la misma velocidad.', false,
-                              'El pescado y la leche se descomponen más rápido que el arroz seco.', '🐟🍚'),
-                          AfirmacionVF(
-                              'El moho es un microorganismo que puede crecer en el pan.', true, 'Es un hongo que forma manchas verdes o negras.', '🍞🍄'),
-                          AfirmacionVF('El frío del refrigerador hace más lenta la descomposición.', true,
-                              'Los microorganismos crecen muy despacio con el frío.', '🧊🦠'),
-                          AfirmacionVF(
-                              'Un pan con moho vuelve a estar fresco si lo tuestas.', false, 'La descomposición es un cambio químico: no regresa.', '🍞🔥'),
-                          AfirmacionVF('Madurar y descomponerse es exactamente lo mismo.', false, 'Al madurar la fruta sigue siendo comestible.', '🍌🤢'),
-                        ],
-                      ),
-                    ),
-                  ],
-                  mensajeFinal: 'Entiendes la descomposición y cómo evitarla.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'La conservación',
-      emoji: '🧊',
-      color: _c3,
-      intro: 'Desde hace miles de años las personas inventan formas de conservar los alimentos. ¡Conócelas!',
-      mensajeFinal: '¡Conservas los alimentos como un experto!',
-      pasos: [
-        PasoBio('¿Qué es la conservación?', TipoPasoBio.explicacion, 'q4_m3_exp', (a) => ComparaConservacion(actividad: a, color: _c3)),
-        PasoBio('¿Por qué conservarlos?', TipoPasoBio.simulacion, 'q4_m3_porque', (a) => ComunidadConservacion(actividad: a, color: _c3)),
-        PasoBio('Métodos físicos de conservación', TipoPasoBio.explicacion, 'q4_m3_almacen', (a) => AlmacenConservacion(actividad: a, color: _c3)),
-        PasoBio('Las cámaras experimentales', TipoPasoBio.laboratorio, 'q4_m3_lab', (a) => labCamaras(a, color: _c3)),
-        PasoBio('Técnicas de los pueblos', TipoPasoBio.explicacion, 'q4_m3_culturas', (a) => TecnicasCulturas(actividad: a, color: _c3)),
-        PasoBio('La fábrica de conservación', TipoPasoBio.juego, 'q4_m3_juego', (a) => juegoFabricaConservacion(a, color: _c3)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'q4_m3_video',
-            (a) =>
-                video(a, clave: 'coccion_3', titulo: 'Video: conservar alimentos', tema: 'métodos de conservación', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'q4_m3_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c3,
-                  fases: [
-                    FaseMini(
                       'Crucigrama: elige una pista y escribe la palabra con las letras.',
                       (fin) => FaseCrucigrama(onCompleto: fin, color: _c3),
                     ),
-                    FaseMini(
-                      'Lee cada frase y elige: ¿verdadero o falso?',
-                      (fin) => FaseVerdaderoFalso(
-                        color: _c3,
-                        onCompleto: fin,
-                        afirmaciones: const [
-                          AfirmacionVF(
-                              'Conservar un alimento hace que tarde más en echarse a perder.', true, 'Frena a los microorganismos y la oxidación.', '🧊🍓'),
-                          AfirmacionVF('Deshidratar es quitarle el agua a un alimento.', true, 'Sin agua los microorganismos no pueden crecer.', '🌞🍇'),
-                          AfirmacionVF(
-                              'Sin métodos de conservación una comunidad desperdicia menos comida.', false, 'Se echa a perder mucha más comida.', '🗑️🍌'),
-                          AfirmacionVF('El chuño de los Andes se hace con heladas y sol.', true, 'Las papas se congelan de noche y se secan de día.', '🥔❄️'),
-                          AfirmacionVF('El congelador elimina a todos los microorganismos.', false,
-                              'Solo los frena; por eso hay que cocinar bien al descongelar.', '❄️🦠'),
-                        ],
-                      ),
-                    ),
                   ],
-                  mensajeFinal: 'Sabes cómo y por qué se conservan los alimentos.',
+                  mensajeFinal: 'Entiendes la descomposición y cómo evitarla.',
                 )),
       ],
     ),
@@ -215,6 +123,12 @@ final quiTema4 = TemaBio(
       mensajeFinal: '¡La comunidad comió delicioso y nada se desperdició!',
       pasos: [
         PasoBio('La cocina comunitaria', TipoPasoBio.juego, 'q4_int_juego', (a) => juegoCocinaComunitaria(a)),
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'q4_m3_video',
+            (a) =>
+                video(a, clave: 'coccion_3', titulo: 'Video: conservar alimentos', tema: 'métodos de conservación', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Supercerebro de la cocina',
             TipoPasoBio.reto,

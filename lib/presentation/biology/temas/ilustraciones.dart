@@ -142,7 +142,8 @@ void _celulaVegetal(Canvas c, Rect r, double t, String? sel) {
   c.drawRRect(interior, linea(const Color(0xFF558B2F), sel == 'membrana' ? 4 : 2));
   if (sel == 'pared') c.drawRRect(pared, linea(const Color(0xFFFFEB3B), 5));
   final vac = RRect.fromRectAndRadius(
-      Rect.fromLTWH(r.left + r.width * 0.25, r.top + r.height * 0.25, r.width * 0.46 * (1 + 0.02 * math.sin(t)), r.height * 0.5), Radius.circular(r.width * 0.12));
+      Rect.fromLTWH(r.left + r.width * 0.25, r.top + r.height * 0.25, r.width * 0.46 * (1 + 0.02 * math.sin(t)), r.height * 0.5),
+      Radius.circular(r.width * 0.12));
   c.drawRRect(vac, Paint()..color = const Color(0xFFB3E5FC));
   c.drawRRect(vac, linea(const Color(0xFF4FC3F7), 2));
   final nuc = _p(r, 0.8, 0.25);
@@ -193,8 +194,7 @@ void _uniPluri(Canvas c, Rect r, double t, String? sel) {
   }
   c.restore();
   for (var i = 0; i < 4; i++) {
-    c.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromCenter(center: gota + Offset(-rg * 0.35 + i * 12, rg * 0.55), width: 9, height: 5), const Radius.circular(3)),
+    c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: gota + Offset(-rg * 0.35 + i * 12, rg * 0.55), width: 9, height: 5), const Radius.circular(3)),
         Paint()..color = const Color(0xFF8D6E63));
   }
   textoEn(c, 'Una gota de agua', gota + Offset(0, -rg - 12), tam: 12, color: const Color(0xFF0277BD), fondo: Colors.white);
@@ -309,11 +309,17 @@ const ilPlato = Ilustracion(_plato, {
 
 void _cielo(Canvas c, Rect r, {double suelo = 0.68}) {
   final cielo = Rect.fromLTRB(r.left, r.top, r.right, r.top + r.height * suelo);
-  c.drawRRect(RRect.fromRectAndCorners(cielo, topLeft: const Radius.circular(20), topRight: const Radius.circular(20)),
-      Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF81D4FA), Color(0xFFE1F5FE)]).createShader(cielo));
+  c.drawRRect(
+      RRect.fromRectAndCorners(cielo, topLeft: const Radius.circular(20), topRight: const Radius.circular(20)),
+      Paint()
+        ..shader =
+            const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF81D4FA), Color(0xFFE1F5FE)]).createShader(cielo));
   final tierra = Rect.fromLTRB(r.left, cielo.bottom, r.right, r.bottom);
-  c.drawRRect(RRect.fromRectAndCorners(tierra, bottomLeft: const Radius.circular(20), bottomRight: const Radius.circular(20)),
-      Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9CCC65), Color(0xFF8D6E63)]).createShader(tierra));
+  c.drawRRect(
+      RRect.fromRectAndCorners(tierra, bottomLeft: const Radius.circular(20), bottomRight: const Radius.circular(20)),
+      Paint()
+        ..shader =
+            const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF9CCC65), Color(0xFF8D6E63)]).createShader(tierra));
 }
 
 void _seresVivos(Canvas c, Rect r, double t, String? sel) {
@@ -321,7 +327,8 @@ void _seresVivos(Canvas c, Rect r, double t, String? sel) {
   final sol = _p(r, 0.85, 0.15);
   for (var i = 0; i < 10; i++) {
     final a = i / 10 * 2 * math.pi + t * 0.3;
-    c.drawLine(sol + Offset(math.cos(a), math.sin(a)) * r.width * 0.08, sol + Offset(math.cos(a), math.sin(a)) * r.width * 0.12, linea(const Color(0xFFFFC107), 3));
+    c.drawLine(
+        sol + Offset(math.cos(a), math.sin(a)) * r.width * 0.08, sol + Offset(math.cos(a), math.sin(a)) * r.width * 0.12, linea(const Color(0xFFFFC107), 3));
   }
   c.drawCircle(sol, r.width * 0.07, Paint()..color = const Color(0xFFFFD54F));
   dibujarEmoji(c, '☁️', _p(r, 0.3 + math.sin(t * 0.3) * 0.03, 0.12), r.width * 0.13);
@@ -345,7 +352,8 @@ const ilSeresVivos = Ilustracion(_seresVivos, {
 });
 
 /// Dibuja una planta. [crecimiento] 0–1, [salud] 0–1 (1 = verde y erguida).
-void dibujarPlanta(Canvas c, Rect r, double t, {double crecimiento = 1, double salud = 1, bool flor = true, bool fruto = true, bool raices = true, String? sel}) {
+void dibujarPlanta(Canvas c, Rect r, double t,
+    {double crecimiento = 1, double salud = 1, bool flor = true, bool fruto = true, bool raices = true, String? sel}) {
   final base = _p(r, 0.5, 0.72);
   final alto = r.height * 0.55 * crecimiento;
   final caida = (1 - salud) * 0.6;
@@ -391,7 +399,8 @@ void dibujarPlanta(Canvas c, Rect r, double t, {double crecimiento = 1, double s
   if (flor && crecimiento > 0.75) {
     for (var k = 0; k < 6; k++) {
       final a = k / 6 * 2 * math.pi + t * 0.2;
-      c.drawCircle(punta + Offset(math.cos(a), math.sin(a)) * r.width * 0.045, r.width * 0.035, Paint()..color = Color.lerp(const Color(0xFFBDBDBD), const Color(0xFFFF80AB), salud)!);
+      c.drawCircle(punta + Offset(math.cos(a), math.sin(a)) * r.width * 0.045, r.width * 0.035,
+          Paint()..color = Color.lerp(const Color(0xFFBDBDBD), const Color(0xFFFF80AB), salud)!);
     }
     c.drawCircle(punta, r.width * 0.03, Paint()..color = const Color(0xFFFFD54F));
   }

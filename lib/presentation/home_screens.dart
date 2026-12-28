@@ -80,8 +80,7 @@ class _BienvenidaState extends State<Bienvenida> {
                 const SizedBox(height: 1),
                 FittedBox(
                   child: tituloMadera(
-                    size: (MediaQuery.of(context).size.width * .04)
-                        .clamp(35.0, 53.0), //tamaño de titulo en bienvenida
+                    size: (MediaQuery.of(context).size.width * .04).clamp(35.0, 53.0), //tamaño de titulo en bienvenida
                   ),
                 ),
                 Expanded(
@@ -95,8 +94,7 @@ class _BienvenidaState extends State<Bienvenida> {
                           children: [
                             ZatiAnimado(
                               size: math.min(
-                                (MediaQuery.of(context).size.height * .25)
-                                    .clamp(90.0, 200.0),
+                                (MediaQuery.of(context).size.height * .25).clamp(90.0, 200.0),
                                 MediaQuery.of(context).size.width * .45,
                               ),
                             ),
@@ -146,8 +144,7 @@ class _BienvenidaState extends State<Bienvenida> {
                                       ),
                                     ],
                                     selected: {_g},
-                                    onSelectionChanged: (s) =>
-                                        setState(() => _g = s.first),
+                                    onSelectionChanged: (s) => setState(() => _g = s.first),
                                   ),
                                 ],
                               ),
@@ -356,9 +353,7 @@ class ComicSpeechBubble extends StatelessWidget {
         painter: _ComicBubblePainter(tailDown: tailDown),
         child: Container(
           width: double.infinity,
-          padding: tailDown
-              ? const EdgeInsets.fromLTRB(16, 13, 16, 29)
-              : const EdgeInsets.fromLTRB(18, 30, 18, 14),
+          padding: tailDown ? const EdgeInsets.fromLTRB(16, 13, 16, 29) : const EdgeInsets.fromLTRB(18, 30, 18, 14),
           child: Text(
             text,
             textAlign: TextAlign.center,
@@ -700,8 +695,7 @@ class Home extends StatelessWidget {
                       ZatiAnimado(size: zs),
                       const SizedBox(height: 0),
                       Transform.translate(
-                        offset: const Offset(
-                            3, -18), // Subeo baja el globo de dialogo
+                        offset: const Offset(3, -18), // Subeo baja el globo de dialogo
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
                             maxWidth: ancho
@@ -709,8 +703,7 @@ class Home extends StatelessWidget {
                                 : math.min(box.maxWidth - 28, 320),
                           ),
                           child: ComicSpeechBubble(
-                            text:
-                                '¡Hola, ${store.nombre}! ¿Qué quieres descubrir hoy?',
+                            text: '¡Hola, ${store.nombre}! ¿Qué quieres descubrir hoy?',
                           ),
                         ),
                       ),
@@ -734,12 +727,10 @@ class Home extends StatelessWidget {
                     children: [
                       ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxWidth: math.min(box.maxWidth - 24,
-                              280), //tamaño de globo de dialogo en movil
+                          maxWidth: math.min(box.maxWidth - 24, 280), //tamaño de globo de dialogo en movil
                         ),
                         child: ComicSpeechBubble(
-                          text:
-                              '¡Hola, ${store.nombre}! ¿Qué quieres descubrir hoy?',
+                          text: '¡Hola, ${store.nombre}! ¿Qué quieres descubrir hoy?',
                           tailDown: true,
                         ),
                       ),
@@ -787,17 +778,11 @@ class Home extends StatelessWidget {
                           child: GridView(
                             padding: EdgeInsets.zero,
                             physics: const NeverScrollableScrollPhysics(),
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
-                              mainAxisExtent: ancho
-                                  ? 240
-                                  : 83, //tamaño de tarjetas de materias
-                              mainAxisSpacing: ancho
-                                  ? 15
-                                  : 9, //espacio entre tarjetas vertical
-                              crossAxisSpacing:
-                                  ancho ? 12 : 7, //espacio horizontal
+                              mainAxisExtent: ancho ? 240 : 83, //tamaño de tarjetas de materias
+                              mainAxisSpacing: ancho ? 15 : 9, //espacio entre tarjetas vertical
+                              crossAxisSpacing: ancho ? 12 : 7, //espacio horizontal
                             ),
                             children: [
                               for (final m in mundos)
@@ -809,15 +794,10 @@ class Home extends StatelessWidget {
                                   progress: _progreso(m),
 
                                   //Ajustes para computadora y celular
-                                  iconScale: ancho
-                                      ? 0.6
-                                      : 0.80, //tamaño de los iconos del panel de materias
-                                  cardBorderWidth:
-                                      ancho ? 2 : 1.5, //medidas borde blanco
+                                  iconScale: ancho ? 0.6 : 0.80, //tamaño de los iconos del panel de materias
+                                  cardBorderWidth: ancho ? 2 : 1.5, //medidas borde blanco
                                   cardRadius: ancho ? 22 : 15,
-                                  titleFontSize: ancho
-                                      ? 18
-                                      : 12, //letras del panel de materias tamaño
+                                  titleFontSize: ancho ? 18 : 12, //letras del panel de materias tamaño
 
                                   onTap: null,
                                 ),
@@ -832,8 +812,7 @@ class Home extends StatelessWidget {
                   final botones = Center(
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
-                        maxWidth:
-                            ancho ? 580.0 : math.max(0.0, box.maxWidth - 8),
+                        maxWidth: ancho ? 580.0 : math.max(0.0, box.maxWidth - 8),
                       ),
                       child: Transform.scale(
                         scale: ancho ? 1.0 : 0.75,
@@ -858,17 +837,17 @@ class Home extends StatelessWidget {
                             ),
                             // Botón oculto por ahora (ver mostrarBotonEventos).
                             if (mostrarBotonEventos)
-                            GameButton(
-                              'Eventos',
-                              icon: Icons.event,
-                              color: C.tinta,
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                builder: (_) => const EventosScreen(),
+                              GameButton(
+                                'Eventos',
+                                icon: Icons.event,
+                                color: C.tinta,
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const EventosScreen(),
+                                  ),
                                 ),
                               ),
-                            ),
                             GameButton(
                               'Vocación',
                               icon: Icons.explore,
@@ -905,22 +884,18 @@ class Home extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Transform.translate(
-                                      offset: const Offset(100,
-                                          0), //desplazar letrero de madera a la izquierda o derecha
+                                      offset: const Offset(100, 0), //desplazar letrero de madera a la izquierda o derecha
                                       child: FittedBox(
                                         fit: BoxFit.scaleDown,
                                         alignment: Alignment.centerLeft,
                                         child: tituloMadera(
-                                          size: (box.maxWidth * .045).clamp(
-                                              24.0,
-                                              48.0), //tamaño titulo en pag. inicio computadora
+                                          size: (box.maxWidth * .045).clamp(24.0, 48.0), //tamaño titulo en pag. inicio computadora
                                         ),
                                       ),
                                     ),
                                     const SizedBox(height: 6),
                                     Transform.translate(
-                                      offset: const Offset(
-                                          120, 0), //desplazar eslogan
+                                      offset: const Offset(120, 0), //desplazar eslogan
                                       child: Transform.rotate(
                                         angle: -.045,
                                         child: const Text(
@@ -999,16 +974,14 @@ class Home extends StatelessWidget {
                                   children: [
                                     ElevatedButton.icon(
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor:
-                                            const Color(0xFF0B2A5B),
+                                        backgroundColor: const Color(0xFF0B2A5B),
                                         foregroundColor: Colors.white,
                                         shape: const StadiumBorder(),
                                         minimumSize: const Size(40, 36),
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 9,
                                         ),
-                                        tapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
+                                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                       ),
                                       onPressed: () => Navigator.push(
                                         context,
@@ -1054,8 +1027,7 @@ class Home extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Transform.translate(
-                                offset: const Offset(
-                                    0, -2), // Sube el grado en celular
+                                offset: const Offset(0, -2), // Sube el grado en celular
                                 child: Align(
                                   alignment: Alignment.centerRight,
                                   child: Transform.scale(
@@ -1069,11 +1041,9 @@ class Home extends StatelessWidget {
                               Align(
                                 alignment: Alignment.centerLeft,
                                 child: Transform.translate(
-                                  offset: const Offset(22,
-                                      -45), //titulo izquierda o derecha en celular
+                                  offset: const Offset(22, -45), //titulo izquierda o derecha en celular
                                   child: tituloMadera(
-                                    size: (box.maxWidth * .088).clamp(22.0,
-                                        31.0), //tamaño pag. inicio celular
+                                    size: (box.maxWidth * .088).clamp(22.0, 31.0), //tamaño pag. inicio celular
                                   ),
                                 ),
                               ),
@@ -1106,25 +1076,20 @@ class Home extends StatelessWidget {
                               Expanded(
                                 flex: 5,
                                 child: Transform.translate(
-                                  offset: const Offset(
-                                      10, 30), //Zati de izquierda a derecha
+                                  offset: const Offset(10, 30), //Zati de izquierda a derecha
                                   child: personaje,
                                 ),
                               ),
-                              const SizedBox(
-                                  width: 20), //espacio entre Zati y el panel
+                              const SizedBox(width: 20), //espacio entre Zati y el panel
                               Expanded(
                                 flex: 6,
                                 child: Transform.translate(
-                                  offset: const Offset(
-                                      0, -90), //panel de izquierda a derecha
+                                  offset: const Offset(0, -90), //panel de izquierda a derecha
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       panel,
-                                      const SizedBox(
-                                          height:
-                                              12), //espacio entre panel y botones de abajo
+                                      const SizedBox(height: 12), //espacio entre panel y botones de abajo
                                       botones,
                                     ],
                                   ),
@@ -1188,13 +1153,11 @@ class Insignias extends StatelessWidget {
   Widget build(BuildContext context) => const PantallaInsignias();
 }
 
-
 class IntroduccionHistoria extends StatefulWidget {
   const IntroduccionHistoria({super.key});
 
   @override
-  State<IntroduccionHistoria> createState() =>
-      _IntroduccionHistoriaState();
+  State<IntroduccionHistoria> createState() => _IntroduccionHistoriaState();
 }
 
 class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
@@ -1207,11 +1170,9 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
     '¡Hola! Soy Zati. Hace poco descubrí algo increíble... '
         'La Brújula de la Ciencia, un objeto muy especial que nos ayuda '
         'a descubrir los secretos del mundo, ¡se ha roto!',
-
     'Sus seis piezas salieron volando y quedaron dispersas en seis '
         'mundos de exploración. Cada mundo guarda conocimientos, '
         'retos y descubrimientos que nos ayudarán a encontrarlas.',
-
     '¡Necesito tu ayuda para recuperar todas las piezas y reconstruir '
         'la brújula! Podrás explorar los mundos en el orden que prefieras. '
         '¿Comenzamos esta gran aventura?'
@@ -1219,8 +1180,7 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
 
   String get _textoActual => _dialogos[_pagina];
 
-  bool get _textoCompleto =>
-      _caracteres >= _textoActual.length;
+  bool get _textoCompleto => _caracteres >= _textoActual.length;
 
   @override
   void initState() {
@@ -1340,8 +1300,7 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
                           // Zati y su globo de diálogo.
                           Expanded(
                             child: Row(
-                              crossAxisAlignment:
-                                  CrossAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 // Imagen de Zati.
                                 Expanded(
@@ -1351,8 +1310,7 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
                                     child: Image.asset(
                                       'assets/zati.png',
                                       fit: BoxFit.contain,
-                                      height: constraints.maxHeight *
-                                          (esMovil ? 0.43 : 0.62),
+                                      height: constraints.maxHeight * (esMovil ? 0.43 : 0.62),
                                     ),
                                   ),
                                 ),
@@ -1372,8 +1330,7 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: Colors.white,
-                                        borderRadius:
-                                            BorderRadius.circular(24),
+                                        borderRadius: BorderRadius.circular(24),
                                         border: Border.all(
                                           color: const Color(0xFF3D5AFE),
                                           width: 3,
@@ -1388,59 +1345,47 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
                                       ),
                                       child: Column(
                                         mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             'Zati',
                                             style: TextStyle(
-                                              fontSize:
-                                                  esMovil ? 18 : 22,
+                                              fontSize: esMovil ? 18 : 22,
                                               fontWeight: FontWeight.w900,
                                               color: const Color(
                                                 0xFF3D5AFE,
                                               ),
                                             ),
                                           ),
-
                                           const SizedBox(height: 10),
-
                                           Text(
                                             _textoActual.substring(
                                               0,
                                               _caracteres,
                                             ),
                                             style: TextStyle(
-                                              fontSize:
-                                                  esMovil ? 14 : 18,
+                                              fontSize: esMovil ? 14 : 18,
                                               height: 1.5,
-                                              fontWeight:
-                                                  FontWeight.w600,
+                                              fontWeight: FontWeight.w600,
                                               color: const Color(
                                                 0xFF232343,
                                               ),
                                             ),
                                           ),
-
                                           const SizedBox(height: 18),
-
                                           Align(
-                                            alignment:
-                                                Alignment.centerRight,
+                                            alignment: Alignment.centerRight,
                                             child: TextButton(
                                               onPressed: _continuar,
                                               child: Text(
                                                 !_textoCompleto
                                                     ? 'Omitir'
-                                                    : _pagina <
-                                                            _dialogos.length - 1
+                                                    : _pagina < _dialogos.length - 1
                                                         ? 'Continuar →'
                                                         : '¡Explorar mundos! →',
                                                 style: TextStyle(
-                                                  fontWeight:
-                                                      FontWeight.w900,
-                                                  fontSize:
-                                                      esMovil ? 13 : 16,
+                                                  fontWeight: FontWeight.w900,
+                                                  fontSize: esMovil ? 13 : 16,
                                                   color: const Color(
                                                     0xFF3D5AFE,
                                                   ),
@@ -1465,19 +1410,15 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
                             children: List.generate(
                               _dialogos.length,
                               (index) => AnimatedContainer(
-                                duration:
-                                    const Duration(milliseconds: 250),
+                                duration: const Duration(milliseconds: 250),
                                 margin: const EdgeInsets.symmetric(
                                   horizontal: 4,
                                 ),
                                 width: _pagina == index ? 25 : 9,
                                 height: 9,
                                 decoration: BoxDecoration(
-                                  color: _pagina == index
-                                      ? const Color(0xFFFFC933)
-                                      : Colors.white70,
-                                  borderRadius:
-                                      BorderRadius.circular(20),
+                                  color: _pagina == index ? const Color(0xFFFFC933) : Colors.white70,
+                                  borderRadius: BorderRadius.circular(20),
                                 ),
                               ),
                             ),
@@ -1496,8 +1437,6 @@ class _IntroduccionHistoriaState extends State<IntroduccionHistoria> {
   }
 }
 
-
-
 /// MAPA DE LOS SEIS MUNDOS
 class MapaMundos extends StatefulWidget {
   const MapaMundos({super.key});
@@ -1506,8 +1445,7 @@ class MapaMundos extends StatefulWidget {
   State<MapaMundos> createState() => _MapaState();
 }
 
-class _MapaState extends State<MapaMundos>
-    with SingleTickerProviderStateMixin {
+class _MapaState extends State<MapaMundos> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 5),
@@ -1536,7 +1474,6 @@ class _MapaState extends State<MapaMundos>
               builder: (context, _) => Column(
                 children: [
                   _barraMapa(context),
-
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, box) {
@@ -1553,9 +1490,7 @@ class _MapaState extends State<MapaMundos>
                         // En celular las islas de izquierda y derecha no se tocan,
                         // así que cada fila puede subir un poco sobre la anterior.
                         double alto(double w) => w * .73 + 5 + (w < 150 ? 52 : 46);
-                        final w = celular
-                            ? (anchoUtil * 0.47).clamp(120.0, 300.0)
-                            : ((ancho - 24 - separacion * (columnas - 1)) / columnas).clamp(96.0, 230.0);
+                        final w = celular ? (anchoUtil * 0.47).clamp(120.0, 300.0) : ((ancho - 24 - separacion * (columnas - 1)) / columnas).clamp(96.0, 230.0);
                         final altoIsla = w * .73;
                         final altoItem = alto(w);
                         final paso = celular ? altoItem * 0.5 : altoItem + 36;
@@ -1610,9 +1545,7 @@ class _MapaState extends State<MapaMundos>
                                 ],
                               ),
                             ),
-
                             const SizedBox(height: 5),
-
                             const Text(
                               'Tú eliges el mundo para empezar tu aventura.',
                               textAlign: TextAlign.center,
@@ -1628,9 +1561,7 @@ class _MapaState extends State<MapaMundos>
                                 ],
                               ),
                             ),
-
                             const SizedBox(height: 22),
-
                             SizedBox(
                               height: altoMapa,
                               child: Stack(
@@ -1677,31 +1608,31 @@ class _MapaState extends State<MapaMundos>
       child: Row(
         children: [
           Container(
-  decoration: BoxDecoration(
-    color: const Color(0xFF12304A),
-    shape: BoxShape.circle,
-    border: Border.all(
-      color: const Color(0xFF12304A),
-      width: 3,
-    ),
-    boxShadow: const [
-      BoxShadow(
-        color: Color(0xFF12304A),
-        blurRadius: 5,
-        offset: Offset(0, 3),
-      ),
-    ],
-  ),
-  child: IconButton(
-    tooltip: 'Volver',
-    onPressed: () => Navigator.pop(context),
-    icon: const Icon(
-      Icons.arrow_back_rounded,
-      color: Color.fromARGB(255, 255, 255, 255),
-      size: 26,
-    ),
-  ),
-),
+            decoration: BoxDecoration(
+              color: const Color(0xFF12304A),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: const Color(0xFF12304A),
+                width: 3,
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0xFF12304A),
+                  blurRadius: 5,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: IconButton(
+              tooltip: 'Volver',
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(
+                Icons.arrow_back_rounded,
+                color: Color.fromARGB(255, 255, 255, 255),
+                size: 26,
+              ),
+            ),
+          ),
 
           const Spacer(),
           // Piezas recuperadas de la Brújula de la Ciencia.
@@ -1814,7 +1745,6 @@ class _Isla extends StatelessWidget {
                         ),
                       ),
                     ),
-
                     Positioned(
                       right: 2,
                       top: 2,
@@ -1851,9 +1781,7 @@ class _Isla extends StatelessWidget {
                   ],
                 ),
               ),
-
               const SizedBox(height: 5),
-
               Container(
                 width: w * .95,
                 padding: EdgeInsets.symmetric(
@@ -1953,7 +1881,12 @@ class _CaminoMapaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CaminoMapaPainter old) => old.w != w || old.colgante != colgante || old.centros.length != centros.length || (centros.isNotEmpty && old.centros.first != centros.first) || (centros.isNotEmpty && old.centros.last != centros.last);
+  bool shouldRepaint(_CaminoMapaPainter old) =>
+      old.w != w ||
+      old.colgante != colgante ||
+      old.centros.length != centros.length ||
+      (centros.isNotEmpty && old.centros.first != centros.first) ||
+      (centros.isNotEmpty && old.centros.last != centros.last);
 }
 
 /// ============================================================
@@ -2002,8 +1935,7 @@ class _FondoMapaPainter extends CustomPainter {
     );
 
     // Nubes.
-    final nube = Paint()
-      ..color = Colors.white.withValues(alpha: .65);
+    final nube = Paint()..color = Colors.white.withValues(alpha: .65);
 
     for (var i = 0; i < 9; i++) {
       final x = (i * 137.0 + 35) % size.width;
@@ -2013,8 +1945,7 @@ class _FondoMapaPainter extends CustomPainter {
     }
 
     // Pequeñas partículas luminosas.
-    final particula = Paint()
-      ..color = Colors.white.withValues(alpha: .65);
+    final particula = Paint()..color = Colors.white.withValues(alpha: .65);
 
     for (var i = 0; i < 45; i++) {
       final x = (i * 73.0 + 18) % size.width;
@@ -2028,8 +1959,7 @@ class _FondoMapaPainter extends CustomPainter {
     }
 
     // Nubes de fondo en la parte inferior.
-    final nubeBaja = Paint()
-      ..color = const Color(0xFFD9F1F8).withValues(alpha: .55);
+    final nubeBaja = Paint()..color = const Color(0xFFD9F1F8).withValues(alpha: .55);
 
     for (var i = 0; i < 5; i++) {
       final x = i * size.width / 4;
@@ -2176,8 +2106,7 @@ class _IslaPainter extends CustomPainter {
     );
 
     // Zona superior iluminada.
-    final brillo = Paint()
-      ..color = Colors.white.withValues(alpha: .17);
+    final brillo = Paint()..color = Colors.white.withValues(alpha: .17);
 
     canvas.drawOval(
       Rect.fromCenter(
@@ -2211,8 +2140,7 @@ class _IslaPainter extends CustomPainter {
     }
 
     // Pequeñas piedras en el borde.
-    final piedra = Paint()
-      ..color = const Color(0xFFB78C66);
+    final piedra = Paint()..color = const Color(0xFFB78C66);
 
     for (final p in const [
       Offset(42, 99),
@@ -2265,8 +2193,7 @@ class _IslaPainter extends CustomPainter {
     }
 
     // Cascada.
-    final agua = Paint()
-      ..color = const Color(0xFF85E8F5);
+    final agua = Paint()..color = const Color(0xFF85E8F5);
 
     canvas.drawPath(
       Path()
@@ -2294,11 +2221,9 @@ class _IslaPainter extends CustomPainter {
 
   void _quimica(Canvas canvas) {
     // Laboratorio.
-    final edificio = Paint()
-      ..color = const Color(0xFFEAF4FF);
+    final edificio = Paint()..color = const Color(0xFFEAF4FF);
 
-    final edificio2 = Paint()
-      ..color = const Color(0xFFB5D7EE);
+    final edificio2 = Paint()..color = const Color(0xFFB5D7EE);
 
     canvas.drawRRect(
       RRect.fromRectAndRadius(
@@ -2433,8 +2358,7 @@ class _IslaPainter extends CustomPainter {
 
   void _electronica(Canvas canvas) {
     // Placa de circuito.
-    final placa = Paint()
-      ..color = const Color(0xFF174C45);
+    final placa = Paint()..color = const Color(0xFF174C45);
 
     canvas.drawRRect(
       RRect.fromRectAndRadius(
@@ -2504,8 +2428,7 @@ class _IslaPainter extends CustomPainter {
     );
 
     // Robot.
-    final metal = Paint()
-      ..color = const Color(0xFFDDEBFA);
+    final metal = Paint()..color = const Color(0xFFDDEBFA);
 
     canvas.drawRRect(
       RRect.fromRectAndRadius(
@@ -2661,8 +2584,6 @@ class _IslaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _IslaPainter oldDelegate) {
-    return oldDelegate.id != id ||
-        oldDelegate.color != color;
+    return oldDelegate.id != id || oldDelegate.color != color;
   }
 }
-

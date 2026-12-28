@@ -10,6 +10,7 @@ import '../biology/tema1/escenario.dart';
 import '../biology/temas/motor.dart' show dibujarEmoji;
 import '../biology/temas/pasos.dart' show estrellasPorErrores;
 import '../electronica/comun.dart';
+import 'heroe.dart';
 import 'robot.dart';
 
 const colorMovimiento = Color(0xFF4C97FF);
@@ -26,10 +27,21 @@ Color colorDe(TipoBloque t) => switch (t) {
 
 /// Actividad: programar al robot para superar uno o varios niveles.
 class ProgramaRobot extends StatefulWidget {
-  const ProgramaRobot({super.key, required this.actividad, required this.seccion, required this.titulo, required this.color, required this.niveles, required this.mensajeFinal});
+  const ProgramaRobot(
+      {super.key,
+      required this.actividad,
+      required this.seccion,
+      required this.titulo,
+      required this.color,
+      required this.niveles,
+      required this.mensajeFinal,
+      this.heroe = false});
   final String actividad, seccion, titulo, mensajeFinal;
   final Color color;
   final List<NivelRobot> niveles;
+
+  /// Si es verdadero, en lugar del robot camina el héroe que creó el alumno.
+  final bool heroe;
   @override
   State<ProgramaRobot> createState() => ProgramaRobotState();
 }
@@ -111,6 +123,30 @@ class ProgramaRobotState extends State<ProgramaRobot> {
       if (h != null) return h;
     }
     return null;
+  }
+
+  /// Bloque que contiene a [lista] (con su lista y posición), o null si [lista] es el programa.
+  (Bloque, List<Bloque>, int)? _padre(List<Bloque> lista, [List<Bloque>? en]) {
+    final l = en ?? programa;
+    for (var i = 0; i < l.length; i++) {
+      final b = l[i];
+      if (identical(b.hijos, lista) || identical(b.sino, lista)) return (b, l, i);
+      final h = _padre(lista, b.hijos) ?? _padre(lista, b.sino);
+      if (h != null) return h;
+    }
+    return null;
+  }
+
+  /// Sale del bloque «repetir», «si» o «mientras» en el que se están agregando bloques.
+  void salirDelBloque() {
+    final p = _padre(_cursorLista);
+    if (p == null || corriendo) return;
+    setState(() {
+      final (b, l, i) = p;
+      _cursorLista = l;
+      _cursorPos = i + 1;
+      _sel = b.id;
+    });
   }
 
   bool _contiene(Bloque b, List<Bloque> lista) {
@@ -304,11 +340,13 @@ class ProgramaRobotState extends State<ProgramaRobot> {
     final filas = _filas();
     final activo = _ej == null ? null : _ej!.pasos[_paso].bloque;
     final total = contarBloques(programa);
+    final dentro = _padre(_cursorLista);
     return Escenario(
       velo: 0.08,
       colorVelo: widget.color,
       children: [
-        encabezadoEle(widget.seccion, widget.niveles.length > 1 ? '${widget.titulo} · Nivel ${_n + 1} de ${widget.niveles.length}' : widget.titulo, widget.color),
+        encabezadoEle(
+            widget.seccion, widget.niveles.length > 1 ? '${widget.titulo} · Nivel ${_n + 1} de ${widget.niveles.length}' : widget.titulo, widget.color),
         Positioned(left: 8, top: 60, width: 230, height: 160, child: GloboZatiEle(_mensaje, tam: 12.5)),
         Positioned(
           left: 8,
@@ -330,9 +368,27 @@ class ProgramaRobotState extends State<ProgramaRobot> {
                         child: _PiezaBloque(texto: '${t.emoji} ${t.nombre}', color: colorDe(t)),
                       ),
                     ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 2),
-                  child: Text('Toca un bloque para ponerlo donde está la línea amarilla del programa.', style: TextStyle(fontSize: 11, height: 1.15, color: Colors.black54)),
+                if (dentro != null)
+                  Tooltip(
+                    message: 'Salir del bloque',
+                    child: GestureDetector(
+                      onTap: salirDelBloque,
+                      child: Container(
+                        margin: const EdgeInsets.only(top: 2),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(color: const Color(0xFF2E7D32), borderRadius: BorderRadius.circular(10)),
+                        child: Text('✔ Listo con «${dentro.$1.tipo.nombre}»',
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Colors.white)),
+                      ),
+                    ),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                      dentro != null
+                          ? 'Los bloques que toques ahora quedan DENTRO de «${dentro.$1.tipo.nombre}». Cuando termines, toca «Listo».'
+                          : 'Toca un bloque y se agrega a tu programa. Para quitar uno, tócalo en el programa y luego 🗑️.',
+                      style: const TextStyle(fontSize: 11.5, height: 1.15, color: Colors.black87, fontWeight: FontWeight.w600)),
                 ),
               ]),
             ),
@@ -345,14 +401,18 @@ class ProgramaRobotState extends State<ProgramaRobot> {
           width: 286,
           height: 352,
           child: Container(
-            decoration: BoxDecoration(color: const Color(0xFFF9F9FB), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFB0BEC5), width: 2)),
+            decoration: BoxDecoration(
+                color: const Color(0xFFF9F9FB), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFB0BEC5), width: 2)),
             child: Column(children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: const BoxDecoration(color: Color(0xFFE3E8EF), borderRadius: BorderRadius.vertical(top: Radius.circular(12))),
                 child: Row(children: [
                   Text('Programa · $total bloque${total == 1 ? '' : 's'}${nivel.maxBloques != null ? ' (máx. ${nivel.maxBloques})' : ''}',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: nivel.maxBloques != null && total > nivel.maxBloques! ? ColoresJuego.incorrecto : const Color(0xFF455A64))),
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: nivel.maxBloques != null && total > nivel.maxBloques! ? ColoresJuego.incorrecto : const Color(0xFF455A64))),
                   const Spacer(),
                   _Mini(Icons.arrow_upward_rounded, 'Subir bloque', _sel == null ? null : () => mover(-1)),
                   _Mini(Icons.arrow_downward_rounded, 'Bajar bloque', _sel == null ? null : () => mover(1)),
@@ -376,7 +436,9 @@ class ProgramaRobotState extends State<ProgramaRobot> {
           height: 352,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(14),
-            child: Reloj(builder: (_, t) => CustomPaint(painter: _PintorMundo(nivel, _ej == null ? null : _ej!.pasos[_paso], t))),
+            child: Reloj(
+                builder: (_, t) =>
+                    CustomPaint(painter: _PintorMundo(nivel, _ej == null ? null : _ej!.pasos[_paso], t, heroe: widget.heroe ? heroeActual : null))),
           ),
         ),
         Positioned(
@@ -388,7 +450,9 @@ class ProgramaRobotState extends State<ProgramaRobot> {
               child: BotonJuego(texto: 'Ejecutar', icono: Icons.play_arrow_rounded, color: const Color(0xFF2DB84C), onTap: _completo ? null : ejecutar),
             ),
             const SizedBox(width: 8),
-            Tooltip(message: 'Reiniciar robot', child: BotonJuego(texto: 'Reiniciar', icono: Icons.replay_rounded, color: const Color(0xFF78909C), onTap: reiniciar)),
+            Tooltip(
+                message: 'Reiniciar robot',
+                child: BotonJuego(texto: 'Reiniciar', icono: Icons.replay_rounded, color: const Color(0xFF78909C), onTap: reiniciar)),
             const SizedBox(width: 8),
             Tooltip(message: 'Borrar todo', child: BotonJuego(texto: '', icono: Icons.delete_sweep_rounded, color: const Color(0xFFE57373), onTap: borrarTodo)),
           ]),
@@ -403,7 +467,10 @@ class ProgramaRobotState extends State<ProgramaRobot> {
   Widget _fila(_Fila f, int? activo) {
     final b = f.b;
     final cursor = f.cursorAntes
-        ? Container(height: 4, margin: EdgeInsets.only(left: 12.0 * f.nivel, bottom: 2), decoration: BoxDecoration(color: const Color(0xFFFFD600), borderRadius: BorderRadius.circular(2)))
+        ? Container(
+            height: 4,
+            margin: EdgeInsets.only(left: 12.0 * f.nivel, bottom: 2),
+            decoration: BoxDecoration(color: const Color(0xFFFFD600), borderRadius: BorderRadius.circular(2)))
         : null;
     if (f.indice == -1) return cursor ?? const SizedBox();
     Widget contenido;
@@ -471,14 +538,15 @@ class _PiezaBloque extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        padding: EdgeInsets.symmetric(horizontal: 8, vertical: fino ? 2 : 4),
+        padding: EdgeInsets.symmetric(horizontal: 9, vertical: fino ? 2 : 5),
         decoration: BoxDecoration(
           color: activo ? aclarar(color, 0.35) : color,
           borderRadius: sombrero ? const BorderRadius.vertical(top: Radius.circular(14), bottom: Radius.circular(6)) : BorderRadius.circular(7),
-          border: Border.all(color: seleccionado ? const Color(0xFF212121) : (activo ? Colors.white : oscurecer(color, 0.2)), width: seleccionado || activo ? 2.5 : 1.2),
+          border: Border.all(
+              color: seleccionado ? const Color(0xFF212121) : (activo ? Colors.white : oscurecer(color, 0.2)), width: seleccionado || activo ? 2.5 : 1.2),
           boxShadow: [BoxShadow(color: oscurecer(color, 0.35), offset: const Offset(0, 2))],
         ),
-        child: Text(texto, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Colors.white)),
+        child: Text(texto, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Colors.white)),
       );
 }
 
@@ -511,8 +579,9 @@ class _Mini extends StatelessWidget {
 
 /// Dibuja la cuadrícula, la meta, las gemas, el trazo y el robot.
 class _PintorMundo extends CustomPainter {
-  _PintorMundo(this.nivel, this.paso, this.t);
+  _PintorMundo(this.nivel, this.paso, this.t, {this.heroe});
   final NivelRobot nivel;
+  final Heroe? heroe;
   final PasoRobot? paso;
   final double t;
 
@@ -548,7 +617,8 @@ class _PintorMundo extends CustomPainter {
           final ch = nivel.celda(x, y);
           if (ch == '#') {
             c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(cel * 0.15)), relleno(const Color(0xFF5D6D7E)));
-            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(r.left, r.top, r.width, r.height * 0.3), Radius.circular(cel * 0.15)), relleno(const Color(0xFF66BB6A)));
+            c.drawRRect(
+                RRect.fromRectAndRadius(Rect.fromLTWH(r.left, r.top, r.width, r.height * 0.3), Radius.circular(cel * 0.15)), relleno(const Color(0xFF66BB6A)));
           } else {
             c.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(cel * 0.12)), relleno((x + y).isEven ? const Color(0xFFFFF8E1) : const Color(0xFFFFECB3)));
             if (ch == 'M') dibujarEmoji(c, '🏁', r.center, cel * 0.62);
@@ -562,7 +632,12 @@ class _PintorMundo extends CustomPainter {
     final p = paso;
     final pos = centro(p?.x ?? x0, p?.y ?? y0);
     final dir = p?.dir ?? nivel.dir;
-    _robot(c, pos, cel * 0.8, dir, choque: p?.evento == Evento.choque, festejo: p?.evento == Evento.recoger);
+    final h = heroe;
+    if (h != null) {
+      dibujarHeroe(c, h, pos, cel * 0.8, dir, t, choque: p?.evento == Evento.choque, festejo: p?.evento == Evento.recoger);
+    } else {
+      _robot(c, pos, cel * 0.8, dir, choque: p?.evento == Evento.choque, festejo: p?.evento == Evento.recoger);
+    }
   }
 
   void _robot(Canvas c, Offset p, double tam, Dir d, {bool choque = false, bool festejo = false}) {

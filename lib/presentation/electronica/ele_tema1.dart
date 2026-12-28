@@ -6,7 +6,6 @@ import '../ciencia/escena.dart';
 import 'circuito.dart';
 import 'fondos.dart';
 import 'ilustraciones_ele.dart';
-import 'sims_ele.dart';
 import 'sims_vida.dart';
 import 'taller.dart';
 
@@ -97,7 +96,6 @@ final eleTema1 = TemaBio(
                     'La electrónica es la ciencia y la tecnología que usa la electricidad para hacer que los aparatos funcionen y hagan cosas: encender luces, mostrar imágenes, sonar, moverse o hasta pensar con un programa.',
                     'Gracias a la electrónica existen el celular, la televisión, las computadoras, los videojuegos, los semáforos, los robots y los aparatos que usan los médicos en los hospitales.',
                     'La electricidad viaja por caminos llamados circuitos. En el camino hay piezas pequeñas, los componentes, y cada una tiene un trabajo: dar energía, controlar, proteger o producir luz, sonido y movimiento.',
-                    'Dentro de un control remoto, de un juguete que habla o de un reloj digital hay una placa verde llena de componentes unidos por caminos de metal. ¡Eso es electrónica!',
                   ],
                   izquierda: const [
                     Parte('rayo', 'Electricidad', '(la energía)', '⚡', Color(0xFFFFB300),
@@ -155,131 +153,7 @@ final eleTema1 = TemaBio(
                   ],
                   mensajeFinal: '¡La electrónica está en todas partes! Ahora abre la caja de componentes.',
                 )),
-        PasoBio(
-            '¿Qué son los componentes?',
-            TipoPasoBio.explicacion,
-            'e1_m1_exp',
-            (a) => explicacion(
-                  a,
-                  seccion: '3. Componentes',
-                  titulo: 'Los componentes electrónicos',
-                  color: _c1,
-                  il: ilComponentes,
-                  textos: const [
-                    'Los componentes electrónicos son las piezas con las que se construyen los aparatos: el control de la tele, un juguete o un celular. Cada uno tiene un trabajo especial.',
-                    'Unos dan energía (la pila), otros controlan el paso de la corriente (el interruptor), otros la protegen (la resistencia) y otros producen luz, sonido o movimiento (LED, foco, zumbador y motor).',
-                    'Los componentes se unen con cables formando un camino. Por ese camino viaja la corriente eléctrica y cada pieza hace su trabajo cuando la corriente pasa por ella.',
-                    'Una linterna tiene pila, interruptor y foco. El control remoto tiene pilas, botones y un LED que no vemos (infrarrojo). ¡Los componentes están en todas partes!',
-                  ],
-                  izquierda: const [
-                    Parte('pila', 'Pila', '(da energía)', '🔋', Color(0xFF455A64),
-                        'Guarda energía y la entrega al circuito. Tiene un polo positivo (+) y uno negativo (−).'),
-                    Parte('interruptor', 'Interruptor', '(controla)', '🎚️', Color(0xFF546E7A), 'Abre o cierra el camino de la corriente: enciende y apaga.'),
-                    Parte('zumbador', 'Zumbador', '(sonido)', '🔊', Color(0xFF424242), 'Convierte la electricidad en sonido, como en los timbres y alarmas.'),
-                  ],
-                  derecha: const [
-                    Parte('led', 'LED', '(luz)', '💡', _c2, 'Pequeña luz que gasta muy poca energía. Está en pantallas, semáforos y juguetes.'),
-                    Parte('resistencia', 'Resistencia', '(protege)', '🟫', Color(0xFF8D6E63),
-                        'Limita la corriente para que otras piezas, como el LED, no se quemen.'),
-                    Parte('motor', 'Motor', '(movimiento)', '🌀', Color(0xFF29B6F6), 'Convierte la electricidad en movimiento: su eje gira.'),
-                    Parte('foco', 'Foco', '(luz)', '💡', Color(0xFFFFB300), 'Bombilla que da luz cuando pasa corriente por su filamento.'),
-                  ],
-                  resaltar: const {
-                    1: {'pila', 'interruptor', 'resistencia'},
-                    2: {'led', 'motor', 'zumbador'},
-                  },
-                  mensajeFinal: '¡Conociste los componentes! Ahora descubre qué trabajo hace cada uno.',
-                )),
-        PasoBio(
-            'El trabajo de cada componente',
-            TipoPasoBio.explicacion,
-            'e1_m1_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '4. ¿Qué hacen?',
-                  titulo: 'El trabajo de cada componente',
-                  color: _c1,
-                  textoZati: 'Las piezas se agrupan según su trabajo. Toca cada tarjeta para conocerlas.',
-                  grupos: const [
-                    GrupoTarjetas('Dan energía', Color(0xFF455A64), Icons.battery_charging_full_rounded, [
-                      TarjetaInfo(Icons.battery_full_rounded, 'Pila de 9 V', 'Rectangular, con dos broches arriba: + y −.'),
-                      TarjetaInfo(Icons.battery_std_rounded, 'Portapilas', 'Guarda pilas AA; sus cables rojo (+) y negro (−) van al circuito.'),
-                      TarjetaInfo(Icons.circle_outlined, 'Pila de botón', 'Pequeña y plana, como la de los relojes.'),
-                    ]),
-                    GrupoTarjetas('Controlan', Color(0xFF546E7A), Icons.toggle_on_rounded, [
-                      TarjetaInfo(Icons.toggle_off_rounded, 'Interruptor', 'Se queda encendido o apagado.'),
-                      TarjetaInfo(Icons.radio_button_checked_rounded, 'Botón', 'Funciona solo mientras lo presionas, como un timbre.'),
-                      TarjetaInfo(Icons.tune_rounded, 'Potenciómetro', 'Perilla que se gira, como la del volumen.'),
-                    ]),
-                    GrupoTarjetas('Producen algo', _c2, Icons.auto_awesome_rounded, [
-                      TarjetaInfo(Icons.lightbulb_rounded, 'LED y foco', 'Producen luz.'),
-                      TarjetaInfo(Icons.volume_up_rounded, 'Zumbador', 'Produce sonido.'),
-                      TarjetaInfo(Icons.cyclone_rounded, 'Motor', 'Produce movimiento.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Cada componente tiene un trabajo especial en el circuito!',
-                )),
         PasoBio('¿Qué hay dentro?', TipoPasoBio.laboratorio, 'e1_m1_dentro', (a) => SimAbreAparato(actividad: a, color: _c1)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'e1_m1_video',
-            (a) => video(a,
-                clave: 'componentes_1',
-                titulo: 'Video: componentes electrónicos',
-                tema: 'los componentes básicos y su trabajo',
-                siguiente: '¡A ordenar el taller!')),
-        PasoBio(
-            'Ordena la caja',
-            TipoPasoBio.laboratorio,
-            'e1_m1_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '5. Clasifica',
-                  titulo: 'Ordena la caja de componentes',
-                  color: _c1,
-                  instruccion: 'Arrastra cada componente al cajón del trabajo que hace.',
-                  grupos: const [
-                    GrupoClasificar('Dan energía', '🔋', Color(0xFF455A64)),
-                    GrupoClasificar('Controlan', '🎛️', Color(0xFF7E57C2)),
-                    GrupoClasificar('Luz, sonido o movimiento', '💡', _c2),
-                  ],
-                  items: const [
-                    ItemClasificar('🔋', 'Pila de 9 V', 0, 'La pila da la energía.'),
-                    ItemClasificar('🪫', 'Portapilas', 0, 'El portapilas guarda pilas que dan energía.'),
-                    ItemClasificar('🎚️', 'Interruptor', 1, 'El interruptor enciende y apaga.'),
-                    ItemClasificar('🔘', 'Botón', 1, 'El botón controla mientras lo presionas.'),
-                    ItemClasificar('🎛️', 'Potenciómetro', 1, 'El potenciómetro regula girando su perilla.'),
-                    ItemClasificar('💡', 'LED', 2, 'El LED produce luz.'),
-                    ItemClasificar('🔊', 'Zumbador', 2, 'El zumbador produce sonido.'),
-                    ItemClasificar('🌀', 'Motor', 2, 'El motor produce movimiento.'),
-                  ],
-                  mensajeFinal: 'La resistencia es especial: no da energía ni controla, ¡protege! La verás en la siguiente misión.',
-                )),
-        PasoBio(
-            'Atrapa los componentes',
-            TipoPasoBio.juego,
-            'e1_m1_juego',
-            (a) => atrapar(
-                  a,
-                  titulo: 'Atrapa los componentes',
-                  instrucciones: 'Mueve la caja con tu dedo. Atrapa solo piezas electrónicas y deja caer lo que no sirve para un circuito.',
-                  color: _c1,
-                  recolector: '🧰',
-                  cosas: const [
-                    CosaQueCae('🔋', true),
-                    CosaQueCae('💡', true),
-                    CosaQueCae('🔌', true),
-                    CosaQueCae('🎛️', true),
-                    CosaQueCae('🔊', true),
-                    CosaQueCae('🎚️', true),
-                    CosaQueCae('🍌', false, mensaje: 'Un plátano no es un componente electrónico.'),
-                    CosaQueCae('🧦', false, mensaje: 'Un calcetín no sirve en un circuito.'),
-                    CosaQueCae('🧸', false, mensaje: 'Un osito de peluche no es un componente.'),
-                    CosaQueCae('🍪', false, mensaje: 'Una galleta no es un componente electrónico.'),
-                  ],
-                  mensajeFinal: '¡Tu caja de componentes está lista!',
-                )),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -312,11 +186,11 @@ final eleTema1 = TemaBio(
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'El LED y la resistencia',
+      subtitulo: 'El LED, las pilas y la seguridad',
       emoji: '💡',
       color: _c2,
-      intro: 'El LED es la luz favorita de los inventores, pero hay que saber conectarlo. ¡Y la resistencia es su guardaespaldas!',
-      mensajeFinal: '¡Ya sabes conectar un LED sin quemarlo!',
+      intro: 'Enciende tu primer LED con una pila y aprende a usar la electricidad sin peligro.',
+      mensajeFinal: '¡Encendiste un LED y sabes cuidarte de la electricidad!',
       pasos: [
         PasoBio(
             'El LED y la resistencia',
@@ -332,7 +206,6 @@ final eleTema1 = TemaBio(
                     'LED significa “diodo emisor de luz”. Es una luz pequeña que gasta muy poca energía. Tiene dos patas y polaridad: importa cómo lo conectas.',
                     'La resistencia se opone al paso de la corriente. Se conecta junto al LED para que no le llegue demasiada corriente. ¡Es su guardaespaldas!',
                     'La corriente debe entrar por el ánodo (+, la pata larga; en nuestro taller es la pata doblada) y salir por el cátodo (−). Si lo volteas, no enciende. Sin resistencia, el LED se quema: en el taller aparece una pequeña explosión.',
-                    'Los semáforos, las pantallas, las luces de Navidad y las lámparas modernas usan LED porque duran mucho y ahorran energía.',
                   ],
                   izquierda: const [
                     Parte('domo', 'Cápsula', '(de donde sale la luz)', '💡', _c2, 'Es de plástico de color. Por dentro tiene un chip diminuto que brilla.'),
@@ -353,16 +226,6 @@ final eleTema1 = TemaBio(
                   },
                   mensajeFinal: '¡Conoces al LED y a su guardaespaldas! Ahora aprende a leer las franjas.',
                 )),
-        PasoBio('Código de colores', TipoPasoBio.laboratorio, 'e1_m2_bandas', (a) => SimBandasResistencia(actividad: a, color: _c2)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'e1_m2_video',
-            (a) => video(a,
-                clave: 'componentes_2',
-                titulo: 'Video: el LED y la resistencia',
-                tema: 'cómo conectar un LED con su resistencia',
-                siguiente: '¡A encender tu primer LED!')),
         PasoBio(
             'Enciende tu primer LED',
             TipoPasoBio.simulacion,
@@ -410,139 +273,6 @@ final eleTema1 = TemaBio(
                   ],
                 )),
         PasoBio(
-            'Memorama del LED',
-            TipoPasoBio.juego,
-            'e1_m2_mem',
-            (a) => memorama(
-                  a,
-                  titulo: 'Memorama del LED',
-                  color: _c2,
-                  instruccion: 'Encuentra cada pareja. Toca dos tarjetas a la vez.',
-                  pares: const [
-                    ('💡', 'LED', 'Produce luz'),
-                    ('➕', 'Ánodo', 'Pata larga, va al +'),
-                    ('➖', 'Cátodo', 'Pata corta, va al −'),
-                    ('🛡️', 'Resistencia', 'Limita la corriente'),
-                    ('🔴', 'Rojo-rojo-marrón', '220 Ω'),
-                    ('💥', 'Sin resistencia', 'El LED se quema'),
-                  ],
-                  mensajeFinal: '¡Memoria de inventor!',
-                )),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'e1_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    faseEtiquetar(ilLedResistencia, const {'domo': 'Cápsula', 'anodo': 'Ánodo (+)', 'catodo': 'Cátodo (−)', 'bandas': 'Franjas'}, color: _c2),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Por qué se pone una resistencia junto al LED?',
-                        opciones: ['Para que brille de colores', 'Para limitar la corriente y que no se queme', 'Para que gire'],
-                        correcta: 1,
-                        explicacion: 'Sin resistencia pasa demasiada corriente y el LED se quema.',
-                      ),
-                      PreguntaQuiz(
-                        pregunta: 'Conectaste un LED y no enciende, pero no se quemó. ¿Qué revisas primero?',
-                        opciones: ['Que el ánodo vaya hacia el + de la pila', 'Que el LED sea azul', 'Que la mesa esté limpia'],
-                        correcta: 0,
-                        explicacion: 'Si está al revés, el LED no deja pasar la corriente.',
-                      ),
-                    ], color: _c2),
-                  ],
-                  mensajeFinal: 'Sabes conectar un LED con su resistencia.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Pilas, interruptores y más',
-      emoji: '🔋',
-      color: _c3,
-      intro: 'Para construir una linterna necesitas energía y una forma de encenderla. ¡Conoce las pilas, los interruptores y los botones!',
-      mensajeFinal: '¡Construiste una linterna y un timbre!',
-      pasos: [
-        PasoBio(
-            'Energía y control',
-            TipoPasoBio.explicacion,
-            'e1_m3_exp',
-            (a) => explicacion(
-                  a,
-                  seccion: '1. Energía y control',
-                  titulo: 'Pilas, interruptores y botones',
-                  color: _c3,
-                  il: ilEnergiaControl,
-                  textos: const [
-                    'La pila guarda energía química y la entrega como energía eléctrica. Su fuerza se mide en voltios (V): una pila de 9 V empuja más que dos pilas AA (3 V).',
-                    'El interruptor y el botón controlan cuándo pasa la corriente. El potenciómetro deja pasar más o menos corriente según gires su perilla.',
-                    'El interruptor se queda en encendido (ON) o apagado (OFF). El botón cierra el circuito solo mientras lo presionas. En el taller puedes tocarlos para usarlos.',
-                    'Una linterna tiene pilas, un interruptor y un foco. El timbre de tu casa usa un botón. El volumen de una bocina usa un potenciómetro.',
-                  ],
-                  izquierda: const [
-                    Parte('pila9v', 'Pila de 9 V', '(9 voltios)', '🔋', Color(0xFF263238),
-                        'Muy usada en los experimentos. Sus broches de arriba son el + y el −.'),
-                    Parte('interruptor', 'Interruptor', '(ON / OFF)', '🎚️', Color(0xFF546E7A), 'Se desliza para encender o apagar y se queda así.'),
-                  ],
-                  derecha: const [
-                    Parte('pila3v', 'Portapilas', '(3 voltios)', '🪫', Color(0xFF37474F),
-                        'Dos pilas AA de 1.5 V juntas dan 3 V. El cable rojo es + y el negro es −.'),
-                    Parte('boton', 'Botón', '(mientras presionas)', '🔘', Color(0xFFE53935), 'Al soltarlo, el circuito se abre otra vez.'),
-                    Parte('potenciometro', 'Potenciómetro', '(perilla)', '🎛️', Color(0xFF1565C0),
-                        'Tiene tres patas. Al girar la perilla cambia su resistencia.'),
-                  ],
-                  resaltar: const {
-                    1: {'interruptor', 'boton', 'potenciometro'},
-                    3: {'interruptor'},
-                  },
-                  mensajeFinal: '¡Ahora construye una linterna y un timbre!',
-                )),
-        PasoBio(
-            'Linterna y timbre',
-            TipoPasoBio.simulacion,
-            'e1_m3_taller',
-            (a) => taller(
-                  a,
-                  seccion: 'Simulación',
-                  titulo: 'Linterna y timbre',
-                  color: _c3,
-                  mensajeFinal: 'Construiste dos aparatos de verdad: una linterna con interruptor y un timbre con botón.',
-                  retos: [
-                    RetoCircuito(
-                      titulo: 'Linterna',
-                      instruccion:
-                          'Arma una linterna: une el portapilas, el interruptor y el foco en un solo camino. Simula y toca el interruptor para encender y apagar.',
-                      piezas: () => [pz('pila', TipoPieza.pila3v, 100, 230), pz('sw', TipoPieza.interruptor, 300, 100), pz('foco', TipoPieza.foco, 480, 200)],
-                      condiciones: [
-                        Condicion('El foco enciende con el interruptor', (e) => e.luzFoco('foco') > 0.3 && e.piezas['sw']!.cerrado),
-                        Condicion('El foco se apaga al abrir el interruptor', (e) => abiertoYListo(e, 'sw')),
-                      ],
-                      logro: 'El interruptor abre y cierra el camino de la corriente.',
-                    ),
-                    RetoCircuito(
-                      titulo: 'Timbre',
-                      instruccion:
-                          'Arma un timbre con la pila de 9 V, el botón y el zumbador (su + va hacia el + de la pila). Simula y mantén presionado el botón.',
-                      piezas: () => [pz('pila', TipoPieza.pila9v, 100, 230), pz('b', TipoPieza.boton, 300, 100), pz('z', TipoPieza.zumbador, 480, 200)],
-                      condiciones: [
-                        Condicion('Suena mientras presionas el botón', (e) => e.suena('z') && e.piezas['b']!.presionado),
-                        Condicion('Al soltarlo, se hace silencio', (e) => !e.piezas['b']!.presionado && e.voltaje('b').abs() > 1),
-                      ],
-                      logro: 'El botón solo cierra el circuito mientras lo presionas.',
-                    ),
-                  ],
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'e1_m3_video',
-            (a) => video(a,
-                clave: 'componentes_3',
-                titulo: 'Video: pilas e interruptores',
-                tema: 'cómo funcionan las pilas, interruptores y botones',
-                siguiente: '¡A cuidarte de la electricidad!')),
-        PasoBio(
             '¿Seguro o peligroso?',
             TipoPasoBio.laboratorio,
             'e1_m3_seg',
@@ -572,11 +302,12 @@ final eleTema1 = TemaBio(
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'e1_m3_mini',
+            'e1_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    faseEtiquetar(ilLedResistencia, const {'domo': 'Cápsula', 'anodo': 'Ánodo (+)', 'catodo': 'Cátodo (−)', 'bandas': 'Franjas'}, color: _c2),
                     faseEtiquetar(
                         ilEnergiaControl,
                         const {
@@ -587,30 +318,8 @@ final eleTema1 = TemaBio(
                           'potenciometro': 'Potenciómetro'
                         },
                         color: _c3),
-                    faseAcciones(
-                        'Experimenta con seguridad',
-                        'Toca las acciones seguras para experimentar con electricidad y presiona “Comprobar”.',
-                        const [
-                          Accion(
-                              Icons.battery_full_rounded, 'Usar pilas en los experimentos', true, 'Las pilas tienen poco voltaje: son seguras para aprender.'),
-                          Accion(Icons.family_restroom_rounded, 'Pedir ayuda a un adulto', true, 'Un adulto te puede guiar y cuidar.'),
-                          Accion(Icons.power_off_rounded, 'Desconectar antes de cambiar piezas', true, 'Así evitas cortocircuitos.'),
-                          Accion(Icons.computer_rounded, 'Probar primero en el simulador', true, 'En la simulación nada se quema de verdad.'),
-                          Accion(Icons.electrical_services_rounded, 'Meter objetos en un enchufe', false, 'La corriente de la casa es muy peligrosa.'),
-                          Accion(Icons.water_drop_rounded, 'Tocar aparatos con las manos mojadas', false, 'El agua conduce la electricidad.'),
-                          Accion(Icons.content_cut_rounded, 'Abrir o morder una pila', false, 'Tiene sustancias dañinas.'),
-                        ],
-                        color: _c3),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Qué diferencia hay entre un interruptor y un botón?',
-                        opciones: ['El botón solo funciona mientras lo presionas', 'Son exactamente iguales', 'El interruptor hace sonido'],
-                        correcta: 0,
-                        explicacion: 'El interruptor se queda en ON u OFF; el botón regresa al soltarlo.',
-                      ),
-                    ], color: _c3),
                   ],
-                  mensajeFinal: 'Conoces las fuentes de energía y los componentes de control.',
+                  mensajeFinal: 'Sabes conectar un LED con su resistencia.',
                 )),
       ],
     ),
@@ -622,6 +331,15 @@ final eleTema1 = TemaBio(
       intro: '¡Último desafío! Se fue la luz en la escuela y hay que construir una linterna de emergencia.',
       mensajeFinal: '¡La escuela tiene luz gracias a tu linterna!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'e1_m3_video',
+            (a) => video(a,
+                clave: 'componentes_3',
+                titulo: 'Video: pilas e interruptores',
+                tema: 'cómo funcionan las pilas, interruptores y botones',
+                siguiente: '¡A cuidarte de la electricidad!')),
         PasoBio(
             'La linterna de emergencia',
             TipoPasoBio.reto,

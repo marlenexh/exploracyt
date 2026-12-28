@@ -86,8 +86,7 @@ class _CuerpoHumanoJuegoState extends State<CuerpoHumanoJuego> {
                   child: Navigator(
                     key: _navegador,
                     onGenerateRoute: (_) => MaterialPageRoute(
-                      builder: (_) =>
-                          PantallaIntroTema(nombre: widget.nombreAlumno),
+                      builder: (_) => PantallaIntroTema(nombre: widget.nombreAlumno),
                     ),
                   ),
                 ),
@@ -115,8 +114,7 @@ class PantallaGirable extends StatelessWidget {
     final datos = vertical
         ? mq.copyWith(
             size: Size(mq.size.height, mq.size.width),
-            padding: EdgeInsets.only(
-                left: p.top, right: p.bottom, top: p.right, bottom: p.left),
+            padding: EdgeInsets.only(left: p.top, right: p.bottom, top: p.right, bottom: p.left),
             viewPadding: EdgeInsets.only(
               left: mq.viewPadding.top,
               right: mq.viewPadding.bottom,

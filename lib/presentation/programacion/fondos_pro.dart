@@ -72,7 +72,10 @@ class _PintorFondoPro extends CustomPainter {
       }
     }
     // Montañas escalonadas
-    for (final (base, alt, col) in [(0.78, 0.3, mapa ? const Color(0xFF81C784) : const Color(0xFF5E3A8C)), (0.86, 0.2, mapa ? const Color(0xFF66BB6A) : const Color(0xFF462A6E))]) {
+    for (final (base, alt, col) in [
+      (0.78, 0.3, mapa ? const Color(0xFF81C784) : const Color(0xFF5E3A8C)),
+      (0.86, 0.2, mapa ? const Color(0xFF66BB6A) : const Color(0xFF462A6E))
+    ]) {
       for (var x = 0.0; x < s.width; x += u) {
         final h = (math.sin(x / s.width * 7 + base * 10) * 0.5 + 0.5) * alt * s.height;
         final y = (s.height * base - h) ~/ u * u;
@@ -91,7 +94,13 @@ class _PintorFondoPro extends CustomPainter {
     }
     c.drawRect(Rect.fromLTWH(cx - 3 * u, base - 30 * u, 6 * u, 30 * u), relleno(muro));
     final ondea = math.sin(t * 4) * u;
-    c.drawPath(Path()..moveTo(cx, base - 30 * u)..lineTo(cx, base - 37 * u)..lineTo(cx + 6 * u, base - 35 * u + ondea)..lineTo(cx, base - 33 * u)..close(),
+    c.drawPath(
+        Path()
+          ..moveTo(cx, base - 30 * u)
+          ..lineTo(cx, base - 37 * u)
+          ..lineTo(cx + 6 * u, base - 35 * u + ondea)
+          ..lineTo(cx, base - 33 * u)
+          ..close(),
         relleno(const Color(0xFFFFD600)));
     for (var k = 0; k < 4; k++) {
       final on = (t * 0.7 + k * 0.4) % 2 < 1.4;
@@ -103,7 +112,8 @@ class _PintorFondoPro extends CustomPainter {
       final f = (t * 0.04 + k / simbolos.length) % 1;
       final x = s.width * ((k * 0.37 + 0.05) % 1);
       final y = s.height * (0.9 - f * 0.9);
-      textoEn(c, simbolos[k], Offset(x, y), tam: s.shortestSide * 0.045, color: Colors.white.withValues(alpha: 0.18 + 0.4 * math.sin(f * math.pi)), peso: FontWeight.w800);
+      textoEn(c, simbolos[k], Offset(x, y),
+          tam: s.shortestSide * 0.045, color: Colors.white.withValues(alpha: 0.18 + 0.4 * math.sin(f * math.pi)), peso: FontWeight.w800);
     }
     c.drawRect(Rect.fromLTWH(0, s.height * 0.9, s.width, s.height * 0.1), relleno(mapa ? const Color(0xFF43A047) : const Color(0xFF2E1A4F)));
   }
@@ -134,7 +144,8 @@ class _PintorFondoPro extends CustomPainter {
     for (var k = 0; k < flechas.length; k++) {
       final y = s.height * 0.18 + math.sin(t * 1.2 + k) * u * 0.2;
       final x = s.width * (0.08 + k * 0.16);
-      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, y), width: u * 0.9, height: u * 0.9), Radius.circular(u * 0.2)), relleno(const Color(0x55FFFFFF)));
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, y), width: u * 0.9, height: u * 0.9), Radius.circular(u * 0.2)),
+          relleno(const Color(0x55FFFFFF)));
       dibujarEmoji(c, flechas[k], Offset(x, y), u * 0.55);
     }
     dibujarEmoji(c, '🏁', pts.last - Offset(0, u * 0.4), u * 0.7);
@@ -178,13 +189,23 @@ class _PintorFondoPro extends CustomPainter {
       final p = cen + Offset(math.cos(fin), math.sin(fin)) * r * u;
       final tg = Offset(-math.sin(fin), math.cos(fin)) * (v > 0 ? 1 : -1);
       final n = Offset(-tg.dy, tg.dx);
-      c.drawPath(Path()..moveTo((p + tg * u * 0.35).dx, (p + tg * u * 0.35).dy)..lineTo((p + n * u * 0.25).dx, (p + n * u * 0.25).dy)..lineTo((p - n * u * 0.25).dx, (p - n * u * 0.25).dy)..close(),
+      c.drawPath(
+          Path()
+            ..moveTo((p + tg * u * 0.35).dx, (p + tg * u * 0.35).dy)
+            ..lineTo((p + n * u * 0.25).dx, (p + n * u * 0.25).dy)
+            ..lineTo((p - n * u * 0.25).dx, (p - n * u * 0.25).dy)
+            ..close(),
           relleno(const Color(0x88E0F7FA)));
     }
     for (final (fx, fy, k) in const [(0.75, 0.25, 0), (0.2, 0.6, 1), (0.6, 0.8, 2)]) {
       final cen = Offset(s.width * fx, s.height * fy + math.sin(t + k) * u * 0.1);
       final r = u * 0.55;
-      final p = Path()..moveTo(cen.dx, cen.dy - r)..lineTo(cen.dx + r * 1.3, cen.dy)..lineTo(cen.dx, cen.dy + r)..lineTo(cen.dx - r * 1.3, cen.dy)..close();
+      final p = Path()
+        ..moveTo(cen.dx, cen.dy - r)
+        ..lineTo(cen.dx + r * 1.3, cen.dy)
+        ..lineTo(cen.dx, cen.dy + r)
+        ..lineTo(cen.dx - r * 1.3, cen.dy)
+        ..close();
       c.drawPath(p, relleno(const Color(0x44FFD54F)));
       c.drawPath(p, linea(const Color(0x88FFD54F), 2));
       textoEn(c, (t * 0.5 + k).floor().isEven ? 'sí' : 'no', cen, tam: u * 0.3, color: const Color(0xCCFFFFFF));
@@ -213,7 +234,8 @@ class _PintorFondoPro extends CustomPainter {
       dibujarEmoji(c, '🐞', Offset(x, s.height * fy + math.sin(t * 6 + fx * 10) * u * 0.2), u * 1.4);
     }
     final lupa = Offset(s.width * (0.5 + 0.35 * math.sin(t * 0.4)), s.height * (0.5 + 0.3 * math.cos(t * 0.3)));
-    c.drawCircle(lupa, u * 4, Paint()..shader = RadialGradient(colors: const [Color(0x33FFF59D), Color(0x00FFF59D)]).createShader(Rect.fromCircle(center: lupa, radius: u * 4)));
+    c.drawCircle(lupa, u * 4,
+        Paint()..shader = RadialGradient(colors: const [Color(0x33FFF59D), Color(0x00FFF59D)]).createShader(Rect.fromCircle(center: lupa, radius: u * 4)));
   }
 
   @override

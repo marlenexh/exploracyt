@@ -33,11 +33,11 @@ final iaTema4 = TemaBio(
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: 'La IA en tu casa y tu bolsillo',
+      subtitulo: 'La IA de todos los días',
       emoji: '🗣️',
       color: _c1,
-      intro: 'Asistentes, mapas, traductores… ¡la IA vive en tu celular!',
-      mensajeFinal: '¡Encontraste la IA de todos los días!',
+      intro: 'Asistentes de voz y recomendaciones: la IA ya vive en tu casa y en tu bolsillo.',
+      mensajeFinal: '¡Sabes cómo te ayuda la IA cada día!',
       pasos: [
         PasoBio(
             'IA de todos los días',
@@ -53,7 +53,6 @@ final iaTema4 = TemaBio(
                     'Muchos aparatos y servicios que usamos tienen IA: asistentes de voz, mapas, traductores, cámaras, apps de videos y hasta coches que ayudan a frenar.',
                     'Nos ayudan a encontrar caminos sin perdernos, hablar con personas de otros idiomas, buscar información y ahorrar tiempo.',
                     'Funcionan con datos: el mapa usa la ubicación de miles de teléfonos para saber dónde hay tráfico; la cámara reconoce caras para enfocar; el traductor aprendió de millones de textos.',
-                    'Los coches autónomos usan cámaras y sensores para “ver” la calle y decidir en tiempo real. ¡Todavía se están probando para que sean seguros!',
                   ],
                   izquierda: const [
                     Parte('asistente', 'Asistente de voz', '(entiende)', '🗣️', Color(0xFF00897B), 'Entiende lo que dices.'),
@@ -72,12 +71,7 @@ final iaTema4 = TemaBio(
                   mensajeFinal: '¡Ahora habla con un asistente!',
                 )),
         PasoBio('El asistente de voz', TipoPasoBio.simulacion, 'i4_m1_sim', (a) => SimAsistente(actividad: a, color: _c1)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i4_m1_video',
-            (a) => video(a,
-                clave: 'accion_1', titulo: 'Video: asistentes inteligentes', tema: 'la IA en el celular y en casa', siguiente: '¡Último reto de la misión!')),
+        PasoBio('El recomendador', TipoPasoBio.simulacion, 'i4_m2_sim', (a) => SimRecomendador(actividad: a, color: _c2)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -88,62 +82,6 @@ final iaTema4 = TemaBio(
                   fases: [
                     faseEtiquetar(ilAplicaciones, const {'asistente': 'Asistente', 'mapa': 'Mapa', 'traductor': 'Traductor', 'coche': 'Coche autónomo'},
                         color: _c1),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                          pregunta: '¿Qué hace primero un asistente de voz?',
-                          opciones: ['Escucha tu voz y la convierte en texto', 'Responde sin escuchar', 'Se apaga'],
-                          correcta: 0,
-                          explicacion: 'Luego entiende y responde.'),
-                    ], color: _c1),
-                  ],
-                  mensajeFinal: 'Conoces la IA de tu casa.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 2',
-      subtitulo: 'Recomendaciones y búsquedas',
-      emoji: '🎬',
-      color: _c2,
-      intro: '¿Cómo sabe la app qué video te va a gustar?',
-      mensajeFinal: '¡Descubriste cómo funcionan las recomendaciones!',
-      pasos: [
-        PasoBio('El recomendador', TipoPasoBio.simulacion, 'i4_m2_sim', (a) => SimRecomendador(actividad: a, color: _c2)),
-        PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'i4_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Datos curiosos',
-                  titulo: 'La IA en internet',
-                  color: _c2,
-                  textoZati: 'Cada vez que usas internet, una IA aprende de lo que haces. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.search_rounded, 'Buscadores', 'Aprenden de los clics de millones de personas para mostrar mejores resultados.'),
-                      TarjetaInfo(Icons.shopping_cart_rounded, 'Tiendas en línea', 'Te sugieren productos según lo que compraste o miraste antes.'),
-                      TarjetaInfo(Icons.translate_rounded, 'Traductores', 'Usan enormes cantidades de textos para aprender a traducir cada vez mejor.'),
-                      TarjetaInfo(
-                          Icons.bubble_chart_rounded, 'La burbuja', 'Si solo ves un tipo de videos, la IA te mostrará casi solo eso. ¡Explora otros temas!'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡La IA aprende de lo que hacemos en internet!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i4_m2_video',
-            (a) => video(a,
-                clave: 'accion_2', titulo: 'Video: recomendaciones', tema: 'cómo nos recomienda contenido la IA', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'i4_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
                     fasePreguntas(const [
                       PreguntaQuiz(
                           pregunta: '¿Con qué datos te recomienda videos la IA?',
@@ -157,12 +95,12 @@ final iaTema4 = TemaBio(
                           explicacion: 'La variedad te ayuda a aprender más.'),
                     ], color: _c2),
                   ],
-                  mensajeFinal: 'Entiendes las recomendaciones.',
+                  mensajeFinal: 'Conoces la IA de tu casa.',
                 )),
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
+      titulo: 'Misión 2',
       subtitulo: 'La IA que ayuda',
       emoji: '🩺',
       color: _c3,
@@ -226,34 +164,6 @@ final iaTema4 = TemaBio(
                   mensajeFinal: 'Hay IA que ve, IA que entiende el lenguaje e IA que recomienda.',
                 )),
         PasoBio(
-            'Memorama de la IA',
-            TipoPasoBio.juego,
-            'i4_m3_mem',
-            (a) => memorama(
-                  a,
-                  titulo: 'Memorama de la IA',
-                  color: _c3,
-                  instruccion: 'Encuentra cada aparato con lo que hace.',
-                  pares: const [
-                    ('🗺️', 'Mapa', 'Calcula la mejor ruta'),
-                    ('🌐', 'Traductor', 'Cambia de idioma'),
-                    ('🗣️', 'Asistente', 'Entiende tu voz'),
-                    ('🎬', 'Recomendador', 'Sugiere videos'),
-                    ('🚗', 'Coche autónomo', 'Ve la calle'),
-                    ('🩺', 'IA médica', 'Ayuda a diagnosticar'),
-                  ],
-                  mensajeFinal: '¡Memoria inteligente!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i4_m3_video',
-            (a) => video(a,
-                clave: 'accion_3',
-                titulo: 'Video: la IA que ayuda',
-                tema: 'la IA en la salud, el ambiente y la ciudad',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
             'i4_m3_mini',
@@ -280,6 +190,15 @@ final iaTema4 = TemaBio(
       intro: '¡Último desafío! Encuentra la IA en el día de la familia de Zati.',
       mensajeFinal: '¡Encontraste la IA en cada momento del día!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'i4_m3_video',
+            (a) => video(a,
+                clave: 'accion_3',
+                titulo: 'Video: la IA que ayuda',
+                tema: 'la IA en la salud, el ambiente y la ciudad',
+                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Un día con la IA',
             TipoPasoBio.reto,

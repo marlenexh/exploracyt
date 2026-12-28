@@ -33,16 +33,11 @@ class _GBState extends State<GameButton> {
           margin: EdgeInsets.only(top: _d ? 5 : 0, bottom: _d ? 0 : 5),
           padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
           constraints: const BoxConstraints(minHeight: 56, minWidth: 160),
-          decoration: BoxDecoration(
-              color: widget.color,
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: [BoxShadow(color: dark, offset: Offset(0, _d ? 0 : 5))]),
+          decoration:
+              BoxDecoration(color: widget.color, borderRadius: BorderRadius.circular(18), boxShadow: [BoxShadow(color: dark, offset: Offset(0, _d ? 0 : 5))]),
           child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
             if (widget.icon != null) ...[Icon(widget.icon, color: widget.textColor), const SizedBox(width: 8)],
-            Flexible(
-                child: Text(widget.label,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: widget.textColor, fontSize: 20, fontFamily: 'LilitaOne'))),
+            Flexible(child: Text(widget.label, textAlign: TextAlign.center, style: TextStyle(color: widget.textColor, fontSize: 20, fontFamily: 'LilitaOne'))),
           ]),
         ),
       ),
@@ -134,15 +129,20 @@ class _ZatiState extends State<Zati> with TickerProviderStateMixin {
                     child: Transform(
                       alignment: Alignment.bottomCenter,
                       transform: Matrix4.diagonal3Values(1 - .012 * s, 1 + .02 * s, 1),
-                      child: Image.asset('assets/zati.png', height: h, fit: BoxFit.contain, errorBuilder: (_, __, ___) => SizedBox(height: h, child: const Icon(Icons.pets, size: 60))),
+                      child: Image.asset('assets/zati.png',
+                          height: h, fit: BoxFit.contain, errorBuilder: (_, __, ___) => SizedBox(height: h, child: const Icon(Icons.pets, size: 60))),
                     ),
                   ),
                 ),
               ),
               if (brillo) ...[
                 Positioned(top: 0, left: 0, child: Opacity(opacity: (1 - t).clamp(0.0, 1.0), child: Icon(Icons.star, color: C.sol, size: widget.size * .2))),
-                Positioned(top: h * .15, right: 0, child: Opacity(opacity: (1 - t).clamp(0.0, 1.0), child: Icon(Icons.star, color: C.sol, size: widget.size * .16))),
-                Positioned(top: h * .5, left: -4, child: Opacity(opacity: (1 - t).clamp(0.0, 1.0), child: Icon(Icons.auto_awesome, color: Colors.white, size: widget.size * .15))),
+                Positioned(
+                    top: h * .15, right: 0, child: Opacity(opacity: (1 - t).clamp(0.0, 1.0), child: Icon(Icons.star, color: C.sol, size: widget.size * .16))),
+                Positioned(
+                    top: h * .5,
+                    left: -4,
+                    child: Opacity(opacity: (1 - t).clamp(0.0, 1.0), child: Icon(Icons.auto_awesome, color: Colors.white, size: widget.size * .15))),
               ],
             ]);
           },
@@ -173,13 +173,25 @@ class Hud extends StatelessWidget {
                   Row(children: [
                     Text('Nivel ${n ~/ 3 + 1}', style: const TextStyle(color: C.sol, fontWeight: FontWeight.w800)),
                     const SizedBox(width: 8),
-                    Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: (n % 3) / 3, minHeight: 10, color: C.verde, backgroundColor: Colors.white24))),
+                    Expanded(
+                        child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: LinearProgressIndicator(value: (n % 3) / 3, minHeight: 10, color: C.verde, backgroundColor: Colors.white24))),
                   ]),
                 ]),
               ),
               const SizedBox(width: 10),
-              Tooltip(message: 'Mis insignias', child: Row(children: [const Icon(Icons.military_tech, color: C.sol, size: 30), Text('${store.recompensas.length}', style: const TextStyle(fontSize: 20, fontFamily: 'LilitaOne'))])),
-              IconButton(tooltip: 'Ajustes', iconSize: 28, onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Ajustes: pendiente.'))), icon: const Icon(Icons.settings)),
+              Tooltip(
+                  message: 'Mis insignias',
+                  child: Row(children: [
+                    const Icon(Icons.military_tech, color: C.sol, size: 30),
+                    Text('${store.recompensas.length}', style: const TextStyle(fontSize: 20, fontFamily: 'LilitaOne'))
+                  ])),
+              IconButton(
+                  tooltip: 'Ajustes',
+                  iconSize: 28,
+                  onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Ajustes: pendiente.'))),
+                  icon: const Icon(Icons.settings)),
             ]),
           );
         },

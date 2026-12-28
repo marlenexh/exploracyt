@@ -2,15 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'aventura.dart';
 import 'comunes.dart';
-import 'contenido.dart';
-import 'laboratorio.dart';
 import 'integradora.dart';
-import 'juegos.dart';
 import 'mision1.dart';
 import 'mision2.dart';
 import 'mision3.dart';
-import 'pantalla_3d.dart';
-import 'pantalla_recorrido.dart';
 import 'progreso.dart';
 import 'retos.dart';
 import '../../minijuegos/minijuegos.dart';
@@ -73,18 +68,12 @@ class Mision {
   final String mensajeFinal;
   final List<PasoMision> pasos;
 
-  bool completa(ProgresoJuego p) =>
-      pasos.every((x) => p.estrellasDe(x.actividad) > 0);
-  double avance(ProgresoJuego p) =>
-      pasos.where((x) => p.estrellasDe(x.actividad) > 0).length / pasos.length;
+  bool completa(ProgresoJuego p) => pasos.every((x) => p.estrellasDe(x.actividad) > 0);
+  double avance(ProgresoJuego p) => pasos.where((x) => p.estrellasDe(x.actividad) > 0).length / pasos.length;
 }
 
-CapituloTour _cap(String id) => capitulosTour.firstWhere((c) => c.id == id);
-
-PasoMision _p(String t, TipoPaso tipo, String a, Widget Function() w) =>
-    PasoMision(t, tipo, a, w, escenario: true);
-PasoMision _v(String t, TipoPaso tipo, String a, Widget Function() w) =>
-    PasoMision(t, tipo, a, w);
+PasoMision _p(String t, TipoPaso tipo, String a, Widget Function() w) => PasoMision(t, tipo, a, w, escenario: true);
+PasoMision _v(String t, TipoPaso tipo, String a, Widget Function() w) => PasoMision(t, tipo, a, w);
 
 final misionesTema1 = <Mision>[
   Mision(
@@ -93,31 +82,13 @@ final misionesTema1 = <Mision>[
     icono: TipoIconoMision.corazon,
     color: ColoresJuego.circulatorio,
     colorFondo: const Color(0xFFFFC7D2),
-    intro:
-        'El sistema circulatorio de la Estación dejó de funcionar. ¡Vamos a descubrir cómo trabajan el corazón y la sangre para repararlo!',
+    intro: 'El sistema circulatorio de la Estación dejó de funcionar. ¡Vamos a descubrir cómo trabajan el corazón y la sangre para repararlo!',
     mensajeFinal: '¡El sistema circulatorio de la Estación vuelve a latir!',
     pasos: [
-      _p('El cuerpo humano y sus sistemas', TipoPaso.explicacion,
-          Actividades.m1Cuerpo, () => const PantallaCuerpoHumano()),
-      _p(
-          'Sistema circulatorio',
-          TipoPaso.explicacion,
-          Actividades.m1Circulatorio,
-          () => const PantallaCirculatorioExplicacion()),
-      _p('El corazón y los vasos sanguíneos', TipoPaso.explicacion,
-          Actividades.m1Vasos, () => const PantallaVasosSanguineos()),
-      _p('El viaje de la sangre', TipoPaso.explicacion, Actividades.m1Viaje,
-          () => const PantallaViajeSangre()),
-      _p('Video del tema', TipoPaso.video, Actividades.m1Video,
-          () => const PantallaVideoTema()),
-      _p('Las partes del corazón', TipoPaso.sim3d, Actividades.m1Sim3d,
-          () => const PantallaSim3DCorazon()),
-      _p('Tu frecuencia cardiaca', TipoPaso.laboratorio, Actividades.m1Lab,
-          () => const PantallaLabFrecuencia()),
-      _p('Repartidor de oxígeno', TipoPaso.reto, Actividades.m1Juego,
-          () => const JuegoRepartidorOxigeno()),
-      _p('Pon a prueba lo que aprendiste', TipoPaso.reto, Actividades.m1Mini,
-          () => const PantallaMiniMisionCirculatorio()),
+      _p('Sistema circulatorio', TipoPaso.explicacion, Actividades.m1Circulatorio, () => const PantallaCirculatorioExplicacion()),
+      _p('Video del tema', TipoPaso.video, Actividades.m1Video, () => const PantallaVideoTema()),
+      _p('Tu frecuencia cardiaca', TipoPaso.laboratorio, Actividades.m1Lab, () => const PantallaLabFrecuencia()),
+      _p('Pon a prueba lo que aprendiste', TipoPaso.reto, Actividades.m1Mini, () => const PantallaMiniMisionCirculatorio()),
     ],
   ),
   Mision(
@@ -126,25 +97,10 @@ final misionesTema1 = <Mision>[
     icono: TipoIconoMision.pulmones,
     color: ColoresJuego.respiratorio,
     colorFondo: const Color(0xFFD3DDFF),
-    intro:
-        '¡Ahora falla el sistema respiratorio! Sigue el camino del aire y descubre cómo respiramos.',
+    intro: '¡Ahora falla el sistema respiratorio! Sigue el camino del aire y descubre cómo respiramos.',
     mensajeFinal: '¡El sistema respiratorio de la Estación vuelve a respirar!',
     pasos: [
-      _p(
-          'El sistema respiratorio',
-          TipoPaso.explicacion,
-          Actividades.m2Explicacion,
-          () => const PantallaRespiratorioExplicacion()),
-      _v(
-          'El viaje del aire',
-          TipoPaso.explicacion,
-          Actividades.tourRespiratorio,
-          () =>
-              PantallaRecorrido(capitulo: _cap(Actividades.tourRespiratorio))),
-      _p('El intercambio de gases', TipoPaso.explicacion,
-          Actividades.m2Intercambio, () => const PantallaIntercambioGases()),
-      _p('El ambiente también influye', TipoPaso.explicacion,
-          Actividades.m2Ambiente, () => const PantallaAmbienteRespiracion()),
+      _p('El sistema respiratorio', TipoPaso.explicacion, Actividades.m2Explicacion, () => const PantallaRespiratorioExplicacion()),
       _p(
           'Video del tema',
           TipoPaso.video,
@@ -154,16 +110,10 @@ final misionesTema1 = <Mision>[
                 titulo: 'Video: el sistema respiratorio',
                 actividad: Actividades.m2Video,
                 tema: 'cómo entra y sale el aire de tus pulmones',
-                siguiente: '¡Ahora vamos a ver los pulmones en 3D!',
+                siguiente: '¡Ahora vamos al laboratorio de la respiración!',
               )),
-      _v('Los pulmones en 3D', TipoPaso.sim3d, Actividades.simPulmones,
-          () => const PantallaSimulacion3D(inicial: 1, soloModelo: true)),
-      _p('Laboratorio de la respiración', TipoPaso.laboratorio,
-          Actividades.m2Lab, () => const PantallaLabRespiracion()),
-      _p('Atrapa el aire limpio', TipoPaso.reto, Actividades.m2Juego,
-          () => const JuegoAtrapaAire()),
-      _p('Pon a prueba lo que aprendiste', TipoPaso.reto, Actividades.m2Mini,
-          () => const PantallaMiniMisionRespiratorio()),
+      _p('Laboratorio de la respiración', TipoPaso.laboratorio, Actividades.m2Lab, () => const PantallaLabRespiracion()),
+      _p('Pon a prueba lo que aprendiste', TipoPaso.reto, Actividades.m2Mini, () => const PantallaMiniMisionRespiratorio()),
     ],
   ),
   Mision(
@@ -172,19 +122,10 @@ final misionesTema1 = <Mision>[
     icono: TipoIconoMision.escudo,
     color: const Color(0xFF2DB84C),
     colorFondo: const Color(0xFFC9F0CF),
-    intro:
-        '¡Unos microbios invadieron la Estación! Conoce a los defensores del cuerpo y ayúdalos a protegerla.',
-    mensajeFinal:
-        '¡El sistema inmunológico de la Estación está listo para defenderla!',
+    intro: '¡Unos microbios invadieron la Estación! Conoce a los defensores del cuerpo y ayúdalos a protegerla.',
+    mensajeFinal: '¡El sistema inmunológico de la Estación está listo para defenderla!',
     pasos: [
-      _p('El sistema inmunológico', TipoPaso.explicacion,
-          Actividades.m3Explicacion, () => const PantallaInmuneExplicacion()),
-      _p('Las partes de tus defensas', TipoPaso.explicacion,
-          Actividades.m3Partes, () => const PantallaInmunePartes()),
-      _v('Así te defiende', TipoPaso.explicacion, Actividades.tourInmune,
-          () => PantallaRecorrido(capitulo: _cap(Actividades.tourInmune))),
-      _p('Hábitos y defensas', TipoPaso.explicacion, Actividades.m3Habitos,
-          () => const PantallaHabitosDefensas()),
+      _p('El sistema inmunológico', TipoPaso.explicacion, Actividades.m3Explicacion, () => const PantallaInmuneExplicacion()),
       _p(
           'Video del tema',
           TipoPaso.video,
@@ -194,20 +135,10 @@ final misionesTema1 = <Mision>[
                 titulo: 'Video: el sistema inmunológico',
                 actividad: Actividades.m3Video,
                 tema: 'cómo te defiende tu cuerpo de los microbios',
-                siguiente: '¡Ahora viaja dentro de la sangre en 3D!',
+                siguiente: '¡Ahora ayuda al glóbulo blanco a defender el cuerpo!',
               )),
-      _v('Dentro de la sangre 3D', TipoPaso.sim3d, Actividades.simInmune,
-          () => const PantallaSimulacion3D(inicial: 3, soloModelo: true)),
-      _v('El microscopio', TipoPaso.laboratorio, Actividades.labMicroscopio,
-          () => const LabMicroscopio()),
-      _v('Las vacunas', TipoPaso.laboratorio, Actividades.labVacunas,
-          () => const LabVacunas()),
-      _v('Defensa inmune', TipoPaso.reto, Actividades.retoDefensa,
-          () => const RetoDefensa()),
-      _v('Glóbulo blanco al ataque', TipoPaso.reto, Actividades.m3Flame,
-          () => juegoGlobulo(Actividades.m3Flame)),
-      _p('Pon a prueba lo que aprendiste', TipoPaso.reto, Actividades.m3Mini,
-          () => const PantallaMiniMisionInmune()),
+      _v('Glóbulo blanco al ataque', TipoPaso.reto, Actividades.m3Flame, () => juegoGlobulo(Actividades.m3Flame)),
+      _p('Pon a prueba lo que aprendiste', TipoPaso.reto, Actividades.m3Mini, () => const PantallaMiniMisionInmune()),
     ],
   ),
   Mision(
@@ -216,26 +147,17 @@ final misionesTema1 = <Mision>[
     icono: TipoIconoMision.equipo,
     color: const Color(0xFF8B5CF6),
     colorFondo: const Color(0xFFE2D3FF),
-    intro:
-        '¡Último desafío! Resuelve una situación usando lo que sabes de los tres sistemas.',
+    intro: '¡Último desafío! Resuelve una situación usando lo que sabes de los tres sistemas.',
     mensajeFinal: '¡Todos los sistemas trabajan en equipo otra vez!',
     pasos: [
-      _v('Tu cuerpo, un gran equipo', TipoPaso.explicacion, Actividades.tourIntro,
-          () => PantallaRecorrido(capitulo: _cap(Actividades.tourIntro))),
-      _v('El cuerpo completo en 3D', TipoPaso.sim3d, Actividades.simCuerpo,
-          () => const PantallaSimulacion3D(inicial: 2, soloModelo: true)),
-      _p('La excursión al cerro', TipoPaso.reto, Actividades.intSituacion,
-          () => const PantallaSituacionIntegradora()),
-      _v('Arma el cuerpo', TipoPaso.reto, Actividades.retoArma,
-          () => const RetoArmaCuerpo()),
-      _v('Supercerebro', TipoPaso.reto, Actividades.retoQuiz,
-          () => const RetoQuiz()),
+      _p('La excursión al cerro', TipoPaso.reto, Actividades.intSituacion, () => const PantallaSituacionIntegradora()),
+      _v('Arma el cuerpo', TipoPaso.reto, Actividades.retoArma, () => const RetoArmaCuerpo()),
+      _v('Supercerebro', TipoPaso.reto, Actividades.retoQuiz, () => const RetoQuiz()),
     ],
   ),
 ];
 
-bool misionDesbloqueada(ProgresoJuego p, int indice) =>
-    indice == 0 || misionesTema1[indice - 1].completa(p);
+bool misionDesbloqueada(ProgresoJuego p, int indice) => indice == 0 || misionesTema1[indice - 1].completa(p);
 
 /// Al entrar a una misión nueva se abre directamente su primera explicación
 /// (en la Misión 1: "El cuerpo humano y sus sistemas"); al terminarla se muestran
@@ -270,8 +192,7 @@ Future<void> abrirMision(BuildContext context, Mision m) async {
     i = m.pasos.indexWhere((x) => !hecho(x));
   }
   final indice = misionesTema1.indexOf(m);
-  final siguiente =
-      indice + 1 < misionesTema1.length ? misionesTema1[indice + 1] : null;
+  final siguiente = indice + 1 < misionesTema1.length ? misionesTema1[indice + 1] : null;
   await mostrarCelebracion(
     context,
     titulo: '¡${m.titulo} cumplida!',
@@ -284,8 +205,7 @@ Future<void> abrirMision(BuildContext context, Mision m) async {
     await abrirMision(context, siguiente);
   } else {
     // Tema 1 completo: insignia "Explorador del Cuerpo Humano".
-    await abrirPantalla(context, const PantallaInsigniaFinal(),
-        conFondo: false);
+    await abrirPantalla(context, const PantallaInsigniaFinal(), conFondo: false);
   }
 }
 
@@ -316,12 +236,8 @@ class ConfiguracionJuego extends InheritedWidget {
   };
 
   static ConfiguracionJuego of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<ConfiguracionJuego>() ??
-      const ConfiguracionJuego(desbloquearTodo: false, child: SizedBox());
+      context.dependOnInheritedWidgetOfExactType<ConfiguracionJuego>() ?? const ConfiguracionJuego(desbloquearTodo: false, child: SizedBox());
 
   @override
-  bool updateShouldNotify(ConfiguracionJuego old) =>
-      old.desbloquearTodo != desbloquearTodo ||
-      old.videos != videos ||
-      old.nombreAlumno != nombreAlumno;
+  bool updateShouldNotify(ConfiguracionJuego old) => old.desbloquearTodo != desbloquearTodo || old.videos != videos || old.nombreAlumno != nombreAlumno;
 }

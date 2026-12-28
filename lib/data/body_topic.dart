@@ -5,11 +5,7 @@
 /// (mapa de mundos, progreso guardado, insignias y brújula de la ciencia).
 /// Se conservan los mismos ids para no perder el avance de los alumnos.
 class BodyMission {
-  const BodyMission(
-      {required this.numero,
-      required this.title,
-      this.badge,
-      this.isFinal = false});
+  const BodyMission({required this.numero, required this.title, this.badge, this.isFinal = false});
 
   final int numero;
   final String title;
@@ -23,16 +19,10 @@ class BodyMission {
 }
 
 /// Insignias por misión de versiones anteriores (ya no se entregan).
-const legacyBodyBadgeIds = {
-  'bio-t1-m1-badge',
-  'bio-t1-m2-badge',
-  'bio-t1-m3-badge'
-};
+const legacyBodyBadgeIds = {'bio-t1-m1-badge', 'bio-t1-m2-badge', 'bio-t1-m3-badge'};
 
 bool bodyMissionUnlocked(int index, Set<String> completed) =>
-    index >= 0 &&
-    index < bodyMissions.length &&
-    bodyMissions.take(index).every((mission) => completed.contains(mission.id));
+    index >= 0 && index < bodyMissions.length && bodyMissions.take(index).every((mission) => completed.contains(mission.id));
 
 String bodyBadgeName(String id) {
   for (final mission in bodyMissions) {

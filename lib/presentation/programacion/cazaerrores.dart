@@ -26,7 +26,14 @@ class ProgramaConErrores {
 
 /// Actividad: encontrar las líneas con errores y elegir cómo corregirlas.
 class CazaErrores extends StatefulWidget {
-  const CazaErrores({super.key, required this.actividad, required this.seccion, required this.titulo, required this.color, required this.programas, required this.mensajeFinal});
+  const CazaErrores(
+      {super.key,
+      required this.actividad,
+      required this.seccion,
+      required this.titulo,
+      required this.color,
+      required this.programas,
+      required this.mensajeFinal});
   final String actividad, seccion, titulo, mensajeFinal;
   final Color color;
   final List<ProgramaConErrores> programas;
@@ -141,7 +148,8 @@ class CazaErroresState extends State<CazaErrores> {
           width: i == null ? 608 : 340,
           height: 352,
           child: Container(
-            decoration: BoxDecoration(color: const Color(0xFF263238), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF546E7A), width: 2)),
+            decoration: BoxDecoration(
+                color: const Color(0xFF263238), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF546E7A), width: 2)),
             child: Column(children: [
               Container(
                 width: double.infinity,
@@ -184,7 +192,9 @@ class CazaErroresState extends State<CazaErrores> {
               ),
             ),
           ),
-        if (completo) Positioned(left: 690, top: 420, child: BotonSiguiente(texto: _p < widget.programas.length - 1 ? 'Siguiente programa' : 'Terminar', onTap: _siguiente)),
+        if (completo)
+          Positioned(
+              left: 690, top: 420, child: BotonSiguiente(texto: _p < widget.programas.length - 1 ? 'Siguiente programa' : 'Terminar', onTap: _siguiente)),
         const BotonVolverEscena(),
       ],
     );

@@ -60,8 +60,13 @@ Iterable<(TemaBio, PasoBio)> pasosDe(Map<int, TemaBio> temas) sync* {
 /// Abre un paso, ejecuta [resolverPaso] y termina con el botón "Siguiente".
 Future<void> resolver(WidgetTester tester, Map<int, TemaBio> temas, String id, Future<void> Function() resolverPaso) async {
   final (tema, paso) = pasosDe(temas).firstWhere((e) => e.$2.id == id);
+  await resolverCon(tester, tema, id, paso.pantalla(id), resolverPaso);
+}
+
+/// Como [resolver], pero con una pantalla que ya no es un paso del tema.
+Future<void> resolverCon(WidgetTester tester, TemaBio tema, String id, Widget pantalla, Future<void> Function() resolverPaso) async {
   final p = ProgresoJuego();
-  await tester.pumpWidget(lanzar(tema, KeyedSubtree(key: ValueKey(id), child: paso.pantalla(id)), p));
+  await tester.pumpWidget(lanzar(tema, KeyedSubtree(key: ValueKey(id), child: pantalla), p));
   await cuadros(tester, 6);
   await resolverPaso();
   await tester.pump();
@@ -85,6 +90,7 @@ void probarMundo({
   required List<String> titulos,
   required Widget Function(Mundo) mapa,
   int minTablas = 0,
+  int misiones = 4,
 }) {
   test('Los 5 temas de $nombre están completos', () {
     expect(temas.keys, [1, 2, 3, 4, 5]);
@@ -92,7 +98,7 @@ void probarMundo({
     for (final tema in temas.values) {
       expect(tema.id, '$w-t${tema.numero}');
       expect(tema.titulo, titulos[tema.numero - 1]);
-      expect(tema.misiones.length, 4);
+      expect(tema.misiones.length, misiones);
       expect(tema.estilo, isNotNull, reason: 'Cada tema tiene su fondo');
       final ids = [
         for (final m in tema.misiones)
@@ -101,7 +107,7 @@ void probarMundo({
       for (final id in ids) {
         expect(todos.add(id), isTrue, reason: 'Id repetido: $id');
       }
-      for (final m in tema.misiones.take(3)) {
+      for (final m in tema.misiones.take(misiones - 1)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
       // Un solo video complementario por tema.

@@ -12,13 +12,11 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Química Tema 2: aire, estados, masa y expansión con simulación, laboratorio y juego', () {
+  test('Química Tema 2: dos misiones y la integradora', () {
     expect(quiTema2.misiones.map((m) => m.subtitulo), quiTopics[2]!.missions);
-    expect(quiTema2.misiones.last.pasos.last.id, 'q2_m4_reto');
-    for (final m in quiTema2.misiones) {
-      final tipos = m.pasos.map((p) => p.tipo.name).toSet();
-      expect(tipos, containsAll(['laboratorio', 'juego', 'simulacion']), reason: m.subtitulo);
-    }
+    expect(quiTema2.misiones[0].pasos.map((p) => p.id), ['q2_m1_exp', 'q2_m1_sim', 'q2_m2_3d', 'q2_m1_mini']);
+    expect(quiTema2.misiones[1].pasos.map((p) => p.id), ['q2_m3_sim', 'q2_m4_exp', 'q2_m4_sim', 'q2_m3_mini']);
+    expect(quiTema2.misiones[2].pasos.map((p) => p.id), ['q2_m1_video', 'q2_m4_reto']);
   });
 
   testWidgets('El aire es un gas y los tres estados', (tester) async {

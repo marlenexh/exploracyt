@@ -37,11 +37,11 @@ final iaTema3 = TemaBio(
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: '¿Cómo aprende una máquina?',
+      subtitulo: 'Entrena tu clasificador',
       emoji: '📚',
       color: _c1,
-      intro: 'Una máquina aprende con datos y ejemplos. ¡Descubre cómo!',
-      mensajeFinal: '¡Sabes cómo aprende una máquina!',
+      intro: 'Una máquina aprende con ejemplos. ¡Enséñale a distinguir mamíferos de aves!',
+      mensajeFinal: '¡Entrenaste tu propio clasificador!',
       pasos: [
         PasoBio(
             'El aprendizaje automático',
@@ -57,7 +57,6 @@ final iaTema3 = TemaBio(
                     'El aprendizaje automático es la parte de la IA en la que las máquinas aprenden de los datos, en lugar de que alguien les escriba todas las reglas.',
                     'Si una máquina no puede aprender, difícilmente se adapta a cosas nuevas. Aprender le permite reconocer imágenes, entender la voz o recomendar canciones.',
                     'En el aprendizaje supervisado: 1) reunimos datos de ejemplo, 2) les ponemos etiqueta (por ejemplo “gato” o “perro”), 3) entrenamos a la IA para que encuentre el patrón y 4) el modelo predice la etiqueta de ejemplos nuevos que nunca vio.',
-                    'Mientras más datos y de mejor calidad, mejor aprende. ¡Datos con errores enseñan errores!',
                   ],
                   izquierda: const [
                     Parte('datos', 'Datos', '(ejemplos)', '🗂️', Color(0xFF1E88E5), 'Muchos ejemplos del problema.'),
@@ -75,56 +74,8 @@ final iaTema3 = TemaBio(
                   },
                   mensajeFinal: '¡Ordena los pasos del aprendizaje!',
                 )),
-        PasoBio(
-            'Los pasos para enseñar',
-            TipoPasoBio.juego,
-            'i3_m1_ord',
-            (a) => ordenar(
-                  a,
-                  seccion: '2. Ordena',
-                  titulo: 'Así se enseña a una máquina',
-                  color: _c1,
-                  instruccion: 'Ordena los pasos del aprendizaje supervisado.',
-                  pasos: const [
-                    ('🗂️', 'Reunir muchos datos de ejemplo'),
-                    ('🏷️', 'Ponerle etiqueta a cada ejemplo'),
-                    ('🏋️', 'Entrenar a la IA'),
-                    ('🧪', 'Probar con ejemplos nuevos'),
-                    ('✅', 'Usar la IA para predecir'),
-                  ],
-                  explicacion: 'Si al probar se equivoca mucho, se regresa a revisar los datos y a entrenar otra vez.',
-                  mensajeFinal: '¡Ya sabes enseñar a una máquina!',
-                )),
-        PasoBio(
-            'Formas de aprender',
-            TipoPasoBio.explicacion,
-            'i3_m1_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '3. Formas',
-                  titulo: 'Tres formas de aprender',
-                  color: _c1,
-                  textoZati: 'Las máquinas aprenden de tres formas principales. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Tipos de aprendizaje', _c1, Icons.school_rounded, [
-                      TarjetaInfo(Icons.sell_rounded, 'Supervisado', 'Aprende con ejemplos que tienen etiqueta: “esto es un gato”, “esto es un perro”.'),
-                      TarjetaInfo(Icons.bubble_chart_rounded, 'No supervisado',
-                          'Sin etiquetas: agrupa los datos que se parecen. Por ejemplo, separa días de lluvia, frío o nieve.'),
-                      TarjetaInfo(Icons.emoji_events_rounded, 'Por refuerzo',
-                          'Aprende por prueba y error con premios y castigos, como al jugar. Así se pueden controlar semáforos.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Conoces las formas de aprender!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i3_m1_video',
-            (a) => video(a,
-                clave: 'aprendizaje_1',
-                titulo: 'Video: ¿cómo aprende una máquina?',
-                tema: 'el aprendizaje automático',
-                siguiente: '¡Último reto de la misión!')),
+        PasoBio('¿Mamífero o ave?', TipoPasoBio.laboratorio, 'i3_m2_sim', (a) => SimEntrenar(actividad: a, color: _c2, proyecto: proyectoMamiferoAve)),
+        PasoBio('Etiqueta para entrenar', TipoPasoBio.juego, 'i3_m2_flame', (a) => juegoEtiquetas(a, color: _c2)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -135,61 +86,6 @@ final iaTema3 = TemaBio(
                   fases: [
                     faseEtiquetar(ilAprendizaje, const {'datos': 'Datos', 'etiquetas': 'Etiquetas', 'modelo': 'Modelo', 'prediccion': 'Predicción'},
                         color: _c1),
-                    faseRelacionar(const [
-                      ('Supervisado', 'Aprende con ejemplos etiquetados.'),
-                      ('No supervisado', 'Agrupa datos parecidos sin etiquetas.'),
-                      ('Por refuerzo', 'Aprende con premios y castigos.'),
-                    ], color: _c1, instruccion: 'Relaciona cada forma de aprender.'),
-                  ],
-                  mensajeFinal: 'Sabes cómo aprende una máquina.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 2',
-      subtitulo: 'Entrena tu clasificador',
-      emoji: '🏷️',
-      color: _c2,
-      intro: '¡Tú serás el maestro! Etiqueta ejemplos y entrena una IA.',
-      mensajeFinal: '¡Entrenaste tu primera IA!',
-      pasos: [
-        PasoBio('¿Mamífero o ave?', TipoPasoBio.laboratorio, 'i3_m2_sim', (a) => SimEntrenar(actividad: a, color: _c2, proyecto: proyectoMamiferoAve)),
-        PasoBio('Etiqueta para entrenar', TipoPasoBio.juego, 'i3_m2_flame', (a) => juegoEtiquetas(a, color: _c2)),
-        PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'i3_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Datos curiosos',
-                  titulo: 'Clasificadores famosos',
-                  color: _c2,
-                  textoZati: 'Los clasificadores están en muchos lugares. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.mark_email_unread_rounded, 'Anti-spam',
-                          'Tu correo clasifica los mensajes en “basura” o “no basura” y mejora con cada mensaje.'),
-                      TarjetaInfo(Icons.text_fields_rounded, 'Leer letras', 'Hay IA que reconocen letras escritas a mano o en placas de coches (OCR).'),
-                      TarjetaInfo(
-                          Icons.dataset_rounded, 'Muchos datos', 'Las IA modernas se entrenan con millones de ejemplos y necesitan computadoras muy potentes.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Los clasificadores están por todas partes!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i3_m2_video',
-            (a) => video(a,
-                clave: 'aprendizaje_2', titulo: 'Video: entrena una IA', tema: 'datos, etiquetas y clasificación', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'i3_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
                     fasePreguntas(const [
                       PreguntaQuiz(
                           pregunta: '¿Qué pasa si le enseñas a la IA con etiquetas equivocadas?',
@@ -203,12 +99,12 @@ final iaTema3 = TemaBio(
                           explicacion: 'Debe acertar con datos que nunca vio.'),
                     ], color: _c2),
                   ],
-                  mensajeFinal: 'Sabes entrenar un clasificador.',
+                  mensajeFinal: 'Sabes cómo aprende una máquina.',
                 )),
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
+      titulo: 'Misión 2',
       subtitulo: 'La neurona artificial',
       emoji: '🧠',
       color: _c3,
@@ -229,7 +125,6 @@ final iaTema3 = TemaBio(
                     'Tu cerebro tiene miles de millones de neuronas conectadas. Una neurona recibe señales y, si son suficientes, se activa y manda una señal a otras.',
                     'Las redes neuronales artificiales imitan esta idea y son muy buenas para reconocer imágenes, voces y textos.',
                     'La neurona artificial más sencilla se llama perceptrón: recibe entradas, multiplica cada una por un peso (su importancia), las suma y, si la suma pasa un umbral, se activa. Aprender es ajustar los pesos.',
-                    'Cada neurona de tu cerebro está conectada en promedio con otras mil. ¡Las redes artificiales todavía son mucho más simples!',
                   ],
                   izquierda: const [
                     Parte('entradas', 'Entradas', '(datos)', '🔢', Color(0xFF7C4DFF), 'La información que llega.'),
@@ -248,12 +143,6 @@ final iaTema3 = TemaBio(
                 )),
         PasoBio('Entrena una neurona', TipoPasoBio.simulacion, 'i3_m3_sim', (a) => SimNeurona(actividad: a, color: _c3)),
         PasoBio('Red neuronal en 3D', TipoPasoBio.simulacion, 'i3_m3_3d', (a) => SimRedNeuronal3D(actividad: a, color: _c3)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i3_m3_video',
-            (a) => video(a,
-                clave: 'aprendizaje_3', titulo: 'Video: redes neuronales', tema: 'neuronas, pesos y aprendizaje', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -283,6 +172,12 @@ final iaTema3 = TemaBio(
       intro: '¡Último desafío! Enseña al robot de la escuela a separar la basura.',
       mensajeFinal: '¡El robot separa la basura como experto!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'i3_m3_video',
+            (a) => video(a,
+                clave: 'aprendizaje_3', titulo: 'Video: redes neuronales', tema: 'neuronas, pesos y aprendizaje', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'El robot que separa la basura',
             TipoPasoBio.reto,

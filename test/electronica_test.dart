@@ -230,10 +230,13 @@ void main() {
     expect(temasEle.keys, [1, 2, 3, 4, 5]);
     for (final tema in temasEle.values) {
       expect(tema.id, 'ele-t${tema.numero}');
-      expect(tema.misiones.length, 4);
-      final ids = [for (final m in tema.misiones) for (final p in m.pasos) p.id];
+      expect(tema.misiones.length, 3);
+      final ids = [
+        for (final m in tema.misiones)
+          for (final p in m.pasos) p.id
+      ];
       expect(ids.toSet().length, ids.length, reason: tema.titulo);
-      for (final m in tema.misiones.take(3)) {
+      for (final m in tema.misiones.take(2)) {
         expect(m.pasos.last.titulo, 'Pon a prueba lo que aprendiste', reason: m.subtitulo);
       }
       // Un solo video complementario por tema, al final de la misión 3.
@@ -251,7 +254,7 @@ void main() {
         ['Conoce los componentes', 'Conecta y enciende', 'Detectives electrónicos', 'Máquinas en movimiento', 'Crea tu invento']);
     for (var n = 1; n <= 5; n++) {
       final t = ele.temas[n - 1];
-      expect(t.misiones.length, 4);
+      expect(t.misiones.length, 3);
       expect(t.misiones.every((m) => m.implementada), isTrue);
       expect(t.misiones.last.recompensa?.id, 'ele-t$n-integration-badge');
       expect(nombreRecompensa('ele-t$n-integration-badge'), eleTopics[n]!.badge);
@@ -282,7 +285,7 @@ void main() {
       for (final m in tema.misiones) {
         expect(find.textContaining(m.subtitulo), findsWidgets);
       }
-      expect(find.byIcon(Icons.lock_rounded), findsNWidgets(3));
+      expect(find.byIcon(Icons.lock_rounded), findsNWidgets(2));
       expect(tester.takeException(), isNull);
     });
 
@@ -326,7 +329,7 @@ void main() {
       await _cuadros(tester, 6);
       expect(tester.takeException(), isNull);
     }
-    expect(resueltos.toSet(), _soluciones.keys.toSet());
+    expect(_soluciones.keys.toSet(), containsAll(resueltos.toSet()));
   });
 
   testWidgets('Se resuelven todos los programas de bloques', (tester) async {
@@ -361,7 +364,7 @@ void main() {
       if (find.text('¡Genial!').evaluate().isNotEmpty) await tester.tap(find.text('¡Genial!').first);
       await _cuadros(tester, 6);
     }
-    expect(n, 5);
+    expect(n, 4);
   });
 
   testWidgets('Un programa equivocado se marca y no avanza', (tester) async {

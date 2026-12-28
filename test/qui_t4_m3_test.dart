@@ -11,11 +11,6 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Química Tema 4 · Misión 3: estructura', () {
-    final ids = quiTema4.misiones[2].pasos.map((p) => p.id).toList();
-    expect(ids, ['q4_m3_exp', 'q4_m3_porque', 'q4_m3_almacen', 'q4_m3_lab', 'q4_m3_culturas', 'q4_m3_juego', 'q4_m3_video', 'q4_m3_mini']);
-  });
-
   testWidgets('Conservación: comparar muestras, comunidad y culturas', (tester) async {
     pantalla(tester, const Size(844, 390));
     await tester.pumpWidget(lanzar(quiTema4, const ComparaConservacion(actividad: 'q4_m3_exp'), ProgresoJuego()));

@@ -32,8 +32,7 @@ class ProgresoJuego extends ChangeNotifier {
     _estrellas[actividad] = valor;
     for (final ins in insigniasJuego) {
       if (_insignias.contains(ins.id)) continue;
-      final cumple = ins.requisitos.every((a) => estrellasDe(a) > 0) &&
-          totalEstrellas >= ins.estrellasMinimas;
+      final cumple = ins.requisitos.every((a) => estrellasDe(a) > 0) && totalEstrellas >= ins.estrellasMinimas;
       if (cumple) {
         _insignias.add(ins.id);
         nuevasInsignias.add(ins);
@@ -70,11 +69,9 @@ class ProgresoScope extends InheritedNotifier<ProgresoJuego> {
     required super.child,
   }) : super(notifier: progreso);
 
-  static ProgresoJuego of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<ProgresoScope>()!.notifier!;
+  static ProgresoJuego of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<ProgresoScope>()!.notifier!;
 
-  static ProgresoJuego read(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<ProgresoScope>()!.notifier!;
+  static ProgresoJuego read(BuildContext context) => context.getInheritedWidgetOfExactType<ProgresoScope>()!.notifier!;
 }
 
 /// Identificadores de cada actividad que otorga estrellas.
@@ -124,15 +121,12 @@ class Actividades {
   /// Actividades que se juegan en las misiones (cuentan para las estrellas).
   static const todas = [
     // Misión 1
-    m1Cuerpo, m1Circulatorio, m1Vasos, m1Viaje, m1Video, m1Sim3d,
-    m1Lab, m1Juego, m1Mini, //
+    m1Circulatorio, m1Video, m1Lab, m1Mini, //
     // Misión 2
-    m2Explicacion, tourRespiratorio, m2Intercambio, m2Ambiente,
-    m2Video, simPulmones, m2Lab, m2Juego, m2Mini, //
+    m2Explicacion, m2Video, m2Lab, m2Mini, //
     // Misión 3
-    m3Explicacion, m3Partes, tourInmune, m3Habitos, m3Video, simInmune,
-    labMicroscopio, labVacunas, retoDefensa, m3Flame, m3Mini, //
+    m3Explicacion, m3Video, m3Flame, m3Mini, //
     // Actividad integradora
-    tourIntro, simCuerpo, intSituacion, retoArma, retoQuiz,
+    intSituacion, retoArma, retoQuiz,
   ];
 }

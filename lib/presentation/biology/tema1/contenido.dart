@@ -314,8 +314,7 @@ const capitulosTour = <CapituloTour>[
     escenas: [
       EscenaTour(
         titulo: 'Los órganos principales',
-        narracion:
-            'Un órgano es una parte del cuerpo con una forma y un trabajo especial. Toca cada órgano para descubrir qué hace.',
+        narracion: 'Un órgano es una parte del cuerpo con una forma y un trabajo especial. Toca cada órgano para descubrir qué hace.',
         anim: AnimTour.organos,
         instruccion: 'Toca los puntos brillantes.',
         puntos: [
@@ -371,8 +370,7 @@ const capitulosTour = <CapituloTour>[
             'Un hueso del esqueleto',
           ],
           correcta: 0,
-          explicacion:
-              'Un sistema es un equipo de órganos que cumplen juntos una función, como respirar o repartir la sangre.',
+          explicacion: 'Un sistema es un equipo de órganos que cumplen juntos una función, como respirar o repartir la sangre.',
         ),
       ),
       EscenaTour(
@@ -442,16 +440,14 @@ const capitulosTour = <CapituloTour>[
             Offset(0.5, 0.52),
           ),
         ],
-        sabiasQue:
-            'En un niño en reposo el corazón late entre 70 y 110 veces por minuto.',
+        sabiasQue: 'En un niño en reposo el corazón late entre 70 y 110 veces por minuto.',
       ),
       EscenaTour(
         titulo: 'El gran viaje de la sangre',
         narracion:
             'La sangre hace dos viajes. En el circuito pequeño va del corazón a los pulmones y regresa con oxígeno. En el circuito grande sale del corazón por las arterias, llega a todo el cuerpo por los capilares y regresa por las venas.',
         anim: AnimTour.circuito,
-        instruccion:
-            'Observa cómo cambia el color de la sangre y toca los puntos.',
+        instruccion: 'Observa cómo cambia el color de la sangre y toca los puntos.',
         puntos: [
           PuntoInteres(
             'Pulmones',
@@ -480,12 +476,10 @@ const capitulosTour = <CapituloTour>[
           ),
         ],
         pregunta: PreguntaQuiz(
-          pregunta:
-              '¿Qué vasos sanguíneos llevan la sangre desde el corazón hacia el cuerpo?',
+          pregunta: '¿Qué vasos sanguíneos llevan la sangre desde el corazón hacia el cuerpo?',
           opciones: ['Las venas', 'Las arterias', 'Los bronquios'],
           correcta: 1,
-          explicacion:
-              'Las arterias salen del corazón; las venas regresan a él.',
+          explicacion: 'Las arterias salen del corazón; las venas regresan a él.',
         ),
       ),
       EscenaTour(
@@ -520,8 +514,7 @@ const capitulosTour = <CapituloTour>[
           pregunta: '¿Qué parte de la sangre transporta el oxígeno?',
           opciones: ['Las plaquetas', 'El plasma', 'Los glóbulos rojos'],
           correcta: 2,
-          explicacion:
-              'Los glóbulos rojos llevan el oxígeno pegado a la hemoglobina.',
+          explicacion: 'Los glóbulos rojos llevan el oxígeno pegado a la hemoglobina.',
         ),
         sabiasQue: 'Un adulto tiene alrededor de 5 litros de sangre.',
       ),
@@ -590,8 +583,7 @@ const capitulosTour = <CapituloTour>[
           pregunta: '¿Qué hace el diafragma cuando inhalamos?',
           opciones: ['Sube', 'Baja', 'Se queda quieto'],
           correcta: 1,
-          explicacion:
-              'Al bajar, deja más espacio en el pecho y el aire entra a los pulmones.',
+          explicacion: 'Al bajar, deja más espacio en el pecho y el aire entra a los pulmones.',
         ),
       ),
       EscenaTour(
@@ -622,15 +614,12 @@ const capitulosTour = <CapituloTour>[
           ),
         ],
         pregunta: PreguntaQuiz(
-          pregunta:
-              '¿Qué gas pasa de la sangre a los alvéolos para ser exhalado?',
+          pregunta: '¿Qué gas pasa de la sangre a los alvéolos para ser exhalado?',
           opciones: ['Oxígeno', 'Dióxido de carbono', 'Nitrógeno'],
           correcta: 1,
-          explicacion:
-              'Las células producen dióxido de carbono como desecho y lo eliminamos al exhalar.',
+          explicacion: 'Las células producen dióxido de carbono como desecho y lo eliminamos al exhalar.',
         ),
-        sabiasQue:
-            'Si extendieras todos tus alvéolos, cubrirían casi media cancha de tenis.',
+        sabiasQue: 'Si extendieras todos tus alvéolos, cubrirían casi media cancha de tenis.',
       ),
     ],
   ),
@@ -681,8 +670,7 @@ const capitulosTour = <CapituloTour>[
             'Si un microbio logra entrar, los glóbulos blancos llegan a atacar. Los fagocitos persiguen a los microbios y se los “comen”. A veces la zona se inflama o sube la temperatura (fiebre): son señales de que tu cuerpo está luchando.',
         anim: AnimTour.fagocito,
         instruccion: 'Toca la pantalla para guiar al fagocito.',
-        sabiasQue:
-            'Tu médula ósea fabrica millones de glóbulos blancos cada día.',
+        sabiasQue: 'Tu médula ósea fabrica millones de glóbulos blancos cada día.',
       ),
       EscenaTour(
         titulo: 'Anticuerpos: etiquetas para microbios',
@@ -710,8 +698,7 @@ const capitulosTour = <CapituloTour>[
           pregunta: '¿Qué forma tienen los anticuerpos?',
           opciones: ['De estrella', 'De “Y”', 'De espiral'],
           correcta: 1,
-          explicacion:
-              'Los anticuerpos tienen forma de “Y”; sus puntas se pegan al microbio.',
+          explicacion: 'Los anticuerpos tienen forma de “Y”; sus puntas se pegan al microbio.',
         ),
       ),
       EscenaTour(
@@ -744,8 +731,7 @@ const capitulosTour = <CapituloTour>[
             'Para hacer crecer los huesos',
           ],
           correcta: 0,
-          explicacion:
-              'Las vacunas entrenan al sistema inmunológico sin que tengas que enfermarte.',
+          explicacion: 'Las vacunas entrenan al sistema inmunológico sin que tengas que enfermarte.',
         ),
       ),
     ],
@@ -776,8 +762,7 @@ const bancoPreguntas = <PreguntaQuiz>[
     pregunta: '¿Cuál es la arteria más grande del cuerpo?',
     opciones: ['La aorta', 'La tráquea', 'La vena cava', 'El capilar'],
     correcta: 0,
-    explicacion:
-        'La aorta sale del ventrículo izquierdo y reparte la sangre a todo el cuerpo.',
+    explicacion: 'La aorta sale del ventrículo izquierdo y reparte la sangre a todo el cuerpo.',
   ),
   PreguntaQuiz(
     tema: 'circulatorio',
@@ -796,16 +781,14 @@ const bancoPreguntas = <PreguntaQuiz>[
       'Porque tienes hambre',
     ],
     correcta: 0,
-    explicacion:
-        'Los músculos trabajan más y necesitan más oxígeno y nutrientes.',
+    explicacion: 'Los músculos trabajan más y necesitan más oxígeno y nutrientes.',
   ),
   PreguntaQuiz(
     tema: 'circulatorio',
     pregunta: '¿Cuáles son los vasos sanguíneos más delgados?',
     opciones: ['Arterias', 'Venas', 'Capilares', 'Aorta'],
     correcta: 2,
-    explicacion:
-        'Los capilares son más delgados que un cabello y llegan a todas las células.',
+    explicacion: 'Los capilares son más delgados que un cabello y llegan a todas las células.',
   ),
   PreguntaQuiz(
     tema: 'circulatorio',
@@ -824,16 +807,14 @@ const bancoPreguntas = <PreguntaQuiz>[
       'En la espalda baja',
     ],
     correcta: 1,
-    explicacion:
-        'Está en el centro del pecho, un poco inclinado a la izquierda.',
+    explicacion: 'Está en el centro del pecho, un poco inclinado a la izquierda.',
   ),
   PreguntaQuiz(
     tema: 'respiratorio',
     pregunta: '¿Qué gas necesitan nuestras células para obtener energía?',
     opciones: ['Dióxido de carbono', 'Oxígeno', 'Helio', 'Humo'],
     correcta: 1,
-    explicacion:
-        'Las células usan oxígeno para “quemar” los nutrientes y obtener energía.',
+    explicacion: 'Las células usan oxígeno para “quemar” los nutrientes y obtener energía.',
   ),
   PreguntaQuiz(
     tema: 'respiratorio',
@@ -873,8 +854,7 @@ const bancoPreguntas = <PreguntaQuiz>[
     pregunta: '¿Qué tubo lleva el aire de la garganta a los bronquios?',
     opciones: ['Esófago', 'Tráquea', 'Aorta', 'Intestino'],
     correcta: 1,
-    explicacion:
-        'La tráquea tiene anillos de cartílago que la mantienen abierta.',
+    explicacion: 'La tráquea tiene anillos de cartílago que la mantienen abierta.',
   ),
   PreguntaQuiz(
     tema: 'respiratorio',
@@ -893,16 +873,14 @@ const bancoPreguntas = <PreguntaQuiz>[
     pregunta: '¿Qué sistema recibe el oxígeno de los pulmones para repartirlo?',
     opciones: ['Digestivo', 'Circulatorio', 'Óseo', 'Nervioso'],
     correcta: 1,
-    explicacion:
-        'La sangre del sistema circulatorio lleva el oxígeno a todo el cuerpo.',
+    explicacion: 'La sangre del sistema circulatorio lleva el oxígeno a todo el cuerpo.',
   ),
   PreguntaQuiz(
     tema: 'inmune',
     pregunta: '¿Cuál es la primera barrera contra los microbios?',
     opciones: ['La piel', 'El corazón', 'Los huesos', 'El cabello largo'],
     correcta: 0,
-    explicacion:
-        'La piel sana funciona como una muralla que impide la entrada de microbios.',
+    explicacion: 'La piel sana funciona como una muralla que impide la entrada de microbios.',
   ),
   PreguntaQuiz(
     tema: 'inmune',
@@ -933,8 +911,7 @@ const bancoPreguntas = <PreguntaQuiz>[
       'Glóbulos rojos',
     ],
     correcta: 0,
-    explicacion:
-        'Así el cuerpo aprende a reconocer al microbio sin enfermarse.',
+    explicacion: 'Así el cuerpo aprende a reconocer al microbio sin enfermarse.',
   ),
   PreguntaQuiz(
     tema: 'inmune',
@@ -946,8 +923,7 @@ const bancoPreguntas = <PreguntaQuiz>[
       'No sirve para nada',
     ],
     correcta: 0,
-    explicacion:
-        'La temperatura alta dificulta que muchos microbios se multipliquen. Aun así, avisa a un adulto si tienes fiebre.',
+    explicacion: 'La temperatura alta dificulta que muchos microbios se multipliquen. Aun así, avisa a un adulto si tienes fiebre.',
   ),
   PreguntaQuiz(
     tema: 'inmune',
@@ -978,8 +954,7 @@ const bancoPreguntas = <PreguntaQuiz>[
       'En la piel',
     ],
     correcta: 0,
-    explicacion:
-        'La médula ósea, dentro de los huesos, fabrica glóbulos rojos, blancos y plaquetas.',
+    explicacion: 'La médula ósea, dentro de los huesos, fabrica glóbulos rojos, blancos y plaquetas.',
   ),
   PreguntaQuiz(
     tema: 'general',
@@ -999,8 +974,7 @@ const insigniasJuego = <Insignia>[
   Insignia(
     id: 'explorador_cuerpo_humano',
     nombre: 'Explorador del Cuerpo Humano',
-    descripcion:
-        'Completa las 3 misiones y la actividad integradora del Tema 1.',
+    descripcion: 'Completa las 3 misiones y la actividad integradora del Tema 1.',
     icono: Icons.emoji_events_rounded,
     color: Color(0xFFFFB300),
     requisitos: Actividades.todas,

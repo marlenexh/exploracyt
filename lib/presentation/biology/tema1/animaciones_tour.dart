@@ -65,8 +65,7 @@ class _AnimadoState extends State<Animado> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker((d) => setState(() => _t = d.inMicroseconds / 1e6))
-      ..start();
+    _ticker = createTicker((d) => setState(() => _t = d.inMicroseconds / 1e6))..start();
   }
 
   @override
@@ -76,8 +75,7 @@ class _AnimadoState extends State<Animado> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      SizedBox.expand(child: widget.builder(_t));
+  Widget build(BuildContext context) => SizedBox.expand(child: widget.builder(_t));
 }
 
 Offset _f(Size s, double x, double y) => Offset(x * s.width, y * s.height);
@@ -426,8 +424,7 @@ class _PintorOrganos extends CustomPainter {
     final b = Silueta.caja(s);
     Silueta.dibujar(c, b, borde: const Color(0xFFE0A88A));
     for (final o in posicionesOrganos) {
-      final p = Silueta.punto(b, o.centro) +
-          Offset(0, math.sin(t * 2 + o.centro.dx * 9) * 1.5);
+      final p = Silueta.punto(b, o.centro) + Offset(0, math.sin(t * 2 + o.centro.dx * 9) * 1.5);
       final r = Rect.fromCenter(
         center: p,
         width: o.tamano.width * b.width,
@@ -471,8 +468,7 @@ class _AnimSistemasState extends State<_AnimSistemas> {
             selectedColor: color.withValues(alpha: 0.25),
             checkmarkColor: color,
             visualDensity: VisualDensity.compact,
-            onSelected: (v) =>
-                setState(() => v ? _activos.add(id) : _activos.remove(id)),
+            onSelected: (v) => setState(() => v ? _activos.add(id) : _activos.remove(id)),
           ),
         );
     return Stack(
@@ -551,8 +547,7 @@ class _PintorSistemas extends CustomPainter {
           c.drawPath(
             path,
             linea(
-              (venosa ? ColoresJuego.sangrePobre : ColoresJuego.sangreRica)
-                  .withValues(alpha: 0.85),
+              (venosa ? ColoresJuego.sangrePobre : ColoresJuego.sangreRica).withValues(alpha: 0.85),
               w * 0.022,
             ),
           );
@@ -911,8 +906,7 @@ class _PintorCircuito extends CustomPainter {
   void paint(Canvas c, Size s) {
     final h = s.height;
     final pts = _ruta.map((p) => _f(s, p[0], p[1])).toList();
-    Color col(double ox) =>
-        Color.lerp(ColoresJuego.sangrePobre, ColoresJuego.sangreRica, ox)!;
+    Color col(double ox) => Color.lerp(ColoresJuego.sangrePobre, ColoresJuego.sangreRica, ox)!;
 
     // Cuerpo (capilares)
     final cuerpo = RRect.fromRectAndRadius(
@@ -1084,8 +1078,7 @@ class _PintorSangre extends CustomPainter {
     dibujarGloboBlanco(c, _f(s, 0.83, 0.32) - Offset(0, bob), h * 0.1, t);
     textoEn(c, 'Glóbulo blanco', _f(s, 0.83, 0.47), tam: h * 0.04);
     for (var i = 0; i < 5; i++) {
-      final p = _f(s, 0.58 + (i % 3) * 0.04, 0.72 + (i ~/ 3) * 0.05) +
-          Offset(math.sin(t + i) * 3, bob);
+      final p = _f(s, 0.58 + (i % 3) * 0.04, 0.72 + (i ~/ 3) * 0.05) + Offset(math.sin(t + i) * 3, bob);
       c.drawOval(
         Rect.fromCenter(center: p, width: h * 0.045, height: h * 0.028),
         relleno(const Color(0xFFBA68C8)),
@@ -1177,8 +1170,7 @@ class _PintorViaAire extends CustomPainter {
     final seg = ciclo * (_partes.length - 1);
     final k = seg.floor().clamp(0, _partes.length - 2);
     final a = _partes[k], b = _partes[k + 1];
-    final pa = _f(s, a[0] as double, a[1] as double),
-        pb = _f(s, b[0] as double, b[1] as double);
+    final pa = _f(s, a[0] as double, a[1] as double), pb = _f(s, b[0] as double, b[1] as double);
     final p = Offset.lerp(pa, pb, _suave(seg - k))!;
     c.drawCircle(p, h * 0.035, relleno(const Color(0xAA4FC3F7)));
     c.drawCircle(p, h * 0.035, linea(Colors.white, 2));
@@ -1229,8 +1221,7 @@ class _AnimDiafragmaState extends State<_AnimDiafragma> {
           final dt = (t - _ultimo).clamp(0.0, 0.1);
           _ultimo = t;
           _b = (_b + (_presionado ? dt / 1.6 : -dt / 1.8)).clamp(0.0, 1.0);
-          final estado =
-              _presionado && _b < 1 ? 1 : (!_presionado && _b > 0 ? -1 : 0);
+          final estado = _presionado && _b < 1 ? 1 : (!_presionado && _b > 0 ? -1 : 0);
           return CustomPaint(painter: _PintorDiafragma(t, _b, estado));
         }),
         Positioned(
@@ -1633,8 +1624,7 @@ class _AnimFagocitoState extends State<_AnimFagocito> {
       final vivos = _germenes.where((g) => g.comido == 0).toList();
       if (vivos.isNotEmpty) {
         vivos.sort(
-          (a, b) =>
-              (a.pos - _fago).distance.compareTo((b.pos - _fago).distance),
+          (a, b) => (a.pos - _fago).distance.compareTo((b.pos - _fago).distance),
         );
         meta = vivos.first.pos;
       }
@@ -1727,8 +1717,7 @@ class _PintorFagocito extends CustomPainter {
     final path = Path();
     for (var i = 0; i <= 48; i++) {
       final a = i / 48 * 2 * math.pi;
-      final rr = r *
-          (1 + 0.12 * math.sin(a * 5 + t * 3) + 0.05 * math.sin(a * 3 - t * 2));
+      final rr = r * (1 + 0.12 * math.sin(a * 5 + t * 3) + 0.05 * math.sin(a * 3 - t * 2));
       final p = centro + Offset(math.cos(a), math.sin(a)) * rr;
       i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
     }
@@ -1791,8 +1780,7 @@ class _PintorAnticuerpos extends CustomPainter {
       dibujarVirus(c, pos, h * 0.05 * esc, t);
       for (var k = 0; k < 4; k++) {
         final ang = k / 4 * 2 * math.pi + v;
-        final destino =
-            pos + Offset(math.cos(ang), math.sin(ang)) * h * 0.1 * esc;
+        final destino = pos + Offset(math.cos(ang), math.sin(ang)) * h * 0.1 * esc;
         final u = _suave((ciclo - 0.5 - k * 0.35 - v * 0.2) / 1.6);
         if (u <= 0) continue;
         final p = Offset.lerp(linf, destino, u)!;
@@ -2041,14 +2029,11 @@ class _HabitosState extends State<_Habitos> {
           for (var i = 0; i < _items.length; i++)
             GestureDetector(
               onTap: () => setState(
-                () => _volteadas.contains(i)
-                    ? _volteadas.remove(i)
-                    : _volteadas.add(i),
+                () => _volteadas.contains(i) ? _volteadas.remove(i) : _volteadas.add(i),
               ),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 350),
-                transitionBuilder: (child, anim) =>
-                    ScaleTransition(scale: anim, child: child),
+                transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
                 child: Container(
                   key: ValueKey(_volteadas.contains(i)),
                   padding: const EdgeInsets.all(6),
@@ -2203,8 +2188,7 @@ class _PintorQueEsCuerpo extends CustomPainter {
         c.drawPath(
           ruta,
           linea(
-            (venosa ? ColoresJuego.sangrePobre : ColoresJuego.sangreRica)
-                .withValues(alpha: 0.75),
+            (venosa ? ColoresJuego.sangrePobre : ColoresJuego.sangreRica).withValues(alpha: 0.75),
             w * 0.016,
           ),
         );

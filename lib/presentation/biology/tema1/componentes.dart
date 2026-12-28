@@ -10,8 +10,7 @@ import '../../../data/imagenes_tarjetas.dart';
 /// Piezas reutilizables para las pantallas de las misiones (todas sobre el
 /// lienzo fijo de [Escenario], así se ven igual en celular y computadora).
 
-int estrellasPorExploracion(int vistos, int total) =>
-    vistos >= total ? 3 : (vistos * 2 >= total ? 2 : 1);
+int estrellasPorExploracion(int vistos, int total) => vistos >= total ? 3 : (vistos * 2 >= total ? 2 : 1);
 
 /// Guarda las estrellas, muestra la celebración y regresa al flujo de la misión.
 Future<void> terminarPaso(
@@ -21,11 +20,7 @@ Future<void> terminarPaso(
   required String titulo,
   required String mensaje,
 }) async {
-  await otorgarEstrellas(context,
-      actividad: actividad,
-      estrellas: estrellas,
-      titulo: titulo,
-      mensaje: mensaje);
+  await otorgarEstrellas(context, actividad: actividad, estrellas: estrellas, titulo: titulo, mensaje: mensaje);
   if (context.mounted) Navigator.of(context).pop();
 }
 
@@ -65,15 +60,9 @@ class _CapaAccionesState extends State<CapaAcciones> {
   final _elegidas = <int>{};
   bool _revisado = false;
   int _errores = 0;
-  late final List<int> _orden = List.generate(widget.acciones.length, (i) => i)
-    ..shuffle(math.Random(3));
+  late final List<int> _orden = List.generate(widget.acciones.length, (i) => i)..shuffle(math.Random(3));
 
-  bool get _perfecto =>
-      _revisado &&
-      [
-        for (var i = 0; i < widget.acciones.length; i++)
-          widget.acciones[i].saludable == _elegidas.contains(i)
-      ].every((x) => x);
+  bool get _perfecto => _revisado && [for (var i = 0; i < widget.acciones.length; i++) widget.acciones[i].saludable == _elegidas.contains(i)].every((x) => x);
 
   void _comprobar() {
     setState(() {
@@ -107,21 +96,14 @@ class _CapaAccionesState extends State<CapaAcciones> {
               children: [
                 Row(
                   children: [
-                    const SizedBox(
-                        width: 70, height: 86, child: ZatiMascota(tam: 86)),
+                    const SizedBox(width: 70, height: 86, child: ZatiMascota(tam: 86)),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.titulo,
-                              style: TextStyle(
-                                  fontSize: 21,
-                                  fontWeight: FontWeight.w700,
-                                  color: oscurecer(widget.color, 0.1))),
-                          Text(mensaje,
-                              style:
-                                  const TextStyle(fontSize: 14.5, height: 1.2)),
+                          Text(widget.titulo, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: oscurecer(widget.color, 0.1))),
+                          Text(mensaje, style: const TextStyle(fontSize: 14.5, height: 1.2)),
                         ],
                       ),
                     ),
@@ -142,8 +124,7 @@ class _CapaAccionesState extends State<CapaAcciones> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text('Elegidas: ${_elegidas.length}',
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text('Elegidas: ${_elegidas.length}', style: const TextStyle(fontWeight: FontWeight.w700)),
                     const Spacer(),
                     if (_perfecto)
                       Tooltip(
@@ -195,12 +176,7 @@ class _CapaAccionesState extends State<CapaAcciones> {
     return Rebote(
       onTap: () {
         if (_perfecto) {
-          ventanaZati(context,
-              titulo: a.texto,
-              texto: a.porque,
-              color: a.saludable
-                  ? ColoresJuego.correcto
-                  : ColoresJuego.incorrecto);
+          ventanaZati(context, titulo: a.texto, texto: a.porque, color: a.saludable ? ColoresJuego.correcto : ColoresJuego.incorrecto);
           return;
         }
         setState(() {
@@ -212,11 +188,9 @@ class _CapaAccionesState extends State<CapaAcciones> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color:
-              elegida ? aclarar(widget.color, 0.85) : const Color(0xFFF8F7FC),
+          color: elegida ? aclarar(widget.color, 0.85) : const Color(0xFFF8F7FC),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-              color: borde, width: elegida || marca != null ? 3 : 1.5),
+          border: Border.all(color: borde, width: elegida || marca != null ? 3 : 1.5),
         ),
         child: Stack(
           children: [
@@ -224,17 +198,10 @@ class _CapaAccionesState extends State<CapaAcciones> {
               children: [
                 Icon(a.icono, size: 34, color: oscurecer(widget.color, 0.1)),
                 const SizedBox(width: 6),
-                Expanded(
-                    child: Text(a.texto,
-                        style: const TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                            height: 1.1))),
+                Expanded(child: Text(a.texto, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, height: 1.1))),
               ],
             ),
-            if (marca != null)
-              Positioned(
-                  right: 0, top: 0, child: Icon(marca, size: 20, color: borde)),
+            if (marca != null) Positioned(right: 0, top: 0, child: Icon(marca, size: 20, color: borde)),
           ],
         ),
       ),
@@ -340,18 +307,10 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
       colorVelo: widget.color,
       children: [
         Positioned.fill(
-          child: Reloj(
-              builder: (_, t) =>
-                  CustomPaint(painter: widget.pintor(t, _pestana, _ultima))),
+          child: Reloj(builder: (_, t) => CustomPaint(painter: widget.pintor(t, _pestana, _ultima))),
         ),
         Conectores([
-          for (final e in widget.etiquetas)
-            (
-              Offset(e.pos.dx < e.punto.dx ? e.pos.dx + e.ancho : e.pos.dx,
-                  e.pos.dy + 22),
-              e.punto,
-              e.color
-            ),
+          for (final e in widget.etiquetas) (Offset(e.pos.dx < e.punto.dx ? e.pos.dx + e.ancho : e.pos.dx, e.pos.dy + 22), e.punto, e.color),
         ], animar: _pestana == 2),
         for (final e in widget.etiquetas)
           Positioned(
@@ -363,9 +322,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
               color: e.color,
               ancho: e.ancho,
               icono: e.icono,
-              resaltar: resaltadas.contains(e.id) ||
-                  _partes.contains(e.id) ||
-                  _ultima == e.id,
+              resaltar: resaltadas.contains(e.id) || _partes.contains(e.id) || _ultima == e.id,
               // Cada parte se descubre al tocarla: menos texto a la vez.
               oculta: !_partes.contains(e.id),
               onTap: () {
@@ -373,8 +330,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
                   _partes.add(e.id);
                   _ultima = e.id;
                 });
-                ventanaZati(context,
-                    titulo: e.titulo, texto: e.detalle, color: e.color);
+                ventanaZati(context, titulo: e.titulo, texto: e.detalle, color: e.color);
               },
             ),
           ),
@@ -390,9 +346,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
               children: [
                 EtiquetaSeccion(widget.seccion),
                 const SizedBox(width: 8),
-                if (!widget.conPestanas)
-                  BannerTitulo(widget.titulo,
-                      tam: 22, color: oscurecer(widget.color, 0.05)),
+                if (!widget.conPestanas) BannerTitulo(widget.titulo, tam: 22, color: oscurecer(widget.color, 0.05)),
                 if (widget.conPestanas)
                   for (var i = 0; i < 4; i++) ...[
                     Pestana(
@@ -421,13 +375,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
             globoArriba: true,
           ),
         ),
-        if (conPanel)
-          Positioned(
-              left: 650,
-              top: 52,
-              width: 204,
-              height: 360,
-              child: widget.panel!(_pestana)),
+        if (conPanel) Positioned(left: 650, top: 52, width: 204, height: 360, child: widget.panel!(_pestana)),
         if (widget.conPestanas)
           Positioned(
             left: 300,
@@ -446,9 +394,8 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
             onTap: () => terminarPaso(
               context,
               actividad: widget.actividad,
-              estrellas: estrellasPorExploracion(
-                  (widget.conPestanas ? _vistas.length : 0) + _partes.length,
-                  (widget.conPestanas ? 4 : 0) + widget.etiquetas.length),
+              estrellas:
+                  estrellasPorExploracion((widget.conPestanas ? _vistas.length : 0) + _partes.length, (widget.conPestanas ? 4 : 0) + widget.etiquetas.length),
               titulo: '¡${widget.titulo}!',
               mensaje: widget.mensajeFinal,
             ),
@@ -462,12 +409,7 @@ class _PantallaExplicacionState extends State<PantallaExplicacion> {
 
 /// Panel con una lista de puntos (para el lado derecho de las explicaciones).
 class PanelPuntos extends StatelessWidget {
-  const PanelPuntos(
-      {super.key,
-      required this.titulo,
-      required this.color,
-      required this.puntos,
-      this.icono});
+  const PanelPuntos({super.key, required this.titulo, required this.color, required this.puntos, this.icono});
   final String titulo;
   final Color color;
   final List<(IconData, String)> puntos;
@@ -486,15 +428,9 @@ class PanelPuntos extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CircleAvatar(
-                          radius: 13,
-                          backgroundColor: aclarar(color, 0.8),
-                          child: Icon(ic, size: 16, color: color)),
+                      CircleAvatar(radius: 13, backgroundColor: aclarar(color, 0.8), child: Icon(ic, size: 16, color: color)),
                       const SizedBox(width: 6),
-                      Expanded(
-                          child: Text(txt,
-                              style: const TextStyle(
-                                  fontSize: 12.5, height: 1.18))),
+                      Expanded(child: Text(txt, style: const TextStyle(fontSize: 12.5, height: 1.18))),
                     ],
                   ),
                 ),
@@ -625,7 +561,8 @@ class PantallaTarjetasState extends State<PantallaTarjetas> {
             for (var k = 0; k < _total; k++)
               Padding(
                 padding: const EdgeInsets.only(right: 3),
-                child: Icon(k < vistas ? Icons.star_rounded : Icons.star_outline_rounded, size: 18, color: k < vistas ? const Color(0xFFFFD54F) : Colors.white70),
+                child:
+                    Icon(k < vistas ? Icons.star_rounded : Icons.star_outline_rounded, size: 18, color: k < vistas ? const Color(0xFFFFD54F) : Colors.white70),
               ),
             const SizedBox(width: 6),
             Expanded(
@@ -740,7 +677,8 @@ class PantallaTarjetasState extends State<PantallaTarjetas> {
           constraints: const BoxConstraints.expand(),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           decoration: BoxDecoration(
-            gradient: vista ? null : LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [aclarar(g.color, 0.12), oscurecer(g.color, 0.18)]),
+            gradient:
+                vista ? null : LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [aclarar(g.color, 0.12), oscurecer(g.color, 0.18)]),
             color: vista ? aclarar(g.color, 0.88) : null,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: vista ? g.color : Colors.white, width: 2),
@@ -844,7 +782,8 @@ class _TarjetaGrande extends StatelessWidget {
           // Ilustración
           Container(
             width: 230,
-            decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [aclarar(c, 0.2), oscurecer(c, 0.25)])),
+            decoration:
+                BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [aclarar(c, 0.2), oscurecer(c, 0.25)])),
             child: Reloj(
               builder: (_, s) => Stack(alignment: Alignment.center, children: [
                 for (var k = 0; k < 3; k++)
@@ -961,17 +900,13 @@ class TextoSinCortar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
         var t = tam;
-        TextStyle estilo(double f) => DefaultTextStyle.of(context)
-            .style
-            .merge(TextStyle(fontSize: f, fontWeight: FontWeight.w700, height: 1.1, color: color));
+        TextStyle estilo(double f) => DefaultTextStyle.of(context).style.merge(TextStyle(fontSize: f, fontWeight: FontWeight.w700, height: 1.1, color: color));
         double anchoMax(double f) {
           var m = 0.0;
           for (final palabra in texto.split(RegExp(r'\s+'))) {
-            final tp = TextPainter(
-                text: TextSpan(text: palabra, style: estilo(f)),
-                textDirection: TextDirection.ltr,
-                textScaler: MediaQuery.textScalerOf(context))
-              ..layout();
+            final tp =
+                TextPainter(text: TextSpan(text: palabra, style: estilo(f)), textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context))
+                  ..layout();
             if (tp.width > m) m = tp.width;
           }
           return m;

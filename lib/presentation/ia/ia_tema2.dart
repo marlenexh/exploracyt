@@ -34,11 +34,11 @@ final iaTema2 = TemaBio(
   misiones: [
     MisionBio(
       titulo: 'Misión 1',
-      subtitulo: 'Características y semejanzas',
+      subtitulo: 'Características y patrones',
       emoji: '🔺',
       color: _c1,
-      intro: 'Para comparar cosas hay que fijarse en sus características.',
-      mensajeFinal: '¡Comparas como un detective!',
+      intro: 'Descubre en qué se parecen las cosas y qué sigue en una secuencia.',
+      mensajeFinal: '¡Eres un detective de patrones!',
       pasos: [
         PasoBio(
             'Características',
@@ -54,7 +54,6 @@ final iaTema2 = TemaBio(
                     'Una característica (o rasgo) es algo que podemos observar o medir de un objeto: su forma, su color, su tamaño, su textura, el sonido que hace…',
                     'Las características nos sirven para comparar: encontrar semejanzas (en qué se parecen) y diferencias (en qué no se parecen), y así agrupar las cosas.',
                     'Para agrupar, elegimos una característica y juntamos lo que la comparte: todos los rojos, todos los redondos… Las computadoras hacen lo mismo con números: miden rasgos y los comparan.',
-                    'Clasificamos todo el tiempo: la ropa por colores, los útiles por tipo, los animales por cómo se cubre su cuerpo.',
                   ],
                   izquierda: const [
                     Parte('forma', 'Forma', '(redondo, cuadrado…)', '🔺', Color(0xFFE53935), 'Su figura o contorno.'),
@@ -92,15 +91,7 @@ final iaTema2 = TemaBio(
                   ],
                   mensajeFinal: 'Elegiste una característica (la forma) y agrupaste: ¡así clasifica una IA!',
                 )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i2_m1_video',
-            (a) => video(a,
-                clave: 'patrones_1',
-                titulo: 'Video: características y semejanzas',
-                tema: 'observar, comparar y agrupar',
-                siguiente: '¡Último reto de la misión!')),
+        PasoBio('Detective de patrones', TipoPasoBio.simulacion, 'i2_m2_sim', (a) => SimPatrones(actividad: a, color: _c2)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -121,60 +112,6 @@ final iaTema2 = TemaBio(
                           correcta: 0,
                           explicacion: 'Forma, color, tamaño, textura…'),
                     ], color: _c1),
-                  ],
-                  mensajeFinal: 'Sabes comparar por características.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 2',
-      subtitulo: 'Secuencias y patrones',
-      emoji: '🧩',
-      color: _c2,
-      intro: 'Un patrón es algo que se repite o que sigue una regla. ¡Encuéntralos!',
-      mensajeFinal: '¡Eres detective de patrones!',
-      pasos: [
-        PasoBio('Detective de patrones', TipoPasoBio.simulacion, 'i2_m2_sim', (a) => SimPatrones(actividad: a, color: _c2)),
-        PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'i2_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Datos curiosos',
-                  titulo: 'Patrones por todas partes',
-                  color: _c2,
-                  textoZati: 'Los patrones están en la naturaleza, en tu cuerpo y en las máquinas. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.psychology_rounded, 'Tu cerebro',
-                          'Está especialmente preparado para reconocer patrones: así reconoces caras aunque lleven lentes o bufanda.'),
-                      TarjetaInfo(Icons.fingerprint_rounded, 'Huellas digitales',
-                          'Cada persona tiene un patrón de huellas único; los celulares lo reconocen para desbloquearse.'),
-                      TarjetaInfo(Icons.directions_car_rounded, 'Lectores de placas',
-                          'Una IA lee los números de las placas de los coches reconociendo el patrón de cada letra.'),
-                      TarjetaInfo(Icons.hive_rounded, 'Las abejas', 'Construyen panales con un patrón de hexágonos que se repite.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Los patrones están en todas partes!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i2_m2_video',
-            (a) => video(a,
-                clave: 'patrones_2',
-                titulo: 'Video: secuencias y patrones',
-                tema: 'qué es un patrón y cómo encontrarlo',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'i2_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
                     fasePreguntas(const [
                       PreguntaQuiz(
                           pregunta: '¿Qué sigue? 🟡 🟣 🟣 🟡 🟣 🟣 🟡 …',
@@ -187,12 +124,12 @@ final iaTema2 = TemaBio(
                           pregunta: '¿Cuál no pertenece? 🍎 🍌 🥕 🍇', opciones: ['🥕', '🍌', '🍇'], correcta: 0, explicacion: 'La zanahoria es verdura.'),
                     ], color: _c2),
                   ],
-                  mensajeFinal: 'Encuentras patrones.',
+                  mensajeFinal: 'Sabes comparar por características.',
                 )),
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
+      titulo: 'Misión 2',
       subtitulo: 'Las máquinas reconocen patrones',
       emoji: '🖼️',
       color: _c3,
@@ -213,7 +150,6 @@ final iaTema2 = TemaBio(
                     'Para una computadora, una foto es una cuadrícula de muchísimos cuadritos llamados pixeles. Cada pixel es un número que dice qué color tiene.',
                     'Con esos números, una IA puede reconocer rostros, leer letras escritas a mano, encontrar enfermedades en radiografías o vigilar bosques desde satélites.',
                     'La IA busca patrones en los números: bordes, formas y colores que se repiten. Compara lo que ve con los patrones que aprendió y elige el más parecido.',
-                    'Para nosotros reconocer a un amigo es fácil; para una computadora es muy difícil: si cambia la luz o la persona se pone lentes, ¡los números cambian!',
                   ],
                   izquierda: const [
                     Parte('foto', 'Imagen', '(lo que vemos)', '🐱', Color(0xFFF57C00), 'Una foto de un gato.'),
@@ -229,31 +165,6 @@ final iaTema2 = TemaBio(
                   mensajeFinal: '¡Ahora dibuja con pixeles!',
                 )),
         PasoBio('La máquina reconoce figuras', TipoPasoBio.simulacion, 'i2_m3_sim', (a) => SimPixeles(actividad: a, color: _c3)),
-        PasoBio(
-            'Memorama de patrones',
-            TipoPasoBio.juego,
-            'i2_m3_mem',
-            (a) => memorama(
-                  a,
-                  titulo: 'Memorama de patrones',
-                  color: _c3,
-                  instruccion: 'Encuentra cada pareja.',
-                  pares: const [
-                    ('🔍', 'Característica', 'Rasgo que se observa'),
-                    ('🧩', 'Patrón', 'Algo que se repite'),
-                    ('🟦', 'Pixel', 'Cuadrito de una imagen'),
-                    ('👯', 'Semejanza', 'En qué se parecen'),
-                    ('🔀', 'Diferencia', 'En qué no se parecen'),
-                    ('🗂️', 'Agrupar', 'Juntar lo parecido'),
-                  ],
-                  mensajeFinal: '¡Memoria de detective!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'i2_m3_video',
-            (a) => video(a,
-                clave: 'patrones_3', titulo: 'Video: las máquinas ven', tema: 'pixeles y reconocimiento de patrones', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -287,6 +198,12 @@ final iaTema2 = TemaBio(
       intro: '¡Último desafío! Ayuda al museo a ordenar sus colecciones.',
       mensajeFinal: '¡El museo quedó ordenado!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'i2_m3_video',
+            (a) => video(a,
+                clave: 'patrones_3', titulo: 'Video: las máquinas ven', tema: 'pixeles y reconocimiento de patrones', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'El museo de los patrones',
             TipoPasoBio.reto,

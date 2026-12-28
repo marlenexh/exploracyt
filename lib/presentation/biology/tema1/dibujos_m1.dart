@@ -54,9 +54,7 @@ void corazonAnatomico(
   }
 
   final brillo = resaltar == null ? 1.0 : 0.55;
-  Color tono(Color col, String grupo) => resaltar == null || resaltar == grupo
-      ? col
-      : Color.lerp(col, Colors.white, 0.45)!;
+  Color tono(Color col, String grupo) => resaltar == null || resaltar == grupo ? col : Color.lerp(col, Colors.white, 0.45)!;
 
   if (resaltar != null) {
     final grupo = resaltar;
@@ -258,8 +256,7 @@ class PintorCorazonAnatomico extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     final fase = (t * bpm / 60) % 1.0;
-    final lat = math.exp(-math.pow((fase - 0.15) / 0.07, 2)) +
-        0.5 * math.exp(-math.pow((fase - 0.35) / 0.07, 2));
+    final lat = math.exp(-math.pow((fase - 0.15) / 0.07, 2)) + 0.5 * math.exp(-math.pow((fase - 0.35) / 0.07, 2));
     corazonAnatomico(
       c,
       Offset.zero & s,
@@ -444,9 +441,7 @@ void dibujarNinoCirculatorio(
   );
   dibujarCaraNino(c, caja, t);
   double grosor(String g) => resaltar == g ? w * 0.034 : w * 0.02;
-  Color col(Color base, String g) => resaltar == null || resaltar == g
-      ? base
-      : Color.lerp(base, Colors.white, 0.6)!;
+  Color col(Color base, String g) => resaltar == null || resaltar == g ? base : Color.lerp(base, Colors.white, 0.6)!;
 
   // Capilares en manos, pies y cabeza
   for (final e in _extremos) {
@@ -528,8 +523,7 @@ class PintorNinoCirculatorio extends CustomPainter {
   final Rect caja;
   final String? resaltar;
   @override
-  void paint(Canvas c, Size s) =>
-      dibujarNinoCirculatorio(c, caja, t, resaltar: resaltar);
+  void paint(Canvas c, Size s) => dibujarNinoCirculatorio(c, caja, t, resaltar: resaltar);
   @override
   bool shouldRepaint(PintorNinoCirculatorio old) => true;
 }
@@ -544,8 +538,7 @@ class IconoVaso extends StatelessWidget {
   const IconoVaso(this.tipo, {super.key});
   final TipoIconoVaso tipo;
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _PintorIconoVaso(tipo), size: Size.infinite);
+  Widget build(BuildContext context) => CustomPaint(painter: _PintorIconoVaso(tipo), size: Size.infinite);
 }
 
 class _PintorIconoVaso extends CustomPainter {

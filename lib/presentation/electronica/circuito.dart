@@ -175,7 +175,10 @@ Resultado resolverCircuito(List<Pieza> piezas, List<Cable> cables, {double luz =
     }
   }
   final n = idx.length;
-  final leds = [for (final p in piezas) if (p.tipo == TipoPieza.led) p];
+  final leds = [
+    for (final p in piezas)
+      if (p.tipo == TipoPieza.led) p
+  ];
   final encendido = {for (final l in leds) l.id: false};
   final quemadosAhora = <String>{};
   late List<double> v;
@@ -300,8 +303,7 @@ Resultado resolverCircuito(List<Pieza> piezas, List<Cable> cables, {double luz =
     }
   }
   final enCables = [
-    for (final c in cables)
-      idx.containsKey(c.a) && idx.containsKey(c.b) ? (vt(c.a) - vt(c.b)) * _gCable : 0.0,
+    for (final c in cables) idx.containsKey(c.a) && idx.containsKey(c.b) ? (vt(c.a) - vt(c.b)) * _gCable : 0.0,
   ];
   return Resultado({for (final e in idx.entries) e.key: v[e.value]}, corrientes, enCables, pilas, corto, quemadosAhora);
 }

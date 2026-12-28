@@ -27,6 +27,7 @@ void main() {
     ],
     mapa: (m) => QuimicaScreen(mundo: m),
     minTablas: 3,
+    misiones: 3,
   );
 
   testWidgets('Simulaciones de Química', (tester) async {

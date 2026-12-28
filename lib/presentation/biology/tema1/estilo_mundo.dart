@@ -23,8 +23,7 @@ class FondoJuego extends InheritedWidget {
   const FondoJuego({super.key, required this.estilo, required super.child});
   final EstiloMundo estilo;
 
-  static EstiloMundo? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<FondoJuego>()?.estilo;
+  static EstiloMundo? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<FondoJuego>()?.estilo;
 
   @override
   bool updateShouldNotify(FondoJuego old) => old.estilo != estilo;

@@ -29,20 +29,10 @@ const predicciones = <String, Prediccion>{
       '¿Qué crees que debe tener un plato de comida saludable?',
       ['Verduras, frutas, cereales y un poco de proteína', 'Solo carne', 'Solo pan y dulces'],
       'Un plato saludable combina varios grupos de alimentos: así tu cuerpo recibe todo lo que necesita.'),
-  't3_m3_lab': Prediccion('¿Qué bebida crees que tiene más azúcar?', ['Un refresco', 'Un vaso de agua natural', 'Un vaso de leche sin azúcar'],
-      'Muchos refrescos tienen muchísimas cucharaditas de azúcar escondida. El agua natural no tiene nada.'),
   't4_m1_sim': Prediccion(
       '¿Quién crees que ayuda a llevar el polen de una flor a otra?',
       ['Las abejas, los colibríes y el viento', 'Las piedras', 'Nadie: el polen no se mueve'],
       'Los polinizadores y el viento llevan el polen; así las flores forman frutos con semillas.'),
-  't4_m1_lab': Prediccion(
-      '¿Qué crees que necesita una semilla de frijol para germinar?',
-      ['Agua y una temperatura adecuada', 'Solo oscuridad', 'Nada: germina sola'],
-      'Con agua y una temperatura adecuada la semilla despierta. La luz la necesita después, para crecer verde.'),
-  't4_m2_lab': Prediccion(
-      '¿Crees que todos los animales nacen de un huevo?',
-      ['No: unos nacen de huevos y otros del vientre de su mamá', 'Sí, todos', 'Ninguno nace de huevo'],
-      'Los ovíparos nacen de huevos y los vivíparos se desarrollan dentro de su mamá.'),
   't4_m4_lab': Prediccion(
       '¿Cómo crees que un pez del pasado se convirtió en fósil?',
       ['Lo cubrieron capas de lodo y en millones de años se volvió roca', 'Se congeló en una nube', 'Alguien lo pintó en una piedra'],
@@ -53,8 +43,6 @@ const predicciones = <String, Prediccion>{
       'Los bosques regulan el clima y el agua: son servicios ambientales.'),
   't5_m3_sim': Prediccion('¿Qué crees que pasaría si la Tierra no tuviera atmósfera?', ['Haría muchísimo frío', 'Haría más calor', 'Nada'],
       'La atmósfera guarda calor: sin ella la Tierra estaría a −18 °C.'),
-  't5_m4_lab': Prediccion('¿Crees que tus hábitos diarios afectan al planeta?',
-      ['Sí: lo que uso y tiro tiene un impacto', 'No, nada', 'Solo los de los adultos'], 'El agua, la energía y lo que compras y tiras forman tu huella.'),
 
   // ---------------- Química ----------------
   'q1_m1_lab': Prediccion('Si rayas un gis, una madera y un vidrio con un clavo, ¿cuál crees que NO se raya?', ['El vidrio', 'El gis', 'La madera'],
@@ -67,32 +55,16 @@ const predicciones = <String, Prediccion>{
       ['Seguirá seco', 'Se mojará', 'Se deshará'], 'El aire que está dentro del vaso ocupa ese espacio y no deja entrar el agua.'),
   'q2_m3_sim': Prediccion('¿Qué crees que pesa más: un globo inflado o el mismo globo desinflado?', ['El globo inflado', 'El desinflado', 'Pesan igual'],
       'El aire tiene masa: el globo inflado pesa un poquito más.'),
-  'q2_m2_sim': Prediccion(
-      'Si tapas la punta de una jeringa llena de aire y empujas el émbolo, ¿qué crees que pasará?',
-      ['El aire se aprieta y ocupa menos espacio', 'El aire desaparece', 'El émbolo no se mueve nada'],
-      'Las partículas de un gas están muy separadas, por eso el gas se puede apretar (comprimir).'),
   'q3_m1_lab': Prediccion(
       'Si derrites chocolate y luego lo dejas enfriar, ¿qué crees que pasará?',
       ['Vuelve a ser chocolate sólido', 'Se convierte en otra cosa', 'Se vuelve gas'],
       'Derretirse es un cambio temporal (físico): el chocolate sigue siendo chocolate y puede volver a ser sólido.'),
-  'q3_m2_lab': Prediccion(
-      'Si estiras una liga y la sueltas, ¿qué crees que pasará?',
-      ['Regresa a su forma', 'Se queda estirada', 'Se convierte en otro material'],
-      'La liga es elástica: al soltarla recupera su forma. Es un cambio temporal.'),
-  'q3_m3_lab': Prediccion('¿A qué temperatura crees que hierve el agua al nivel del mar?', ['100 °C', '0 °C', '50 °C'],
-      'En la escala Celsius (°C) el agua hierve a 100 °C y se congela a 0 °C.'),
   'q3_int_mezclas': Prediccion('Si mezclas agua y aceite y los dejas reposar, ¿qué crees que pasará?',
       ['Se separan en dos capas', 'Se mezclan para siempre', 'El aceite desaparece'], 'El aceite no se mezcla con el agua: sube y forma una capa arriba.'),
-  'q4_m1_factores': Prediccion('Si cortas una papa en trozos chicos, ¿qué crees que pasará al cocinarla?',
-      ['Se cocina más rápido', 'Tarda más en cocinarse', 'No cambia nada'], 'En trozos chicos el calor llega antes al centro del alimento.'),
   'q4_m1_lab': Prediccion('¿Qué crees que se calienta más para cambiar: la mantequilla o el azúcar?', ['El azúcar', 'La mantequilla', 'Los dos igual'],
       'La mantequilla se derrite a unos 35 °C; el azúcar se carameliza a unos 170 °C.'),
-  'q4_m2_factores': Prediccion('Si dejas pescado, pan y arroz seco fuera del refrigerador, ¿cuál crees que se echará a perder primero?',
-      ['El pescado', 'El arroz seco', 'Los tres al mismo tiempo'], 'El pescado tiene mucha agua y nutrientes: los microorganismos crecen muy rápido en él.'),
   'q4_m3_lab': Prediccion('Si guardas una fresa en una cámara fría y otra en una cámara caliente, ¿cuál crees que durará más?',
       ['La de la cámara fría', 'La de la cámara caliente', 'Las dos igual'], 'El frío hace que los microorganismos crezcan muy despacio.'),
-  'q4_m3_exp': Prediccion('Si guardas una fresa en el refrigerador y otra sobre la mesa, ¿cuál crees que durará más?',
-      ['La del refrigerador', 'La de la mesa', 'Las dos igual'], 'El frío del refrigerador hace que los microorganismos crezcan muy despacio.'),
   'q5_m1_sim': Prediccion(
       'Si tapas una vela encendida con un vaso, ¿qué crees que pasará?',
       ['Se apaga porque se acaba el oxígeno', 'Brilla más fuerte', 'Sigue encendida para siempre'],
@@ -127,22 +99,12 @@ const predicciones = <String, Prediccion>{
       '¿Qué crees que ahorra más energía en casa?',
       ['Apagar las luces que no usas', 'Dejar la tele encendida', 'Abrir el refrigerador muchas veces'],
       'Cada aparato encendido gasta energía. Apagar lo que no usas es la forma más fácil de ahorrar.'),
-  'f5_m1_sim': Prediccion('¿Cuál crees que es el planeta más grande del Sistema Solar?', ['Júpiter', 'La Tierra', 'Marte'],
-      'Júpiter es el más grande: ¡dentro de él cabrían más de mil planetas como la Tierra!'),
 
   // ---------------- Electrónica ----------------
-  'e1_m2_bandas': Prediccion(
-      'Las resistencias tienen rayitas de colores. ¿Para qué crees que sirven?',
-      ['Para saber cuánto frenan la corriente', 'Para que se vean bonitas', 'Para saber si están calientes'],
-      'Cada color es un número. Las rayitas dicen el valor de la resistencia: cuánto frena el paso de la corriente.'),
   'e1_m2_taller': Prediccion(
       'Si conectas un LED directo a una pila de 9 V, sin resistencia, ¿qué crees que pasará?',
       ['Se quema porque le llega demasiada corriente', 'Brilla normal para siempre', 'No pasa nada'],
       'El LED es delicado. La resistencia frena la corriente para protegerlo, como un freno de bicicleta.'),
-  'e1_m3_taller': Prediccion(
-      '¿Qué crees que hace el botón o interruptor de una linterna?',
-      ['Abre o cierra el camino de la corriente', 'Guarda la energía', 'Hace que la pila dure para siempre'],
-      'Al cerrar el interruptor el camino queda completo y la luz enciende. Al abrirlo el camino se corta y se apaga.'),
   'e2_m1_taller': Prediccion(
       'Si a un circuito le falta un cable, ¿qué crees que pasará con la luz?',
       ['No enciende, porque el camino está abierto', 'Enciende igual', 'Enciende a la mitad'],
@@ -151,14 +113,6 @@ const predicciones = <String, Prediccion>{
       'Si conectas dos LED uno detrás del otro (en serie) y uno se quema, ¿qué crees que le pasa al otro?',
       ['También se apaga, porque se corta el único camino', 'Brilla más', 'No le pasa nada'],
       'En serie hay un solo camino: si se corta en un lugar, todo se apaga. En paralelo cada uno tiene su propio camino.'),
-  'e2_m3_taller': Prediccion(
-      'Si unes con un cable el + y el − de una pila, sin nada en medio, ¿qué crees que pasará?',
-      ['La pila se calienta: es un cortocircuito', 'La pila se recarga', 'Se enciende una luz'],
-      'La corriente pasa sin freno y la pila se calienta. Es peligroso: en la vida real nunca lo hagas. Aquí es solo una simulación.'),
-  'e3_m2_lab': Prediccion(
-      '¿Cómo crees que una lámpara del parque sabe cuándo encenderse en la noche?',
-      ['Tiene un sensor que detecta la luz', 'Alguien la enciende a mano', 'Adivina la hora'],
-      'Un sensor es como un sentido para las máquinas. El sensor de luz detecta cuando oscurece y enciende la lámpara.'),
   'e3_m2_taller': Prediccion(
       'Con una fotorresistencia (sensor de luz), ¿cuándo crees que el LED brillará más?',
       ['Cuando hay mucha luz', 'Cuando está oscuro', 'Siempre brilla igual'],
@@ -177,12 +131,6 @@ const predicciones = <String, Prediccion>{
       ['Se queda apagada', 'Se enciende', 'Parpadea'], 'La condición «está oscuro» no se cumple de día, así que la lámpara no se enciende.'),
   'e5_m2_prog': Prediccion('Un ventilador automático tiene un sensor de temperatura. ¿Cuándo crees que debe encenderse?',
       ['Cuando hace calor', 'Cuando hace frío', 'Siempre'], 'El sensor mide la temperatura y el programa decide: si hace calor, enciende el ventilador.'),
-  'e5_m3_prog': Prediccion('¿Qué crees que necesita saber la barrera de un estacionamiento para levantarse sola?',
-      ['Que llegó un coche', 'La hora', 'El color del coche'], 'Un sensor detecta que llegó un coche y el programa ordena al motor que levante la barrera.'),
-  'e5_m3_taller': Prediccion(
-      'Al presionar el botón de una alarma deben sonar el zumbador y encenderse un LED a la vez. ¿Cómo crees que se conectan?',
-      ['Cada uno con su propio camino (en paralelo)', 'Uno sin cables', 'No se pueden usar juntos'],
-      'En paralelo cada componente tiene su propio camino desde la pila, así funcionan al mismo tiempo.'),
   'e5_int_prog': Prediccion(
       'En un invernadero automático, si la tierra está muy seca, ¿qué crees que debe hacer el programa?',
       ['Encender la bomba de agua', 'Encender el ventilador', 'Apagar todo'],
@@ -221,56 +169,38 @@ const predicciones = <String, Prediccion>{
       'Si los ejemplos no son variados, la IA aprende con sesgo: solo reconoce lo que vio. Por eso los datos deben ser variados.'),
 
   // ---------------- Programación ----------------
-  'p1_m3_robot': Prediccion(
-      'Si le dices al robot «avanza 2» y después «gira a la derecha», ¿qué crees que hará?',
-      ['Camina 2 casillas y después gira', 'Gira primero y luego camina', 'No hace nada'],
-      'El robot sigue las instrucciones en orden, una por una, exactamente como se las diste.'),
-  'p2_m2_robot': Prediccion(
-      'Si cambias el orden de las instrucciones del robot, ¿qué crees que pasará?',
-      ['Hará un camino diferente', 'Hará exactamente lo mismo', 'Se apagará'],
-      'El orden importa: con los mismos bloques en otro orden, el robot hace otro recorrido.'),
-  'p2_int_robot': Prediccion(
-      'Antes de programar el camino al tesoro, ¿qué crees que conviene hacer?',
-      ['Mirar el mapa y planear el camino', 'Poner bloques al azar', 'Programar sin mirar el mapa'],
-      'Los programadores primero piensan y planean (un algoritmo) y después escriben el programa.'),
-  'p3_m2_robot': Prediccion(
-      '¿Qué crees que pasa si un bloque manda al robot contra una pared?',
-      ['Choca y hay que corregir el programa', 'Atraviesa la pared', 'Salta la pared'],
-      'El robot no piensa por sí mismo: hace lo que dice el programa. Si el programa está mal, hay que corregirlo.'),
-  'p3_m3_dibujo': Prediccion('Para que el robot dibuje un cuadrado, ¿cuántas veces crees que debe girar?', ['4 veces', '1 vez', '10 veces'],
-      'Un cuadrado tiene 4 lados iguales: avanza y gira, 4 veces.'),
-  'p3_int_robot': Prediccion(
-      'En una fábrica, ¿para qué crees que sirve programar un robot?',
-      ['Para que haga tareas repetidas sin equivocarse', 'Para que juegue', 'Para que descanse'],
-      'Los robots son muy buenos para repetir la misma tarea muchas veces, siempre igual.'),
-  'p4_m1_robot': Prediccion('Si el robot tiene la instrucción «SI hay pared → gira», ¿qué crees que hará cuando NO hay pared?',
-      ['Sigue avanzando', 'Gira de todos modos', 'Se detiene para siempre'], 'La condición solo se cumple cuando hay pared. Si no hay, el robot no gira.'),
+  'p1_int_robot': Prediccion(
+      'Si le dices a tu héroe «avanzar» y después «girar a la derecha», ¿qué crees que hará?',
+      ['Camina una casilla y después gira', 'Gira primero y luego camina', 'No hace nada'],
+      'La computadora sigue las instrucciones en orden, una por una, exactamente como se las diste.'),
+  'p4_m1_robot': Prediccion(
+      'Para que el robot avance 7 casillas, ¿qué crees que es mejor?',
+      ['Usar «repetir 7 veces: avanzar»', 'Poner 7 bloques iguales sin repetir', 'No se puede'],
+      'Un ciclo (repetir) hace lo mismo varias veces con un solo bloque: el programa queda más corto.'),
   'p4_m2_robot': Prediccion(
-      'Para que el robot avance 5 casillas, ¿qué crees que es mejor?',
-      ['Usar «repite 5 veces: avanza»', 'Poner muchos bloques iguales', 'No se puede'],
-      'Un ciclo (repite) hace lo mismo varias veces con un solo bloque: el programa queda más corto.'),
-  'p4_m3_robot': Prediccion(
-      '¿Qué crees que hace que un robot sea «autónomo»?',
-      ['Decide solo usando sensores y condiciones', 'Alguien lo maneja con un control', 'Que no se mueve'],
-      'Un robot autónomo usa sensores para saber qué hay a su alrededor y condiciones para decidir qué hacer.'),
+      'Si no sabes cuántas casillas hay hasta la meta, ¿qué crees que conviene usar?',
+      ['«Mientras no llegue a la meta: avanzar»', '«Repetir 3 veces»', 'Un solo «avanzar»'],
+      'El ciclo «mientras» se repite hasta que pasa algo, así no necesitas contar las casillas.'),
+  'p4_m2_3d': Prediccion(
+      'Si el robot mira a la derecha y le dices «girar a la derecha», ¿hacia dónde quedará mirando?',
+      ['Hacia abajo', 'Hacia arriba', 'Hacia la izquierda'],
+      'Girar a la derecha es dar un cuarto de vuelta como las manecillas del reloj: de mirar a la derecha pasa a mirar hacia abajo.'),
+  'p4_m3_robot': Prediccion('Si el robot tiene la instrucción «si hay pared → girar», ¿qué crees que hará cuando NO hay pared?',
+      ['Sigue avanzando', 'Gira de todos modos', 'Se detiene para siempre'], 'La condición solo se cumple cuando hay pared. Si no hay, el robot no gira.'),
   'p4_int_robot': Prediccion(
-      'Para salir de un laberinto, ¿qué crees que ayuda más al robot?',
-      ['Repetir y decidir: avanzar y girar cuando hay pared', 'Avanzar siempre derecho', 'Girar sin parar'],
-      'Combinar ciclos y condiciones permite que el robot encuentre la salida.'),
-  'p5_m2_caza': Prediccion(
-      'Si un programa no hace lo que esperabas, ¿qué crees que conviene hacer?',
-      ['Revisarlo paso a paso para encontrar el error', 'Borrarlo todo', 'Ignorarlo'],
-      'Revisar con calma cada instrucción ayuda a encontrar el error. A eso se le llama depurar.'),
-  'p5_m3_robot': Prediccion(
+      'Para salir de un laberinto, ¿qué crees que ayuda más a tu héroe?',
+      ['Repetir y decidir: avanzar o girar si hay pared', 'Avanzar siempre derecho', 'Girar sin parar'],
+      'Repetir y decidir al mismo tiempo permite encontrar la salida aunque el laberinto cambie.'),
+  'p5_m1_robot': Prediccion(
       'El robot debía llegar a la meta pero chocó. ¿Dónde crees que está el error?',
       ['En alguna instrucción del programa', 'En la pared', 'En la meta'],
-      'El robot hace justo lo que dice el programa. Si chocó, alguna instrucción está mal.'),
-  'p5_m3_dibujo': Prediccion('El robot debía dibujar un cuadrado y dibujó un lado de más. ¿Qué crees que hay que cambiar?',
-      ['Las veces que se repite', 'El color del lápiz', 'Nada'], 'Si dibujó de más, el ciclo se repitió demasiadas veces.'),
-  'p5_int_caza': Prediccion(
-      '¿Qué crees que es un «bug» en programación?',
-      ['Un error en el programa', 'Un insecto dentro de la computadora', 'Un tipo de robot'],
-      'Bug significa «bicho» en inglés. Así se llama a los errores de los programas.'),
+      'El robot hace justo lo que dice el programa. Si chocó, esa es la pista: alguna instrucción está mal.'),
+  'p5_m3_robot': Prediccion('Para que el robot pinte un cuadrado, ¿cuántas veces crees que debe girar?', ['4 veces', '1 vez', '10 veces'],
+      'Un cuadrado tiene 4 lados iguales: avanza y gira, 4 veces.'),
+  'p5_int_robot': Prediccion(
+      'Para pintar la letra T, ¿qué crees que conviene hacer antes de poner bloques?',
+      ['Mirar la figura y planear el camino', 'Poner bloques al azar', 'Pintar sin mirar'],
+      'Los programadores primero piensan y planean (un algoritmo) y después escriben el programa.'),
 
   // ---------------- Laboratorios finales ----------------
   'bio-lab': Prediccion(
@@ -305,10 +235,6 @@ const predicciones = <String, Prediccion>{
       'El murciélago vuela, tiene pelo y toma leche de su mamá. ¿Qué crees que dirá la red neuronal?',
       ['Mamífero', 'Ave', 'No puede decidir nada'],
       'Aunque vuela, el murciélago tiene pelo y toma leche: es un mamífero. La red suma todas las pistas, no solo una.'),
-  'p2_m2_3d': Prediccion(
-      'Si el robot mira a la derecha y le dices «girar a la derecha», ¿hacia dónde quedará mirando?',
-      ['Hacia abajo', 'Hacia arriba', 'Hacia la izquierda'],
-      'Girar a la derecha es dar un cuarto de vuelta como las manecillas del reloj: de mirar a la derecha pasa a mirar hacia abajo.'),
   'f5_m1_3d': Prediccion(
       '¿Qué planeta crees que da la vuelta al Sol más rápido?',
       ['Mercurio, el más cercano al Sol', 'Neptuno, el más lejano', 'Todos tardan lo mismo'],

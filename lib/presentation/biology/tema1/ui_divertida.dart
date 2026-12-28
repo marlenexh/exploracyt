@@ -29,8 +29,7 @@ class _RelojState extends State<Reloj> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker((d) => setState(() => _t = d.inMicroseconds / 1e6))
-      ..start();
+    _ticker = createTicker((d) => setState(() => _t = d.inMicroseconds / 1e6))..start();
   }
 
   @override
@@ -222,12 +221,8 @@ class _ReboteState extends State<Rebote> with SingleTickerProviderStateMixin {
       child: AnimatedBuilder(
         animation: _c,
         builder: (_, child) {
-          final v = _c.status == AnimationStatus.reverse
-              ? Curves.elasticOut.transform(1 - _c.value)
-              : _c.value;
-          final k = _c.status == AnimationStatus.reverse
-              ? widget.escala + (1 - widget.escala) * v
-              : 1 - (1 - widget.escala) * v;
+          final v = _c.status == AnimationStatus.reverse ? Curves.elasticOut.transform(1 - _c.value) : _c.value;
+          final k = _c.status == AnimationStatus.reverse ? widget.escala + (1 - widget.escala) * v : 1 - (1 - widget.escala) * v;
           return Transform.scale(scale: k, child: child);
         },
         child: widget.child,
@@ -339,8 +334,7 @@ class Movimiento extends StatelessWidget {
                 child: child,
               );
             case TipoMovimiento.girar:
-              return Transform.rotate(
-                  angle: x * 0.6 * intensidad, child: child);
+              return Transform.rotate(angle: x * 0.6 * intensidad, child: child);
           }
         },
       );
@@ -367,8 +361,7 @@ class LluviaConfeti extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
         child: Reloj(
-          builder: (_, t) => CustomPaint(
-              painter: _PintorLluvia(t, cantidad), size: Size.infinite),
+          builder: (_, t) => CustomPaint(painter: _PintorLluvia(t, cantidad), size: Size.infinite),
         ),
       );
 }
@@ -417,8 +410,7 @@ class ExplosionConfeti extends StatefulWidget {
   State<ExplosionConfeti> createState() => _ExplosionConfetiState();
 }
 
-class _ExplosionConfetiState extends State<ExplosionConfeti>
-    with SingleTickerProviderStateMixin {
+class _ExplosionConfetiState extends State<ExplosionConfeti> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
@@ -667,8 +659,7 @@ class TextoMaquina extends StatefulWidget {
   State<TextoMaquina> createState() => _TextoMaquinaState();
 }
 
-class _TextoMaquinaState extends State<TextoMaquina>
-    with SingleTickerProviderStateMixin {
+class _TextoMaquinaState extends State<TextoMaquina> with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   int _visibles = 0;
   @override

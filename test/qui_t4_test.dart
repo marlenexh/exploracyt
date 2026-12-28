@@ -17,21 +17,11 @@ void correr(dynamic m, double segundos) {
 void main() {
   setUpAll(fuentes);
 
-  test('Química Tema 4 · Misión 1: estructura', () {
+  test('Química Tema 4: dos misiones y la integradora', () {
     expect(quiTema4.misiones.map((m) => m.subtitulo), quiTopics[4]!.missions);
-    final ids = quiTema4.misiones[0].pasos.map((p) => p.id).toList();
-    expect(ids, [
-      'q4_m1_exp',
-      'q4_m1_metodos',
-      'q4_m1_cambios',
-      'q4_m1_factores',
-      'q4_m1_lab',
-      'q4_m1_juego',
-      'q4_m1_estaciones',
-      'q4_m1_mini',
-    ]);
-    expect(quiTema4.misiones[0].pasos.last.titulo, 'Pon a prueba lo que aprendiste');
-    expect(experimentosCalor.length, 5);
+    expect(quiTema4.misiones[0].pasos.map((p) => p.id), ['q4_m1_exp', 'q4_m1_lab', 'q4_m1_juego', 'q4_m1_mini']);
+    expect(quiTema4.misiones[1].pasos.map((p) => p.id), ['q4_m2_exp', 'q4_m3_lab', 'q4_m3_juego', 'q4_m2_mini']);
+    expect(quiTema4.misiones[2].pasos.map((p) => p.id), ['q4_int_juego', 'q4_m3_video', 'q4_int_quiz']);
   });
 
   testWidgets('Contenido: cocción, métodos, cambios y factores', (tester) async {

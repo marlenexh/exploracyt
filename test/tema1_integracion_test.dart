@@ -14,22 +14,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _fuentes() async {
-  for (final (familia, archivo) in [
-    ('Fredoka', 'assets/fonts/Fredoka.ttf'),
-    ('LilitaOne', 'assets/fonts/LilitaOne-Regular.ttf')
-  ]) {
-    final f = FontLoader(familia)
-      ..addFont(
-          Future.value(ByteData.sublistView(File(archivo).readAsBytesSync())));
+  for (final (familia, archivo) in [('Fredoka', 'assets/fonts/Fredoka.ttf'), ('LilitaOne', 'assets/fonts/LilitaOne-Regular.ttf')]) {
+    final f = FontLoader(familia)..addFont(Future.value(ByteData.sublistView(File(archivo).readAsBytesSync())));
     await f.load();
   }
 }
 
 void main() {
   setUpAll(_fuentes);
-  testWidgets(
-      'El Tema 1 abre el juego nuevo y sincroniza la misión 1 con la app',
-      (tester) async {
+  testWidgets('El Tema 1 abre el juego nuevo y sincroniza la misión 1 con la app', (tester) async {
     tester.view.physicalSize = const Size(844 * 3, 390 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -41,8 +34,7 @@ void main() {
     }
     SharedPreferences.setMockInitialValues({
       'v1.nombre': 'Luz',
-      Tema1Screen.claveProgreso:
-          '{"estrellas":${_json(previo)},"insignias":[]}',
+      Tema1Screen.claveProgreso: '{"estrellas":${_json(previo)},"insignias":[]}',
     });
     await store.cargar();
 
@@ -59,21 +51,17 @@ void main() {
   });
 
   test('Los ids del Tema 1 se conservan para no perder el avance guardado', () {
-    expect(bodyMissions.map((m) => m.id),
-        ['bio-t1-m1', 'bio-t1-m2', 'bio-t1-m3', 'bio-t1-integration']);
+    expect(bodyMissions.map((m) => m.id), ['bio-t1-m1', 'bio-t1-m2', 'bio-t1-m3', 'bio-t1-integration']);
     expect(bodyMissions.length, misionesTema1.length);
   });
 
-  testWidgets('Desde el laboratorio de Biología, el Tema 1 abre el juego nuevo',
-      (tester) async {
+  testWidgets('Desde el laboratorio de Biología, el Tema 1 abre el juego nuevo', (tester) async {
     tester.view.physicalSize = const Size(1280 * 2, 800 * 2);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues(
-        {'v1.nombre': 'Luz', 'v1.reducirAnim': true});
+    SharedPreferences.setMockInitialValues({'v1.nombre': 'Luz', 'v1.reducirAnim': true});
     await store.cargar();
-    await tester.pumpWidget(MaterialApp(
-        theme: buildTheme(), home: BiologyLabScreen(mundo: mundos.first)));
+    await tester.pumpWidget(MaterialApp(theme: buildTheme(), home: BiologyLabScreen(mundo: mundos.first)));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

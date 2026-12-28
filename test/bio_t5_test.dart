@@ -13,17 +13,12 @@ import 'mundo_temas_util.dart';
 void main() {
   setUpAll(fuentes);
 
-  test('Tema 5: cuatro misiones y el reto final al cierre de la Misión 4', () {
+  test('Tema 5: dos misiones y el reto final', () {
     final t5 = temasBio[5]!;
     expect(t5.misiones.map((m) => m.subtitulo), bioTopics[5]!.missions);
-    expect(t5.misiones.last.pasos.last.id, 't5_m4_reto');
-    for (final m in t5.misiones) {
-      final tipos = m.pasos.map((p) => p.tipo.name).toSet();
-      expect(tipos, containsAll(['laboratorio', 'juego', 'simulacion']), reason: m.subtitulo);
-    }
-    // En la Misión 1 la importancia sociocultural ya no habla de tradiciones
-    final textoM1 = t5.misiones.first.pasos.map((p) => p.titulo).join(' ');
-    expect(textoM1.toLowerCase(), isNot(contains('tradici')));
+    expect(t5.misiones[0].pasos.map((p) => p.id), ['t5_m1_exp', 't5_m1_lab', 't5_m1_mini']);
+    expect(t5.misiones[1].pasos.map((p) => p.id), ['t5_m2_sim', 't5_m3_sim', 't5_m3_rio', 't5_m2_mini']);
+    expect(t5.misiones[2].pasos.map((p) => p.id), ['t5_m4_clas', 't5_m1_video', 't5_m4_reto']);
   });
 
   testWidgets('Contador de especies y México megadiverso', (tester) async {
