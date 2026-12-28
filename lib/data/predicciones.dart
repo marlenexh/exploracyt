@@ -99,8 +99,6 @@ const predicciones = <String, Prediccion>{
       '¿Qué crees que ahorra más energía en casa?',
       ['Apagar las luces que no usas', 'Dejar la tele encendida', 'Abrir el refrigerador muchas veces'],
       'Cada aparato encendido gasta energía. Apagar lo que no usas es la forma más fácil de ahorrar.'),
-  'f5_m1_sim': Prediccion('¿Cuál crees que es el planeta más grande del Sistema Solar?', ['Júpiter', 'La Tierra', 'Marte'],
-      'Júpiter es el más grande: ¡dentro de él cabrían más de mil planetas como la Tierra!'),
 
   // ---------------- Electrónica ----------------
   'e1_m2_bandas': Prediccion(

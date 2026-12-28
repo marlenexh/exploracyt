@@ -54,7 +54,6 @@ final fisTema3 = TemaBio(
                     'La temperatura indica qué tan caliente o frío está algo y se mide con un termómetro en grados Celsius (°C). El calor es la energía que pasa de un cuerpo más caliente a uno más frío.',
                     'Medir la temperatura nos ayuda a saber si tenemos fiebre, a cocinar bien los alimentos y a saber cómo vestirnos según el clima.',
                     'El calor siempre viaja de lo caliente a lo frío, hasta que los dos tienen la misma temperatura. Por eso tu chocolate caliente se enfría y tu agua fría se calienta en la mesa.',
-                    'Tu cuerpo está a unos 36.5 °C. El agua se congela a 0 °C y hierve a 100 °C.',
                   ],
                   izquierda: const [
                     Parte('caliente', 'Caliente', '(cede calor)', '☕', Color(0xFFE53935), 'Le pasa calor a lo que está más frío.'),
@@ -92,35 +91,6 @@ final fisTema3 = TemaBio(
                   mensajeFinal: '¡Sabes comparar temperaturas!',
                 )),
         PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'f3_m1_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '3. Datos curiosos',
-                  titulo: 'Temperaturas extremas',
-                  color: _c1,
-                  textoZati: '¡Hay lugares muy calientes y muy fríos! Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.wb_sunny_rounded, 'Mexicali', 'Es una de las ciudades más calurosas de México: ¡ha llegado a más de 50 °C!'),
-                      TarjetaInfo(Icons.brightness_7_rounded, 'El Sol', 'Su superficie está a unos 5 500 °C.'),
-                      TarjetaInfo(Icons.ac_unit_rounded, 'La Antártida', 'Ahí se midió una de las temperaturas más bajas de la Tierra: unos −89 °C.'),
-                      TarjetaInfo(Icons.landscape_rounded, 'El Pico de Orizaba', 'Su cima tiene nieve todo el año porque en las alturas hace mucho frío.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡El calor y el frío extremos son impresionantes!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'f3_m1_video',
-            (a) => video(a,
-                clave: 'calor_1',
-                titulo: 'Video: temperatura y calor',
-                tema: 'la diferencia entre calor y temperatura',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
             'f3_m1_mini',
@@ -147,11 +117,11 @@ final fisTema3 = TemaBio(
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: '¿Cómo viaja el calor?',
+      subtitulo: 'El viaje del calor',
       emoji: '🔥',
       color: _c2,
-      intro: 'El calor viaja de tres formas. ¡Descúbrelas!',
-      mensajeFinal: '¡Conoces las formas de transferencia de calor!',
+      intro: 'El calor viaja de lo caliente a lo frío. ¿Por qué unas cucharas se calientan y otras no? ¡Descúbrelo!',
+      mensajeFinal: '¡Sabes cómo viaja el calor y qué materiales lo dejan pasar!',
       pasos: [
         PasoBio(
             'Conducción, convección y radiación',
@@ -167,7 +137,6 @@ final fisTema3 = TemaBio(
                     'El calor viaja de tres formas: por conducción (por contacto, a través de un material), por convección (con el movimiento de líquidos y gases) y por radiación (en ondas, sin necesitar materia).',
                     'Entenderlas nos ayuda a cocinar, a calentar o enfriar las casas y a protegernos del Sol.',
                     'Una cuchara en una sopa caliente se calienta por conducción. En una olla, el agua caliente sube y la fría baja: es convección. El calor del Sol llega hasta la Tierra por radiación, ¡atravesando el espacio vacío!',
-                    'Sientes la radiación cuando te acercas a una fogata: aunque no la toques, te calienta la cara.',
                   ],
                   izquierda: const [
                     Parte('conduccion', 'Conducción', '(por contacto)', '🥄', Color(0xFF78909C),
@@ -184,62 +153,6 @@ final fisTema3 = TemaBio(
                   mensajeFinal: '¡Ahora experimenta con los bloques!',
                 )),
         PasoBio('El viaje del calor', TipoPasoBio.simulacion, 'f3_m2_sim', (a) => SimCalor(actividad: a, color: _c2)),
-        PasoBio(
-            '¿Cómo viaja aquí?',
-            TipoPasoBio.laboratorio,
-            'f3_m2_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Cómo viaja el calor aquí?',
-                  color: _c2,
-                  instruccion: 'Arrastra cada ejemplo a la forma en que viaja el calor.',
-                  grupos: const [
-                    GrupoClasificar('Conducción', '🥄', Color(0xFF78909C)),
-                    GrupoClasificar('Convección', '🍲', Color(0xFFE64A19)),
-                    GrupoClasificar('Radiación', '☀️', Color(0xFFFFB300)),
-                  ],
-                  items: const [
-                    ItemClasificar('🍳', 'Se calienta el mango de la sartén', 0, 'Por contacto con el metal caliente.'),
-                    ItemClasificar('🧊', 'Un hielo se derrite en tu mano', 0, 'Tu mano le pasa calor por contacto.'),
-                    ItemClasificar('♨️', 'El agua de la olla circula al hervir', 1, 'El agua caliente sube y la fría baja.'),
-                    ItemClasificar('🎈', 'El aire caliente sube en un globo', 1, 'Es una corriente de convección.'),
-                    ItemClasificar('🏖️', 'El Sol calienta la arena', 2, 'Llega por radiación.'),
-                    ItemClasificar('🔥', 'Una fogata te calienta la cara', 2, 'Sin tocarla.'),
-                  ],
-                  mensajeFinal: 'El calor siempre encuentra cómo viajar.',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'f3_m2_video',
-            (a) => video(a,
-                clave: 'calor_2',
-                titulo: 'Video: transferencia de calor',
-                tema: 'conducción, convección y radiación',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'f3_m2_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c2,
-                  fases: [
-                    faseEtiquetar(ilTransferencia, const {'conduccion': 'Conducción', 'convencion': 'Convección', 'radiacion': 'Radiación'}, color: _c2),
-                  ],
-                  mensajeFinal: 'Conoces cómo viaja el calor.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Conductores y aislantes',
-      emoji: '🧤',
-      color: _c3,
-      intro: 'Algunos materiales dejan pasar el calor y otros lo detienen. ¡Ponlos a prueba!',
-      mensajeFinal: '¡Usas el calor con seguridad!',
-      pasos: [
         PasoBio(
             'Cucharas en el té',
             TipoPasoBio.laboratorio,
@@ -268,42 +181,14 @@ final fisTema3 = TemaBio(
                   mensajeFinal: 'Los metales conducen el calor; la madera y el plástico lo aíslan.',
                 )),
         PasoBio(
-            'Aislantes útiles',
-            TipoPasoBio.explicacion,
-            'f3_m3_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Usos',
-                  titulo: 'Conductores y aislantes en casa',
-                  color: _c3,
-                  textoZati: 'Usamos conductores y aislantes térmicos todos los días. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Usos', _c3, Icons.home_rounded, [
-                      TarjetaInfo(Icons.soup_kitchen_rounded, 'Ollas', 'De metal (conductor) con mango aislante.'),
-                      TarjetaInfo(Icons.local_cafe_rounded, 'Termos', 'Tienen una capa aislante que guarda el calor o el frío.'),
-                      TarjetaInfo(Icons.checkroom_rounded, 'Ropa de lana', 'Atrapa aire y aísla el calor de tu cuerpo.'),
-                      TarjetaInfo(Icons.ac_unit_rounded, 'Iglús', 'La nieve compacta es aislante y mantiene el calor adentro.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Ya sabes para qué sirven!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'f3_m3_video',
-            (a) => video(a,
-                clave: 'calor_3',
-                titulo: 'Video: conductores y aislantes',
-                tema: 'materiales que conducen o aíslan el calor',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
-            'f3_m3_mini',
+            'f3_m2_mini',
             (a) => miniMision(
                   a,
-                  color: _c3,
+                  color: _c2,
                   fases: [
+                    faseEtiquetar(ilTransferencia, const {'conduccion': 'Conducción', 'convencion': 'Convección', 'radiacion': 'Radiación'}, color: _c2),
                     faseAcciones(
                         'Cuidado con el calor',
                         'Toca las acciones seguras en la cocina y presiona “Comprobar”.',
@@ -316,7 +201,7 @@ final fisTema3 = TemaBio(
                         ],
                         color: _c3),
                   ],
-                  mensajeFinal: 'Usas el calor con seguridad.',
+                  mensajeFinal: 'Conoces cómo viaja el calor.',
                 )),
       ],
     ),
@@ -328,6 +213,15 @@ final fisTema3 = TemaBio(
       intro: '¡Último desafío! Ayuda a la abuela a preparar el pozole familiar.',
       mensajeFinal: '¡El pozole quedó delicioso!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'f3_m3_video',
+            (a) => video(a,
+                clave: 'calor_3',
+                titulo: 'Video: conductores y aislantes',
+                tema: 'materiales que conducen o aíslan el calor',
+                siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'El pozole de la abuela',
             TipoPasoBio.reto,

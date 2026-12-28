@@ -58,7 +58,6 @@ final fisTema4 = TemaBio(
                     'La electricidad es una forma de energía producida por el movimiento de cargas eléctricas. Viaja por cables, como el agua por una tubería.',
                     'Con ella encendemos focos, cargamos celulares, enfriamos la comida en el refrigerador y hacemos funcionar máquinas y hospitales.',
                     'Se produce en centrales eléctricas con agua, viento, sol, vapor o combustibles. Llega por cables en torres hasta tu casa. Para que funcione un aparato se necesita un circuito cerrado: un camino completo.',
-                    'Las pilas guardan energía química y la convierten en electricidad para juguetes, controles y linternas.',
                   ],
                   izquierda: const [
                     Parte('central', 'Central eléctrica', '(produce)', '🏭', Color(0xFF6D4C41), 'Ahí se produce la electricidad.'),
@@ -99,15 +98,6 @@ final fisTema4 = TemaBio(
                   ],
                 )),
         PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'f4_m1_video',
-            (a) => video(a,
-                clave: 'energia_1',
-                titulo: 'Video: la electricidad',
-                tema: 'cómo se produce y llega la electricidad',
-                siguiente: '¡Último reto de la misión!')),
-        PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
             'f4_m1_mini',
@@ -132,11 +122,11 @@ final fisTema4 = TemaBio(
     ),
     MisionBio(
       titulo: 'Misión 2',
-      subtitulo: 'Conductores y aislantes',
+      subtitulo: 'Conductores y ahorro de energía',
       emoji: '🔌',
       color: _c2,
-      intro: 'Algunos materiales dejan pasar la electricidad y otros no. ¡Ponlos a prueba!',
-      mensajeFinal: '¡Distingues conductores y aislantes!',
+      intro: '¿Qué materiales dejan pasar la electricidad? ¿Cómo la ahorramos en casa? ¡Investiga!',
+      mensajeFinal: '¡Conoces los conductores y sabes ahorrar energía!',
       pasos: [
         PasoBio(
             'Probador de materiales',
@@ -167,36 +157,7 @@ final fisTema4 = TemaBio(
                   ),
                   mensajeFinal: 'Los metales son conductores; el plástico, la madera y el hule son aislantes.',
                 )),
-        PasoBio(
-            '¿Conductor o aislante?',
-            TipoPasoBio.juego,
-            'f4_m2_clas',
-            (a) => clasificar(
-                  a,
-                  seccion: '2. Clasifica',
-                  titulo: '¿Conductor o aislante?',
-                  color: _c2,
-                  instruccion: 'Arrastra cada objeto a su grupo.',
-                  grupos: const [GrupoClasificar('Conductor', '⚡', Color(0xFFF9A825)), GrupoClasificar('Aislante', '🛡️', Color(0xFF78909C))],
-                  items: const [
-                    ItemClasificar('🔑', 'Llave de metal', 0, 'Los metales conducen.'),
-                    ItemClasificar('🥄', 'Cuchara de acero', 0, 'El acero conduce.'),
-                    ItemClasificar('💧', 'Agua de la llave', 0, 'Tiene sales que conducen: ¡nunca toques aparatos con las manos mojadas!'),
-                    ItemClasificar('🧤', 'Guantes de hule', 1, 'Los usan los electricistas.'),
-                    ItemClasificar('🪵', 'Tabla de madera seca', 1, 'No deja pasar la corriente.'),
-                    ItemClasificar('🧵', 'Hilo de lana', 1, 'Es aislante.'),
-                  ],
-                  mensajeFinal: '¡Ya los distingues!',
-                )),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'f4_m2_video',
-            (a) => video(a,
-                clave: 'energia_2',
-                titulo: 'Video: conductores y aislantes',
-                tema: 'materiales que conducen la electricidad',
-                siguiente: '¡Último reto de la misión!')),
+        PasoBio('La casa que ahorra', TipoPasoBio.simulacion, 'f4_m3_sim', (a) => SimAhorro(actividad: a, color: _c3)),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -216,62 +177,6 @@ final fisTema4 = TemaBio(
                           Accion(Icons.electrical_services_rounded, 'Conectar muchos aparatos en un solo contacto', false, 'Se puede sobrecalentar.'),
                         ],
                         color: _c2),
-                  ],
-                  mensajeFinal: 'Usas la electricidad con seguridad.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'Uso responsable de la energía',
-      emoji: '🌱',
-      color: _c3,
-      intro: 'La energía no es infinita. ¡Aprende a ahorrarla y cuidar el planeta!',
-      mensajeFinal: '¡Cuidas muy bien la energía!',
-      pasos: [
-        PasoBio(
-            'Fuentes de energía',
-            TipoPasoBio.explicacion,
-            'f4_m3_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '1. Fuentes',
-                  titulo: 'Fuentes de energía',
-                  color: _c3,
-                  textoZati: 'La electricidad se produce de distintas fuentes. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Renovables', Color(0xFF43A047), Icons.eco_rounded, [
-                      TarjetaInfo(Icons.wb_sunny_rounded, 'Solar', 'Paneles que transforman la luz del Sol en electricidad.'),
-                      TarjetaInfo(Icons.air_rounded, 'Eólica', 'Aerogeneradores que gira el viento, como los de Oaxaca.'),
-                      TarjetaInfo(Icons.water_rounded, 'Hidroeléctrica', 'Presas donde el agua mueve turbinas.'),
-                    ]),
-                    GrupoTarjetas('No renovables', Color(0xFF6D4C41), Icons.local_gas_station_rounded, [
-                      TarjetaInfo(Icons.oil_barrel_rounded, 'Petróleo y gas', 'Se acaban y contaminan el aire al quemarse.'),
-                      TarjetaInfo(Icons.landscape_rounded, 'Carbón', 'Produce mucho humo y gases.'),
-                    ]),
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.volcano_rounded, 'Cerro Prieto',
-                          'En Baja California hay una de las centrales geotérmicas más grandes del mundo: usa el calor del interior de la Tierra.'),
-                      TarjetaInfo(Icons.light_rounded, 'Focos LED', 'Gastan hasta 80 % menos energía que los focos antiguos.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡Las energías renovables cuidan el planeta!',
-                )),
-        PasoBio('La casa que ahorra', TipoPasoBio.simulacion, 'f4_m3_sim', (a) => SimAhorro(actividad: a, color: _c3)),
-        PasoBio(
-            'Video del tema',
-            TipoPasoBio.video,
-            'f4_m3_video',
-            (a) => video(a,
-                clave: 'energia_3', titulo: 'Video: ahorra energía', tema: 'el uso responsable de la energía', siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'f4_m3_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c3,
-                  fases: [
                     faseAcciones(
                         'Ahorra energía',
                         'Toca las acciones que ahorran energía y presiona “Comprobar”.',
@@ -284,7 +189,7 @@ final fisTema4 = TemaBio(
                         ],
                         color: _c3),
                   ],
-                  mensajeFinal: 'Usas la energía de forma responsable.',
+                  mensajeFinal: 'Usas la electricidad con seguridad.',
                 )),
       ],
     ),
@@ -296,6 +201,12 @@ final fisTema4 = TemaBio(
       intro: '¡Último desafío! Ayuda a la familia de Zati a pagar menos de luz.',
       mensajeFinal: '¡La familia ahorra energía y dinero!',
       pasos: [
+        PasoBio(
+            'Video del tema',
+            TipoPasoBio.video,
+            'f4_m3_video',
+            (a) => video(a,
+                clave: 'energia_3', titulo: 'Video: ahorra energía', tema: 'el uso responsable de la energía', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'El recibo de luz',
             TipoPasoBio.reto,

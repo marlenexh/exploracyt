@@ -60,8 +60,13 @@ Iterable<(TemaBio, PasoBio)> pasosDe(Map<int, TemaBio> temas) sync* {
 /// Abre un paso, ejecuta [resolverPaso] y termina con el botón "Siguiente".
 Future<void> resolver(WidgetTester tester, Map<int, TemaBio> temas, String id, Future<void> Function() resolverPaso) async {
   final (tema, paso) = pasosDe(temas).firstWhere((e) => e.$2.id == id);
+  await resolverCon(tester, tema, id, paso.pantalla(id), resolverPaso);
+}
+
+/// Como [resolver], pero con una pantalla que ya no es un paso del tema.
+Future<void> resolverCon(WidgetTester tester, TemaBio tema, String id, Widget pantalla, Future<void> Function() resolverPaso) async {
   final p = ProgresoJuego();
-  await tester.pumpWidget(lanzar(tema, KeyedSubtree(key: ValueKey(id), child: paso.pantalla(id)), p));
+  await tester.pumpWidget(lanzar(tema, KeyedSubtree(key: ValueKey(id), child: pantalla), p));
   await cuadros(tester, 6);
   await resolverPaso();
   await tester.pump();

@@ -53,7 +53,6 @@ final fisTema1 = TemaBio(
                     'El magnetismo es la fuerza con la que los imanes atraen algunos metales, como el hierro, sin tocarlos. Alrededor de un imán hay un campo magnético invisible.',
                     'Los imanes sirven para cerrar puertas de refrigerador, en bocinas, motores, brújulas y hasta en trenes que flotan.',
                     'Todo imán tiene un polo norte (N) y un polo sur (S). Polos diferentes se atraen y polos iguales se repelen. Si partes un imán a la mitad, ¡cada pedazo tiene otra vez N y S!',
-                    'La fuerza del imán es mayor en sus polos. Si echas limaduras de hierro cerca de un imán, dibujan las líneas de su campo magnético.',
                   ],
                   izquierda: const [
                     Parte('clip', 'Clip de acero', '(es atraído)', '📎', Color(0xFF78909C), 'Los objetos de hierro o acero son atraídos por el imán.'),
@@ -65,8 +64,6 @@ final fisTema1 = TemaBio(
                   mensajeFinal: '¡Ahora experimenta con los polos!',
                 )),
         PasoBio('Polos magnéticos', TipoPasoBio.simulacion, 'f1_m1_sim', (a) => SimImanes(actividad: a, color: _c1)),
-        PasoBio('Video del tema', TipoPasoBio.video, 'f1_m1_video',
-            (a) => video(a, clave: 'magnetismo_1', titulo: 'Video: los imanes', tema: 'polos, atracción y repulsión', siguiente: '¡Último reto de la misión!')),
         PasoBio(
             'Pon a prueba lo que aprendiste',
             TipoPasoBio.reto,
@@ -132,29 +129,6 @@ final fisTema1 = TemaBio(
                   mensajeFinal: 'Los imanes atraen materiales con hierro, níquel o cobalto, como el acero.',
                 )),
         PasoBio(
-            '¿Sabías que…?',
-            TipoPasoBio.explicacion,
-            'f1_m2_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Datos curiosos',
-                  titulo: 'Misterios magnéticos',
-                  color: _c2,
-                  textoZati: 'Los imanes tienen una historia sorprendente. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('¿Sabías que…?', Color(0xFFFF8F00), Icons.lightbulb_rounded, [
-                      TarjetaInfo(Icons.landscape_rounded, 'La magnetita',
-                          'Es una roca que es imán natural. Los antiguos griegos la encontraron en una región llamada Magnesia.'),
-                      TarjetaInfo(Icons.explore_rounded, 'La primera brújula', 'Los chinos inventaron la brújula hace más de 2 000 años.'),
-                      TarjetaInfo(Icons.train_rounded, 'Trenes que flotan', 'Los trenes maglev flotan sobre imanes y pueden ir a más de 400 km/h.'),
-                      TarjetaInfo(Icons.whatshot_rounded, 'El calor', 'Si calientas mucho un imán, pierde su magnetismo.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡El magnetismo es sorprendente!',
-                )),
-        PasoBio('Video del tema', TipoPasoBio.video, 'f1_m2_video',
-            (a) => video(a, clave: 'magnetismo_2', titulo: 'Video: materiales magnéticos', tema: 'qué atrae un imán', siguiente: '¡A atrapar con el imán!')),
-        PasoBio(
             'Atrapa con el imán',
             TipoPasoBio.juego,
             'f1_m2_juego',
@@ -202,12 +176,12 @@ final fisTema1 = TemaBio(
       ],
     ),
     MisionBio(
-      titulo: 'Misión 3',
-      subtitulo: 'La Tierra es un imán',
-      emoji: '🧭',
-      color: _c3,
-      intro: '¿Por qué la brújula siempre apunta al norte? ¡La Tierra guarda un secreto!',
-      mensajeFinal: '¡Conoces los usos del magnetismo!',
+      titulo: 'Integradora',
+      subtitulo: 'El explorador perdido',
+      emoji: '🏆',
+      color: Color(0xFF6A1B9A),
+      intro: '¡Último desafío! Ayuda al explorador a orientarse y a rescatar su anillo.',
+      mensajeFinal: '¡El explorador encontró el camino y su anillo!',
       pasos: [
         PasoBio(
             'La Tierra, un gran imán',
@@ -223,7 +197,6 @@ final fisTema1 = TemaBio(
                     'El centro de la Tierra tiene hierro fundido en movimiento que la convierte en un enorme imán, con un campo magnético a su alrededor.',
                     'Gracias a él funciona la brújula y muchos animales, como algunas aves y tortugas marinas, se orientan en sus viajes. Además nos protege de partículas que vienen del Sol.',
                     'La aguja de la brújula es un pequeño imán que gira libremente y se alinea con el campo magnético de la Tierra: su punta señala el norte.',
-                    'Cerca de los polos, las partículas del Sol chocan con el campo magnético y forman las auroras: luces de colores en el cielo.',
                   ],
                   izquierda: const [
                     Parte('aurora', 'Auroras', '(luces en el cielo)', '🌌', Color(0xFF26A69A), 'Aparecen cerca de los polos.'),
@@ -240,26 +213,6 @@ final fisTema1 = TemaBio(
                   mensajeFinal: '¡Ahora descubre los usos de los imanes!',
                 )),
         PasoBio(
-            'Usos del magnetismo',
-            TipoPasoBio.explicacion,
-            'f1_m3_tarj',
-            (a) => tarjetas(
-                  a,
-                  seccion: '2. Aplicaciones',
-                  titulo: 'Los imanes trabajan para nosotros',
-                  color: _c3,
-                  textoZati: 'Hay imanes en muchos aparatos. Toca cada tarjeta.',
-                  grupos: const [
-                    GrupoTarjetas('Aplicaciones', _c3, Icons.build_rounded, [
-                      TarjetaInfo(Icons.kitchen_rounded, 'Refrigerador', 'Un imán en la puerta la mantiene cerrada.'),
-                      TarjetaInfo(Icons.speaker_rounded, 'Bocinas', 'Un imán hace vibrar la bocina para producir sonido.'),
-                      TarjetaInfo(Icons.precision_manufacturing_rounded, 'Grúas de chatarra', 'Usan electroimanes que se encienden y apagan.'),
-                      TarjetaInfo(Icons.medical_services_rounded, 'Resonancia magnética', 'Los médicos ven el interior del cuerpo con imanes gigantes.'),
-                    ]),
-                  ],
-                  mensajeFinal: '¡El magnetismo está por todas partes!',
-                )),
-        PasoBio(
             'Video del tema',
             TipoPasoBio.video,
             'f1_m3_video',
@@ -268,36 +221,6 @@ final fisTema1 = TemaBio(
                 titulo: 'Video: la Tierra y la brújula',
                 tema: 'el magnetismo terrestre y sus aplicaciones',
                 siguiente: '¡Último reto de la misión!')),
-        PasoBio(
-            'Pon a prueba lo que aprendiste',
-            TipoPasoBio.reto,
-            'f1_m3_mini',
-            (a) => miniMision(
-                  a,
-                  color: _c3,
-                  fases: [
-                    faseEtiquetar(ilTierraIman, const {'tierra': 'Tierra', 'brujula': 'Brújula', 'aurora': 'Aurora', 'ave': 'Ave migratoria'}, color: _c3),
-                    fasePreguntas(const [
-                      PreguntaQuiz(
-                        pregunta: '¿Por qué la brújula señala el norte?',
-                        opciones: ['Su aguja es un imán que se alinea con el campo magnético de la Tierra', 'Porque el viento la mueve', 'Porque está pintada'],
-                        correcta: 0,
-                        explicacion: 'La Tierra se comporta como un gran imán.',
-                      ),
-                    ], color: _c3),
-                  ],
-                  mensajeFinal: 'Conoces el magnetismo terrestre.',
-                )),
-      ],
-    ),
-    MisionBio(
-      titulo: 'Integradora',
-      subtitulo: 'El explorador perdido',
-      emoji: '🏆',
-      color: Color(0xFF6A1B9A),
-      intro: '¡Último desafío! Ayuda al explorador a orientarse y a rescatar su anillo.',
-      mensajeFinal: '¡El explorador encontró el camino y su anillo!',
-      pasos: [
         PasoBio(
             'El explorador perdido',
             TipoPasoBio.reto,

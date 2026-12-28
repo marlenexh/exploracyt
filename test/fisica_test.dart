@@ -24,6 +24,7 @@ void main() {
     ],
     mapa: (m) => FisicaScreen(mundo: m),
     minTablas: 3,
+    misiones: 3,
   );
 
   testWidgets('Simulaciones de Física', (tester) async {
@@ -71,7 +72,7 @@ void main() {
       expect(st.consumo, lessThan(300));
       expect(st.hechas.length, SimAhorroState.metas.length);
     });
-    await resolver(tester, temasFis, 'f5_m1_sim', () async {
+    await resolverCon(tester, temasFis[5]!, 'f5_m1_sim', const SimSistemaSolar(actividad: 'f5_m1_sim', color: Colors.indigo), () async {
       final st = tester.state<SimSistemaSolarState>(find.byType(SimSistemaSolar));
       for (final p in planetas) {
         await tester.tap(find.byTooltip(p.nombre).first);
