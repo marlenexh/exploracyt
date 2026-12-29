@@ -103,13 +103,30 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: VocacionScreen()));
       await cuadros(tester, 12);
       for (final o in VocacionScreen.opciones) {
-        expect(find.text(o.titulo), findsOneWidget, reason: '$s');
+        expect(find.byTooltip(o.titulo), findsOneWidget, reason: '$s');
       }
+      expect(find.textContaining('Tu camino'), findsOneWidget, reason: '$s');
       expect(tester.takeException(), isNull, reason: '$s');
     }
     await tester.tap(find.byTooltip('Explora profesiones'));
     await cuadros(tester, 12);
     expect(find.byType(ExploraProfesionesScreen), findsOneWidget);
+  });
+
+  testWidgets('Vocación: el camino avanza a la parada que sigue', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'resultado_test_intereses': 'x',
+      ExploraProfesionesScreen.claveFavoritas: ['astronomo'],
+    });
+    pantalla(tester, const Size(1280, 800));
+    await tester.pumpWidget(const MaterialApp(home: VocacionScreen()));
+    await cuadros(tester, 12);
+    final st = tester.state<VocacionScreenState>(find.byType(VocacionScreen));
+    expect(st.hechas, [true, true, false, false]);
+    expect(st.siguiente, 2);
+    expect(find.textContaining('1 · Mis intereses ✓'), findsOneWidget);
+    expect(find.textContaining('2 de 4'), findsOneWidget);
+    expect(find.textContaining('el museo'), findsWidgets);
   });
 
   testWidgets('Explora profesiones: filtros, favoritas y detalle interactivo', (tester) async {
