@@ -26,4 +26,10 @@ const creditosRetratos = <String, String>{
   'rodolfo_neri_vela': 'NASA · Dominio público · Wikimedia Commons',
   'rosalind_franklin': 'MRC Laboratory of Molecular Biology · CC BY-SA 4.0 · Wikimedia Commons',
   'tim_berners_lee': 'Paul Clarke · CC BY-SA 4.0 · Wikimedia Commons',
+  'alessandro_volta': 'Autor desconocido (pintura) · Dominio público · Wikimedia Commons',
+  'john_mccarthy': 'null0 (Flickr) · CC BY-SA 2.0 · Wikimedia Commons',
+  'linus_pauling': 'Fundación Nobel · Dominio público · Wikimedia Commons',
+  'lise_meitner': 'Autor desconocido (1906) · Dominio público · Wikimedia Commons',
+  'margaret_hamilton': 'Laboratorio Draper; restauración de Adam Cuerden · Dominio público · Wikimedia Commons',
+  'robert_boyle': 'Johann Kerseboom (1689) · Dominio público · Wikimedia Commons',
 };

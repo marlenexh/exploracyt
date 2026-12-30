@@ -39,25 +39,24 @@ String archivoRetrato(String nombre) {
 
 /// Salas del museo: (nombre, emoji, color).
 const salasMuseo = [
-  ('Vida y salud', '🧬', Color(0xFF2E9E5B)),
-  ('Química', '🧪', Color(0xFF8E24AA)),
+  ('Biología', '🧬', Color(0xFF43A047)),
+  ('Química', '🧪', Color(0xFFFB8C00)),
   ('Física', '⚛️', Color(0xFF1E88E5)),
-  ('Electrónica y tecnología', '⚡', Color(0xFFEF6C00)),
-  ('Computación e IA', '💻', Color(0xFF00897B)),
-  ('Espacio', '🚀', Color(0xFF3949AB)),
+  ('Electrónica y tecnología', '⚡', Color(0xFFF9A825)),
+  ('Computación e IA', '💻', Color(0xFF8E24AA)),
 ];
 
 Color colorSala(String sala) => salasMuseo.firstWhere((s) => s.$1 == sala).$3;
 String emojiSala(String sala) => salasMuseo.firstWhere((s) => s.$1 == sala).$2;
 
 const personajes = [
-  // Vida y salud
+  // Biología
   PersonajeInfo(
     nombre: 'Charles Darwin',
     avatar: '👨‍🔬',
     pais: '🇬🇧 Inglaterra',
     anios: '1809 – 1882',
-    sala: 'Vida y salud',
+    sala: 'Biología',
     aporte: 'Explicó cómo las especies cambian con el tiempo: la evolución por selección natural.',
     historia: [
       ('1831', 'Sube al barco Beagle para un viaje de casi 5 años alrededor del mundo.'),
@@ -74,7 +73,7 @@ const personajes = [
     avatar: '👩‍🔬',
     pais: '🇬🇧 Inglaterra',
     anios: '1934 – 2025',
-    sala: 'Vida y salud',
+    sala: 'Biología',
     aporte: 'Estudió a los chimpancés en libertad y descubrió que usan herramientas.',
     historia: [
       ('1960', 'Llega a Gombe, en Tanzania, para observar chimpancés.'),
@@ -91,7 +90,7 @@ const personajes = [
     avatar: '👩‍🔬',
     pais: '🇬🇧 Inglaterra',
     anios: '1920 – 1958',
-    sala: 'Vida y salud',
+    sala: 'Biología',
     aporte: 'Tomó la famosa “Fotografía 51”, que ayudó a descubrir la forma de doble hélice del ADN.',
     historia: [
       ('1951', 'Usa rayos X para estudiar el ADN.'),
@@ -108,7 +107,7 @@ const personajes = [
     avatar: '👨‍🔬',
     pais: '🇫🇷 Francia',
     anios: '1822 – 1895',
-    sala: 'Vida y salud',
+    sala: 'Biología',
     aporte: 'Demostró que los microbios causan enfermedades e inventó la pasteurización.',
     historia: [
       ('1862', 'Prueba que los microbios no aparecen de la nada.'),
@@ -125,7 +124,7 @@ const personajes = [
     avatar: '👨‍⚕️',
     pais: '🇬🇧 Escocia',
     anios: '1881 – 1955',
-    sala: 'Vida y salud',
+    sala: 'Biología',
     aporte: 'Descubrió la penicilina, el primer antibiótico, gracias a un moho.',
     historia: [
       ('1928', 'Regresa de vacaciones y ve que un moho había eliminado las bacterias de su cultivo.'),
@@ -142,7 +141,7 @@ const personajes = [
     avatar: '👨‍🌾',
     pais: '🇨🇿 Silesia (hoy República Checa)',
     anios: '1822 – 1884',
-    sala: 'Vida y salud',
+    sala: 'Biología',
     aporte: 'Descubrió las reglas de la herencia cultivando plantas de chícharo.',
     historia: [
       ('1856', 'Empieza a cultivar miles de plantas de chícharo en su monasterio.'),
@@ -413,13 +412,13 @@ const personajes = [
     ensenanza: 'Las matemáticas pueden llevarnos hasta la Luna.',
     pista: 'Mis cálculos ayudaron a llevar astronautas a la Luna.',
   ),
-  // Espacio
+  // Antes en la sala Espacio: ahora en Física y en Electrónica y tecnología
   PersonajeInfo(
     nombre: 'Rodolfo Neri Vela',
     avatar: '👨‍🚀',
     pais: '🇲🇽 México',
     anios: '1952 –',
-    sala: 'Espacio',
+    sala: 'Electrónica y tecnología',
     aporte: 'Fue el primer astronauta mexicano en viajar al espacio.',
     historia: [
       ('1985', 'Viaja en el transbordador espacial Atlantis.'),
@@ -436,7 +435,7 @@ const personajes = [
     avatar: '👩‍🚀',
     pais: '🇺🇸 Estados Unidos',
     anios: '1958 –',
-    sala: 'Espacio',
+    sala: 'Electrónica y tecnología',
     aporte: 'Fue la primera mujer latina en viajar al espacio y dirigió un centro espacial de la NASA.',
     historia: [
       ('1993', 'Viaja al espacio en el transbordador Discovery.'),
@@ -453,7 +452,7 @@ const personajes = [
     avatar: '👩‍🏫',
     pais: '🇲🇽 México',
     anios: '1948 –',
-    sala: 'Espacio',
+    sala: 'Física',
     aporte: 'Astrónoma de la UNAM que dedica su vida a explicar la ciencia de forma divertida.',
     historia: [
       ('1970s', 'Estudia física y astronomía en la UNAM.'),
@@ -464,5 +463,108 @@ const personajes = [
     dato: 'Es famosa por sus charlas llenas de experimentos sencillos y mucho humor.',
     ensenanza: 'Compartir la ciencia con alegría inspira a muchas personas.',
     pista: 'Soy astrónoma mexicana y me encanta explicar el universo con humor.',
+  ),
+  // Personas nuevas del museo
+  PersonajeInfo(
+    nombre: 'Robert Boyle',
+    avatar: '👨‍🔬',
+    pais: '🇮🇪 Irlanda',
+    anios: '1627 – 1691',
+    sala: 'Química',
+    aporte: 'Demostró que, si aprietas un gas, ocupa menos espacio: la ley de Boyle.',
+    historia: [
+      ('1659', 'Construye con Robert Hooke una bomba de aire para hacer experimentos.'),
+      ('1661', 'Publica “El químico escéptico”, que impulsa una química basada en experimentos.'),
+      ('1662', 'Explica la ley de los gases que hoy lleva su nombre.')
+    ],
+    objeto: ('🫧', 'Bomba de aire'),
+    dato: 'Se le considera uno de los padres de la química moderna.',
+    ensenanza: 'Las ideas se comprueban con experimentos, no solo con palabras.',
+    pista: 'Descubrí que si aprietas un gas, ocupa menos espacio.',
+  ),
+  PersonajeInfo(
+    nombre: 'Linus Pauling',
+    avatar: '👨‍🔬',
+    pais: '🇺🇸 Estados Unidos',
+    anios: '1901 – 1994',
+    sala: 'Química',
+    aporte: 'Explicó cómo se unen los átomos para formar moléculas: el enlace químico.',
+    historia: [
+      ('1939', 'Publica el libro “La naturaleza del enlace químico”.'),
+      ('1954', 'Recibe el Premio Nobel de Química.'),
+      ('1963', 'Recibe el Premio Nobel de la Paz por luchar contra las pruebas de armas nucleares.')
+    ],
+    objeto: ('⚛️', 'Modelo de molécula'),
+    dato: 'Es la única persona que ha ganado dos Premios Nobel sin compartirlos con nadie.',
+    ensenanza: 'La ciencia también sirve para cuidar la paz.',
+    pista: 'Gané dos Premios Nobel yo solo: uno de Química y otro de la Paz.',
+  ),
+  PersonajeInfo(
+    nombre: 'Lise Meitner',
+    avatar: '👩‍🔬',
+    pais: '🇦🇹 Austria',
+    anios: '1878 – 1968',
+    sala: 'Física',
+    aporte: 'Explicó la fisión nuclear: cómo el núcleo de un átomo se puede partir y liberar mucha energía.',
+    historia: [
+      ('1907', 'Llega a Berlín y empieza a investigar con el químico Otto Hahn.'),
+      ('1938', 'Tiene que salir de Alemania y se refugia en Suecia.'),
+      ('1939', 'Con su sobrino Otto Frisch explica la fisión nuclear.')
+    ],
+    objeto: ('⚛️', 'Núcleo del átomo'),
+    dato: 'El elemento químico número 109, el meitnerio, lleva su nombre.',
+    ensenanza: 'Nada debe detenerte si te apasiona aprender.',
+    pista: 'Expliqué cómo se parte el núcleo de un átomo, y un elemento químico lleva mi nombre.',
+  ),
+  PersonajeInfo(
+    nombre: 'Alessandro Volta',
+    avatar: '👨‍🔬',
+    pais: '🇮🇹 Italia',
+    anios: '1745 – 1827',
+    sala: 'Electrónica y tecnología',
+    aporte: 'Inventó la pila eléctrica, la primera forma de tener electricidad que no se acaba en un instante.',
+    historia: [
+      ('1775', 'Mejora el electróforo, un aparato para producir electricidad estática.'),
+      ('1776', 'Descubre y estudia el gas metano.'),
+      ('1800', 'Presenta su pila: discos de cobre y zinc con cartón mojado en agua con sal.')
+    ],
+    objeto: ('🔋', 'Pila de Volta'),
+    dato: 'La unidad del voltaje, el volt, lleva su nombre.',
+    ensenanza: 'Un invento sencillo puede encender un mundo nuevo.',
+    pista: 'Inventé la pila eléctrica, y la unidad del voltaje lleva mi nombre.',
+  ),
+  PersonajeInfo(
+    nombre: 'Margaret Hamilton',
+    avatar: '👩‍💻',
+    pais: '🇺🇸 Estados Unidos',
+    anios: '1936 –',
+    sala: 'Computación e IA',
+    aporte: 'Dirigió el equipo que programó las computadoras de las naves Apolo que llegaron a la Luna.',
+    historia: [
+      ('1965', 'Empieza a trabajar en los programas de las naves Apolo.'),
+      ('1969', 'Su programa ayuda a que el Apolo 11 aterrice en la Luna a pesar de las alarmas.'),
+      ('2016', 'Recibe la Medalla Presidencial de la Libertad.')
+    ],
+    objeto: ('📚', 'Pila de hojas con su código'),
+    dato: 'Ayudó a que se usara el nombre “ingeniería de software”.',
+    ensenanza: 'Pensar en los errores antes de que pasen ayuda a que todo salga bien.',
+    pista: 'Mi código ayudó a que el Apolo 11 llegara a la Luna.',
+  ),
+  PersonajeInfo(
+    nombre: 'John McCarthy',
+    avatar: '👨‍💻',
+    pais: '🇺🇸 Estados Unidos',
+    anios: '1927 – 2011',
+    sala: 'Computación e IA',
+    aporte: 'Le dio nombre a la inteligencia artificial y creó el lenguaje de programación Lisp.',
+    historia: [
+      ('1955', 'Propone el nombre “inteligencia artificial”.'),
+      ('1956', 'Organiza la reunión de Dartmouth, donde nace la IA como campo de estudio.'),
+      ('1958', 'Crea el lenguaje de programación Lisp.')
+    ],
+    objeto: ('🧠', 'Cerebro de circuitos'),
+    dato: 'En 1971 recibió el Premio Turing, al que llaman el “Nobel” de la computación.',
+    ensenanza: 'Ponerle nombre a una gran idea ayuda a que muchas personas trabajen en ella.',
+    pista: 'Yo le puse nombre a la inteligencia artificial.',
   ),
 ];

@@ -147,3 +147,39 @@ Tim Berners-Lee (tim_berners_lee.webp)
   Autor:    Paul Clarke
   Licencia: CC BY-SA 4.0
   Fuente:   https://commons.wikimedia.org/wiki/File%3ASir_Tim_Berners-Lee_%28cropped%29.jpg
+
+Alessandro Volta (alessandro_volta.webp)
+  Archivo:  File:Alessandro Volta.jpeg
+  Autor:    Autor desconocido (pintura)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AAlessandro_Volta.jpeg
+
+John McCarthy (john_mccarthy.webp)
+  Archivo:  File:John McCarthy Stanford.jpg
+  Autor:    null0 (Flickr)
+  Licencia: CC BY-SA 2.0
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AJohn_McCarthy_Stanford.jpg
+
+Linus Pauling (linus_pauling.webp)
+  Archivo:  File:Linus Pauling.jpg
+  Autor:    Fundación Nobel (1954)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3ALinus_Pauling.jpg
+
+Lise Meitner (lise_meitner.webp)
+  Archivo:  File:Lise Meitner12.jpg
+  Autor:    Autor desconocido (1906)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3ALise_Meitner12.jpg
+
+Margaret Hamilton (margaret_hamilton.webp)
+  Archivo:  File:Margaret Hamilton - restoration.jpg
+  Autor:    Laboratorio Draper; restauración de Adam Cuerden
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AMargaret_Hamilton_-_restoration.jpg
+
+Robert Boyle (robert_boyle.webp)
+  Archivo:  File:The Shannon Portrait of the Hon Robert Boyle.jpg
+  Autor:    Johann Kerseboom (1689)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AThe_Shannon_Portrait_of_the_Hon_Robert_Boyle.jpg

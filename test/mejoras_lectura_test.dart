@@ -71,15 +71,22 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: PersonasTransformanScreen()));
     await cuadros(tester, 10);
     final st = tester.state<PersonasTransformanScreenState>(find.byType(PersonasTransformanScreen));
+    await tester.tap(find.byTooltip('Entrar al museo'));
+    await cuadros(tester, 10);
+    await tester.tap(find.byTooltip('Entrar a la Sala ${salasMuseo.first.$1}'));
+    await cuadros(tester, 10);
     expect(st.sala, salasMuseo.first.$1);
     await tester.tap(find.byTooltip('Sala siguiente'));
     await cuadros(tester, 6);
+    await tester.pump(const Duration(seconds: 1)); // termina el cambio de sala
     expect(st.sala, salasMuseo[1].$1);
     // Solo se ven los cuadros de esa sala
     for (final p in personajes) {
       expect(find.byTooltip(p.nombre).evaluate().isNotEmpty, p.sala == st.sala, reason: p.nombre);
     }
     final p = personajes.firstWhere((x) => x.sala == st.sala);
+    await tester.ensureVisible(find.byTooltip(p.nombre));
+    await cuadros(tester, 4);
     await tester.tap(find.byTooltip(p.nombre));
     await cuadros(tester, 10);
     final d = tester.state<DetallePersonajeScreenState>(find.byType(DetallePersonajeScreen));
