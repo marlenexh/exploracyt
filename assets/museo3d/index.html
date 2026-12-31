@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Museo 3D</title>
+<style>
+@font-face{font-family:Fredoka;src:url(../fonts/Fredoka.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1430;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Fredoka,Arial,sans-serif}
+canvas{display:block}
+#cargando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ffe9a8;font-size:22px;font-weight:800;background:#1b1430}
+#joy{position:fixed;left:26px;bottom:26px;width:128px;height:128px;border-radius:50%;background:rgba(255,248,225,.28);border:3px solid rgba(255,248,225,.75);display:none;touch-action:none}
+#palanca{position:absolute;left:34px;top:34px;width:60px;height:60px;border-radius:50%;background:#ffb300;border:3px solid #fff8e1;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+body.tactil #joy{display:block}
+#ayuda{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(27,20,48,.78);color:#fff8e1;padding:8px 16px;border-radius:18px;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}
+body.tactil #ayuda{top:74px;bottom:auto;white-space:normal;width:78%;text-align:center;font-size:14px;transition:opacity .6s}
+#ayuda.oculta{opacity:0}
+#accion{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:#ffb300;color:#3e2723;border:3px solid #fff8e1;border-radius:24px;padding:12px 22px;font:900 18px Fredoka,Arial,sans-serif;box-shadow:0 4px 0 #b36b00,0 6px 14px rgba(0,0,0,.35)}
+body.tactil #accion{bottom:40px;left:auto;right:22px;transform:translateY(20px)}
+#accion.ver{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+body.tactil #accion.ver{transform:none}
+#aviso{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:#fff8e1;color:#5d1a1a;padding:8px 16px;border-radius:14px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none}
+</style></head>
+<body>
+<div id="cargando">Abriendo el museo…</div>
+<div id="joy"><div id="palanca"></div></div>
+<div id="ayuda">Camina con W A S D o las flechas · arrastra para mirar · toca un cuadro</div>
+<button id="accion"><span>Conocer</span> ▶</button>
+<div id="aviso"></div>
+<script src="museo_datos.js"></script>
+<script src="museo3d.js"></script>
+</body></html>
