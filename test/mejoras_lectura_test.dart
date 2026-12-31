@@ -90,13 +90,19 @@ void main() {
     await tester.tap(find.byTooltip(p.nombre));
     await cuadros(tester, 10);
     final d = tester.state<DetallePersonajeScreenState>(find.byType(DetallePersonajeScreen));
-    expect(d.pagina, 0);
-    await tester.drag(find.byType(PageView), const Offset(-700, 0));
+    expect(d.viaje, 0);
+    await tester.tap(find.byIcon(Icons.fast_forward_rounded));
     await cuadros(tester, 8);
-    expect(d.pagina, 1);
-    await tester.tap(find.byTooltip('Tarjeta siguiente'));
+    expect(d.viaje, 1);
+    await tester.tap(find.byTooltip('Objeto que brilla: ${d.actual.objeto}'));
+    await cuadros(tester, 4);
+    expect(find.textContaining(d.actual.dato), findsOneWidget);
+    d.viajar();
     await cuadros(tester, 8);
-    expect(d.pagina, 2);
+    expect(d.todosVistos, isTrue);
+    d.irAlReto();
+    await cuadros(tester, 4);
+    await tester.tap(find.text(d.datos.opciones.first));
     await cuadros(tester, 30, 100); // termina el sello de visitante
     expect(tester.takeException(), isNull);
   });
@@ -106,7 +112,9 @@ void main() {
       expect(iconoObjeto(p.objeto.$2), isNot(Icons.star_rounded), reason: p.objeto.$2);
       expect(RegExp('[\u{1F1E6}-\u{1F1FF}]', unicode: true).hasMatch(paisSinBandera(p.pais)), isFalse, reason: p.pais);
     }
-    final src = File('lib/presentation/vocacion/personas_transforman_screen.dart').readAsStringSync();
-    expect(RegExp('[\u{1F300}-\u{1FAFF}]', unicode: true).hasMatch(src), isFalse, reason: 'La pantalla del museo no debe tener emojis');
+    for (final f in ['personas_transforman_screen.dart', 'maquina_tiempo.dart', 'maquina_tiempo_datos.dart']) {
+      final src = File('lib/presentation/vocacion/$f').readAsStringSync();
+      expect(RegExp('[\u{1F300}-\u{1FAFF}]', unicode: true).hasMatch(src), isFalse, reason: '$f no debe tener emojis');
+    }
   });
 }
