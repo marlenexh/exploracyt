@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:explora_ciencia/presentation/vocacion/creditos_retratos.dart';
+import 'package:explora_ciencia/presentation/vocacion/maquina_tiempo_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/explora_profesiones_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/mis_descubrimientos_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/personajes_datos.dart';
@@ -96,6 +97,14 @@ void main() {
       expect(creditosRetratos[archivoRetrato(p.nombre)], isNotNull, reason: p.nombre);
     }
     expect(creditosRetratos.length, personajes.length);
+    for (final p in personajes) {
+      final v = viajesTiempo[p.nombre];
+      expect(v, isNotNull, reason: 'Máquina del tiempo de ${p.nombre}');
+      expect(v!.viajes.length, 3, reason: p.nombre);
+      expect(v.opciones.toSet().length, v.opciones.length, reason: p.nombre);
+      expect(profesiones.any((x) => x.nombre == v.profesion), isTrue, reason: '${p.nombre}: ${v.profesion}');
+    }
+    expect(viajesTiempo.length, personajes.length);
   });
 
   testWidgets('Vocación: el menú se ve en todos los tamaños y abre cada sección', (tester) async {
@@ -191,7 +200,28 @@ void main() {
     await tester.tap(find.byTooltip('Mario Molina'));
     await cuadros(tester, 10);
     expect(find.byType(DetallePersonajeScreen), findsOneWidget);
+    // Máquina del tiempo: 3 viajes y el reto para ganar el sello
+    final d = tester.state<DetallePersonajeScreenState>(find.byType(DetallePersonajeScreen));
+    expect(find.textContaining(d.actual.anio), findsWidgets);
+    d.irAlReto();
+    await cuadros(tester, 4);
+    expect(d.enReto, isFalse, reason: 'El reto se abre hasta hacer los 3 viajes');
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byIcon(Icons.fast_forward_rounded));
+      await cuadros(tester, 8);
+    }
+    expect(d.vistos, {0, 1, 2});
+    await tester.tap(find.text('Ir al reto del sello'));
+    await cuadros(tester, 4);
+    final mala = d.datos.opciones[1];
+    await tester.tap(find.text(mala));
+    await cuadros(tester, 4);
+    expect(d.ganado, isFalse);
+    expect(find.textContaining('vuelve a intentarlo'), findsOneWidget);
+    await tester.tap(find.text(d.datos.opciones.first));
+    await cuadros(tester, 6);
     expect(find.textContaining('SELLO DE VISITANTE'), findsOneWidget);
+    expect(find.textContaining('Puedes estudiar'), findsOneWidget);
     await cuadros(tester, 30, 100);
     final pref = await SharedPreferences.getInstance();
     expect(pref.getStringList('personas_visitadas'), contains('Mario Molina'));
