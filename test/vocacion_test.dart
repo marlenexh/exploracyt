@@ -385,18 +385,25 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$s');
     }
     final st = tester.state<PostestScreenState>(find.byType(PostestScreen));
-    for (var i = 0; i < preguntasPostest.length; i++) {
-      st.responder(i % 5 + 1);
+    await st.siguiente();
+    await tester.pump();
+    for (var i = 0; i < preguntasSus.length + preguntasInteres.length; i++) {
+      st.responder(4);
       await st.siguiente();
       await tester.pump();
     }
-    expect(st.esMundo, isTrue);
-    st.elegirMundo('Física');
+    st.elegirProfesion('Astrofísica');
+    await st.siguiente();
+    st.elegirGusto('Caminar por el museo');
     await st.siguiente();
     await cuadros(tester, 4);
     expect(find.text('¡Gracias por contarnos!'), findsOneWidget);
     final d = jsonDecode((await SharedPreferences.getInstance()).getString(clavePostest)!) as Map;
-    expect((d['respuestas'] as List).length, preguntasPostest.length);
-    expect(d['mundo'], 'Física');
+    expect((d['sus'] as List).length, 10);
+    expect((d['interes'] as List).length, 5);
+    expect(d['susPuntaje'], 50.0);
+    expect(d['profesion'], 'Astrofísica');
+    expect(d['gusto'], 'Caminar por el museo');
+    expect(puntajeSus([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]), 100);
   });
 }
