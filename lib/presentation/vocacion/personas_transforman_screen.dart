@@ -256,6 +256,14 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
         visitado: visitado,
         puerta: !z.id.startsWith('p:') && !z.id.startsWith('mapa:'),
         etiqueta: p?.nombre,
+        anio: p == null ? null : anioNacimiento(p),
+        // En los cuadros que salen por la orilla, la etiqueta se pega al lado
+        // que sí se ve.
+        alineacion: z.l < 0.05
+            ? Alignment.bottomRight
+            : z.r > 0.95
+                ? Alignment.bottomLeft
+                : Alignment.bottomCenter,
         numero: z.id.startsWith('mapa:') ? int.parse(z.id.substring(5)) + 1 : null,
       ),
     );
@@ -368,7 +376,15 @@ class _PanoramaState extends State<_Panorama> {
 
 /// Zona de la imagen que se puede tocar: brilla un poco para que se note.
 class _ZonaTocable extends StatefulWidget {
-  const _ZonaTocable({required this.texto, required this.onTap, required this.visitado, required this.puerta, this.etiqueta, this.numero});
+  const _ZonaTocable(
+      {required this.texto,
+      required this.onTap,
+      required this.visitado,
+      required this.puerta,
+      this.etiqueta,
+      this.anio,
+      this.numero,
+      this.alineacion = Alignment.bottomCenter});
   final String texto;
   final VoidCallback onTap;
   final bool visitado, puerta;
@@ -376,8 +392,14 @@ class _ZonaTocable extends StatefulWidget {
   /// Nombre de la persona del cuadro (se lee mejor que la placa de la imagen).
   final String? etiqueta;
 
+  /// Año de nacimiento, debajo del nombre.
+  final String? anio;
+
   /// Número de la sala en el mapa del recorrido.
   final int? numero;
+
+  /// Dónde va la etiqueta del nombre dentro del cuadro.
+  final Alignment alineacion;
   @override
   State<_ZonaTocable> createState() => _ZonaTocableState();
 }
@@ -424,19 +446,27 @@ class _ZonaTocableState extends State<_ZonaTocable> {
                     ),
                   if (widget.etiqueta != null)
                     Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(2, 0, 2, 4),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: const Color(0xF2FFFDF5),
-                              borderRadius: BorderRadius.circular(4),
-                              border: Border.all(color: const Color(0xFFC9A227), width: 1.5),
+                      alignment: widget.alineacion,
+                      child: FractionallySizedBox(
+                        widthFactor: widget.alineacion == Alignment.bottomCenter ? 1 : 0.8,
+                        alignment: widget.alineacion,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(2, 0, 2, 4),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: const Color(0xF2FFFDF5),
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(color: const Color(0xFFC9A227), width: 1.5),
+                              ),
+                              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                Text(widget.etiqueta!, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF3E2723))),
+                                if (widget.anio != null)
+                                  Text(widget.anio!, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: Color(0xFF8D6E1E))),
+                              ]),
                             ),
-                            child: Text(widget.etiqueta!, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF3E2723))),
                           ),
                         ),
                       ),
@@ -480,12 +510,16 @@ class FondoSalaMuseo extends StatelessWidget {
   }
 }
 
+/// Año de nacimiento tal como aparece en [PersonajeInfo.anios] (por ejemplo
+/// «1809» o «384 a. C.»). Los cuadros de cada sala van en ese orden.
+String anioNacimiento(PersonajeInfo p) => p.anios.split('–').first.trim();
+
 /// Ícono (dibujo de Flutter) de cada sala.
 IconData iconoSala(String sala) => switch (sala) {
       'Biología' => Icons.biotech_rounded,
       'Química' => Icons.science_rounded,
       'Física' => Icons.blur_circular_rounded,
-      'Electrónica y tecnología' => Icons.electrical_services_rounded,
+      'Electrónica' => Icons.electrical_services_rounded,
       'Computación e IA' => Icons.computer_rounded,
       _ => Icons.account_balance_rounded,
     };
@@ -494,7 +528,7 @@ IconData iconoSala(String sala) => switch (sala) {
 IconData iconoObjeto(String objeto) {
   const iconos = {
     'Tortuga': Icons.pets_rounded,
-    'Chimpancé': Icons.forest_rounded,
+    'Pergamino': Icons.history_edu_rounded,
     'ADN': Icons.biotech_rounded,
     'Leche': Icons.local_drink_rounded,
     'Moho': Icons.medication_rounded,
@@ -507,20 +541,21 @@ IconData iconoObjeto(String objeto) {
     'tiempo': Icons.schedule_rounded,
     'Telescopio': Icons.travel_explore_rounded,
     'Bobina': Icons.bolt_rounded,
-    'Televisión': Icons.tv_rounded,
-    'Señales': Icons.wifi_tethering_rounded,
+    'Imán': Icons.attractions_rounded,
+    'Modelo del átomo': Icons.blur_on_rounded,
+    'Termómetro': Icons.thermostat_rounded,
+    'Cables': Icons.cable_rounded,
+    'Resistencia': Icons.linear_scale_rounded,
+    'Foco': Icons.lightbulb_rounded,
+    'Válvula': Icons.wb_incandescent_rounded,
+    'Chip': Icons.memory_rounded,
+    'Engranes': Icons.settings_rounded,
     'página web': Icons.language_rounded,
     'Máquina analítica': Icons.settings_rounded,
     'Turing': Icons.smart_toy_rounded,
     'bug': Icons.bug_report_rounded,
-    'Cálculos': Icons.calculate_rounded,
-    'Satélite': Icons.satellite_alt_rounded,
-    'flauta': Icons.music_note_rounded,
     'Bomba de aire': Icons.air_rounded,
     'molécula': Icons.hub_rounded,
-    'Núcleo': Icons.blur_on_rounded,
-    'Pila de Volta': Icons.battery_charging_full_rounded,
-    'código': Icons.code_rounded,
     'Cerebro': Icons.psychology_rounded,
   };
   for (final e in iconos.entries) {

@@ -46,12 +46,6 @@ Dmitri Mendeléyev (dmitri_mendeleyev.webp)
   Licencia: Dominio público
   Fuente:   https://commons.wikimedia.org/wiki/File%3AMedeleeff_by_repin.jpg
 
-Ellen Ochoa (ellen_ochoa.webp)
-  Archivo:  File:Ellen Ochoa.jpg
-  Autor:    NASA
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AEllen_Ochoa.jpg
-
 Galileo Galilei (galileo_galilei.webp)
   Archivo:  File:Justus Sustermans - Portrait of Galileo Galilei, 1636.jpg
   Autor:    Justus Sustermans
@@ -70,41 +64,11 @@ Gregor Mendel (gregor_mendel.webp)
   Licencia: Dominio público
   Fuente:   https://commons.wikimedia.org/wiki/File%3AGregor_Mendel_2.jpg
 
-Guillermo González Camarena (guillermo_gonzalez_camarena.webp)
-  Archivo:  File:Ing. Guillermo González Camarena.jpg
-  Autor:    Jorge Terre Oliva
-  Licencia: CC BY-SA 4.0
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AIng._Guillermo_Gonz%C3%A1lez_Camarena.jpg
-
-Hedy Lamarr (hedy_lamarr.webp)
-  Archivo:  File:Hedy Lamarr Publicity Photo for The Heavenly Body 1944.jpg
-  Autor:    Foto publicitaria (1944)
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AHedy_Lamarr_Publicity_Photo_for_The_Heavenly_Body_1944.jpg
-
 Isaac Newton (isaac_newton.webp)
   Archivo:  File:GodfreyKneller-IsaacNewton-1689.jpg
   Autor:    Godfrey Kneller
   Licencia: Dominio público
   Fuente:   https://commons.wikimedia.org/wiki/File%3AGodfreyKneller-IsaacNewton-1689.jpg
-
-Jane Goodall (jane_goodall.webp)
-  Archivo:  File:Jane Goodall HK.jpg
-  Autor:    Jeekc
-  Licencia: CC BY 2.5
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AJane_Goodall_HK.jpg
-
-Julieta Fierro (julieta_fierro.webp)
-  Archivo:  File:Julieta Fierro, 2024 (cropped).jpg
-  Autor:    Alejandro Medina Guzmán, Secretaría de Cultura de la Ciudad de México
-  Licencia: CC BY 2.0
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AJulieta_Fierro%2C_2024_%28cropped%29.jpg
-
-Katherine Johnson (katherine_johnson.webp)
-  Archivo:  File:Katherine Johnson 1983.jpg
-  Autor:    NASA
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AKatherine_Johnson_1983.jpg
 
 Louis Pasteur (louis_pasteur.webp)
   Archivo:  File:Louis Pasteur, foto av Paul Nadar, Crisco edit.jpg
@@ -130,12 +94,6 @@ Nikola Tesla (nikola_tesla.webp)
   Licencia: Dominio público
   Fuente:   https://commons.wikimedia.org/wiki/File%3ATesla_circa_1890.jpeg
 
-Rodolfo Neri Vela (rodolfo_neri_vela.webp)
-  Archivo:  File:Mexico.RodolfoNeriVela.01.jpg
-  Autor:    NASA
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AMexico.RodolfoNeriVela.01.jpg
-
 Rosalind Franklin (rosalind_franklin.webp)
   Archivo:  File:Rosalind Franklin.jpg
   Autor:    MRC Laboratory of Molecular Biology
@@ -147,12 +105,6 @@ Tim Berners-Lee (tim_berners_lee.webp)
   Autor:    Paul Clarke
   Licencia: CC BY-SA 4.0
   Fuente:   https://commons.wikimedia.org/wiki/File%3ASir_Tim_Berners-Lee_%28cropped%29.jpg
-
-Alessandro Volta (alessandro_volta.webp)
-  Archivo:  File:Alessandro Volta.jpeg
-  Autor:    Autor desconocido (pintura)
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AAlessandro_Volta.jpeg
 
 John McCarthy (john_mccarthy.webp)
   Archivo:  File:John McCarthy Stanford.jpg
@@ -166,20 +118,68 @@ Linus Pauling (linus_pauling.webp)
   Licencia: Dominio público
   Fuente:   https://commons.wikimedia.org/wiki/File%3ALinus_Pauling.jpg
 
-Lise Meitner (lise_meitner.webp)
-  Archivo:  File:Lise Meitner12.jpg
-  Autor:    Autor desconocido (1906)
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3ALise_Meitner12.jpg
-
-Margaret Hamilton (margaret_hamilton.webp)
-  Archivo:  File:Margaret Hamilton - restoration.jpg
-  Autor:    Laboratorio Draper; restauración de Adam Cuerden
-  Licencia: Dominio público
-  Fuente:   https://commons.wikimedia.org/wiki/File%3AMargaret_Hamilton_-_restoration.jpg
-
 Robert Boyle (robert_boyle.webp)
   Archivo:  File:The Shannon Portrait of the Hon Robert Boyle.jpg
   Autor:    Johann Kerseboom (1689)
   Licencia: Dominio público
   Fuente:   https://commons.wikimedia.org/wiki/File%3AThe_Shannon_Portrait_of_the_Hon_Robert_Boyle.jpg
+
+Aristóteles (aristoteles.webp)
+  Archivo:  File:Aristotle Altemps Inv8575.jpg
+  Autor:    Copia romana de un original de Lisipo; foto de Jastrow
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AAristotle_Altemps_Inv8575.jpg
+
+Michael Faraday (michael_faraday.webp)
+  Archivo:  File:M Faraday Th Phillips oil 1842.jpg
+  Autor:    Thomas Phillips (1842)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AM_Faraday_Th_Phillips_oil_1842.jpg
+
+Niels Bohr (niels_bohr.webp)
+  Archivo:  File:Niels Bohr.jpg
+  Autor:    Autor desconocido (c. 1922)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3ANiels_Bohr.jpg
+
+Thomas A. Edison (thomas_a_edison.webp)
+  Archivo:  File:Thomas Edison2.jpg
+  Autor:    Louis Bachrach (1922)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AThomas_Edison2.jpg
+
+Charles Babbage (charles_babbage.webp)
+  Archivo:  File:Charles Babbage - 1860.jpg
+  Autor:    Autor desconocido (1860)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3ACharles_Babbage_-_1860.jpg
+
+André-Marie Ampère (andre_marie_ampere.webp)
+  Archivo:  File:Ampere Andre 1825.jpg
+  Autor:    Ambroise Tardieu (1825)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AAmpere_Andre_1825.jpg
+
+Georg Simon Ohm (georg_simon_ohm.webp)
+  Archivo:  File:Georg Simon Ohm3.jpg
+  Autor:    Autor desconocido (grabado, siglo XIX)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AGeorg_Simon_Ohm3.jpg
+
+Daniel Gabriel Fahrenheit (daniel_gabriel_fahrenheit.webp)
+  Archivo:  File:Fahrenheit small.jpg
+  Autor:    Grabado del siglo XVIII, autor desconocido. No se conoce un retrato confirmado de Fahrenheit.
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AFahrenheit_small.jpg
+
+John Ambrose Fleming (john_ambrose_fleming.webp)
+  Archivo:  File:John Ambrose Fleming 1906.png
+  Autor:    Autor desconocido (1906)
+  Licencia: Dominio público
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AJohn_Ambrose_Fleming_1906.png
+
+Jack S. Kilby (jack_s_kilby.webp)
+  Archivo:  File:Jack Kilby (cropped).png
+  Autor:    Gymnstx64 (recorte)
+  Licencia: CC BY-SA 4.0
+  Fuente:   https://commons.wikimedia.org/wiki/File%3AJack_Kilby_(cropped).png
