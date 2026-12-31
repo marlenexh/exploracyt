@@ -83,7 +83,7 @@ class VocacionScreenState extends State<VocacionScreen> {
     setState(() {
       hechas = [
         p.getString('resultado_test_intereses') != null,
-        (p.getStringList(ExploraProfesionesScreen.claveFavoritas) ?? []).isNotEmpty,
+        (p.getStringList(ExploraProfesionesScreen.claveFavoritas) ?? []).length >= favoritasParaEstrella,
         (p.getStringList('personas_visitadas') ?? []).isNotEmpty,
         p.getBool(VocacionScreen.claveLogros) ?? false,
       ];

@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:explora_ciencia/presentation/vocacion/creditos_retratos.dart';
 import 'package:explora_ciencia/presentation/vocacion/maquina_tiempo_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/explora_profesiones_screen.dart';
+import 'package:explora_ciencia/presentation/vocacion/juego_banda_taller.dart';
 import 'package:explora_ciencia/presentation/vocacion/mis_descubrimientos_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/personajes_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/personas_transforman_screen.dart';
@@ -23,39 +25,38 @@ void main() {
   setUpAll(fuentes);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('Profesiones: las 31 carreras de ciencia y tecnología, completas y con reto válido', () {
+  test('Profesiones: las 30 carreras (5 por mundo) de ciencia y tecnología, completas y con reto válido', () {
     const carreras = [
       'Biología',
-      'Ecología',
+      'Ingeniería Biomédica',
+      'Ingeniería Forestal',
+      'Microbiología e Inmunología',
       'Ciencias Ambientales',
-      'Ciencias Genómicas',
-      'Bioquímica Diagnóstica',
       'Química',
-      'Química de Alimentos',
-      'Química Farmacéutico Biológica',
-      'Física',
-      'Física Biomédica',
-      'Ciencia de la Nutrición Humana',
-      'Ciencias Agroforestales',
-      'Ciencias Agrogenómicas',
-      'Neurociencias',
-      'Ingeniería en Computación',
-      'Ingeniería en Sistemas Computacionales',
-      'Ciencias de la Computación',
-      'Desarrollo de software',
-      'Ingeniería Mecánica',
-      'Ingeniería Industrial',
-      'Ingeniería Civil',
       'Ingeniería Química',
-      'Ingeniería Mecatrónica',
-      'Ingeniería en Electrónica',
-      'Ingeniería Aeroespacial',
-      'Ingeniería Ambiental',
-      'Ingeniería en Energías Renovables',
-      'Tecnologías para la Información en Ciencias',
+      'Química de alimentos',
+      'Química farmacéutica',
+      'Química Industrial',
+      'Física',
+      'Astrofísica',
+      'Física Cuántica',
       'Nanotecnología',
+      'Ingeniería Aeroespacial',
+      'Ingeniería Electrónica',
+      'Ingeniería Eléctrica',
+      'Ingeniería Mecatrónica',
+      'Robótica',
+      'Ingeniería en Telecomunicaciones',
       'Inteligencia artificial',
-      'Ingeniería de telecomunicaciones',
+      'Ciencia de datos',
+      'Ingeniería en Sistemas Inteligentes',
+      'Computación Biomédica',
+      'Ciencias de la Computación',
+      'Ingeniería de software',
+      'Ingeniería en Sistemas Computacionales',
+      'Informática',
+      'Ciberseguridad',
+      'Ingeniería en Desarrollo de Videojuegos',
     ];
     expect(profesiones.map((p) => p.nombre).toSet(), carreras.toSet());
     expect(profesiones.map((p) => p.nombre).toSet().length, profesiones.length);
@@ -73,7 +74,7 @@ void main() {
       }
     }
     for (final a in areasProfesiones) {
-      expect(profesiones.where((p) => p.area == a.$1).length, greaterThanOrEqualTo(4), reason: a.$1);
+      expect(profesiones.where((p) => p.area == a.$1).length, 5, reason: a.$1);
     }
   });
 
@@ -127,7 +128,7 @@ void main() {
   testWidgets('Vocación: el camino avanza a la parada que sigue', (tester) async {
     SharedPreferences.setMockInitialValues({
       'resultado_test_intereses': 'x',
-      ExploraProfesionesScreen.claveFavoritas: ['astronomo'],
+      ExploraProfesionesScreen.claveFavoritas: ['a', 'b', 'c'],
     });
     pantalla(tester, const Size(1280, 800));
     await tester.pumpWidget(const MaterialApp(home: VocacionScreen()));
@@ -148,7 +149,12 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$s');
     }
     final st = tester.state<ExploraProfesionesScreenState>(find.byType(ExploraProfesionesScreen));
-    st.filtrar('Física');
+    for (final a in areasProfesiones) {
+      expect(find.byTooltip('Casillero de ${a.$1}'), findsOneWidget);
+    }
+    await tester.tap(find.byTooltip('Casillero de Física'));
+    await cuadros(tester, 8);
+    expect(st.area, 'Física');
     await cuadros(tester, 8);
     expect(st.visibles.every((p) => p.area == 'Física'), isTrue);
     expect(st.visibles, isNotEmpty);
@@ -277,5 +283,50 @@ void main() {
       await cuadros(tester, 12);
       expect(tester.takeException(), isNull, reason: '$s');
     }
+  });
+
+  test('La banda del taller: aciertos, errores, caídas y fin del turno', () {
+    final m = ModeloBanda(elegirProfesionesBanda({'Física'}, math.Random(1)));
+    expect(m.profesionesJuego.length, 3);
+    expect(m.profesionesJuego.map((p) => p.area).toSet().length, 3);
+    expect(m.profesionesJuego.first.area, 'Física');
+    m.empezar();
+    for (var i = 0; i < 20 && m.herramientas.isEmpty; i++) {
+      m.avanzar(0.05);
+    }
+    expect(m.herramientas, isNotEmpty);
+    final h = m.herramientas.first;
+    m.llevar(h, h.duena);
+    expect(m.puntos, 10);
+    expect(m.aciertos, 1);
+    for (var i = 0; i < 200 && m.herramientas.isEmpty; i++) {
+      m.avanzar(0.05);
+    }
+    final h2 = m.herramientas.first;
+    final mala = [0, 1, 2].firstWhere((i) => !m.profesionesJuego[i].herramientas.any((x) => x.$2 == h2.nombre));
+    m.llevar(h2, mala);
+    expect(m.vidas, 2);
+    // Las que nadie toma se caen al final de la banda.
+    while (m.jugando) {
+      m.avanzar(0.05);
+    }
+    expect(m.terminado, isTrue);
+    expect(m.gano, isFalse);
+    expect(m.vidas, 0);
+  });
+
+  testWidgets('La banda del taller: se ve en todos los tamaños y se puede jugar', (tester) async {
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(const MaterialApp(home: JuegoBandaTallerScreen(paraTi: {'Química'})));
+      await cuadros(tester, 6);
+      expect(find.text('LA BANDA DEL TALLER'), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+    await tester.tap(find.byTooltip('¡Jugar!'));
+    await cuadros(tester, 10);
+    final st = tester.state<JuegoBandaTallerScreenState>(find.byType(JuegoBandaTallerScreen));
+    expect(st.modelo.jugando, isTrue);
+    await tester.pumpWidget(const SizedBox());
   });
 }

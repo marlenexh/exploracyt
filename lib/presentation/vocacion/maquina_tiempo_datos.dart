@@ -81,7 +81,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Con qué plantas experimentó Mendel?',
     opciones: ['Chícharos', 'Cactus', 'Rosas'],
-    profesion: 'Ciencias Genómicas',
+    profesion: 'Biología',
   ),
   'Louis Pasteur': ViajesPersona(
     viajes: [
@@ -94,7 +94,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Cómo se llama calentar la leche para eliminar los microbios?',
     opciones: ['Pasteurización', 'Congelación', 'Fotosíntesis'],
-    profesion: 'Bioquímica Diagnóstica',
+    profesion: 'Microbiología e Inmunología',
   ),
   'Alexander Fleming': ViajesPersona(
     viajes: [
@@ -112,7 +112,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué descubrió Fleming gracias a un moho?',
     opciones: ['La penicilina', 'La electricidad', 'El chocolate'],
-    profesion: 'Química Farmacéutico Biológica',
+    profesion: 'Química farmacéutica',
   ),
   'Rosalind Franklin': ViajesPersona(
     viajes: [
@@ -125,7 +125,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué mostró la Foto 51 de Rosalind Franklin?',
     opciones: ['La forma del ADN', 'Un planeta nuevo', 'Un dinosaurio'],
-    profesion: 'Ciencias Genómicas',
+    profesion: 'Microbiología e Inmunología',
   ),
   // ---------------- Química ----------------
   'Robert Boyle': ViajesPersona(
@@ -214,7 +214,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué capa de la Tierra ayudó a proteger Mario Molina?',
     opciones: ['La capa de ozono', 'La capa de pastel', 'El núcleo de la Tierra'],
-    profesion: 'Ingeniería Ambiental',
+    profesion: 'Ciencias Ambientales',
   ),
   // ---------------- Física ----------------
   'Galileo Galilei': ViajesPersona(
@@ -228,7 +228,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué vio Galileo con su telescopio?',
     opciones: ['Lunas alrededor de Júpiter', 'Un dragón', 'Una ciudad en el Sol'],
-    profesion: 'Física',
+    profesion: 'Astrofísica',
   ),
   'Isaac Newton': ViajesPersona(
     viajes: [
@@ -254,7 +254,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué produjo Faraday al mover un imán dentro de una bobina?',
     opciones: ['Electricidad', 'Agua', 'Música'],
-    profesion: 'Física',
+    profesion: 'Ingeniería Eléctrica',
   ),
   'Nikola Tesla': ViajesPersona(
     viajes: [
@@ -272,7 +272,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué tipo de corriente eléctrica impulsó Tesla?',
     opciones: ['Corriente alterna', 'Corriente de río', 'Corriente de aire'],
-    profesion: 'Ingeniería en Electrónica',
+    profesion: 'Ingeniería Eléctrica',
   ),
   'Albert Einstein': ViajesPersona(
     viajes: [
@@ -298,7 +298,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué estudió Niels Bohr?',
     opciones: ['El átomo', 'Los volcanes', 'Los peces'],
-    profesion: 'Física',
+    profesion: 'Física Cuántica',
   ),
   // ---------------- Electrónica ----------------
   'Daniel Gabriel Fahrenheit': ViajesPersona(
@@ -312,7 +312,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué instrumento mejoró Fahrenheit?',
     opciones: ['El termómetro', 'El teléfono', 'El reloj'],
-    profesion: 'Ingeniería en Electrónica',
+    profesion: 'Ingeniería Electrónica',
   ),
   'André-Marie Ampère': ViajesPersona(
     viajes: [
@@ -325,7 +325,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué mide el amperio?',
     opciones: ['La corriente eléctrica', 'El peso', 'La temperatura'],
-    profesion: 'Ingeniería en Electrónica',
+    profesion: 'Ingeniería Electrónica',
   ),
   'Georg Simon Ohm': ViajesPersona(
     viajes: [
@@ -338,7 +338,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué relación explicó Ohm?',
     opciones: ['Corriente, voltaje y resistencia', 'Sol, Luna y estrellas', 'Agua, tierra y aire'],
-    profesion: 'Ingeniería en Electrónica',
+    profesion: 'Ingeniería Eléctrica',
   ),
   'Thomas A. Edison': ViajesPersona(
     viajes: [
@@ -351,7 +351,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué invento de Edison iluminó las casas?',
     opciones: ['El foco', 'La bicicleta', 'El cohete'],
-    profesion: 'Ingeniería en Electrónica',
+    profesion: 'Ingeniería Eléctrica',
   ),
   'John Ambrose Fleming': ViajesPersona(
     viajes: [
@@ -364,7 +364,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué inventó John Ambrose Fleming?',
     opciones: ['La válvula de vacío', 'El paraguas', 'El avión'],
-    profesion: 'Ingeniería de telecomunicaciones',
+    profesion: 'Ingeniería en Telecomunicaciones',
   ),
   'Jack S. Kilby': ViajesPersona(
     viajes: [
@@ -382,7 +382,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué inventó Jack Kilby?',
     opciones: ['El chip o circuito integrado', 'La rueda', 'El telescopio'],
-    profesion: 'Ingeniería en Electrónica',
+    profesion: 'Ingeniería Electrónica',
   ),
   // ---------------- Computación e IA ----------------
   'Charles Babbage': ViajesPersona(
@@ -396,7 +396,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Con qué funcionaban las máquinas de Babbage?',
     opciones: ['Con engranes', 'Con pilas de celular', 'Con viento'],
-    profesion: 'Ingeniería en Computación',
+    profesion: 'Ciencias de la Computación',
   ),
   'Ada Lovelace': ViajesPersona(
     viajes: [
@@ -422,7 +422,7 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué encontró el equipo de Grace Hopper dentro de la computadora?',
     opciones: ['Una polilla', 'Un ratón', 'Una tortuga'],
-    profesion: 'Desarrollo de software',
+    profesion: 'Ingeniería de software',
   ),
   'Alan Turing': ViajesPersona(
     viajes: [
@@ -461,6 +461,6 @@ const viajesTiempo = <String, ViajesPersona>{
     ],
     pregunta: '¿Qué inventó Tim Berners-Lee?',
     opciones: ['La World Wide Web', 'El teléfono', 'La televisión'],
-    profesion: 'Ingeniería en Sistemas Computacionales',
+    profesion: 'Informática',
   ),
 };
