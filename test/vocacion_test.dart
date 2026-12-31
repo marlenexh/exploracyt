@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -267,6 +268,9 @@ void main() {
       await cuadros(tester, 8);
     }
     expect(find.byType(ResultadoInteresesScreen), findsOneWidget);
+    expect(find.text('Ver profesiones para ti'), findsOneWidget);
+    final guardado = jsonDecode((await SharedPreferences.getInstance()).getString('resultado_test_intereses')!) as Map;
+    expect((guardado['estrellas'] as List).length, preguntasIntereses.length);
     for (final s in _tamanos) {
       pantalla(tester, s);
       await tester.pumpWidget(const MaterialApp(home: MisDescubrimientosScreen()));
