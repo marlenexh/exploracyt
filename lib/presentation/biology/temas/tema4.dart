@@ -1,3 +1,4 @@
+import '../../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../fondos_bio.dart';
@@ -23,6 +24,7 @@ const _c4 = Color(0xFF6D4C41);
 
 final tema4 = TemaBio(
   numero: 4,
+  fuente: fuentesBio[4],
   titulo: 'La vida a nuestro alrededor',
   saludo:
       'Plantas, animales, hongos… ¡la vida está en todas partes! Vamos a descubrir cómo se reproducen, qué los hace seres vivos y cómo han cambiado a lo largo del tiempo.',
@@ -63,6 +65,7 @@ final tema4 = TemaBio(
                     'La flor es la parte de la planta que sirve para reproducirse. Por dentro tiene partes masculinas y femeninas.',
                     'Los estambres (antera y filamento) producen el polen. El pistilo (estigma, estilo y ovario) recibe el polen y guarda los óvulos.',
                     'Cuando el polen llega al estigma, baja hasta el ovario: los óvulos se vuelven semillas y el ovario se vuelve fruto.',
+                    'Esta forma se llama reproducción sexual, porque se necesitan dos plantas. También hay reproducción asexual, con una sola planta: por ejemplo, de una penca de nopal o de una papa puede nacer una planta nueva.',
                   ],
                   izquierda: const [
                     Parte(
@@ -138,13 +141,14 @@ final tema4 = TemaBio(
                   titulo: '¿Cómo nacen los animales?',
                   color: _c3,
                   textoZati:
-                      'Todos los animales se reproducen. Los ovíparos nacen de huevos; los vivíparos se desarrollan dentro del vientre de su mamá. Toca cada tarjeta.',
+                      'Casi todos los animales necesitan una mamá y un papá para tener crías. Los ovíparos nacen de huevos; los vivíparos se desarrollan dentro del vientre de su mamá. ¡Y unos pocos, como la estrella de mar, forman crías a partir de un solo animal! Toca cada tarjeta.',
                   grupos: const [
                     GrupoTarjetas('Ovíparos (nacen de huevos)', Color(0xFFFFA726), Icons.egg_rounded, [
                       TarjetaInfo(Icons.bug_report_rounded, 'Insectos', 'La mariposa pasa por huevo, oruga, crisálida y adulta: metamorfosis.'),
                       TarjetaInfo(Icons.pest_control_rounded, 'Arácnidos', 'Las arañas guardan sus huevos en un saco de seda.'),
                       TarjetaInfo(Icons.water_drop_rounded, 'Moluscos', 'Caracoles y pulpos ponen huevos en tierra húmeda o en el agua.'),
-                      TarjetaInfo(Icons.flutter_dash, 'Aves', 'Ponen huevos de cáscara dura y los empollan para darles calor.'),
+                      TarjetaInfo(Icons.flutter_dash, 'Aves',
+                          'Ponen huevos de cáscara dura y los empollan: les dan calor para que la cría se desarrolle. A eso se le llama incubación.'),
                       TarjetaInfo(Icons.waves_rounded, 'Reptiles', 'Tortugas y cocodrilos entierran sus huevos.'),
                       TarjetaInfo(Icons.set_meal_rounded, 'Peces', 'Ponen cientos de huevos en el agua.'),
                       TarjetaInfo(Icons.cruelty_free_rounded, 'Anfibios', 'De los huevos de rana salen renacuajos: también hay metamorfosis.'),
@@ -196,10 +200,10 @@ final tema4 = TemaBio(
                       ('Empollar', 'Dar calor a los huevos.'),
                     ], color: _c3, instruccion: 'Relaciona cada palabra con su significado.'),
                     faseRelacionar(const [
-                      ('Nutrición', 'Obtener alimento y energía.'),
-                      ('Relación', 'Darse cuenta del entorno y responder.'),
+                      ('Nutrición', 'Obtener alimento y energía: las plantas lo fabrican y los animales lo comen.'),
+                      ('Relación', 'Sentir lo que pasa alrededor y responder (irritabilidad).'),
                       ('Reproducción', 'Formar nuevos seres vivos.'),
-                      ('Respiración', 'Tomar oxígeno para usar el alimento.'),
+                      ('Respiración', 'Usar oxígeno y alimento para tener energía y soltar dióxido de carbono.'),
                     ], color: _c1, instruccion: 'Relaciona cada función vital con lo que significa.'),
                   ],
                   mensajeFinal: 'Sabes cómo nacen y se desarrollan los animales.',
@@ -224,7 +228,8 @@ final tema4 = TemaBio(
                   seccion: '1. Extinción',
                   titulo: 'Seres vivos que desaparecen',
                   color: _c4,
-                  textoZati: 'Una especie se extingue cuando ya no queda ningún ser vivo de ella. Ha pasado antes y pasa ahora. Toca cada tarjeta.',
+                  textoZati:
+                      'Una especie se extingue cuando muere el último de sus miembros. Puede pasar por causas de la naturaleza, como cambios de clima, volcanes, inundaciones o sequías, y también por lo que hacemos las personas. Toca cada tarjeta.',
                   grupos: const [
                     GrupoTarjetas('Hace más de 10 000 años', Color(0xFF5D4037), Icons.ac_unit_rounded, [
                       TarjetaInfo(Icons.pets_rounded, 'Mamut', 'Vivió en México. Se extinguió cuando el clima se calentó y por la caza.'),

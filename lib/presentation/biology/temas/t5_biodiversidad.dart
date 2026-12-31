@@ -243,7 +243,7 @@ class LabMegadiversoState extends State<LabMegadiverso> {
   @override
   Widget build(BuildContext context) {
     final texto = hipotesis == null
-        ? 'México es uno de los 17 países megadiversos: tiene cerca del 10 % de todas las especies del planeta. ¿Por qué crees que tiene tanta vida?'
+        ? 'México es uno de los 17 países megadiversos, que juntos tienen casi el 70 % de las especies del planeta. Solo México tiene cerca del 10 %, y muchas son endémicas, como el ajolote. ¿Por qué crees que tiene tanta vida?'
         : (!completo
             ? (ultimo == null ? 'Activa cada factor en el mapa y observa qué ecosistemas aparecen.' : factoresMegadiverso[ultimo!].$3)
             : (respuesta == 1

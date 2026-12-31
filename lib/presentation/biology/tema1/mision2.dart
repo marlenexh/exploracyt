@@ -601,7 +601,8 @@ class PantallaAmbienteRespiracion extends StatelessWidget {
             TarjetaInfo(
                 Icons.local_fire_department_rounded, 'Quemar basura', 'El humo de la quema y de los incendios tiene partículas que dañan los pulmones.'),
             TarjetaInfo(Icons.grain_rounded, 'Polvo y polen', 'Pueden causar estornudos y alergias. Tu nariz los atrapa, ¡por eso estornudas!'),
-            TarjetaInfo(Icons.ac_unit_rounded, 'Aire muy frío', 'Puede irritar la garganta. Cubrir nariz y boca con una bufanda ayuda.'),
+            TarjetaInfo(Icons.ac_unit_rounded, 'Aire muy frío',
+                'Puede irritar la garganta. En tiempo de frío y lluvias abrígate y cubre nariz y boca con una bufanda.'),
             TarjetaInfo(Icons.landscape_rounded, 'Mucha altura', 'En lo alto de las montañas hay menos oxígeno y te cansas más rápido.'),
           ]),
         ],

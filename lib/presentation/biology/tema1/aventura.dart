@@ -1,3 +1,5 @@
+import '../../../data/fuentes_libros.dart';
+import '../../ciencia/credito_fuente.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -531,6 +533,7 @@ class PantallaIntroTema extends StatelessWidget {
             ),
           ),
         ),
+        Positioned(left: 0, right: 0, top: 458, child: Center(child: CreditoFuente(fuente: fuentesBio[1]!))),
         Positioned(left: 8, top: 8, child: _BotonSalir()),
       ],
     );

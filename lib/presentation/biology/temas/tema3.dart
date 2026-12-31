@@ -1,3 +1,4 @@
+import '../../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../fondos_bio.dart';
@@ -19,6 +20,7 @@ const _ci = Color(0xFFE53935);
 
 final tema3 = TemaBio(
   numero: 3,
+  fuente: fuentesBio[3],
   titulo: 'Alimentación saludable',
   saludo:
       'Lo que comes le da a tu cuerpo la energía para jugar, aprender y crecer. ¡Vamos a descubrir los nutrientes, a armar un plato equilibrado y a elegir hábitos saludables!',
@@ -138,9 +140,11 @@ final tema3 = TemaBio(
                   color: _c2,
                   il: ilPlato,
                   textos: const [
-                    'El Plato del Bien Comer es una guía que divide los alimentos en grupos. Una comida equilibrada tiene alimentos de todos los grupos.',
+                    'El Plato del Bien Comer es una guía que divide los alimentos en tres grupos: verduras y frutas; cereales y tubérculos; y leguminosas y alimentos de origen animal. Una comida equilibrada tiene alimentos de todos los grupos.',
                     'Una alimentación correcta es completa (de todos los grupos), equilibrada (en buenas proporciones), suficiente, variada, higiénica y adecuada a tu edad.',
                     'La parte más grande es la de verduras y frutas: deben estar en cada comida. Combina cereales con leguminosas, y come poco de origen animal.',
+                    'Un hábito es algo que haces tantas veces que se vuelve costumbre. A tu edad conviene hacer de 3 a 5 comidas al día (desayuno, almuerzo, comida, merienda y cena), tomar unos 2 litros de agua simple y moverte cada día.',
+                    'Comer mucha comida chatarra, con azúcar y grasas, puede causar sobrepeso y enfermedades del corazón. Comer muy poco causa desnutrición: el cuerpo no recibe la energía que necesita para crecer.',
                   ],
                   izquierda: const [
                     Parte('origen_animal', 'Origen animal', '(pocos)', '🥚', Color(0xFFEF5350),
@@ -151,7 +155,8 @@ final tema3 = TemaBio(
                   derecha: const [
                     Parte(
                         'verduras', 'Verduras y frutas', '(muchas)', '🥦', Color(0xFF66BB6A), 'Comer muchas en cada comida. Dan vitaminas, minerales y fibra.'),
-                    Parte('cereales', 'Cereales', '(suficientes)', '🌽', Color(0xFFFFA726), 'Maíz, arroz, avena y trigo. Prefiere los integrales.'),
+                    Parte('cereales', 'Cereales y tubérculos', '(suficientes)', '🌽', Color(0xFFFFA726),
+                        'Maíz, arroz, avena, trigo, papa y camote. Prefiere los integrales.'),
                   ],
                   resaltar: const {
                     2: {'verduras', 'leguminosas', 'cereales'},
@@ -172,7 +177,7 @@ final tema3 = TemaBio(
                         ilPlato,
                         const {
                           'verduras': 'Verduras y frutas',
-                          'cereales': 'Cereales',
+                          'cereales': 'Cereales y tubérculos',
                           'leguminosas': 'Leguminosas',
                           'origen_animal': 'Origen animal',
                         },
@@ -190,6 +195,7 @@ final tema3 = TemaBio(
                           Accion(Icons.phone_android_rounded, 'Jugar con el celular hasta tarde', false, 'Te quita horas de sueño.'),
                           Accion(Icons.cookie_rounded, 'Comer galletas en lugar de comida', false, 'No tienen los nutrientes que necesitas.'),
                           Accion(Icons.no_meals_rounded, 'Saltarse el desayuno', false, 'Te quedas sin energía.'),
+                          Accion(Icons.schedule_rounded, 'Hacer de 3 a 5 comidas al día', true, 'Así tu cuerpo tiene energía todo el día.'),
                         ],
                         color: _c3),
                   ],

@@ -365,7 +365,7 @@ class LabFosilizacionState extends State<LabFosilizacion> {
                 estrellas: 3,
                 titulo: '¡Eres paleontólogo!',
                 mensaje:
-                    'Un fósil se forma cuando un ser vivo queda cubierto por sedimentos y, en millones de años, se vuelve roca. Así reconstruimos la vida del pasado.',
+                    'Los fósiles son restos o huellas de seres vivos de otras épocas, como los huesos y las huellas de los dinosaurios. Se forman cuando un ser vivo queda cubierto por capas de tierra y, en millones de años, se vuelve roca: a eso se le llama fosilización.',
               ),
             ),
           ),
