@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,6 +9,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:explora_ciencia/presentation/vocacion/creditos_retratos.dart';
 import 'package:explora_ciencia/presentation/vocacion/maquina_tiempo_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/explora_profesiones_screen.dart';
+import 'package:explora_ciencia/presentation/vocacion/juego_banda_taller.dart';
+import 'package:explora_ciencia/presentation/vocacion/diploma_estelar.dart';
+import 'package:explora_ciencia/presentation/vocacion/postest_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/mis_descubrimientos_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/personajes_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/personas_transforman_screen.dart';
@@ -22,39 +27,38 @@ void main() {
   setUpAll(fuentes);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('Profesiones: las 31 carreras de ciencia y tecnología, completas y con reto válido', () {
+  test('Profesiones: las 30 carreras (5 por mundo) de ciencia y tecnología, completas y con reto válido', () {
     const carreras = [
       'Biología',
-      'Ecología',
+      'Ingeniería Biomédica',
+      'Ingeniería Forestal',
+      'Microbiología e Inmunología',
       'Ciencias Ambientales',
-      'Ciencias Genómicas',
-      'Bioquímica Diagnóstica',
       'Química',
-      'Química de Alimentos',
-      'Química Farmacéutico Biológica',
-      'Física',
-      'Física Biomédica',
-      'Ciencia de la Nutrición Humana',
-      'Ciencias Agroforestales',
-      'Ciencias Agrogenómicas',
-      'Neurociencias',
-      'Ingeniería en Computación',
-      'Ingeniería en Sistemas Computacionales',
-      'Ciencias de la Computación',
-      'Desarrollo de software',
-      'Ingeniería Mecánica',
-      'Ingeniería Industrial',
-      'Ingeniería Civil',
       'Ingeniería Química',
-      'Ingeniería Mecatrónica',
-      'Ingeniería en Electrónica',
-      'Ingeniería Aeroespacial',
-      'Ingeniería Ambiental',
-      'Ingeniería en Energías Renovables',
-      'Tecnologías para la Información en Ciencias',
+      'Química de alimentos',
+      'Química farmacéutica',
+      'Química Industrial',
+      'Física',
+      'Astrofísica',
+      'Física Cuántica',
       'Nanotecnología',
+      'Ingeniería Aeroespacial',
+      'Ingeniería Electrónica',
+      'Ingeniería Eléctrica',
+      'Ingeniería Mecatrónica',
+      'Robótica',
+      'Ingeniería en Telecomunicaciones',
       'Inteligencia artificial',
-      'Ingeniería de telecomunicaciones',
+      'Ciencia de datos',
+      'Ingeniería en Sistemas Inteligentes',
+      'Computación Biomédica',
+      'Ciencias de la Computación',
+      'Ingeniería de software',
+      'Ingeniería en Sistemas Computacionales',
+      'Informática',
+      'Ciberseguridad',
+      'Ingeniería en Desarrollo de Videojuegos',
     ];
     expect(profesiones.map((p) => p.nombre).toSet(), carreras.toSet());
     expect(profesiones.map((p) => p.nombre).toSet().length, profesiones.length);
@@ -72,7 +76,7 @@ void main() {
       }
     }
     for (final a in areasProfesiones) {
-      expect(profesiones.where((p) => p.area == a.$1).length, greaterThanOrEqualTo(4), reason: a.$1);
+      expect(profesiones.where((p) => p.area == a.$1).length, 5, reason: a.$1);
     }
   });
 
@@ -126,7 +130,7 @@ void main() {
   testWidgets('Vocación: el camino avanza a la parada que sigue', (tester) async {
     SharedPreferences.setMockInitialValues({
       'resultado_test_intereses': 'x',
-      ExploraProfesionesScreen.claveFavoritas: ['astronomo'],
+      ExploraProfesionesScreen.claveFavoritas: ['a', 'b', 'c'],
     });
     pantalla(tester, const Size(1280, 800));
     await tester.pumpWidget(const MaterialApp(home: VocacionScreen()));
@@ -147,7 +151,12 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$s');
     }
     final st = tester.state<ExploraProfesionesScreenState>(find.byType(ExploraProfesionesScreen));
-    st.filtrar('Física');
+    for (final a in areasProfesiones) {
+      expect(find.byTooltip('Casillero de ${a.$1}'), findsOneWidget);
+    }
+    await tester.tap(find.byTooltip('Casillero de Física'));
+    await cuadros(tester, 8);
+    expect(st.area, 'Física');
     await cuadros(tester, 8);
     expect(st.visibles.every((p) => p.area == 'Física'), isTrue);
     expect(st.visibles, isNotEmpty);
@@ -267,11 +276,134 @@ void main() {
       await cuadros(tester, 8);
     }
     expect(find.byType(ResultadoInteresesScreen), findsOneWidget);
+    expect(find.text('Ver profesiones para ti'), findsOneWidget);
+    final guardado = jsonDecode((await SharedPreferences.getInstance()).getString('resultado_test_intereses')!) as Map;
+    expect((guardado['estrellas'] as List).length, preguntasIntereses.length);
     for (final s in _tamanos) {
       pantalla(tester, s);
       await tester.pumpWidget(const MaterialApp(home: MisDescubrimientosScreen()));
       await cuadros(tester, 12);
       expect(tester.takeException(), isNull, reason: '$s');
     }
+  });
+
+  test('La banda del taller: aciertos, errores, caídas y fin del turno', () {
+    final m = ModeloBanda(elegirProfesionesBanda({'Física'}, math.Random(1)));
+    expect(m.profesionesJuego.length, 3);
+    expect(m.profesionesJuego.map((p) => p.area).toSet().length, 3);
+    expect(m.profesionesJuego.first.area, 'Física');
+    m.empezar();
+    for (var i = 0; i < 20 && m.herramientas.isEmpty; i++) {
+      m.avanzar(0.05);
+    }
+    expect(m.herramientas, isNotEmpty);
+    final h = m.herramientas.first;
+    m.llevar(h, h.duena);
+    expect(m.puntos, 10);
+    expect(m.aciertos, 1);
+    for (var i = 0; i < 200 && m.herramientas.isEmpty; i++) {
+      m.avanzar(0.05);
+    }
+    final h2 = m.herramientas.first;
+    final mala = [0, 1, 2].firstWhere((i) => !m.profesionesJuego[i].herramientas.any((x) => x.$2 == h2.nombre));
+    m.llevar(h2, mala);
+    expect(m.vidas, 2);
+    // Las que nadie toma se caen al final de la banda.
+    while (m.jugando) {
+      m.avanzar(0.05);
+    }
+    expect(m.terminado, isTrue);
+    expect(m.gano, isFalse);
+    expect(m.vidas, 0);
+  });
+
+  testWidgets('La banda del taller: se ve en todos los tamaños y se puede jugar', (tester) async {
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(const MaterialApp(home: JuegoBandaTallerScreen(paraTi: {'Química'})));
+      await cuadros(tester, 6);
+      expect(find.text('LA BANDA DEL TALLER'), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+    await tester.tap(find.byTooltip('¡Jugar!'));
+    await cuadros(tester, 10);
+    final st = tester.state<JuegoBandaTallerScreenState>(find.byType(JuegoBandaTallerScreen));
+    expect(st.modelo.jugando, isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Mis logros: el diploma se entrega al terminar las 3 paradas', (tester) async {
+    pantalla(tester, const Size(1280, 800));
+    await tester.pumpWidget(const MaterialApp(home: MisDescubrimientosScreen()));
+    await cuadros(tester, 10);
+    final st = tester.state<MisDescubrimientosScreenState>(find.byType(MisDescubrimientosScreen));
+    expect(st.logros!.diplomaListo, isFalse);
+    await tester.ensureVisible(find.byTooltip('Ver mi diploma'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Ver mi diploma'));
+    await cuadros(tester, 6);
+    expect(find.textContaining('Ya casi tienes tu diploma'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    SharedPreferences.setMockInitialValues({
+      'resultado_test_intereses': jsonEncode({
+        'resultados': [
+          {'area': 'Física', 'puntos': 6},
+          {'area': 'Biología', 'puntos': 4},
+        ],
+        'estrellas': ['Física', 'Biología', 'Física'],
+      }),
+      ExploraProfesionesScreen.claveFavoritas: ['Astrofísica', 'Ingeniería Forestal', 'Robótica'],
+      'personas_visitadas': ['Marie Curie'],
+    });
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(const MaterialApp(home: MisDescubrimientosScreen()));
+      await cuadros(tester, 10);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+    final st2 = tester.state<MisDescubrimientosScreenState>(find.byType(MisDescubrimientosScreen));
+    expect(st2.logros!.diplomaListo, isTrue);
+    expect(st2.logros!.profesionesDiploma.map((p) => p.nombre), ['Astrofísica', 'Ingeniería Forestal', 'Robótica']);
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(MaterialApp(home: DiplomaScreen(logros: st2.logros!, nombre: 'Ana Sofía', fecha: DateTime(2027, 1, 26))));
+      await cuadros(tester, 6);
+      expect(find.text('DIPLOMA ESTELAR'), findsOneWidget);
+      expect(find.text('Ana Sofía'), findsOneWidget);
+      expect(find.text('26-01-2027'), findsOneWidget);
+      expect(find.byTooltip('Descargar'), findsOneWidget);
+      expect(find.byTooltip('Imprimir'), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+  });
+
+  testWidgets('Última misión: el cuestionario final guarda las respuestas', (tester) async {
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(const MaterialApp(home: PostestScreen()));
+      await cuadros(tester, 6);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+    final st = tester.state<PostestScreenState>(find.byType(PostestScreen));
+    await st.siguiente();
+    await tester.pump();
+    for (var i = 0; i < preguntasSus.length + preguntasInteres.length; i++) {
+      st.responder(4);
+      await st.siguiente();
+      await tester.pump();
+    }
+    st.elegirProfesion('Astrofísica');
+    await st.siguiente();
+    st.elegirGusto('Caminar por el museo');
+    await st.siguiente();
+    await cuadros(tester, 4);
+    expect(find.text('¡Gracias por contarnos!'), findsOneWidget);
+    final d = jsonDecode((await SharedPreferences.getInstance()).getString(clavePostest)!) as Map;
+    expect((d['sus'] as List).length, 10);
+    expect((d['interes'] as List).length, 5);
+    expect(d['susPuntaje'], 50.0);
+    expect(d['profesion'], 'Astrofísica');
+    expect(d['gusto'], 'Caminar por el museo');
+    expect(puntajeSus([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]), 100);
   });
 }

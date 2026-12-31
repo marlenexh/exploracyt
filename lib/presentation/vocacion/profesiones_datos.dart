@@ -58,24 +58,25 @@ class ProfesionInfo {
   final (String, List<String>, int, String) reto;
 }
 
-/// Áreas para filtrar: (nombre, emoji, color).
+/// Áreas del taller (una por mundo de la plataforma): (nombre, emoji, color).
 const areasProfesiones = [
-  ('Ciencias de la vida', '🧬', Color(0xFF2E9E5B)),
-  ('Planeta y energía', '🌎', Color(0xFF558B2F)),
+  ('Biología', '🌿', Color(0xFF43A047)),
   ('Química', '🧪', Color(0xFF8E24AA)),
-  ('Física', '⚛️', Color(0xFF1E88E5)),
-  ('Computación', '💻', Color(0xFF00897B)),
-  ('Ingeniería', '⚙️', Color(0xFFEF6C00)),
+  ('Física', '🚀', Color(0xFF1E88E5)),
+  ('Electrónica', '⚡', Color(0xFFFFA000)),
+  ('Inteligencia Artificial', '🧠', Color(0xFFEC407A)),
+  ('Programación', '💻', Color(0xFF00897B)),
 ];
 
 Color colorArea(String area) => areasProfesiones.firstWhere((a) => a.$1 == area, orElse: () => areasProfesiones.first).$3;
 String emojiArea(String area) => areasProfesiones.firstWhere((a) => a.$1 == area, orElse: () => areasProfesiones.first).$2;
 
 const profesiones = [
+  // ---------------- Biología ----------------
   ProfesionInfo(
     nombre: 'Biología',
     emoji: '🔬',
-    area: 'Ciencias de la vida',
+    area: 'Biología',
     color: Color(0xFF2E9E5B),
     escena: EscenaProfesion.naturaleza,
     descripcion: 'Estudia a los seres vivos: plantas, animales, hongos y microorganismos, y cómo se relacionan con su ambiente.',
@@ -102,34 +103,96 @@ const profesiones = [
     dato: 'Cada año se descubren miles de especies nuevas: ¡todavía hay muchísimas por conocer!',
   ),
   ProfesionInfo(
-    nombre: 'Ecología',
-    emoji: '🦋',
-    area: 'Planeta y energía',
-    color: Color(0xFF558B2F),
-    escena: EscenaProfesion.naturaleza,
-    descripcion: 'Estudia cómo se relacionan los seres vivos entre sí y con su ambiente: quién come a quién, quién ayuda a quién.',
-    queHace: ['Estudia cadenas alimenticias y ecosistemas.', 'Mide cómo cambia un bosque, un río o un arrecife.', 'Propone cómo restaurar lugares dañados.'],
-    herramientas: [('🗺️', 'Mapas'), ('📏', 'Cinta métrica'), ('🛰️', 'Imágenes de satélite'), ('📓', 'Bitácora')],
-    dondeTrabaja: [('🏞️', 'Áreas naturales protegidas'), ('🏫', 'Universidades'), ('🏢', 'Organizaciones ambientales')],
+    nombre: 'Ingeniería Biomédica',
+    emoji: '🦾',
+    area: 'Biología',
+    color: Color(0xFF43A047),
+    escena: EscenaProfesion.salud,
+    descripcion: 'Une la biología con la ingeniería para crear aparatos que cuidan la salud, como prótesis, monitores y máquinas de hospital.',
+    queHace: [
+      'Diseña prótesis para personas que perdieron una mano o una pierna.',
+      'Crea y repara aparatos de hospital, como monitores del corazón.',
+      'Prueba que los aparatos sean seguros para el cuerpo humano.'
+    ],
+    herramientas: [('🦾', 'Prótesis'), ('🩺', 'Estetoscopio'), ('💻', 'Programas de diseño'), ('🖨️', 'Impresora 3D')],
+    dondeTrabaja: [('🏥', 'Hospitales'), ('🏭', 'Fábricas de equipo médico'), ('🧪', 'Laboratorios')],
     dia: [
-      ('7:00', '🌅', 'Llega temprano a un humedal para contar aves.'),
-      ('11:00', '🐸', 'Revisa cuántas ranas viven en el estanque.'),
-      ('15:00', '💻', 'Compara sus datos con los del año pasado.'),
-      ('18:00', '🗣️', 'Explica a la comunidad cómo cuidar el humedal.')
+      ('8:00', '🏥', 'Revisa que las máquinas del hospital funcionen bien.'),
+      ('11:00', '🖨️', 'Imprime en 3D una pieza para una prótesis.'),
+      ('14:00', '🦾', 'Ajusta la prótesis a la medida de un paciente.'),
+      ('17:00', '📝', 'Anota cómo mejorar el diseño.')
+    ],
+    mundos: ['Biología', 'Electrónica'],
+    reto: (
+      'Una niña necesita una mano nueva para jugar. ¿Qué hace la ingeniería biomédica?',
+      ['Diseña una prótesis a su medida', 'Le dice que no juegue', 'Le regala un juguete'],
+      0,
+      'Las prótesis se diseñan a la medida de cada persona.'
+    ),
+    dato: 'Hoy existen prótesis impresas en 3D que cuestan mucho menos y se pueden decorar con colores.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería Forestal',
+    emoji: '🌲',
+    area: 'Biología',
+    color: Color(0xFF2E7D32),
+    escena: EscenaProfesion.naturaleza,
+    descripcion: 'Cuida y aprovecha los bosques sin acabarlos: planea dónde plantar árboles, cómo cortarlos con cuidado y cómo protegerlos de incendios.',
+    queHace: [
+      'Mide cuántos árboles hay y qué tan sanos están.',
+      'Organiza la reforestación con las comunidades.',
+      'Ayuda a prevenir y controlar incendios forestales.'
+    ],
+    herramientas: [('📏', 'Cinta para medir troncos'), ('🧭', 'Brújula'), ('🛰️', 'Mapas de satélite'), ('🌱', 'Vivero de plantas')],
+    dondeTrabaja: [('🌲', 'Bosques'), ('🌱', 'Viveros'), ('🏘️', 'Comunidades')],
+    dia: [
+      ('7:00', '🥾', 'Sube a la sierra a revisar el bosque.'),
+      ('10:00', '📏', 'Mide el grosor de los troncos.'),
+      ('13:00', '🌱', 'Planta árboles con la comunidad.'),
+      ('16:00', '🛰️', 'Revisa en el mapa dónde hace falta reforestar.')
     ],
     mundos: ['Biología'],
     reto: (
-      'Si desaparecen las abejas de un lugar, ¿qué les pasa a las plantas con flor?',
-      ['Tienen menos semillas porque nadie las poliniza', 'Crecen más', 'No les pasa nada'],
+      'Después de cortar árboles en un bosque, ¿qué es lo más importante?',
+      ['Plantar árboles nuevos', 'Construir una carretera', 'Dejar la tierra sin nada'],
       0,
-      'Las abejas llevan el polen de flor en flor: sin ellas, muchas plantas no producen frutos.'
+      'Reforestar ayuda a que el bosque se recupere y siga dando agua y aire limpio.'
     ),
-    dato: 'Un solo árbol grande puede ser el hogar de cientos de especies de insectos, aves y hongos.',
+    dato: 'Los bosques de la Sierra de Zongolica ayudan a que haya agua en los ríos y manantiales.',
+  ),
+  ProfesionInfo(
+    nombre: 'Microbiología e Inmunología',
+    emoji: '🦠',
+    area: 'Biología',
+    color: Color(0xFF66BB6A),
+    escena: EscenaProfesion.laboratorio,
+    descripcion: 'Estudia a los seres vivos tan pequeños que no se ven, como bacterias y virus, y cómo nuestro cuerpo se defiende de ellos.',
+    queHace: [
+      'Observa bacterias, hongos y virus en el laboratorio.',
+      'Investiga cómo el cuerpo se defiende de las enfermedades.',
+      'Ayuda a crear vacunas y medicinas.'
+    ],
+    herramientas: [('🔬', 'Microscopio'), ('🧫', 'Placa de Petri'), ('🧤', 'Guantes'), ('🧪', 'Tubos de ensayo')],
+    dondeTrabaja: [('🧪', 'Laboratorios'), ('🏥', 'Hospitales'), ('🏭', 'Fábricas de vacunas')],
+    dia: [
+      ('8:00', '🧤', 'Se pone bata, guantes y lentes de seguridad.'),
+      ('10:00', '🧫', 'Siembra bacterias en una placa de Petri.'),
+      ('13:00', '🔬', 'Las observa al microscopio.'),
+      ('16:00', '💉', 'Prueba una vacuna nueva en el laboratorio.')
+    ],
+    mundos: ['Biología', 'Química'],
+    reto: (
+      '¿Para qué sirve una vacuna?',
+      ['Para que el cuerpo aprenda a defenderse', 'Para tener más fuerza', 'Para crecer más rápido'],
+      0,
+      'La vacuna le enseña al cuerpo a reconocer al microbio antes de enfermarse.'
+    ),
+    dato: 'En tu cuerpo viven más bacterias que células propias, ¡y muchas te ayudan a digerir la comida!',
   ),
   ProfesionInfo(
     nombre: 'Ciencias Ambientales',
     emoji: '🌎',
-    area: 'Planeta y energía',
+    area: 'Biología',
     color: Color(0xFF558B2F),
     escena: EscenaProfesion.naturaleza,
     descripcion: 'Busca soluciones a los problemas del ambiente: contaminación, basura, agua y cambio climático.',
@@ -151,56 +214,7 @@ const profesiones = [
     ),
     dato: 'Una botella de plástico puede tardar cientos de años en desaparecer.',
   ),
-  ProfesionInfo(
-    nombre: 'Ciencias Genómicas',
-    emoji: '🧬',
-    area: 'Ciencias de la vida',
-    color: Color(0xFF2E9E5B),
-    escena: EscenaProfesion.adn,
-    descripcion: 'Estudia el ADN: las instrucciones que tienen todas las células para formar y hacer funcionar a un ser vivo.',
-    queHace: ['Lee el ADN de plantas, animales y microbios.', 'Busca qué genes causan algunas enfermedades.', 'Ayuda a crear cultivos más resistentes.'],
-    herramientas: [('🧬', 'Secuenciador de ADN'), ('🧫', 'Cajas de cultivo'), ('💻', 'Computadora'), ('🧊', 'Congelador especial')],
-    dondeTrabaja: [('🧫', 'Laboratorios de genética'), ('🏥', 'Hospitales'), ('🏫', 'Universidades')],
-    dia: [
-      ('9:00', '🧪', 'Saca el ADN de unas hojas de maíz.'),
-      ('11:00', '🧬', 'Pone las muestras en el secuenciador.'),
-      ('14:00', '💻', 'Compara millones de letras de ADN en la computadora.'),
-      ('17:00', '📝', 'Escribe qué encontró.')
-    ],
-    mundos: ['Biología', 'Programación'],
-    reto: (
-      '¿Dónde está el ADN?',
-      ['Dentro de las células', 'Solo en la sangre', 'En el aire'],
-      0,
-      'Casi todas las células tienen ADN en su interior, con las instrucciones del ser vivo.'
-    ),
-    dato: 'Si estiraras el ADN de una sola célula humana, ¡mediría casi 2 metros!',
-  ),
-  ProfesionInfo(
-    nombre: 'Bioquímica Diagnóstica',
-    emoji: '🧫',
-    area: 'Ciencias de la vida',
-    color: Color(0xFF2E9E5B),
-    escena: EscenaProfesion.salud,
-    descripcion: 'Analiza muestras de sangre y otros líquidos del cuerpo para ayudar a saber si una persona está sana o enferma.',
-    queHace: ['Hace análisis de sangre y de orina.', 'Detecta bacterias y virus.', 'Entrega resultados para que los médicos decidan el tratamiento.'],
-    herramientas: [('🧪', 'Tubos de ensayo'), ('🔬', 'Microscopio'), ('🌀', 'Centrífuga'), ('🧤', 'Guantes')],
-    dondeTrabaja: [('🏥', 'Hospitales'), ('🧫', 'Laboratorios clínicos'), ('🏫', 'Universidades')],
-    dia: [
-      ('7:00', '🩸', 'Recibe muestras de sangre.'),
-      ('9:00', '🌀', 'Separa la sangre con la centrífuga.'),
-      ('12:00', '🔬', 'Busca bacterias al microscopio.'),
-      ('16:00', '📄', 'Entrega los resultados al médico.')
-    ],
-    mundos: ['Química', 'Biología'],
-    reto: (
-      '¿Para qué sirve un análisis de sangre?',
-      ['Para saber cómo está la salud', 'Para pintar', 'Para medir la estatura'],
-      0,
-      'La sangre da muchas pistas de cómo funciona el cuerpo.'
-    ),
-    dato: 'Una gota de sangre tiene millones de glóbulos rojos.',
-  ),
+  // ---------------- Química ----------------
   ProfesionInfo(
     nombre: 'Química',
     emoji: '⚗️',
@@ -225,371 +239,6 @@ const profesiones = [
       'La seguridad va primero: bata, lentes y guantes.'
     ),
     dato: 'Todo lo que existe está hecho de poco más de 100 tipos de átomos.',
-  ),
-  ProfesionInfo(
-    nombre: 'Química de Alimentos',
-    emoji: '🍞',
-    area: 'Química',
-    color: Color(0xFF8E24AA),
-    escena: EscenaProfesion.comida,
-    descripcion: 'Estudia de qué están hechos los alimentos y cómo hacer que sean más nutritivos, seguros y sabrosos.',
-    queHace: ['Analiza los nutrientes de los alimentos.', 'Busca cómo conservarlos más tiempo sin que se echen a perder.', 'Revisa que la comida sea segura.'],
-    herramientas: [('🧪', 'Tubos de ensayo'), ('🌡️', 'Termómetro'), ('⚖️', 'Balanza'), ('🔬', 'Microscopio')],
-    dondeTrabaja: [('🏭', 'Fábricas de alimentos'), ('🧫', 'Laboratorios de calidad'), ('🍽️', 'Restaurantes')],
-    dia: [
-      ('8:00', '🍓', 'Revisa una nueva mermelada.'),
-      ('10:00', '🌡️', 'Mide a qué temperatura se conserva mejor.'),
-      ('13:00', '🔬', 'Busca microbios en una muestra.'),
-      ('16:00', '📋', 'Escribe la etiqueta de nutrientes.')
-    ],
-    mundos: ['Química', 'Biología'],
-    reto: (
-      '¿Por qué refrigeramos la leche?',
-      ['Para que los microbios crezcan más lento', 'Para que cambie de color', 'Para que pese menos'],
-      0,
-      'El frío frena a los microbios que echan a perder la comida.'
-    ),
-    dato: 'La miel bien guardada casi nunca se echa a perder: ¡se ha encontrado miel de miles de años!',
-  ),
-  ProfesionInfo(
-    nombre: 'Química Farmacéutico Biológica',
-    emoji: '💊',
-    area: 'Química',
-    color: Color(0xFF8E24AA),
-    escena: EscenaProfesion.laboratorio,
-    descripcion: 'Crea y prueba medicinas para que sean seguras y ayuden a curar enfermedades.',
-    queHace: ['Diseña y prepara medicamentos.', 'Prueba que las medicinas funcionen y sean seguras.', 'Orienta a las personas sobre cómo tomarlas.'],
-    herramientas: [('💊', 'Medicinas'), ('🧪', 'Tubos de ensayo'), ('⚖️', 'Balanza de precisión'), ('🧤', 'Guantes')],
-    dondeTrabaja: [('🏭', 'Laboratorios farmacéuticos'), ('🏥', 'Hospitales'), ('💊', 'Farmacias')],
-    dia: [
-      ('8:00', '🧤', 'Prepara su área de trabajo limpia.'),
-      ('10:00', '⚗️', 'Mezcla los ingredientes de un jarabe.'),
-      ('13:00', '🔬', 'Revisa que no tenga microbios.'),
-      ('16:00', '💬', 'Explica a una persona cómo tomar su medicina.')
-    ],
-    mundos: ['Química', 'Biología'],
-    reto: (
-      '¿Por qué no debemos tomar medicinas sin receta?',
-      ['Porque pueden hacer daño si no son las adecuadas', 'Porque saben feo', 'Porque son caras'],
-      0,
-      'Cada medicina sirve para algo específico y en cierta cantidad.'
-    ),
-    dato: 'La penicilina, una de las primeras medicinas contra bacterias, se descubrió por un moho.',
-  ),
-  ProfesionInfo(
-    nombre: 'Física',
-    emoji: '⚛️',
-    area: 'Física',
-    color: Color(0xFF1E88E5),
-    escena: EscenaProfesion.atomos,
-    descripcion: 'Estudia cómo funciona el universo: la luz, el movimiento, la energía, la electricidad y los átomos.',
-    queHace: ['Hace experimentos con luz, imanes y movimiento.', 'Usa las matemáticas para explicar la naturaleza.', 'Ayuda a crear nuevas tecnologías.'],
-    herramientas: [('🔭', 'Telescopio'), ('🧲', 'Imanes'), ('💡', 'Láser'), ('🧮', 'Matemáticas')],
-    dondeTrabaja: [('🏫', 'Universidades'), ('🔭', 'Observatorios'), ('🧫', 'Laboratorios')],
-    dia: [
-      ('9:00', '🧲', 'Prepara un experimento con imanes.'),
-      ('11:00', '💡', 'Mide la velocidad de la luz en un láser.'),
-      ('15:00', '🧮', 'Resuelve ecuaciones en el pizarrón.'),
-      ('20:00', '🔭', 'Observa estrellas en el observatorio.')
-    ],
-    mundos: ['Física'],
-    reto: ('¿Por qué las cosas caen al suelo?', ['Por la gravedad', 'Por el viento', 'Por magia'], 0, 'La gravedad jala todo hacia el centro de la Tierra.'),
-    dato: 'La luz del Sol tarda unos 8 minutos en llegar a la Tierra.',
-  ),
-  ProfesionInfo(
-    nombre: 'Física Biomédica',
-    emoji: '🩻',
-    area: 'Física',
-    color: Color(0xFF1E88E5),
-    escena: EscenaProfesion.salud,
-    descripcion: 'Usa la física para cuidar la salud: rayos X, ultrasonidos, resonancias y aparatos médicos.',
-    queHace: ['Opera y mejora aparatos como los de rayos X.', 'Calcula dosis seguras de radiación.', 'Ayuda a ver el interior del cuerpo sin cirugía.'],
-    herramientas: [('🩻', 'Rayos X'), ('🧲', 'Resonancia magnética'), ('🔊', 'Ultrasonido'), ('💻', 'Computadora')],
-    dondeTrabaja: [('🏥', 'Hospitales'), ('🧫', 'Centros de investigación'), ('🏫', 'Universidades')],
-    dia: [
-      ('8:00', '🩻', 'Revisa que la máquina de rayos X funcione bien.'),
-      ('11:00', '🧲', 'Ayuda en un estudio de resonancia.'),
-      ('14:00', '🧮', 'Calcula una dosis segura para un tratamiento.'),
-      ('17:00', '💻', 'Mejora un programa que muestra imágenes del cuerpo.')
-    ],
-    mundos: ['Física', 'Electrónica'],
-    reto: (
-      '¿Qué permite ver un hueso sin abrir el cuerpo?',
-      ['Los rayos X', 'Una lupa', 'Una linterna'],
-      0,
-      'Los rayos X atraviesan la piel pero no tanto los huesos.'
-    ),
-    dato: 'Las resonancias usan imanes miles de veces más fuertes que los del refrigerador.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ciencia de la Nutrición Humana',
-    emoji: '🥗',
-    area: 'Ciencias de la vida',
-    color: Color(0xFF2E9E5B),
-    escena: EscenaProfesion.comida,
-    descripcion: 'Estudia cómo los alimentos ayudan al cuerpo y diseña dietas para que las personas crezcan sanas.',
-    queHace: ['Diseña planes de alimentación saludables.', 'Investiga cómo los nutrientes afectan la salud.', 'Enseña a comer bien.'],
-    herramientas: [('⚖️', 'Báscula'), ('📏', 'Cinta métrica'), ('🥦', 'Plato del bien comer'), ('💻', 'Computadora')],
-    dondeTrabaja: [('🏥', 'Hospitales'), ('🏫', 'Escuelas'), ('⚽', 'Equipos deportivos')],
-    dia: [
-      ('8:00', '🥣', 'Platica con una familia sobre el desayuno.'),
-      ('11:00', '⚖️', 'Mide el crecimiento de unos niños y niñas.'),
-      ('14:00', '📋', 'Diseña un menú para una escuela.'),
-      ('17:00', '⚽', 'Ayuda a un equipo a comer mejor.')
-    ],
-    mundos: ['Biología'],
-    reto: (
-      '¿Qué bebida es mejor para tu cuerpo todos los días?',
-      ['Agua simple', 'Refresco', 'Bebida energética'],
-      0,
-      'El agua simple hidrata sin azúcar extra.'
-    ),
-    dato: 'Tu cuerpo es casi 60 % agua.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ciencias Agroforestales',
-    emoji: '🌲',
-    area: 'Planeta y energía',
-    color: Color(0xFF558B2F),
-    escena: EscenaProfesion.naturaleza,
-    descripcion: 'Cuida y aprovecha los bosques y el campo juntos: árboles, cultivos y animales de forma sustentable.',
-    queHace: ['Planta árboles junto con cultivos.', 'Cuida que los bosques no se acaben.', 'Ayuda a familias del campo a producir mejor.'],
-    herramientas: [('🌱', 'Semillas'), ('🪓', 'Herramientas de campo'), ('📏', 'Medidor de árboles'), ('🛰️', 'Mapas satelitales')],
-    dondeTrabaja: [('🌲', 'Bosques'), ('🌾', 'Campos de cultivo'), ('🏡', 'Comunidades rurales')],
-    dia: [
-      ('7:00', '🌲', 'Mide qué tanto crecieron unos árboles.'),
-      ('10:00', '🌱', 'Siembra café bajo la sombra de los árboles.'),
-      ('14:00', '🗺️', 'Hace un mapa del bosque.'),
-      ('17:00', '🤝', 'Se reúne con productores del pueblo.')
-    ],
-    mundos: ['Biología'],
-    reto: (
-      '¿Por qué es bueno sembrar árboles junto a los cultivos?',
-      ['Dan sombra, cuidan el suelo y el agua', 'Tapan el sol para siempre', 'No sirve de nada'],
-      0,
-      'Los árboles protegen el suelo y ayudan a guardar agua.'
-    ),
-    dato: 'Los bosques de México guardan miles de especies de árboles distintas.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ciencias Agrogenómicas',
-    emoji: '🌽',
-    area: 'Planeta y energía',
-    color: Color(0xFF558B2F),
-    escena: EscenaProfesion.adn,
-    descripcion: 'Usa la genética para mejorar los cultivos: plantas más nutritivas y resistentes a plagas y sequías.',
-    queHace: ['Estudia el ADN de las plantas.', 'Busca variedades que resistan la sequía.', 'Conserva semillas nativas como las del maíz.'],
-    herramientas: [('🧬', 'Análisis de ADN'), ('🌱', 'Invernadero'), ('🔬', 'Microscopio'), ('💻', 'Computadora')],
-    dondeTrabaja: [('🌱', 'Invernaderos'), ('🌽', 'Campos experimentales'), ('🧫', 'Laboratorios')],
-    dia: [
-      ('8:00', '🌽', 'Revisa plantas de maíz en el invernadero.'),
-      ('10:00', '🧬', 'Saca ADN de unas hojas.'),
-      ('14:00', '💻', 'Compara genes de distintas semillas.'),
-      ('17:00', '🫘', 'Guarda semillas nativas en el banco de semillas.')
-    ],
-    mundos: ['Biología', 'Programación'],
-    reto: (
-      '¿Por qué es importante guardar semillas nativas?',
-      ['Para conservar la variedad de plantas', 'Para no sembrar nunca', 'Para venderlas todas'],
-      0,
-      'Las semillas nativas tienen genes valiosos que podrían ayudarnos en el futuro.'
-    ),
-    dato: 'En México hay más de 60 razas de maíz distintas.',
-  ),
-  ProfesionInfo(
-    nombre: 'Neurociencias',
-    emoji: '🧠',
-    area: 'Ciencias de la vida',
-    color: Color(0xFF2E9E5B),
-    escena: EscenaProfesion.cerebro,
-    descripcion: 'Estudia el cerebro y el sistema nervioso: cómo pensamos, aprendemos, sentimos y recordamos.',
-    queHace: ['Investiga cómo se comunican las neuronas.', 'Estudia cómo aprendemos y recordamos.', 'Busca tratamientos para enfermedades del cerebro.'],
-    herramientas: [('🧠', 'Modelos del cerebro'), ('🔬', 'Microscopio'), ('📈', 'Electroencefalograma'), ('💻', 'Computadora')],
-    dondeTrabaja: [('🏥', 'Hospitales'), ('🧫', 'Laboratorios'), ('🏫', 'Universidades')],
-    dia: [
-      ('9:00', '🔬', 'Observa neuronas al microscopio.'),
-      ('11:00', '📈', 'Mide la actividad del cerebro mientras alguien lee.'),
-      ('14:00', '💻', 'Analiza los datos.'),
-      ('17:00', '🗣️', 'Explica sus descubrimientos en una plática.')
-    ],
-    mundos: ['Biología', 'Inteligencia Artificial'],
-    reto: ('¿Qué ayuda más a tu cerebro a aprender?', ['Dormir bien', 'Desvelarse', 'No comer'], 0, 'Mientras duermes, tu cerebro ordena lo que aprendiste.'),
-    dato: 'Tu cerebro tiene unos 86 mil millones de neuronas.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ingeniería en Computación',
-    emoji: '🖥️',
-    area: 'Computación',
-    color: Color(0xFF00897B),
-    escena: EscenaProfesion.computadora,
-    descripcion: 'Diseña computadoras y sus partes, y hace que el hardware y los programas trabajen juntos.',
-    queHace: ['Diseña circuitos y piezas de computadoras.', 'Programa dispositivos y robots.', 'Mejora la velocidad de los equipos.'],
-    herramientas: [('💻', 'Computadora'), ('🔌', 'Circuitos'), ('🧰', 'Herramientas'), ('📟', 'Osciloscopio')],
-    dondeTrabaja: [('🏢', 'Empresas de tecnología'), ('🏭', 'Fábricas de electrónicos'), ('🏫', 'Universidades')],
-    dia: [
-      ('9:00', '🔌', 'Arma el prototipo de una tarjeta electrónica.'),
-      ('11:00', '💻', 'Programa un microcontrolador.'),
-      ('14:00', '📟', 'Mide señales con el osciloscopio.'),
-      ('17:00', '🤖', 'Prueba que el robot responda.')
-    ],
-    mundos: ['Electrónica', 'Programación'],
-    reto: (
-      '¿Qué parte de la computadora hace los cálculos?',
-      ['El procesador', 'El monitor', 'El teclado'],
-      0,
-      'El procesador es como el cerebro de la computadora.'
-    ),
-    dato: 'Un celular de hoy es miles de veces más poderoso que las computadoras que llevaron humanos a la Luna.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ingeniería en Sistemas Computacionales',
-    emoji: '🗄️',
-    area: 'Computación',
-    color: Color(0xFF00897B),
-    escena: EscenaProfesion.computadora,
-    descripcion: 'Organiza y conecta los sistemas informáticos de escuelas, hospitales y empresas para que funcionen bien y seguros.',
-    queHace: ['Diseña sistemas para guardar y ordenar información.', 'Conecta computadoras en redes.', 'Protege los datos de ataques.'],
-    herramientas: [('💻', 'Computadora'), ('🗄️', 'Servidores'), ('🔒', 'Seguridad'), ('🌐', 'Redes')],
-    dondeTrabaja: [('🏢', 'Empresas'), ('🏥', 'Hospitales'), ('🏦', 'Bancos')],
-    dia: [
-      ('8:00', '🗄️', 'Revisa que los servidores funcionen.'),
-      ('10:00', '🔒', 'Actualiza la seguridad del sistema.'),
-      ('13:00', '💻', 'Diseña la base de datos de una escuela.'),
-      ('16:00', '🤝', 'Explica el sistema a quienes lo usarán.')
-    ],
-    mundos: ['Programación'],
-    reto: (
-      '¿Qué es una contraseña segura?',
-      ['Una larga, con letras, números y símbolos', 'Tu nombre', '1234'],
-      0,
-      'Las contraseñas largas y variadas son más difíciles de adivinar.'
-    ),
-    dato: 'Cada día se envían miles de millones de correos electrónicos en el mundo.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ciencias de la Computación',
-    emoji: '🧮',
-    area: 'Computación',
-    color: Color(0xFF00897B),
-    escena: EscenaProfesion.computadora,
-    descripcion: 'Estudia cómo resolver problemas con algoritmos y cómo funcionan los programas por dentro.',
-    queHace: ['Inventa algoritmos rápidos.', 'Estudia qué problemas pueden resolver las computadoras.', 'Crea nuevos lenguajes y herramientas.'],
-    herramientas: [('🧮', 'Matemáticas'), ('💻', 'Computadora'), ('📝', 'Pizarrón'), ('🧩', 'Algoritmos')],
-    dondeTrabaja: [('🏫', 'Universidades'), ('🏢', 'Empresas de tecnología'), ('🧫', 'Centros de investigación')],
-    dia: [
-      ('9:00', '📝', 'Dibuja un algoritmo en el pizarrón.'),
-      ('11:00', '💻', 'Lo programa y lo prueba.'),
-      ('14:00', '⏱️', 'Mide qué tan rápido funciona.'),
-      ('17:00', '👩‍🏫', 'Enseña una clase de programación.')
-    ],
-    mundos: ['Programación', 'Inteligencia Artificial'],
-    reto: (
-      '¿Qué es un algoritmo?',
-      ['Una lista de pasos para resolver algo', 'Un tipo de computadora', 'Un videojuego'],
-      0,
-      'Las recetas de cocina también son algoritmos.'
-    ),
-    dato: 'El primer algoritmo para una máquina lo escribió Ada Lovelace hace casi 200 años.',
-  ),
-  ProfesionInfo(
-    nombre: 'Desarrollo de software',
-    emoji: '📱',
-    area: 'Computación',
-    color: Color(0xFF00897B),
-    escena: EscenaProfesion.computadora,
-    descripcion: 'Crea aplicaciones, páginas web y videojuegos que usamos todos los días.',
-    queHace: ['Programa apps y páginas web.', 'Busca y corrige errores (bugs).', 'Trabaja en equipo para crear videojuegos.'],
-    herramientas: [('💻', 'Computadora'), ('📱', 'Celular de pruebas'), ('🐞', 'Depurador'), ('🎨', 'Diseño')],
-    dondeTrabaja: [('🏢', 'Empresas de software'), ('🏡', 'Desde casa'), ('🎮', 'Estudios de videojuegos')],
-    dia: [
-      ('9:00', '☕', 'Se reúne con su equipo para planear el día.'),
-      ('10:00', '💻', 'Programa una nueva pantalla de la app.'),
-      ('14:00', '🐞', 'Encuentra y corrige un bug.'),
-      ('17:00', '📱', 'Prueba la app en un celular.')
-    ],
-    mundos: ['Programación'],
-    reto: (
-      'Tu app tiene un error. ¿Qué haces?',
-      ['Revisar el código paso a paso', 'Tirar la computadora', 'Ignorarlo'],
-      0,
-      'Depurar es revisar con calma hasta encontrar el error.'
-    ),
-    dato: 'Algunos videojuegos tienen millones de líneas de código.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ingeniería Mecánica',
-    emoji: '⚙️',
-    area: 'Ingeniería',
-    color: Color(0xFFEF6C00),
-    escena: EscenaProfesion.taller,
-    descripcion: 'Diseña y construye máquinas: motores, autos, bicicletas, robots y herramientas.',
-    queHace: ['Diseña piezas y máquinas.', 'Calcula si una pieza resistirá el uso.', 'Repara y mejora motores.'],
-    herramientas: [('⚙️', 'Engranes'), ('🔧', 'Llaves'), ('📐', 'Planos'), ('💻', 'Diseño por computadora')],
-    dondeTrabaja: [('🏭', 'Fábricas'), ('🚗', 'Industria automotriz'), ('✈️', 'Industria aeronáutica')],
-    dia: [
-      ('8:00', '📐', 'Dibuja el plano de una pieza.'),
-      ('10:00', '💻', 'Hace un modelo 3D en la computadora.'),
-      ('13:00', '🔧', 'Arma un prototipo en el taller.'),
-      ('16:00', '🧪', 'Prueba si la pieza resiste.')
-    ],
-    mundos: ['Física', 'Electrónica'],
-    reto: (
-      '¿Para qué sirven los engranes?',
-      ['Para pasar el movimiento de una pieza a otra', 'Para decorar', 'Para dar luz'],
-      0,
-      'Los engranes giran juntos y pueden cambiar la velocidad o la fuerza.'
-    ),
-    dato: 'Un auto tiene alrededor de 30 mil piezas.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ingeniería Industrial',
-    emoji: '🏭',
-    area: 'Ingeniería',
-    color: Color(0xFFEF6C00),
-    escena: EscenaProfesion.fabrica,
-    descripcion: 'Organiza fábricas y procesos para que todo funcione mejor, más rápido, seguro y con menos desperdicio.',
-    queHace: ['Mejora cómo se fabrican los productos.', 'Cuida la seguridad de quienes trabajan.', 'Reduce el desperdicio de material y energía.'],
-    herramientas: [('📊', 'Gráficas'), ('⏱️', 'Cronómetro'), ('📋', 'Listas de control'), ('💻', 'Simulación')],
-    dondeTrabaja: [('🏭', 'Fábricas'), ('📦', 'Centros de distribución'), ('🏥', 'Hospitales')],
-    dia: [
-      ('8:00', '🏭', 'Recorre la línea de producción.'),
-      ('10:00', '⏱️', 'Mide cuánto tarda cada paso.'),
-      ('13:00', '📊', 'Encuentra dónde se atora el proceso.'),
-      ('16:00', '💡', 'Propone una mejora al equipo.')
-    ],
-    mundos: ['Programación'],
-    reto: (
-      '¿Qué es lo más importante en una fábrica?',
-      ['La seguridad de las personas', 'Ir lo más rápido posible', 'Gastar más'],
-      0,
-      'Primero la seguridad, después la rapidez.'
-    ),
-    dato: 'Organizar mejor una fábrica puede ahorrar mucha energía sin comprar máquinas nuevas.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ingeniería Civil',
-    emoji: '🏗️',
-    area: 'Ingeniería',
-    color: Color(0xFFEF6C00),
-    escena: EscenaProfesion.construccion,
-    descripcion: 'Diseña y construye puentes, carreteras, edificios, presas y sistemas de agua potable.',
-    queHace: ['Diseña estructuras seguras ante sismos.', 'Supervisa obras de construcción.', 'Planea calles y redes de agua.'],
-    herramientas: [('📐', 'Planos'), ('🏗️', 'Grúas'), ('🦺', 'Casco y chaleco'), ('🧱', 'Materiales')],
-    dondeTrabaja: [('🏗️', 'Obras de construcción'), ('🏛️', 'Gobierno'), ('🏢', 'Constructoras')],
-    dia: [
-      ('7:00', '🦺', 'Se pone casco y chaleco para entrar a la obra.'),
-      ('9:00', '📐', 'Revisa que la obra siga los planos.'),
-      ('13:00', '🧱', 'Prueba la resistencia del concreto.'),
-      ('16:00', '💻', 'Calcula cómo resistirá el edificio un sismo.')
-    ],
-    mundos: ['Física'],
-    reto: (
-      '¿Por qué los edificios deben resistir sismos?',
-      ['Para proteger a las personas', 'Para verse bonitos', 'Para ser más altos'],
-      0,
-      'En México tiembla seguido: por eso se diseñan estructuras seguras.'
-    ),
-    dato: 'El puente Baluarte, entre Durango y Sinaloa, es uno de los puentes atirantados más altos del mundo.',
   ),
   ProfesionInfo(
     nombre: 'Ingeniería Química',
@@ -617,149 +266,163 @@ const profesiones = [
     dato: 'El jabón que usas se fabrica con procesos de ingeniería química.',
   ),
   ProfesionInfo(
-    nombre: 'Ingeniería Mecatrónica',
-    emoji: '🤖',
-    area: 'Ingeniería',
-    color: Color(0xFFEF6C00),
-    escena: EscenaProfesion.taller,
-    descripcion: 'Une la mecánica, la electrónica y la programación para crear robots y máquinas inteligentes.',
-    queHace: ['Diseña y programa robots.', 'Automatiza máquinas en fábricas.', 'Crea prototipos con sensores y motores.'],
-    herramientas: [('🤖', 'Robots'), ('🔌', 'Sensores'), ('⚙️', 'Motores'), ('💻', 'Programación')],
-    dondeTrabaja: [('🏭', 'Fábricas automatizadas'), ('🚗', 'Industria automotriz'), ('🏥', 'Robótica médica')],
+    nombre: 'Química de alimentos',
+    emoji: '🍞',
+    area: 'Química',
+    color: Color(0xFF8E24AA),
+    escena: EscenaProfesion.comida,
+    descripcion: 'Estudia de qué están hechos los alimentos y cómo hacer que sean más nutritivos, seguros y sabrosos.',
+    queHace: ['Analiza los nutrientes de los alimentos.', 'Busca cómo conservarlos más tiempo sin que se echen a perder.', 'Revisa que la comida sea segura.'],
+    herramientas: [('🧪', 'Tubos de ensayo'), ('🌡️', 'Termómetro'), ('⚖️', 'Balanza'), ('🔬', 'Microscopio')],
+    dondeTrabaja: [('🏭', 'Fábricas de alimentos'), ('🧫', 'Laboratorios de calidad'), ('🍽️', 'Restaurantes')],
     dia: [
-      ('8:00', '🔧', 'Arma el brazo de un robot.'),
-      ('10:00', '🔌', 'Conecta los sensores.'),
-      ('13:00', '💻', 'Programa sus movimientos.'),
-      ('16:00', '🤖', 'Prueba que el robot tome objetos.')
+      ('8:00', '🍓', 'Revisa una nueva mermelada.'),
+      ('10:00', '🌡️', 'Mide a qué temperatura se conserva mejor.'),
+      ('13:00', '🔬', 'Busca microbios en una muestra.'),
+      ('16:00', '📋', 'Escribe la etiqueta de nutrientes.')
     ],
-    mundos: ['Electrónica', 'Programación'],
+    mundos: ['Química', 'Biología'],
     reto: (
-      '¿Qué necesita un robot para saber que hay un obstáculo?',
-      ['Un sensor', 'Una pintura', 'Un adorno'],
+      '¿Por qué refrigeramos la leche?',
+      ['Para que los microbios crezcan más lento', 'Para que cambie de color', 'Para que pese menos'],
       0,
-      'Los sensores son los “sentidos” del robot.'
+      'El frío frena a los microbios que echan a perder la comida.'
     ),
-    dato: 'Algunos robots ayudan a hacer cirugías con mucha precisión.',
+    dato: 'La miel bien guardada casi nunca se echa a perder: ¡se ha encontrado miel de miles de años!',
   ),
   ProfesionInfo(
-    nombre: 'Ingeniería en Electrónica',
-    emoji: '💡',
-    area: 'Ingeniería',
-    color: Color(0xFFEF6C00),
-    escena: EscenaProfesion.taller,
-    descripcion: 'Diseña circuitos y aparatos electrónicos: celulares, sensores, luces y sistemas de control.',
-    queHace: ['Diseña circuitos electrónicos.', 'Prueba y repara aparatos.', 'Crea sensores para casas y ciudades inteligentes.'],
-    herramientas: [('🔌', 'Protoboard'), ('📟', 'Multímetro'), ('🔥', 'Cautín'), ('💻', 'Simulador de circuitos')],
-    dondeTrabaja: [('🏭', 'Fábricas de electrónicos'), ('🏢', 'Empresas de tecnología'), ('⚡', 'Compañías de energía')],
+    nombre: 'Química farmacéutica',
+    emoji: '💊',
+    area: 'Química',
+    color: Color(0xFF8E24AA),
+    escena: EscenaProfesion.laboratorio,
+    descripcion: 'Crea y prueba medicinas para que sean seguras y ayuden a curar enfermedades.',
+    queHace: ['Diseña y prepara medicamentos.', 'Prueba que las medicinas funcionen y sean seguras.', 'Orienta a las personas sobre cómo tomarlas.'],
+    herramientas: [('💊', 'Medicinas'), ('🧪', 'Tubos de ensayo'), ('⚖️', 'Balanza de precisión'), ('🧤', 'Guantes')],
+    dondeTrabaja: [('🏭', 'Laboratorios farmacéuticos'), ('🏥', 'Hospitales'), ('💊', 'Farmacias')],
     dia: [
-      ('9:00', '💻', 'Simula un circuito en la computadora.'),
-      ('11:00', '🔌', 'Lo arma en una protoboard.'),
-      ('14:00', '📟', 'Mide el voltaje con el multímetro.'),
-      ('17:00', '💡', 'Celebra que el LED encendió.')
+      ('8:00', '🧤', 'Prepara su área de trabajo limpia.'),
+      ('10:00', '⚗️', 'Mezcla los ingredientes de un jarabe.'),
+      ('13:00', '🔬', 'Revisa que no tenga microbios.'),
+      ('16:00', '💬', 'Explica a una persona cómo tomar su medicina.')
     ],
-    mundos: ['Electrónica'],
+    mundos: ['Química', 'Biología'],
     reto: (
-      '¿Qué protege a un LED de quemarse?',
-      ['Una resistencia', 'Más pilas', 'Un cable más largo'],
+      '¿Por qué no debemos tomar medicinas sin receta?',
+      ['Porque pueden hacer daño si no son las adecuadas', 'Porque saben feo', 'Porque son caras'],
       0,
-      'La resistencia frena la corriente para proteger al LED.'
+      'Cada medicina sirve para algo específico y en cierta cantidad.'
     ),
-    dato: 'Un celular tiene miles de millones de transistores diminutos.',
+    dato: 'La penicilina, una de las primeras medicinas contra bacterias, se descubrió por un moho.',
   ),
   ProfesionInfo(
-    nombre: 'Ingeniería Aeroespacial',
-    emoji: '🚀',
+    nombre: 'Química Industrial',
+    emoji: '🏭',
+    area: 'Química',
+    color: Color(0xFF8E24AA),
+    escena: EscenaProfesion.fabrica,
+    descripcion:
+        'Usa la química en las fábricas para producir cosas que usamos todos los días, como jabón, pintura, plásticos o papel, con calidad y sin contaminar.',
+    queHace: [
+      'Revisa que los productos de la fábrica salgan con buena calidad.',
+      'Mejora las mezclas para gastar menos energía y agua.',
+      'Cuida que los desechos no contaminen.'
+    ],
+    herramientas: [('⚗️', 'Reactor'), ('🌡️', 'Termómetro'), ('🧪', 'Muestras'), ('🦺', 'Equipo de seguridad')],
+    dondeTrabaja: [('🏭', 'Fábricas'), ('🧪', 'Laboratorios de calidad'), ('♻️', 'Plantas de reciclaje')],
+    dia: [
+      ('7:00', '🦺', 'Se pone casco, lentes y guantes.'),
+      ('9:00', '🧪', 'Toma muestras del jabón que se fabrica.'),
+      ('12:00', '🌡️', 'Revisa la temperatura de las máquinas.'),
+      ('15:00', '♻️', 'Busca cómo reciclar el agua de la fábrica.')
+    ],
+    mundos: ['Química'],
+    reto: (
+      'En una fábrica de jabón sobra agua sucia. ¿Qué haría la química industrial?',
+      ['Limpiarla para reutilizarla', 'Tirarla al río', 'Esconderla'],
+      0,
+      'Cuidar el agua es parte del trabajo en una fábrica responsable.'
+    ),
+    dato: 'Casi todo lo que hay en tu casa pasó por una fábrica donde trabajó alguien de química.',
+  ),
+  // ---------------- Física ----------------
+  ProfesionInfo(
+    nombre: 'Física',
+    emoji: '⚛️',
     area: 'Física',
     color: Color(0xFF1E88E5),
-    escena: EscenaProfesion.espacio,
-    descripcion: 'Diseña aviones, satélites, cohetes y naves espaciales.',
-    queHace: ['Diseña la forma de aviones y cohetes.', 'Calcula cómo vuelan y cómo llegan al espacio.', 'Construye y prueba satélites.'],
-    herramientas: [('🚀', 'Cohetes'), ('🛰️', 'Satélites'), ('🌬️', 'Túnel de viento'), ('💻', 'Simulaciones')],
-    dondeTrabaja: [('✈️', 'Industria aeronáutica'), ('🛰️', 'Agencias espaciales'), ('🏫', 'Universidades')],
+    escena: EscenaProfesion.atomos,
+    descripcion: 'Estudia cómo funciona el universo: la luz, el movimiento, la energía, la electricidad y los átomos.',
+    queHace: ['Hace experimentos con luz, imanes y movimiento.', 'Usa las matemáticas para explicar la naturaleza.', 'Ayuda a crear nuevas tecnologías.'],
+    herramientas: [('🔭', 'Telescopio'), ('🧲', 'Imanes'), ('💡', 'Láser'), ('🧮', 'Matemáticas')],
+    dondeTrabaja: [('🏫', 'Universidades'), ('🔭', 'Observatorios'), ('🧫', 'Laboratorios')],
     dia: [
-      ('8:00', '🌬️', 'Prueba un ala en el túnel de viento.'),
-      ('11:00', '💻', 'Simula el despegue de un cohete.'),
-      ('14:00', '🛰️', 'Revisa las piezas de un satélite.'),
-      ('17:00', '📡', 'Recibe datos de un satélite en órbita.')
+      ('9:00', '🧲', 'Prepara un experimento con imanes.'),
+      ('11:00', '💡', 'Mide la velocidad de la luz en un láser.'),
+      ('15:00', '🧮', 'Resuelve ecuaciones en el pizarrón.'),
+      ('20:00', '🔭', 'Observa estrellas en el observatorio.')
+    ],
+    mundos: ['Física'],
+    reto: ('¿Por qué las cosas caen al suelo?', ['Por la gravedad', 'Por el viento', 'Por magia'], 0, 'La gravedad jala todo hacia el centro de la Tierra.'),
+    dato: 'La luz del Sol tarda unos 8 minutos en llegar a la Tierra.',
+  ),
+  ProfesionInfo(
+    nombre: 'Astrofísica',
+    emoji: '🔭',
+    area: 'Física',
+    color: Color(0xFF3949AB),
+    escena: EscenaProfesion.espacio,
+    descripcion: 'Estudia las estrellas, los planetas y las galaxias usando la física, para entender cómo nació y cómo funciona el universo.',
+    queHace: [
+      'Observa el cielo con telescopios grandes.',
+      'Calcula qué tan lejos y qué tan grandes son las estrellas.',
+      'Busca planetas que giran alrededor de otras estrellas.'
+    ],
+    herramientas: [('🔭', 'Telescopio'), ('🛰️', 'Satélites'), ('💻', 'Computadora'), ('📷', 'Cámara especial')],
+    dondeTrabaja: [('🔭', 'Observatorios'), ('🏫', 'Universidades'), ('🛰️', 'Agencias espaciales')],
+    dia: [
+      ('16:00', '💻', 'Revisa las imágenes del telescopio de la noche anterior.'),
+      ('19:00', '🌅', 'Prepara el telescopio al atardecer.'),
+      ('22:00', '🔭', 'Observa una galaxia lejana.'),
+      ('3:00', '📝', 'Anota lo que descubrió antes de que salga el Sol.')
     ],
     mundos: ['Física'],
     reto: (
-      '¿Qué necesita un cohete para salir de la Tierra?',
-      ['Mucha fuerza para vencer la gravedad', 'Alas grandes', 'Ruedas'],
+      '¿Por qué los observatorios se construyen en montañas altas?',
+      ['Porque hay menos nubes y menos luz de las ciudades', 'Porque hace calor', 'Porque hay más pájaros'],
       0,
-      'El cohete empuja gases hacia abajo con mucha fuerza para subir.'
+      'Arriba el aire es más limpio y el cielo se ve más oscuro.'
     ),
-    dato: 'Hay satélites mexicanos en órbita que ayudan en las comunicaciones.',
+    dato: 'En la Sierra Negra, cerca de Puebla y Veracruz, está uno de los telescopios más grandes de México.',
   ),
   ProfesionInfo(
-    nombre: 'Ingeniería Ambiental',
-    emoji: '♻️',
-    area: 'Planeta y energía',
-    color: Color(0xFF558B2F),
-    escena: EscenaProfesion.naturaleza,
-    descripcion: 'Diseña soluciones de ingeniería para cuidar el ambiente: limpiar agua, tratar basura y reducir la contaminación.',
-    queHace: ['Diseña plantas que limpian agua.', 'Planea rellenos y centros de reciclaje.', 'Mide y reduce la contaminación del aire.'],
-    herramientas: [('🚰', 'Filtros de agua'), ('♻️', 'Reciclaje'), ('🌡️', 'Sensores'), ('📐', 'Planos')],
-    dondeTrabaja: [('🚰', 'Plantas de tratamiento'), ('🏛️', 'Gobierno'), ('🏭', 'Industrias')],
-    dia: [
-      ('8:00', '🚰', 'Revisa una planta que limpia agua.'),
-      ('10:00', '🧪', 'Mide si el agua ya está limpia.'),
-      ('13:00', '📐', 'Diseña un sistema de captación de lluvia.'),
-      ('16:00', '🗣️', 'Enseña a una comunidad a reciclar.')
+    nombre: 'Física Cuántica',
+    emoji: '⚛️',
+    area: 'Física',
+    color: Color(0xFF5E35B1),
+    escena: EscenaProfesion.atomos,
+    descripcion: 'Estudia cómo se comportan las partículas más pequeñas que existen, como los electrones y la luz, que siguen reglas muy sorprendentes.',
+    queHace: [
+      'Investiga cómo se mueven los electrones y las partículas de luz.',
+      'Ayuda a crear computadoras cuánticas, muy rápidas.',
+      'Hace experimentos con láseres y frío extremo.'
     ],
-    mundos: ['Química', 'Biología'],
-    reto: ('¿Qué es captar agua de lluvia?', ['Guardarla para usarla después', 'Tirarla', 'Calentarla'], 0, 'Guardar agua de lluvia ayuda donde falta agua.'),
-    dato: 'Limpiar el agua usada permite regarla de nuevo en parques y campos.',
-  ),
-  ProfesionInfo(
-    nombre: 'Ingeniería en Energías Renovables',
-    emoji: '🌬️',
-    area: 'Planeta y energía',
-    color: Color(0xFF558B2F),
-    escena: EscenaProfesion.energia,
-    descripcion: 'Diseña sistemas que producen electricidad con el sol, el viento, el agua y el calor de la Tierra.',
-    queHace: ['Instala paneles solares.', 'Diseña parques eólicos.', 'Busca formas de guardar la energía.'],
-    herramientas: [('☀️', 'Paneles solares'), ('🌬️', 'Aerogeneradores'), ('🔋', 'Baterías'), ('📟', 'Medidores')],
-    dondeTrabaja: [('☀️', 'Parques solares'), ('🌬️', 'Parques eólicos'), ('🏢', 'Empresas de energía')],
+    herramientas: [('🔦', 'Láser'), ('❄️', 'Refrigerador ultrafrío'), ('💻', 'Computadora'), ('📐', 'Matemáticas')],
+    dondeTrabaja: [('🏫', 'Universidades'), ('🧪', 'Laboratorios de investigación'), ('💻', 'Empresas de tecnología')],
     dia: [
-      ('8:00', '☀️', 'Instala paneles solares en una escuela.'),
-      ('11:00', '📟', 'Mide cuánta energía producen.'),
-      ('14:00', '🌬️', 'Revisa un aerogenerador.'),
-      ('17:00', '🔋', 'Diseña cómo guardar la energía en baterías.')
+      ('9:00', '📐', 'Resuelve ecuaciones en el pizarrón.'),
+      ('11:00', '🔦', 'Prepara un experimento con láser.'),
+      ('14:00', '❄️', 'Enfría átomos casi hasta el frío más grande posible.'),
+      ('17:00', '👥', 'Comparte resultados con su equipo de todo el mundo.')
     ],
-    mundos: ['Física', 'Electrónica'],
+    mundos: ['Física', 'Programación'],
     reto: (
-      '¿Qué energía viene del Sol?',
-      ['La energía solar', 'La del carbón', 'La del petróleo'],
+      '¿Qué estudia la física cuántica?',
+      ['Las partículas más pequeñas', 'Los árboles del bosque', 'Las recetas de cocina'],
       0,
-      'Los paneles solares convierten la luz del Sol en electricidad.'
+      'Estudia átomos, electrones y la luz, que siguen reglas muy curiosas.'
     ),
-    dato: 'Oaxaca tiene algunos de los parques eólicos más grandes de América Latina.',
-  ),
-  ProfesionInfo(
-    nombre: 'Tecnologías para la Información en Ciencias',
-    emoji: '📊',
-    area: 'Computación',
-    color: Color(0xFF00897B),
-    escena: EscenaProfesion.datos,
-    descripcion: 'Usa la computación para guardar, analizar y mostrar grandes cantidades de datos científicos.',
-    queHace: ['Organiza datos de experimentos.', 'Crea gráficas y mapas interactivos.', 'Programa herramientas para científicas y científicos.'],
-    herramientas: [('💻', 'Computadora'), ('📊', 'Gráficas'), ('🗄️', 'Bases de datos'), ('🛰️', 'Datos de satélite')],
-    dondeTrabaja: [('🧫', 'Centros de investigación'), ('🏫', 'Universidades'), ('🏢', 'Empresas de datos')],
-    dia: [
-      ('9:00', '🗄️', 'Ordena datos del clima de muchos años.'),
-      ('11:00', '💻', 'Programa un análisis.'),
-      ('14:00', '📊', 'Hace una gráfica que muestra el cambio.'),
-      ('17:00', '🗣️', 'Explica los resultados a un equipo de ciencia.')
-    ],
-    mundos: ['Programación', 'Inteligencia Artificial'],
-    reto: (
-      '¿Para qué sirve una gráfica?',
-      ['Para ver datos de forma fácil', 'Para pintar', 'Para jugar'],
-      0,
-      'Las gráficas convierten muchos números en una imagen fácil de entender.'
-    ),
-    dato: 'Los telescopios modernos producen tantos datos que se necesitan computadoras para revisarlos.',
+    dato: 'Gracias a la física cuántica existen los láseres, los celulares y los paneles solares.',
   ),
   ProfesionInfo(
     nombre: 'Nanotecnología',
@@ -787,9 +450,165 @@ const profesiones = [
     dato: 'Las alas de algunas mariposas brillan por estructuras de tamaño nano.',
   ),
   ProfesionInfo(
+    nombre: 'Ingeniería Aeroespacial',
+    emoji: '🚀',
+    area: 'Física',
+    color: Color(0xFF1E88E5),
+    escena: EscenaProfesion.espacio,
+    descripcion: 'Diseña aviones, satélites, cohetes y naves espaciales.',
+    queHace: ['Diseña la forma de aviones y cohetes.', 'Calcula cómo vuelan y cómo llegan al espacio.', 'Construye y prueba satélites.'],
+    herramientas: [('🚀', 'Cohetes'), ('🛰️', 'Satélites'), ('🌬️', 'Túnel de viento'), ('💻', 'Simulaciones')],
+    dondeTrabaja: [('✈️', 'Industria aeronáutica'), ('🛰️', 'Agencias espaciales'), ('🏫', 'Universidades')],
+    dia: [
+      ('8:00', '🌬️', 'Prueba un ala en el túnel de viento.'),
+      ('11:00', '💻', 'Simula el despegue de un cohete.'),
+      ('14:00', '🛰️', 'Revisa las piezas de un satélite.'),
+      ('17:00', '📡', 'Recibe datos de un satélite en órbita.')
+    ],
+    mundos: ['Física'],
+    reto: (
+      '¿Qué necesita un cohete para salir de la Tierra?',
+      ['Mucha fuerza para vencer la gravedad', 'Alas grandes', 'Ruedas'],
+      0,
+      'El cohete empuja gases hacia abajo con mucha fuerza para subir.'
+    ),
+    dato: 'Hay satélites mexicanos en órbita que ayudan en las comunicaciones.',
+  ),
+  // ---------------- Electrónica ----------------
+  ProfesionInfo(
+    nombre: 'Ingeniería Electrónica',
+    emoji: '💡',
+    area: 'Electrónica',
+    color: Color(0xFFEF6C00),
+    escena: EscenaProfesion.taller,
+    descripcion: 'Diseña circuitos y aparatos electrónicos: celulares, sensores, luces y sistemas de control.',
+    queHace: ['Diseña circuitos electrónicos.', 'Prueba y repara aparatos.', 'Crea sensores para casas y ciudades inteligentes.'],
+    herramientas: [('🔌', 'Protoboard'), ('📟', 'Multímetro'), ('🔥', 'Cautín'), ('💻', 'Simulador de circuitos')],
+    dondeTrabaja: [('🏭', 'Fábricas de electrónicos'), ('🏢', 'Empresas de tecnología'), ('⚡', 'Compañías de energía')],
+    dia: [
+      ('9:00', '💻', 'Simula un circuito en la computadora.'),
+      ('11:00', '🔌', 'Lo arma en una protoboard.'),
+      ('14:00', '📟', 'Mide el voltaje con el multímetro.'),
+      ('17:00', '💡', 'Celebra que el LED encendió.')
+    ],
+    mundos: ['Electrónica'],
+    reto: (
+      '¿Qué protege a un LED de quemarse?',
+      ['Una resistencia', 'Más pilas', 'Un cable más largo'],
+      0,
+      'La resistencia frena la corriente para proteger al LED.'
+    ),
+    dato: 'Un celular tiene miles de millones de transistores diminutos.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería Eléctrica',
+    emoji: '🔌',
+    area: 'Electrónica',
+    color: Color(0xFFF9A825),
+    escena: EscenaProfesion.energia,
+    descripcion: 'Diseña cómo se produce y cómo llega la electricidad a las casas, escuelas y fábricas, de forma segura.',
+    queHace: [
+      'Planea las redes de cables que llevan la luz a las comunidades.',
+      'Instala paneles solares y generadores.',
+      'Revisa que las instalaciones sean seguras.'
+    ],
+    herramientas: [('🔌', 'Multímetro'), ('🪛', 'Desarmador aislado'), ('☀️', 'Paneles solares'), ('⛑️', 'Casco')],
+    dondeTrabaja: [('⚡', 'Centrales eléctricas'), ('🏘️', 'Comunidades'), ('🏭', 'Fábricas')],
+    dia: [
+      ('8:00', '⛑️', 'Se pone casco y guantes aislantes.'),
+      ('10:00', '🔌', 'Mide el voltaje de una instalación.'),
+      ('13:00', '☀️', 'Instala paneles solares en una escuela.'),
+      ('16:00', '📋', 'Dibuja el plano eléctrico de una casa.')
+    ],
+    mundos: ['Electrónica', 'Física'],
+    reto: (
+      '¿Qué usa la ingeniería eléctrica para trabajar con cables sin peligro?',
+      ['Guantes y herramientas aisladas', 'Las manos mojadas', 'Herramientas de metal sin protección'],
+      0,
+      'Los materiales aislantes no dejan pasar la electricidad.'
+    ),
+    dato: 'La electricidad viaja por los cables casi a la velocidad de la luz.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería Mecatrónica',
+    emoji: '🤖',
+    area: 'Electrónica',
+    color: Color(0xFFEF6C00),
+    escena: EscenaProfesion.taller,
+    descripcion: 'Une la mecánica, la electrónica y la programación para crear robots y máquinas inteligentes.',
+    queHace: ['Diseña y programa robots.', 'Automatiza máquinas en fábricas.', 'Crea prototipos con sensores y motores.'],
+    herramientas: [('🤖', 'Robots'), ('🔌', 'Sensores'), ('⚙️', 'Motores'), ('💻', 'Programación')],
+    dondeTrabaja: [('🏭', 'Fábricas automatizadas'), ('🚗', 'Industria automotriz'), ('🏥', 'Robótica médica')],
+    dia: [
+      ('8:00', '🔧', 'Arma el brazo de un robot.'),
+      ('10:00', '🔌', 'Conecta los sensores.'),
+      ('13:00', '💻', 'Programa sus movimientos.'),
+      ('16:00', '🤖', 'Prueba que el robot tome objetos.')
+    ],
+    mundos: ['Electrónica', 'Programación'],
+    reto: (
+      '¿Qué necesita un robot para saber que hay un obstáculo?',
+      ['Un sensor', 'Una pintura', 'Un adorno'],
+      0,
+      'Los sensores son los “sentidos” del robot.'
+    ),
+    dato: 'Algunos robots ayudan a hacer cirugías con mucha precisión.',
+  ),
+  ProfesionInfo(
+    nombre: 'Robótica',
+    emoji: '🤖',
+    area: 'Electrónica',
+    color: Color(0xFFFFB300),
+    escena: EscenaProfesion.taller,
+    descripcion: 'Diseña, construye y programa robots que ayudan a las personas: en fábricas, en hospitales, en el campo o explorando otros planetas.',
+    queHace: ['Arma robots con motores, sensores y circuitos.', 'Los programa para que sigan instrucciones.', 'Prueba que se muevan de forma segura.'],
+    herramientas: [('🔧', 'Llaves y desarmadores'), ('⚙️', 'Motores'), ('📡', 'Sensores'), ('💻', 'Computadora')],
+    dondeTrabaja: [('🏭', 'Fábricas'), ('🧪', 'Laboratorios'), ('🛰️', 'Agencias espaciales')],
+    dia: [
+      ('9:00', '🔧', 'Arma el brazo de un robot.'),
+      ('11:00', '📡', 'Le pone un sensor para que vea obstáculos.'),
+      ('14:00', '💻', 'Programa sus movimientos.'),
+      ('16:00', '🏁', 'Lo pone a prueba en una pista.')
+    ],
+    mundos: ['Electrónica', 'Programación'],
+    reto: (
+      '¿Qué necesita un robot para no chocar con una pared?',
+      ['Un sensor que detecte obstáculos', 'Un sombrero', 'Más pintura'],
+      0,
+      'Los sensores son como los sentidos del robot.'
+    ),
+    dato: 'Hay robots que exploran Marte y otros que ayudan a los médicos en las cirugías.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería en Telecomunicaciones',
+    emoji: '📡',
+    area: 'Electrónica',
+    color: Color(0xFF00897B),
+    escena: EscenaProfesion.red,
+    descripcion: 'Diseña las redes que nos comunican: internet, telefonía, radio, televisión y satélites.',
+    queHace: ['Instala antenas y fibra óptica.', 'Diseña redes de internet.', 'Mejora la señal de celulares y radios.'],
+    herramientas: [('📡', 'Antenas'), ('🛰️', 'Satélites'), ('🔦', 'Fibra óptica'), ('📟', 'Analizador de señales')],
+    dondeTrabaja: [('📶', 'Compañías de telefonía'), ('📺', 'Radio y televisión'), ('🛰️', 'Centros satelitales')],
+    dia: [
+      ('8:00', '📡', 'Sube a revisar una antena.'),
+      ('10:00', '📟', 'Mide la fuerza de la señal.'),
+      ('13:00', '🔦', 'Conecta fibra óptica.'),
+      ('16:00', '🌐', 'Lleva internet a una comunidad.')
+    ],
+    mundos: ['Electrónica', 'Programación'],
+    reto: (
+      '¿Cómo viaja internet por la fibra óptica?',
+      ['Como pulsos de luz', 'Como agua', 'Como sonido'],
+      0,
+      'La fibra óptica lleva la información en forma de luz.'
+    ),
+    dato: 'Por cables bajo el mar viaja casi todo el internet entre continentes.',
+  ),
+  // ---------------- Inteligencia Artificial ----------------
+  ProfesionInfo(
     nombre: 'Inteligencia artificial',
     emoji: '🧠',
-    area: 'Computación',
+    area: 'Inteligencia Artificial',
     color: Color(0xFF00897B),
     escena: EscenaProfesion.ia,
     descripcion: 'Crea programas que aprenden de datos para reconocer imágenes, entender la voz o ayudar a decidir.',
@@ -812,28 +631,242 @@ const profesiones = [
     dato: 'Algunas IA ayudan a encontrar enfermedades en imágenes médicas.',
   ),
   ProfesionInfo(
-    nombre: 'Ingeniería de telecomunicaciones',
-    emoji: '📡',
-    area: 'Computación',
-    color: Color(0xFF00897B),
-    escena: EscenaProfesion.red,
-    descripcion: 'Diseña las redes que nos comunican: internet, telefonía, radio, televisión y satélites.',
-    queHace: ['Instala antenas y fibra óptica.', 'Diseña redes de internet.', 'Mejora la señal de celulares y radios.'],
-    herramientas: [('📡', 'Antenas'), ('🛰️', 'Satélites'), ('🔦', 'Fibra óptica'), ('📟', 'Analizador de señales')],
-    dondeTrabaja: [('📶', 'Compañías de telefonía'), ('📺', 'Radio y televisión'), ('🛰️', 'Centros satelitales')],
+    nombre: 'Ciencia de datos',
+    emoji: '📊',
+    area: 'Inteligencia Artificial',
+    color: Color(0xFFEC407A),
+    escena: EscenaProfesion.datos,
+    descripcion:
+        'Junta y analiza muchísima información para descubrir patrones y ayudar a tomar buenas decisiones, por ejemplo, cuándo va a llover o qué medicina funciona mejor.',
+    queHace: ['Reúne datos de encuestas, sensores o internet.', 'Hace gráficas para encontrar patrones.', 'Entrena modelos que predicen lo que puede pasar.'],
+    herramientas: [('💻', 'Computadora'), ('📊', 'Gráficas'), ('🗄️', 'Bases de datos'), ('🧮', 'Estadística')],
+    dondeTrabaja: [('🏢', 'Empresas'), ('🏥', 'Hospitales'), ('🏛️', 'Gobierno')],
     dia: [
-      ('8:00', '📡', 'Sube a revisar una antena.'),
-      ('10:00', '📟', 'Mide la fuerza de la señal.'),
-      ('13:00', '🔦', 'Conecta fibra óptica.'),
-      ('16:00', '🌐', 'Lleva internet a una comunidad.')
+      ('9:00', '🗄️', 'Junta los datos del clima de la semana.'),
+      ('11:00', '🧹', 'Limpia los datos que tienen errores.'),
+      ('14:00', '📊', 'Hace gráficas para ver los patrones.'),
+      ('16:00', '🗣️', 'Explica a su equipo lo que descubrió.')
     ],
-    mundos: ['Electrónica', 'Programación'],
+    mundos: ['Inteligencia Artificial', 'Programación'],
     reto: (
-      '¿Cómo viaja internet por la fibra óptica?',
-      ['Como pulsos de luz', 'Como agua', 'Como sonido'],
+      'Con los datos de lluvia de muchos años, ¿qué se puede hacer?',
+      ['Predecir cuándo conviene sembrar', 'Hacer que llueva', 'Borrar las nubes'],
       0,
-      'La fibra óptica lleva la información en forma de luz.'
+      'Los datos ayudan a encontrar patrones y tomar mejores decisiones.'
     ),
-    dato: 'Por cables bajo el mar viaja casi todo el internet entre continentes.',
+    dato: 'Cada día el mundo produce tantos datos que llenarían millones de computadoras.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería en Sistemas Inteligentes',
+    emoji: '🧠',
+    area: 'Inteligencia Artificial',
+    color: Color(0xFFD81B60),
+    escena: EscenaProfesion.ia,
+    descripcion: 'Crea máquinas y programas que pueden tomar decisiones por sí mismos, como un invernadero que riega solo o un auto que se estaciona solo.',
+    queHace: [
+      'Combina sensores, circuitos y programas que aprenden.',
+      'Diseña sistemas que deciden qué hacer según lo que detectan.',
+      'Prueba que esas decisiones sean seguras.'
+    ],
+    herramientas: [('📡', 'Sensores'), ('🔌', 'Tarjetas electrónicas'), ('💻', 'Computadora'), ('🧠', 'Modelos de IA')],
+    dondeTrabaja: [('🏭', 'Fábricas'), ('🌾', 'Campo'), ('🏢', 'Empresas de tecnología')],
+    dia: [
+      ('9:00', '📡', 'Coloca sensores de humedad en un invernadero.'),
+      ('11:00', '💻', 'Programa cuándo se debe regar.'),
+      ('14:00', '🧠', 'Entrena al sistema con datos de varios días.'),
+      ('16:00', '✅', 'Revisa que las plantas reciban agua a tiempo.')
+    ],
+    mundos: ['Inteligencia Artificial', 'Electrónica'],
+    reto: (
+      'Un invernadero inteligente nota que la tierra está seca. ¿Qué hace?',
+      ['Riega las plantas', 'Apaga la luz', 'Toca música'],
+      0,
+      'El sistema usa lo que detecta para decidir qué hacer.'
+    ),
+    dato: 'Las lavadoras y los refrigeradores modernos ya usan pequeños sistemas inteligentes.',
+  ),
+  ProfesionInfo(
+    nombre: 'Computación Biomédica',
+    emoji: '🧬',
+    area: 'Inteligencia Artificial',
+    color: Color(0xFFAD1457),
+    escena: EscenaProfesion.adn,
+    descripcion: 'Usa computadoras e inteligencia artificial para estudiar el cuerpo humano, el ADN y las enfermedades, y ayudar a encontrar curas.',
+    queHace: [
+      'Analiza el ADN con programas de computadora.',
+      'Entrena a la IA para reconocer enfermedades en radiografías.',
+      'Simula cómo funcionaría una medicina nueva.'
+    ],
+    herramientas: [('💻', 'Computadora'), ('🧬', 'Datos de ADN'), ('🩻', 'Radiografías'), ('🧠', 'Modelos de IA')],
+    dondeTrabaja: [('🏥', 'Hospitales'), ('🏫', 'Universidades'), ('🧪', 'Laboratorios')],
+    dia: [
+      ('9:00', '🧬', 'Recibe los datos de ADN de un estudio.'),
+      ('11:00', '💻', 'Escribe un programa para compararlos.'),
+      ('14:00', '🩻', 'Revisa con la IA radiografías de pulmones.'),
+      ('16:00', '👩‍⚕️', 'Comparte los resultados con el equipo médico.')
+    ],
+    mundos: ['Inteligencia Artificial', 'Biología'],
+    reto: (
+      '¿Cómo ayuda la IA a los médicos?',
+      ['Encuentra señales de enfermedad en imágenes', 'Opera sola sin médicos', 'Receta dulces'],
+      0,
+      'La IA ayuda, pero las decisiones las toma el equipo médico.'
+    ),
+    dato: 'El ADN de una sola célula, estirado, ¡mediría casi 2 metros!',
+  ),
+  ProfesionInfo(
+    nombre: 'Ciencias de la Computación',
+    emoji: '🧮',
+    area: 'Inteligencia Artificial',
+    color: Color(0xFF00897B),
+    escena: EscenaProfesion.computadora,
+    descripcion: 'Estudia cómo resolver problemas con algoritmos y cómo funcionan los programas por dentro.',
+    queHace: ['Inventa algoritmos rápidos.', 'Estudia qué problemas pueden resolver las computadoras.', 'Crea nuevos lenguajes y herramientas.'],
+    herramientas: [('🧮', 'Matemáticas'), ('💻', 'Computadora'), ('📝', 'Pizarrón'), ('🧩', 'Algoritmos')],
+    dondeTrabaja: [('🏫', 'Universidades'), ('🏢', 'Empresas de tecnología'), ('🧫', 'Centros de investigación')],
+    dia: [
+      ('9:00', '📝', 'Dibuja un algoritmo en el pizarrón.'),
+      ('11:00', '💻', 'Lo programa y lo prueba.'),
+      ('14:00', '⏱️', 'Mide qué tan rápido funciona.'),
+      ('17:00', '👩‍🏫', 'Enseña una clase de programación.')
+    ],
+    mundos: ['Programación', 'Inteligencia Artificial'],
+    reto: (
+      '¿Qué es un algoritmo?',
+      ['Una lista de pasos para resolver algo', 'Un tipo de computadora', 'Un videojuego'],
+      0,
+      'Las recetas de cocina también son algoritmos.'
+    ),
+    dato: 'El primer algoritmo para una máquina lo escribió Ada Lovelace hace casi 200 años.',
+  ),
+  // ---------------- Programación ----------------
+  ProfesionInfo(
+    nombre: 'Ingeniería de software',
+    emoji: '📱',
+    area: 'Programación',
+    color: Color(0xFF00897B),
+    escena: EscenaProfesion.computadora,
+    descripcion: 'Crea aplicaciones, páginas web y videojuegos que usamos todos los días.',
+    queHace: ['Programa apps y páginas web.', 'Busca y corrige errores (bugs).', 'Trabaja en equipo para crear videojuegos.'],
+    herramientas: [('💻', 'Computadora'), ('📱', 'Celular de pruebas'), ('🐞', 'Depurador'), ('🎨', 'Diseño')],
+    dondeTrabaja: [('🏢', 'Empresas de software'), ('🏡', 'Desde casa'), ('🎮', 'Estudios de videojuegos')],
+    dia: [
+      ('9:00', '☕', 'Se reúne con su equipo para planear el día.'),
+      ('10:00', '💻', 'Programa una nueva pantalla de la app.'),
+      ('14:00', '🐞', 'Encuentra y corrige un bug.'),
+      ('17:00', '📱', 'Prueba la app en un celular.')
+    ],
+    mundos: ['Programación'],
+    reto: (
+      'Tu app tiene un error. ¿Qué haces?',
+      ['Revisar el código paso a paso', 'Tirar la computadora', 'Ignorarlo'],
+      0,
+      'Depurar es revisar con calma hasta encontrar el error.'
+    ),
+    dato: 'Algunos videojuegos tienen millones de líneas de código.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería en Sistemas Computacionales',
+    emoji: '🗄️',
+    area: 'Programación',
+    color: Color(0xFF00897B),
+    escena: EscenaProfesion.computadora,
+    descripcion: 'Organiza y conecta los sistemas informáticos de escuelas, hospitales y empresas para que funcionen bien y seguros.',
+    queHace: ['Diseña sistemas para guardar y ordenar información.', 'Conecta computadoras en redes.', 'Protege los datos de ataques.'],
+    herramientas: [('💻', 'Computadora'), ('🗄️', 'Servidores'), ('🔒', 'Seguridad'), ('🌐', 'Redes')],
+    dondeTrabaja: [('🏢', 'Empresas'), ('🏥', 'Hospitales'), ('🏦', 'Bancos')],
+    dia: [
+      ('8:00', '🗄️', 'Revisa que los servidores funcionen.'),
+      ('10:00', '🔒', 'Actualiza la seguridad del sistema.'),
+      ('13:00', '💻', 'Diseña la base de datos de una escuela.'),
+      ('16:00', '🤝', 'Explica el sistema a quienes lo usarán.')
+    ],
+    mundos: ['Programación'],
+    reto: (
+      '¿Qué es una contraseña segura?',
+      ['Una larga, con letras, números y símbolos', 'Tu nombre', '1234'],
+      0,
+      'Las contraseñas largas y variadas son más difíciles de adivinar.'
+    ),
+    dato: 'Cada día se envían miles de millones de correos electrónicos en el mundo.',
+  ),
+  ProfesionInfo(
+    nombre: 'Informática',
+    emoji: '🖥️',
+    area: 'Programación',
+    color: Color(0xFF00897B),
+    escena: EscenaProfesion.computadora,
+    descripcion: 'Organiza y cuida la información y las computadoras de escuelas, hospitales y empresas, y crea programas que facilitan el trabajo.',
+    queHace: [
+      'Instala y arregla computadoras y redes.',
+      'Crea sistemas para guardar información, como calificaciones.',
+      'Enseña a las personas a usar la tecnología.'
+    ],
+    herramientas: [('🖥️', 'Computadora'), ('🌐', 'Red de internet'), ('🗄️', 'Base de datos'), ('🪛', 'Herramientas')],
+    dondeTrabaja: [('🏫', 'Escuelas'), ('🏥', 'Hospitales'), ('🏢', 'Oficinas')],
+    dia: [
+      ('8:00', '🪛', 'Arregla una computadora de la escuela.'),
+      ('10:00', '🌐', 'Revisa que funcione el internet.'),
+      ('13:00', '🗄️', 'Crea un sistema para guardar las calificaciones.'),
+      ('16:00', '👩‍🏫', 'Enseña a los maestros a usarlo.')
+    ],
+    mundos: ['Programación'],
+    reto: (
+      'Una escuela pierde sus archivos porque se descompuso la computadora. ¿Qué se pudo hacer?',
+      ['Guardar una copia de seguridad', 'Apagar la luz', 'Comprar más sillas'],
+      0,
+      'Las copias de seguridad protegen la información.'
+    ),
+    dato: 'La palabra «informática» viene de juntar «información» y «automática».',
+  ),
+  ProfesionInfo(
+    nombre: 'Ciberseguridad',
+    emoji: '🔐',
+    area: 'Programación',
+    color: Color(0xFF00695C),
+    escena: EscenaProfesion.red,
+    descripcion: 'Protege las computadoras, los celulares y la información de las personas contra ataques, robos y engaños en internet.',
+    queHace: ['Busca huecos de seguridad en los programas.', 'Crea contraseñas y candados digitales.', 'Enseña a las personas a cuidarse en internet.'],
+    herramientas: [('🔐', 'Cifrado'), ('🛡️', 'Antivirus'), ('💻', 'Computadora'), ('🔍', 'Monitoreo')],
+    dondeTrabaja: [('🏦', 'Bancos'), ('🏢', 'Empresas'), ('🏛️', 'Gobierno')],
+    dia: [
+      ('9:00', '🔍', 'Revisa si alguien intentó entrar sin permiso.'),
+      ('11:00', '🔐', 'Cambia los candados digitales de un sistema.'),
+      ('14:00', '🛡️', 'Actualiza el antivirus.'),
+      ('16:00', '👧', 'Da una plática sobre contraseñas seguras.')
+    ],
+    mundos: ['Programación'],
+    reto: (
+      '¿Cuál es la contraseña más segura?',
+      ['Una frase larga con números y símbolos', '1234', 'Tu nombre'],
+      0,
+      'Las contraseñas largas y variadas son más difíciles de adivinar.'
+    ),
+    dato: 'Nunca compartas tus contraseñas, ni siquiera con tus amigos.',
+  ),
+  ProfesionInfo(
+    nombre: 'Ingeniería en Desarrollo de Videojuegos',
+    emoji: '🎮',
+    area: 'Programación',
+    color: Color(0xFF26A69A),
+    escena: EscenaProfesion.computadora,
+    descripcion: 'Crea videojuegos: inventa la historia, diseña los personajes y niveles, y los programa para que se puedan jugar.',
+    queHace: ['Programa cómo se mueven y saltan los personajes.', 'Diseña niveles con retos divertidos.', 'Prueba el juego y corrige errores.'],
+    herramientas: [('💻', 'Computadora'), ('🎮', 'Control'), ('🎨', 'Tableta de dibujo'), ('🎧', 'Audífonos')],
+    dondeTrabaja: [('🎮', 'Estudios de videojuegos'), ('🏠', 'Desde casa'), ('🏫', 'Escuelas de juegos educativos')],
+    dia: [
+      ('10:00', '🎨', 'Dibuja al personaje principal.'),
+      ('12:00', '💻', 'Programa que el personaje pueda saltar.'),
+      ('15:00', '🎮', 'Juega el nivel para encontrar errores.'),
+      ('17:00', '🎧', 'Agrega la música y los sonidos.')
+    ],
+    mundos: ['Programación', 'Inteligencia Artificial'],
+    reto: (
+      'En tu juego el personaje atraviesa las paredes. ¿Qué es eso?',
+      ['Un error o bug que hay que corregir', 'Una nueva regla', 'Magia'],
+      0,
+      'Probar el juego ayuda a encontrar y corregir errores.'
+    ),
+    dato: 'Hay videojuegos que se usan para enseñar ciencia y matemáticas, ¡como esta plataforma!',
   ),
 ];

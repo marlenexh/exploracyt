@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../biology/tema1/comunes.dart' show Reloj;
 import '../biology/temas/motor.dart' show dibujarEmoji;
 import 'profesiones_datos.dart';
+import 'zati_uniforme.dart';
 
 /// Imagen animada de una profesión: una pequeña escena de su lugar de
 /// trabajo que se mueve (en lugar de una tarjeta fija).
@@ -16,29 +17,17 @@ class EscenaAnimadaProfesion extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClipRRect(
         borderRadius: BorderRadius.circular(radio),
-        child: Reloj(builder: (_, t) => CustomPaint(size: Size.infinite, painter: PintorEscenaProfesion(profesion, t))),
+        child: Stack(fit: StackFit.expand, children: [
+          Reloj(builder: (_, t) => CustomPaint(size: Size.infinite, painter: PintorEscenaProfesion(profesion, t))),
+          // Zati con el uniforme de la profesión
+          FractionallySizedBox(
+            alignment: const Alignment(-0.92, 1.15),
+            heightFactor: 0.7,
+            child: ZatiUniforme(uniforme: uniformeDe(profesion.escena), color: profesion.color),
+          ),
+        ]),
       );
 }
-
-/// Persona (sin indicar si es hombre o mujer) de cada escena.
-const _personas = {
-  EscenaProfesion.naturaleza: '🧑‍🌾',
-  EscenaProfesion.adn: '🧑‍🔬',
-  EscenaProfesion.salud: '🧑‍⚕️',
-  EscenaProfesion.laboratorio: '🧑‍🔬',
-  EscenaProfesion.comida: '🧑‍🍳',
-  EscenaProfesion.atomos: '🧑‍🔬',
-  EscenaProfesion.cerebro: '🧑‍⚕️',
-  EscenaProfesion.computadora: '🧑‍💻',
-  EscenaProfesion.taller: '🧑‍🔧',
-  EscenaProfesion.fabrica: '🧑‍🏭',
-  EscenaProfesion.construccion: '👷',
-  EscenaProfesion.espacio: '🧑‍🚀',
-  EscenaProfesion.energia: '🧑‍🔧',
-  EscenaProfesion.datos: '🧑‍💻',
-  EscenaProfesion.ia: '🧑‍💻',
-  EscenaProfesion.red: '🧑‍🔧',
-};
 
 class PintorEscenaProfesion extends CustomPainter {
   PintorEscenaProfesion(this.p, this.t);
@@ -283,7 +272,6 @@ class PintorEscenaProfesion extends CustomPainter {
     }
     // La herramienta principal flota arriba a la izquierda y la persona trabaja abajo
     dibujarEmoji(c, p.emoji, Offset(w * 0.16, h * 0.2 + math.sin(t * 2) * u * 0.02), u * 0.16);
-    dibujarEmoji(c, _personas[p.escena]!, Offset(w * 0.2, h * 0.72 + math.sin(t * 3) * u * 0.008), u * 0.34);
   }
 
   @override
