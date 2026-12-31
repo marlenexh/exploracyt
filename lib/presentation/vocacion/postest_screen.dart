@@ -203,7 +203,7 @@ class PostestScreenState extends State<PostestScreen> {
             textAlign: TextAlign.center, style: TextStyle(fontFamily: 'LilitaOne', fontSize: 30, color: Color(0xFF5E35B1))),
         const SizedBox(height: 8),
         const Text(
-          '¡Llegaste a la última misión! «Esta plataforma» es Explora Ciencia y Tecnología: '
+          '¡Llegaste a la última misión! Esta plataforma se llama Explora Ciencia y Tecnología, '
           'donde viajaste conmigo por el observatorio, el taller de profesiones y el museo.',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF3B1F6E), height: 1.3),
