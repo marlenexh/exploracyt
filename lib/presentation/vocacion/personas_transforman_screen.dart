@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../biology/tema1/comunes.dart' show Reloj;
 import 'creditos_retratos.dart';
 import 'museo_vistas.dart';
+import 'museo3d/museo3d.dart';
 import 'personajes_datos.dart';
 
 const _claveVisitadas = 'personas_visitadas';
@@ -31,6 +32,9 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
 
   /// 'entrada', 'vestibulo' o 'sala0'…'sala4'.
   late String vista = widget.vistaInicial;
+
+  /// Caminar por el museo en 3D (si el dispositivo puede) o recorrerlo con fotos.
+  late bool modo3d = museo3dDisponible();
 
   /// Nombre de la sala que se recorre (null en la entrada y el vestíbulo).
   String? get sala => vista.startsWith('sala') ? salasMuseo[int.parse(vista.substring(4))].$1 : null;
@@ -94,6 +98,28 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
     _cargar();
   }
 
+  /// Lo que avisa el museo 3D: la sala donde va o el cuadro que se tocó.
+  void _alMensaje3d(Map<String, dynamic> m) {
+    switch (m['tipo']) {
+      case 'sala':
+        final i = (m['indice'] as num).toInt();
+        ir(i == -2
+            ? 'entrada'
+            : i == -1
+                ? 'vestibulo'
+                : 'sala$i');
+      case 'persona':
+        final p = _persona('${m['id']}');
+        if (p != null) abrir(p);
+      case 'error':
+        if (!mounted) return;
+        setState(() => modo3d = false);
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('El museo 3D no abrió en este dispositivo. Seguimos con las fotos.')));
+    }
+  }
+
+  void cambiarModo() => setState(() => modo3d = !modo3d);
+
   PersonajeInfo? _persona(String archivo) {
     for (final p in personajes) {
       if (archivoRetrato(p.nombre) == archivo) return p;
@@ -129,10 +155,18 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF1B1430),
       body: Stack(fit: StackFit.expand, children: [
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 450),
-          child: KeyedSubtree(key: ValueKey(vista), child: _escena()),
-        ),
+        if (modo3d)
+          Museo3D(
+            key: const ValueKey('museo3d'),
+            alMensaje: _alMensaje3d,
+            visitados: (visitadas.map(archivoRetrato).toList()..sort()),
+            sala: _indiceSala >= 0 ? _indiceSala : null,
+          )
+        else
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 450),
+            child: KeyedSubtree(key: ValueKey(vista), child: _escena()),
+          ),
         SafeArea(
           child: Column(children: [
             Padding(
@@ -146,6 +180,17 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
                 ),
                 const SizedBox(width: 8),
                 Expanded(child: Align(alignment: Alignment.centerLeft, child: _letrero(s, vistos, cuadros.length))),
+                if (museo3dDisponible()) ...[
+                  Tooltip(
+                    message: modo3d ? 'Ver el museo en fotos' : 'Caminar por el museo en 3D',
+                    child: IconButton.filled(
+                      style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
+                      onPressed: cambiarModo,
+                      icon: Icon(modo3d ? Icons.photo_library_rounded : Icons.view_in_ar_rounded),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 _boleto(),
                 const SizedBox(width: 8),
                 Tooltip(
@@ -166,17 +211,18 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
               ]),
             ),
             const Spacer(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                if (_indiceSala >= 0) _boton(Icons.chevron_left_rounded, _indiceSala == 0 ? 'Vestíbulo' : 'Sala anterior', () => caminar(-1)),
-                const SizedBox(width: 8),
-                Expanded(child: _globoAyuda(angosta)),
-                const SizedBox(width: 8),
-                if (_indiceSala >= 0 && _indiceSala < salasMuseo.length - 1) _boton(Icons.chevron_right_rounded, 'Sala siguiente', () => caminar(1)),
-                if (_indiceSala == salasMuseo.length - 1) _boton(Icons.home_rounded, 'Regresar a la entrada', () => ir('vestibulo')),
-              ]),
-            ),
+            if (!modo3d)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  if (_indiceSala >= 0) _boton(Icons.chevron_left_rounded, _indiceSala == 0 ? 'Vestíbulo' : 'Sala anterior', () => caminar(-1)),
+                  const SizedBox(width: 8),
+                  Expanded(child: _globoAyuda(angosta)),
+                  const SizedBox(width: 8),
+                  if (_indiceSala >= 0 && _indiceSala < salasMuseo.length - 1) _boton(Icons.chevron_right_rounded, 'Sala siguiente', () => caminar(1)),
+                  if (_indiceSala == salasMuseo.length - 1) _boton(Icons.home_rounded, 'Regresar a la entrada', () => ir('vestibulo')),
+                ]),
+              ),
           ]),
         ),
       ]),
