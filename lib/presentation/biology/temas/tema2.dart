@@ -1,3 +1,4 @@
+import '../../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../fondos_bio.dart';
@@ -20,6 +21,7 @@ const _ci = Color(0xFF00897B);
 
 final tema2 = TemaBio(
   numero: 2,
+  fuente: fuentesBio[2],
   titulo: 'El mundo de las células',
   saludo:
       'Todos los seres vivos están hechos de pedacitos tan pequeños que no los vemos a simple vista: las células. ¡Vamos a descubrir qué son, cómo son y por qué son tan importantes!',

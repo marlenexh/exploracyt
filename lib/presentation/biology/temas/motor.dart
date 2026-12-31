@@ -1,3 +1,5 @@
+import '../../../data/fuentes_libros.dart';
+import '../../ciencia/credito_fuente.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -78,6 +80,7 @@ class TemaBio {
     this.videos = const {},
     this.mundo = 'bio',
     this.estilo,
+    this.fuente,
   }) {
     // Los videos son complementarios: si una misión no tiene enlace en
     // lib/data/enlaces_videos.dart, su paso de video no se muestra.
@@ -89,6 +92,9 @@ class TemaBio {
     }
   }
   final int numero;
+
+  /// Libro de donde viene la información (línea al pie de la presentación).
+  final FuenteTema? fuente;
 
   /// Id del mundo en la app ('bio', 'ele', …).
   final String mundo;
@@ -302,6 +308,7 @@ class PantallaIntroBio extends StatelessWidget {
             ),
           ),
         ),
+        if (tema.fuente != null) Positioned(left: 0, right: 0, top: 458, child: Center(child: CreditoFuente(fuente: tema.fuente!))),
         const _BotonSalirTema(),
       ],
     );

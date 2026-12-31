@@ -1,3 +1,4 @@
+import '../../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../fondos_bio.dart';
@@ -21,6 +22,7 @@ const _ci = Color(0xFF2E7D32);
 
 final tema5 = TemaBio(
   numero: 5,
+  fuente: fuentesBio[5],
   titulo: 'Biodiversidad y medio ambiente',
   saludo:
       'México es uno de los países con más seres vivos diferentes del mundo. ¡Vamos a descubrir la biodiversidad, lo que la naturaleza hace por nosotros y cómo cuidarla!',
@@ -57,20 +59,27 @@ final tema5 = TemaBio(
                   titulo: '¿Qué es la biodiversidad?',
                   color: _c1,
                   textoZati:
-                      'La biodiversidad es la cantidad y variedad de ecosistemas y de seres vivos: animales, plantas, hongos y bacterias. Toca cada tarjeta.',
+                      'La biodiversidad es la variedad de seres vivos que hay en un lugar: animales, plantas, hongos, bacterias y protozoarios, junto con los ecosistemas donde viven. Un ecosistema tiene seres vivos y cosas sin vida, como agua, aire, rocas y suelo, en equilibrio. Toca cada tarjeta.',
                   grupos: const [
                     GrupoTarjetas('Variedad de ecosistemas', _c1, Icons.public_rounded, [
                       TarjetaInfo(Icons.park_rounded, 'Selva', 'Caliente y húmeda: la que tiene más especies.'),
                       TarjetaInfo(Icons.forest_rounded, 'Bosque', 'Pinos y encinos en las montañas.'),
                       TarjetaInfo(Icons.wb_sunny_rounded, 'Desierto', 'Seco, con cactus y animales que aguantan el calor.'),
+                      TarjetaInfo(Icons.grass_rounded, 'Matorral', 'Plantas bajitas en lugares secos donde llueve poco.'),
                       TarjetaInfo(Icons.waves_rounded, 'Mar y arrecifes', 'Corales, peces de colores y tortugas.'),
                       TarjetaInfo(Icons.water_rounded, 'Manglares', 'Árboles en la costa que protegen de los huracanes.'),
                     ]),
                     GrupoTarjetas('Variedad de seres vivos', Color(0xFF7E57C2), Icons.diversity_3_rounded, [
                       TarjetaInfo(Icons.pets_rounded, 'Animales', 'Desde insectos hasta ballenas.'),
                       TarjetaInfo(Icons.local_florist_rounded, 'Plantas', 'Árboles, hierbas, cactus y algas verdes.'),
-                      TarjetaInfo(Icons.grass_rounded, 'Hongos', 'Champiñones, levaduras y mohos.'),
-                      TarjetaInfo(Icons.bubble_chart_rounded, 'Bacterias', 'Diminutas: viven en el suelo, el agua y hasta en ti.'),
+                      TarjetaInfo(Icons.grass_rounded, 'Hongos',
+                          'Setas, huitlacoche, levaduras y mohos. No son plantas ni animales: descomponen hojas y restos y los regresan al suelo.'),
+                      TarjetaInfo(
+                          Icons.bubble_chart_rounded, 'Bacterias', 'Diminutas, de una sola célula y sin núcleo: viven en el suelo, el agua y hasta en ti.'),
+                      TarjetaInfo(
+                          Icons.blur_on_rounded, 'Protozoarios', 'De una sola célula, como la amiba. Unos ayudan al ecosistema y otros causan enfermedades.'),
+                      TarjetaInfo(Icons.travel_explore_rounded, 'Microorganismos',
+                          'Seres que solo se ven con microscopio: bacterias, protozoarios, algas y hongos diminutos.'),
                     ]),
                   ],
                   mensajeFinal: '¡La biodiversidad está en todas partes!',
@@ -88,6 +97,7 @@ final tema5 = TemaBio(
                       ('Biodiversidad', 'Variedad de ecosistemas y de seres vivos.'),
                       ('Megadiverso', 'País con muchísimas especies, como México.'),
                       ('Especie', 'Grupo de seres vivos iguales que pueden reproducirse entre sí.'),
+                      ('Ecosistema', 'Seres vivos y cosas sin vida, como agua y suelo, que conviven en equilibrio.'),
                       ('Endémica', 'Especie que solo vive en un lugar.'),
                     ], color: _c1, instruccion: 'Relaciona cada palabra con su significado.'),
                     fasePreguntas(const [
@@ -160,6 +170,7 @@ final tema5 = TemaBio(
                       ('Efecto invernadero', 'Proceso natural que mantiene la Tierra tibia.'),
                       ('Cambio climático', 'Calentamiento del planeta por exceso de gases.'),
                       ('Especie invasora', 'Ser vivo de otro lugar que desplaza a los nativos.'),
+                      ('Lluvia ácida', 'Lluvia mezclada con el humo de fábricas y autos; daña plantas y ríos.'),
                       ('Salud ambiental', 'Agua, aire y suelo limpios para vivir bien.'),
                     ], color: _c3, instruccion: 'Relaciona cada palabra con su significado.'),
                   ],
@@ -172,7 +183,8 @@ final tema5 = TemaBio(
       subtitulo: 'Cuidamos nuestro planeta',
       emoji: '🏆',
       color: _c4,
-      intro: 'Es hora de actuar: descubre cómo se cuida la biodiversidad en México y practica un estilo de vida sustentable.',
+      intro:
+          'Es hora de actuar. En México hay Áreas Naturales Protegidas, viveros y reforestación, y cada comunidad tiene sus propias formas de cuidar la naturaleza. ¡Practica un estilo de vida sustentable!',
       mensajeFinal: '¡Eres Protector de la Biodiversidad!',
       pasos: [
         PasoBio(

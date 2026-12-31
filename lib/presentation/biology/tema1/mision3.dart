@@ -141,8 +141,8 @@ class PantallaInmuneExplicacion extends StatelessWidget {
       textos: const [
         'El sistema inmunológico es el equipo de defensa de tu cuerpo. Lo forman barreras como la piel, órganos como los ganglios y la médula ósea, y células como los glóbulos blancos.',
         'Sirve para protegerte de los microbios (bacterias y virus) que pueden enfermarte, y para ayudar a sanar heridas.',
-        'Primero, la piel y el moco evitan que entren los microbios. Si alguno entra, los glóbulos blancos lo atacan y los anticuerpos lo marcan. ¡Y tu cuerpo lo recuerda para la próxima vez!',
-        'Cuando te da fiebre o se te inflama una herida, tu sistema inmunológico está trabajando. Las vacunas le enseñan a reconocer microbios sin que te enfermes.',
+        'Primero, la piel, las lágrimas, la saliva y el moco evitan que entren los microbios: es la defensa que traes desde que naces. Si alguno entra, los glóbulos blancos lo atacan y los anticuerpos lo marcan. ¡Y tu cuerpo lo recuerda para la próxima vez!',
+        'Cuando te da fiebre o se te inflama una herida, tu sistema inmunológico está trabajando. Las vacunas le enseñan a reconocer microbios sin que te enfermes. En México, tus vacunas se anotan en la Cartilla Nacional de Vacunación.',
       ],
       resaltar: const {
         1: {'globulos', 'anticuerpos'},
@@ -169,7 +169,8 @@ class PantallaInmuneExplicacion extends StatelessWidget {
           icono: _ic(Icons.call_split_rounded, const Color(0xFFFFB300)),
           pos: const Offset(244, 120),
           punto: puntoInmune(caja, 'anticuerpos'),
-          detalle: 'Proteínas con forma de “Y” que fabrican los linfocitos. Se pegan a un microbio para que los glóbulos blancos lo encuentren.',
+          detalle:
+              'Proteínas con forma de “Y” que fabrican los linfocitos. Se pegan a la “señal” de un microbio, llamada antígeno, para que los glóbulos blancos lo encuentren. Cada antígeno tiene su propio anticuerpo.',
         ),
         EtiquetaExplicacion(
           id: 'globulos',
@@ -180,7 +181,7 @@ class PantallaInmuneExplicacion extends StatelessWidget {
           pos: const Offset(500, 300),
           punto: puntoInmune(caja, 'globulos'),
           detalle:
-              'Células que patrullan tu sangre. Los fagocitos se “comen” a los microbios y los linfocitos fabrican anticuerpos y recuerdan a los invasores.',
+              'Células que patrullan tu sangre. Unos muy grandes, los macrófagos, se “comen” a los microbios; los linfocitos fabrican anticuerpos y recuerdan a los invasores.',
         ),
         EtiquetaExplicacion(
           id: 'ganglios',
@@ -297,10 +298,12 @@ class PantallaHabitosDefensas extends StatelessWidget {
         grupos: [
           GrupoTarjetas('Fortalecen tus defensas', _verde, Icons.shield_rounded, [
             TarjetaInfo(Icons.eco_rounded, 'Frutas y verduras', 'Sus vitaminas, como la C, ayudan a tus glóbulos blancos.'),
-            TarjetaInfo(Icons.bedtime_rounded, 'Dormir bien', 'Mientras duermes tu cuerpo fabrica defensas y se repara.'),
+            TarjetaInfo(
+                Icons.bedtime_rounded, 'Dormir bien', 'A tu edad necesitas dormir de 9 a 12 horas. Mientras duermes, tu cuerpo fabrica defensas y se repara.'),
             TarjetaInfo(Icons.directions_run_rounded, 'Hacer ejercicio', 'Ayuda a que tus defensas circulen por el cuerpo.'),
             TarjetaInfo(Icons.wash_rounded, 'Lavarte las manos', 'Con agua y jabón eliminas muchos microbios.'),
-            TarjetaInfo(Icons.vaccines_rounded, 'Ponerte tus vacunas', 'Entrenan a tu cuerpo para reconocer microbios peligrosos.'),
+            TarjetaInfo(
+                Icons.vaccines_rounded, 'Ponerte tus vacunas', 'Entrenan a tu cuerpo para reconocer microbios peligrosos. Revisa tu Cartilla de Vacunación.'),
             TarjetaInfo(Icons.water_drop_rounded, 'Tomar agua', 'Mantiene húmedas las mucosas que atrapan microbios.'),
           ]),
           GrupoTarjetas('Ponen en riesgo tu salud', ColoresJuego.incorrecto, Icons.warning_rounded, [
