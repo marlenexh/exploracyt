@@ -10,6 +10,8 @@ import 'package:explora_ciencia/presentation/vocacion/creditos_retratos.dart';
 import 'package:explora_ciencia/presentation/vocacion/maquina_tiempo_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/explora_profesiones_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/juego_banda_taller.dart';
+import 'package:explora_ciencia/presentation/vocacion/diploma_estelar.dart';
+import 'package:explora_ciencia/presentation/vocacion/postest_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/mis_descubrimientos_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/personajes_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/personas_transforman_screen.dart';
@@ -328,5 +330,73 @@ void main() {
     final st = tester.state<JuegoBandaTallerScreenState>(find.byType(JuegoBandaTallerScreen));
     expect(st.modelo.jugando, isTrue);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Mis logros: el diploma se entrega al terminar las 3 paradas', (tester) async {
+    pantalla(tester, const Size(1280, 800));
+    await tester.pumpWidget(const MaterialApp(home: MisDescubrimientosScreen()));
+    await cuadros(tester, 10);
+    final st = tester.state<MisDescubrimientosScreenState>(find.byType(MisDescubrimientosScreen));
+    expect(st.logros!.diplomaListo, isFalse);
+    await tester.ensureVisible(find.byTooltip('Ver mi diploma'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Ver mi diploma'));
+    await cuadros(tester, 6);
+    expect(find.textContaining('Ya casi tienes tu diploma'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    SharedPreferences.setMockInitialValues({
+      'resultado_test_intereses': jsonEncode({
+        'resultados': [
+          {'area': 'Física', 'puntos': 6},
+          {'area': 'Biología', 'puntos': 4},
+        ],
+        'estrellas': ['Física', 'Biología', 'Física'],
+      }),
+      ExploraProfesionesScreen.claveFavoritas: ['Astrofísica', 'Ingeniería Forestal', 'Robótica'],
+      'personas_visitadas': ['Marie Curie'],
+    });
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(const MaterialApp(home: MisDescubrimientosScreen()));
+      await cuadros(tester, 10);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+    final st2 = tester.state<MisDescubrimientosScreenState>(find.byType(MisDescubrimientosScreen));
+    expect(st2.logros!.diplomaListo, isTrue);
+    expect(st2.logros!.profesionesDiploma.map((p) => p.nombre), ['Astrofísica', 'Ingeniería Forestal', 'Robótica']);
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(MaterialApp(home: DiplomaScreen(logros: st2.logros!, nombre: 'Ana Sofía', fecha: DateTime(2027, 1, 26))));
+      await cuadros(tester, 6);
+      expect(find.text('DIPLOMA ESTELAR'), findsOneWidget);
+      expect(find.text('Ana Sofía'), findsOneWidget);
+      expect(find.text('26-01-2027'), findsOneWidget);
+      expect(find.byTooltip('Descargar'), findsOneWidget);
+      expect(find.byTooltip('Imprimir'), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+  });
+
+  testWidgets('Última misión: el cuestionario final guarda las respuestas', (tester) async {
+    for (final s in _tamanos) {
+      pantalla(tester, s);
+      await tester.pumpWidget(const MaterialApp(home: PostestScreen()));
+      await cuadros(tester, 6);
+      expect(tester.takeException(), isNull, reason: '$s');
+    }
+    final st = tester.state<PostestScreenState>(find.byType(PostestScreen));
+    for (var i = 0; i < preguntasPostest.length; i++) {
+      st.responder(i % 5 + 1);
+      await st.siguiente();
+      await tester.pump();
+    }
+    expect(st.esMundo, isTrue);
+    st.elegirMundo('Física');
+    await st.siguiente();
+    await cuadros(tester, 4);
+    expect(find.text('¡Gracias por contarnos!'), findsOneWidget);
+    final d = jsonDecode((await SharedPreferences.getInstance()).getString(clavePostest)!) as Map;
+    expect((d['respuestas'] as List).length, preguntasPostest.length);
+    expect(d['mundo'], 'Física');
   });
 }
