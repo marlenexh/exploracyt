@@ -75,11 +75,12 @@ void main() {
     }
   });
 
-  test('Museo: más de 20 personas en todas las salas', () {
-    expect(personajes.length, greaterThanOrEqualTo(20));
+  test('Museo: 5 salas con 6 personas cada una', () {
+    expect(salasMuseo.length, 5);
+    expect(personajes.length, 30);
     expect(personajes.map((p) => p.nombre).toSet().length, personajes.length);
     for (final s in salasMuseo) {
-      expect(personajes.where((p) => p.sala == s.$1).length, greaterThanOrEqualTo(3), reason: s.$1);
+      expect(personajes.where((p) => p.sala == s.$1).length, 6, reason: s.$1);
     }
     for (final p in personajes) {
       expect(p.historia.length, 3, reason: p.nombre);
@@ -178,9 +179,15 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$s');
     }
     final st = tester.state<PersonasTransformanScreenState>(find.byType(PersonasTransformanScreen));
-    await tester.tap(find.byTooltip('Sala Química'));
+    expect(st.vista, 'entrada');
+    await tester.tap(find.byTooltip('Entrar al museo'));
+    await cuadros(tester, 10);
+    expect(st.vista, 'vestibulo');
+    await tester.tap(find.byTooltip('Ir a la Sala Química'));
     await cuadros(tester, 10);
     expect(st.sala, 'Química');
+    await tester.ensureVisible(find.byTooltip('Mario Molina'));
+    await cuadros(tester, 4);
     await tester.tap(find.byTooltip('Mario Molina'));
     await cuadros(tester, 10);
     expect(find.byType(DetallePersonajeScreen), findsOneWidget);

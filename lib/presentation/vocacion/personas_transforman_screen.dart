@@ -1,18 +1,27 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../biology/tema1/comunes.dart' show Reloj;
 import 'creditos_retratos.dart';
+import 'museo_vistas.dart';
 import 'personajes_datos.dart';
 
 const _claveVisitadas = 'personas_visitadas';
 
-/// Museo “Personas que transforman el mundo”.
+/// Imagen (hecha en Blender) de cada vista del museo.
+String imagenVistaMuseo(String vista) => 'assets/images/museo/salas/$vista.webp';
+
+/// Museo “Personas que transforman el mundo”: se entra por la fachada, se pasa
+/// al vestíbulo y se recorren las salas, una tras otra, por sus entradas.
 class PersonasTransformanScreen extends StatefulWidget {
-  const PersonasTransformanScreen({super.key});
+  const PersonasTransformanScreen({super.key, this.vistaInicial = 'entrada'});
+
+  /// Vista con la que empieza: 'entrada', 'vestibulo' o 'sala0'…'sala4'.
+  final String vistaInicial;
   @override
   State<PersonasTransformanScreen> createState() => PersonasTransformanScreenState();
 }
@@ -20,13 +29,27 @@ class PersonasTransformanScreen extends StatefulWidget {
 class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
   Set<String> visitadas = {};
 
-  /// Sala que se está recorriendo.
-  String? sala = salasMuseo.first.$1;
+  /// 'entrada', 'vestibulo' o 'sala0'…'sala4'.
+  late String vista = widget.vistaInicial;
+
+  /// Nombre de la sala que se recorre (null en la entrada y el vestíbulo).
+  String? get sala => vista.startsWith('sala') ? salasMuseo[int.parse(vista.substring(4))].$1 : null;
+
+  int get _indiceSala => vista.startsWith('sala') ? int.parse(vista.substring(4)) : -1;
 
   @override
   void initState() {
     super.initState();
     _cargar();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Las imágenes del museo se cargan antes para que el recorrido sea fluido.
+    for (final v in vistasMuseo.keys) {
+      precacheImage(AssetImage(imagenVistaMuseo(v)), context).ignore();
+    }
   }
 
   Future<void> _cargar() async {
@@ -35,12 +58,24 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
     setState(() => visitadas = (p.getStringList(_claveVisitadas) ?? []).toSet());
   }
 
-  void elegirSala(String? s) => setState(() => sala = s ?? salasMuseo.first.$1);
+  void ir(String v) => setState(() => vista = v);
 
-  int get _indiceSala => salasMuseo.indexWhere((s) => s.$1 == sala).clamp(0, salasMuseo.length - 1);
+  void entrar() => ir('vestibulo');
+  void irASala(int i) => ir('sala${i.clamp(0, salasMuseo.length - 1)}');
+  void elegirSala(String s) => irASala(salasMuseo.indexWhere((x) => x.$1 == s));
 
-  /// Caminar a la sala de al lado.
-  void caminar(int dir) => setState(() => sala = salasMuseo[(_indiceSala + dir) % salasMuseo.length].$1);
+  /// Caminar a la sala siguiente (1) o a la anterior (−1); antes de la primera
+  /// está el vestíbulo.
+  void caminar(int dir) {
+    final i = _indiceSala + dir;
+    if (i < 0) {
+      ir('vestibulo');
+    } else if (i >= salasMuseo.length) {
+      ir('vestibulo');
+    } else {
+      irASala(i);
+    }
+  }
 
   Future<void> abrir(PersonajeInfo p) async {
     await Navigator.push(
@@ -59,15 +94,45 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
     _cargar();
   }
 
+  PersonajeInfo? _persona(String archivo) {
+    for (final p in personajes) {
+      if (archivoRetrato(p.nombre) == archivo) return p;
+    }
+    return null;
+  }
+
+  String get _titulo => switch (vista) {
+        'entrada' => 'Museo · Personas que transforman el mundo',
+        'vestibulo' => 'Vestíbulo del museo',
+        _ => 'Sala ${sala!}',
+      };
+
+  String get _ayuda => switch (vista) {
+        'entrada' => 'Toca la puerta para entrar al museo.',
+        'vestibulo' => 'Entra por la Sala Biología o toca una sala en el mapa del recorrido.',
+        _ when _indiceSala == salasMuseo.length - 1 => 'Toca un cuadro para conocer a la persona. ¡Es la última sala!',
+        _ => 'Toca un cuadro para conocer a la persona, o pasa por la entrada del fondo a la siguiente sala.',
+      };
+
+  String get _ayudaCorta => switch (vista) {
+        'entrada' => 'Toca la puerta para entrar.',
+        'vestibulo' => 'Entra por la puerta o toca una sala del mapa.',
+        _ => 'Toca un cuadro o la entrada del fondo.',
+      };
+
   @override
   Widget build(BuildContext context) {
-    final s = salasMuseo[_indiceSala];
-    final cuadros = personajes.where((p) => p.sala == s.$1).toList();
+    final angosta = MediaQuery.sizeOf(context).width < 600;
+    final s = _indiceSala >= 0 ? salasMuseo[_indiceSala] : null;
+    final cuadros = s == null ? const <PersonajeInfo>[] : personajes.where((p) => p.sala == s.$1).toList();
     final vistos = cuadros.where((p) => visitadas.contains(p.nombre)).length;
     return Scaffold(
+      backgroundColor: const Color(0xFF1B1430),
       body: Stack(fit: StackFit.expand, children: [
-        // La sala: la pared toma el color del área
-        AnimatedSwitcher(duration: const Duration(milliseconds: 400), child: FondoMuseo(key: ValueKey(s.$1), color: s.$3)),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 450),
+          child: KeyedSubtree(key: ValueKey(vista), child: _escena()),
+        ),
         SafeArea(
           child: Column(children: [
             Padding(
@@ -79,23 +144,13 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.arrow_back),
                 ),
-                const SizedBox(width: 6),
-                const Icon(Icons.account_balance_rounded, color: Color(0xFFFFE082), size: 26),
-                const SizedBox(width: 6),
-                const Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text('Museo · Personas que transforman el mundo',
-                        style:
-                            TextStyle(color: Color(0xFFFFE082), fontSize: 22, fontFamily: 'LilitaOne', shadows: [Shadow(color: Colors.black, blurRadius: 6)])),
-                  ),
-                ),
+                const SizedBox(width: 8),
+                Expanded(child: Align(alignment: Alignment.centerLeft, child: _letrero(s, vistos, cuadros.length))),
                 _boleto(),
                 const SizedBox(width: 8),
                 Tooltip(
                   message: 'Juego ¿Quién soy?',
-                  child: MediaQuery.sizeOf(context).width < 600
+                  child: angosta
                       ? IconButton.filled(
                           style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFB300), foregroundColor: const Color(0xFF3E2723)),
                           onPressed: jugar,
@@ -110,55 +165,17 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
                 ),
               ]),
             ),
-            // Las salas del museo
-            SizedBox(
-              height: 50,
-              child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(12, 6, 12, 0), children: [
-                for (final x in salasMuseo) _chipSala(x),
-              ]),
-            ),
-            // Letrero de la sala en la pared
+            const Spacer(),
             Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                _flecha(Icons.chevron_left_rounded, 'Sala anterior', () => caminar(-1)),
-                Flexible(child: _letrero(s, vistos, cuadros.length)),
-                _flecha(Icons.chevron_right_rounded, 'Sala siguiente', () => caminar(1)),
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                if (_indiceSala >= 0) _boton(Icons.chevron_left_rounded, _indiceSala == 0 ? 'Vestíbulo' : 'Sala anterior', () => caminar(-1)),
+                const SizedBox(width: 8),
+                Expanded(child: _globoAyuda(angosta)),
+                const SizedBox(width: 8),
+                if (_indiceSala >= 0 && _indiceSala < salasMuseo.length - 1) _boton(Icons.chevron_right_rounded, 'Sala siguiente', () => caminar(1)),
+                if (_indiceSala == salasMuseo.length - 1) _boton(Icons.home_rounded, 'Regresar a la entrada', () => ir('vestibulo')),
               ]),
-            ),
-            // Cuadros colgados en la pared
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, c) {
-                  final alto = c.maxHeight.clamp(220.0, 360.0);
-                  final ancho = alto * 0.62;
-                  return Stack(children: [
-                    // Riel de donde cuelgan los cuadros
-                    Positioned(left: 0, right: 0, top: 6, child: Container(height: 6, color: const Color(0xFFC9A227))),
-                    Center(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          for (final (i, p) in cuadros.indexed)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
-                              child: _Retrato(
-                                key: ValueKey(p.nombre),
-                                personaje: p,
-                                indice: i,
-                                ancho: ancho,
-                                alto: alto,
-                                visitado: visitadas.contains(p.nombre),
-                                onTap: () => abrir(p),
-                              ),
-                            ),
-                        ]),
-                      ),
-                    ),
-                  ]);
-                },
-              ),
             ),
           ]),
         ),
@@ -166,13 +183,123 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
     );
   }
 
-  Widget _flecha(IconData icono, String texto, VoidCallback onTap) => Tooltip(
+  /// La imagen de la vista con sus zonas para tocar. Si la pantalla es más
+  /// angosta que la imagen, se desliza de lado a lado para mirar alrededor.
+  Widget _escena() => LayoutBuilder(builder: (context, c) {
+        // En un celular vertical la imagen no ocupa todo el alto: así se ve
+        // más de la sala y se desliza de lado a lado.
+        var h = math.min(c.maxHeight, c.maxWidth * 1.25);
+        var w = h * 2;
+        if (w < c.maxWidth) {
+          w = c.maxWidth;
+          h = w / 2;
+        }
+        final zonas = vistasMuseo[vista] ?? const <ZonaMuseo>[];
+        final imagen = SizedBox(
+          width: w,
+          height: h,
+          child: Stack(children: [
+            Positioned.fill(child: Image.asset(imagenVistaMuseo(vista), fit: BoxFit.fill, filterQuality: FilterQuality.medium, gaplessPlayback: true)),
+            for (final z in zonas) _zona(z, w, h),
+          ]),
+        );
+        return ClipRect(
+          child: Stack(fit: StackFit.expand, children: [
+            // Arriba y abajo de la imagen se ve la misma vista, borrosa.
+            if (h < c.maxHeight)
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                child: ColorFiltered(
+                  colorFilter: const ColorFilter.mode(Color(0x66000000), BlendMode.darken),
+                  child: Image.asset(imagenVistaMuseo(vista), fit: BoxFit.cover),
+                ),
+              ),
+            OverflowBox(maxHeight: h, minHeight: h, child: _Panorama(child: imagen)),
+          ]),
+        );
+      });
+
+  Widget _zona(ZonaMuseo z, double w, double h) {
+    final rect = Rect.fromLTRB(z.l * w, z.t * h, z.r * w, z.b * h);
+    String texto;
+    VoidCallback accion;
+    PersonajeInfo? p;
+    if (z.id.startsWith('p:')) {
+      p = _persona(z.id.substring(2));
+      if (p == null) return const SizedBox.shrink();
+      final persona = p;
+      texto = persona.nombre;
+      accion = () => abrir(persona);
+    } else if (z.id == 'entrar') {
+      texto = 'Entrar al museo';
+      accion = entrar;
+    } else if (z.id == 'siguiente') {
+      texto = 'Pasar a la Sala ${salasMuseo[_indiceSala + 1].$1}';
+      accion = () => caminar(1);
+    } else if (z.id == 'fin') {
+      texto = 'Terminaste el recorrido: regresar al vestíbulo';
+      accion = () => ir('vestibulo');
+    } else if (z.id.startsWith('mapa:')) {
+      final k = int.parse(z.id.substring(5));
+      texto = 'Ir a la Sala ${salasMuseo[k].$1}';
+      accion = () => irASala(k);
+    } else {
+      texto = 'Entrar a la Sala ${salasMuseo.first.$1}';
+      accion = () => irASala(0);
+    }
+    final visitado = p != null && visitadas.contains(p.nombre);
+    return Positioned.fromRect(
+      rect: rect,
+      child: _ZonaTocable(
+        texto: texto,
+        onTap: accion,
+        visitado: visitado,
+        puerta: !z.id.startsWith('p:') && !z.id.startsWith('mapa:'),
+        etiqueta: p?.nombre,
+        anio: p == null ? null : anioNacimiento(p),
+        // En los cuadros que salen por la orilla, la etiqueta se pega al lado
+        // que sí se ve.
+        alineacion: z.l < 0.05
+            ? Alignment.bottomRight
+            : z.r > 0.95
+                ? Alignment.bottomLeft
+                : Alignment.bottomCenter,
+        numero: z.id.startsWith('mapa:') ? int.parse(z.id.substring(5)) + 1 : null,
+      ),
+    );
+  }
+
+  Widget _boton(IconData icono, String texto, VoidCallback onTap) => Tooltip(
         message: texto,
-        child: IconButton.filled(
-          style: IconButton.styleFrom(backgroundColor: const Color(0xCCFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
+        child: FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xEEFFF8E1),
+            foregroundColor: const Color(0xFF5D1A1A),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: const BorderSide(color: Color(0xFFB8860B), width: 2)),
+          ),
           onPressed: onTap,
-          icon: Icon(icono, size: 30),
+          icon: Icon(icono, size: 26),
+          label: MediaQuery.sizeOf(context).width < 600 ? const SizedBox.shrink() : Text(texto, style: const TextStyle(fontWeight: FontWeight.w900)),
         ),
+      );
+
+  Widget _globoAyuda(bool angosta) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xE6FFF8E1),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFFB8860B), width: 2),
+          boxShadow: const [BoxShadow(color: Colors.black38, blurRadius: 6, offset: Offset(0, 3))],
+        ),
+        child: Row(children: [
+          const Icon(Icons.touch_app_rounded, color: Color(0xFF8D6E1E)),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(angosta ? '$_ayudaCorta Desliza para mirar.' : _ayuda,
+                style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF4E342E), height: 1.15)),
+          ),
+        ]),
       );
 
   Widget _boleto() => Tooltip(
@@ -192,69 +319,216 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
         ),
       );
 
-  Widget _chipSala((String, String, Color) x) {
-    final activo = sala == x.$1;
-    return Padding(
-      padding: const EdgeInsets.only(right: 6),
-      child: Tooltip(
-        message: 'Sala ${x.$1}',
-        child: GestureDetector(
-          onTap: () => elegirSala(x.$1),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: activo ? x.$3 : const Color(0xFFFFF8E1),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0xFFB8860B), width: 2),
-            ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(iconoSala(x.$1), size: 18, color: activo ? Colors.white : x.$3),
-              const SizedBox(width: 4),
-              Text(x.$1, style: TextStyle(fontWeight: FontWeight.w900, color: activo ? Colors.white : const Color(0xFF5D4037))),
-            ]),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _letrero((String, String, Color) s, int vistos, int total) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+  Widget _letrero((String, String, Color)? s, int vistos, int total) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Color(0xFFFFE082), Color(0xFFC9A227), Color(0xFFFFE082)]),
-          borderRadius: BorderRadius.circular(8),
+          gradient: LinearGradient(
+              colors: s == null ? const [Color(0xFFFFE082), Color(0xFFC9A227), Color(0xFFFFE082)] : [Color.lerp(s.$3, Colors.white, 0.35)!, s.$3]),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(color: const Color(0xFF8D6E1E), width: 2),
           boxShadow: const [BoxShadow(color: Colors.black54, blurRadius: 6, offset: Offset(0, 3))],
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(iconoSala(s.$1), color: const Color(0xFF3E2723)),
+            Icon(s == null ? Icons.account_balance_rounded : iconoSala(s.$1), color: const Color(0xFF3E2723)),
             const SizedBox(width: 6),
-            Text('Sala de ${s.$1}', style: const TextStyle(fontFamily: 'LilitaOne', fontSize: 20, color: Color(0xFF3E2723))),
-            const SizedBox(width: 10),
-            Text('$vistos de $total visitados', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF5D4037))),
+            Text(_titulo, style: const TextStyle(fontFamily: 'LilitaOne', fontSize: 20, color: Color(0xFF3E2723))),
+            if (s != null) ...[
+              const SizedBox(width: 10),
+              Text('$vistos de $total visitados', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF3E2723))),
+            ],
           ]),
         ),
       );
 }
 
+/// Imagen que se desliza de lado a lado; al llegar se mira al frente (centro).
+class _Panorama extends StatefulWidget {
+  const _Panorama({required this.child});
+  final Widget child;
+  @override
+  State<_Panorama> createState() => _PanoramaState();
+}
+
+class _PanoramaState extends State<_Panorama> {
+  final _c = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _c.hasClients) _c.jumpTo(_c.position.maxScrollExtent / 2);
+    });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      SingleChildScrollView(controller: _c, scrollDirection: Axis.horizontal, physics: const ClampingScrollPhysics(), child: widget.child);
+}
+
+/// Zona de la imagen que se puede tocar: brilla un poco para que se note.
+class _ZonaTocable extends StatefulWidget {
+  const _ZonaTocable(
+      {required this.texto,
+      required this.onTap,
+      required this.visitado,
+      required this.puerta,
+      this.etiqueta,
+      this.anio,
+      this.numero,
+      this.alineacion = Alignment.bottomCenter});
+  final String texto;
+  final VoidCallback onTap;
+  final bool visitado, puerta;
+
+  /// Nombre de la persona del cuadro (se lee mejor que la placa de la imagen).
+  final String? etiqueta;
+
+  /// Año de nacimiento, debajo del nombre.
+  final String? anio;
+
+  /// Número de la sala en el mapa del recorrido.
+  final int? numero;
+
+  /// Dónde va la etiqueta del nombre dentro del cuadro.
+  final Alignment alineacion;
+  @override
+  State<_ZonaTocable> createState() => _ZonaTocableState();
+}
+
+class _ZonaTocableState extends State<_ZonaTocable> {
+  bool _encima = false;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: widget.texto,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => setState(() => _encima = true),
+          onExit: (_) => setState(() => _encima = false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: Reloj(
+              builder: (_, t) {
+                final brillo = _encima ? 1.0 : 0.35 + 0.3 * (0.5 + 0.5 * math.sin(t * 2.4));
+                return Stack(clipBehavior: Clip.none, children: [
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: Color.fromRGBO(255, 236, 150, brillo), width: _encima ? 3 : 2),
+                        color: Color.fromRGBO(255, 236, 150, _encima ? 0.12 : 0.0),
+                      ),
+                    ),
+                  ),
+                  if (widget.visitado)
+                    Positioned(
+                      left: 2,
+                      top: 2,
+                      child: Transform.rotate(
+                        angle: -0.3,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                          decoration: BoxDecoration(
+                              border: Border.all(color: const Color(0xFFC62828), width: 2), borderRadius: BorderRadius.circular(4), color: Colors.white),
+                          child: const Text('VISITADO', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: Color(0xFFC62828))),
+                        ),
+                      ),
+                    ),
+                  if (widget.etiqueta != null)
+                    Align(
+                      alignment: widget.alineacion,
+                      child: FractionallySizedBox(
+                        widthFactor: widget.alineacion == Alignment.bottomCenter ? 1 : 0.8,
+                        alignment: widget.alineacion,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(2, 0, 2, 4),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: const Color(0xF2FFFDF5),
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(color: const Color(0xFFC9A227), width: 1.5),
+                              ),
+                              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                Text(widget.etiqueta!, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF3E2723))),
+                                if (widget.anio != null)
+                                  Text(widget.anio!, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: Color(0xFF8D6E1E))),
+                              ]),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (widget.numero != null)
+                    Center(
+                      child: FittedBox(
+                        child: Text('${widget.numero}',
+                            style: const TextStyle(
+                                fontFamily: 'LilitaOne', fontSize: 26, color: Colors.white, shadows: [Shadow(color: Colors.black87, blurRadius: 4)])),
+                      ),
+                    ),
+                  if (widget.puerta)
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Icon(Icons.directions_walk_rounded, size: 30, color: Color.fromRGBO(255, 248, 225, 0.5 + 0.5 * brillo)),
+                      ),
+                    ),
+                ]);
+              },
+            ),
+          ),
+        ),
+      );
+}
+
+/// Fondo de la información de una persona: su sala del museo, borrosa.
+class FondoSalaMuseo extends StatelessWidget {
+  const FondoSalaMuseo({super.key, required this.sala});
+  final String sala;
+  @override
+  Widget build(BuildContext context) {
+    final i = salasMuseo.indexWhere((s) => s.$1 == sala);
+    if (i < 0) return FondoMuseo(color: colorSala(sala));
+    return ImageFiltered(
+      imageFilter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+      child: Image.asset(imagenVistaMuseo('sala$i'), fit: BoxFit.cover, width: double.infinity, height: double.infinity),
+    );
+  }
+}
+
+/// Año de nacimiento tal como aparece en [PersonajeInfo.anios] (por ejemplo
+/// «1809» o «384 a. C.»). Los cuadros de cada sala van en ese orden.
+String anioNacimiento(PersonajeInfo p) => p.anios.split('–').first.trim();
+
 /// Ícono (dibujo de Flutter) de cada sala.
 IconData iconoSala(String sala) => switch (sala) {
-      'Vida y salud' => Icons.biotech_rounded,
+      'Biología' => Icons.biotech_rounded,
       'Química' => Icons.science_rounded,
       'Física' => Icons.blur_circular_rounded,
-      'Electrónica y tecnología' => Icons.electrical_services_rounded,
+      'Electrónica' => Icons.electrical_services_rounded,
       'Computación e IA' => Icons.computer_rounded,
-      _ => Icons.rocket_launch_rounded,
+      _ => Icons.account_balance_rounded,
     };
 
 /// Ícono (dibujo de Flutter) del objeto de la vitrina de cada persona.
 IconData iconoObjeto(String objeto) {
   const iconos = {
     'Tortuga': Icons.pets_rounded,
-    'Chimpancé': Icons.forest_rounded,
+    'Pergamino': Icons.history_edu_rounded,
     'ADN': Icons.biotech_rounded,
     'Leche': Icons.local_drink_rounded,
     'Moho': Icons.medication_rounded,
@@ -267,15 +541,22 @@ IconData iconoObjeto(String objeto) {
     'tiempo': Icons.schedule_rounded,
     'Telescopio': Icons.travel_explore_rounded,
     'Bobina': Icons.bolt_rounded,
-    'Televisión': Icons.tv_rounded,
-    'Señales': Icons.wifi_tethering_rounded,
+    'Imán': Icons.attractions_rounded,
+    'Modelo del átomo': Icons.blur_on_rounded,
+    'Termómetro': Icons.thermostat_rounded,
+    'Cables': Icons.cable_rounded,
+    'Resistencia': Icons.linear_scale_rounded,
+    'Foco': Icons.lightbulb_rounded,
+    'Válvula': Icons.wb_incandescent_rounded,
+    'Chip': Icons.memory_rounded,
+    'Engranes': Icons.settings_rounded,
     'página web': Icons.language_rounded,
     'Máquina analítica': Icons.settings_rounded,
     'Turing': Icons.smart_toy_rounded,
     'bug': Icons.bug_report_rounded,
-    'Cálculos': Icons.calculate_rounded,
-    'Satélite': Icons.satellite_alt_rounded,
-    'flauta': Icons.music_note_rounded,
+    'Bomba de aire': Icons.air_rounded,
+    'molécula': Icons.hub_rounded,
+    'Cerebro': Icons.psychology_rounded,
   };
   for (final e in iconos.entries) {
     if (objeto.contains(e.key)) return e.value;
@@ -285,140 +566,6 @@ IconData iconoObjeto(String objeto) {
 
 /// País sin banderas (emojis): solo el texto.
 String paisSinBandera(String pais) => pais.replaceAll(RegExp('[\u{1F1E6}-\u{1F1FF}]', unicode: true), '').replaceAll(RegExp(r'\s+'), ' ').trim();
-
-/// Retrato colgado en la pared: alambre, marco dorado, foco y placa.
-class _Retrato extends StatefulWidget {
-  const _Retrato(
-      {super.key, required this.personaje, required this.indice, required this.visitado, required this.onTap, required this.ancho, required this.alto});
-  final PersonajeInfo personaje;
-  final int indice;
-  final bool visitado;
-  final VoidCallback onTap;
-  final double ancho, alto;
-  @override
-  State<_Retrato> createState() => _RetratoState();
-}
-
-class _RetratoState extends State<_Retrato> {
-  bool _presionado = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = widget.personaje;
-    final c = colorSala(p.sala);
-    final w = widget.ancho, h = widget.alto;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 400 + widget.indice * 150),
-      curve: Curves.easeOutBack,
-      builder: (_, v, hijo) => Transform.translate(offset: Offset(0, (1 - v) * -40), child: Opacity(opacity: v.clamp(0.0, 1.0), child: hijo)),
-      child: Tooltip(
-        message: p.nombre,
-        child: GestureDetector(
-          onTapDown: (_) => setState(() => _presionado = true),
-          onTapCancel: () => setState(() => _presionado = false),
-          onTapUp: (_) => setState(() => _presionado = false),
-          onTap: widget.onTap,
-          child: AnimatedScale(
-            scale: _presionado ? 0.95 : 1,
-            duration: const Duration(milliseconds: 120),
-            child: SizedBox(
-              width: w + 20,
-              height: h,
-              child: Reloj(
-                builder: (_, t) => Transform.rotate(
-                  // Se mece un poquito, colgado de su alambre
-                  angle: math.sin(t * 0.9 + widget.indice) * 0.012,
-                  alignment: Alignment.topCenter,
-                  child: Column(children: [
-                    CustomPaint(size: Size(w * 0.7, h * 0.08), painter: _Alambre()),
-                    // Marco dorado con el retrato
-                    Expanded(
-                      child: Container(
-                        width: w,
-                        padding: EdgeInsets.all(w * 0.07),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [Color(0xFFFFE082), Color(0xFFB8860B), Color(0xFFFFD54F), Color(0xFF8D6E1E)]),
-                          borderRadius: BorderRadius.circular(6),
-                          boxShadow: [
-                            const BoxShadow(color: Colors.black87, blurRadius: 12, offset: Offset(0, 8)),
-                            BoxShadow(color: Color.fromRGBO(255, 241, 180, 0.25 + 0.1 * math.sin(t * 1.5 + widget.indice)), blurRadius: 30),
-                          ],
-                        ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            gradient: RadialGradient(colors: [Color.lerp(c, Colors.white, 0.55)!, Color.lerp(c, Colors.black, 0.2)!]),
-                            border: Border.all(color: const Color(0xFF5D4037), width: 2),
-                          ),
-                          child: Stack(children: [
-                            Positioned.fill(child: RetratoPersonaje(personaje: p)),
-                            if (widget.visitado)
-                              Positioned(
-                                left: 2,
-                                top: 4,
-                                child: Transform.rotate(
-                                  angle: -0.3,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                                    decoration: BoxDecoration(
-                                        border: Border.all(color: const Color(0xFFC62828), width: 2),
-                                        borderRadius: BorderRadius.circular(4),
-                                        color: Colors.white70),
-                                    child: const Text('VISITADO', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: Color(0xFFC62828))),
-                                  ),
-                                ),
-                              ),
-                          ]),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    // Placa de latón
-                    Container(
-                      width: w,
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(colors: [Color(0xFFC9A227), Color(0xFFFFE082), Color(0xFFC9A227)]),
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: const Color(0xFF8D6E1E), width: 1.5),
-                      ),
-                      child: Column(children: [
-                        Text(p.nombre,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: Color(0xFF3E2723), height: 1.05)),
-                        Text(p.anios, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF5D4037))),
-                      ]),
-                    ),
-                  ]),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Alambre en forma de triángulo del que cuelga el cuadro.
-class _Alambre extends CustomPainter {
-  @override
-  void paint(Canvas c, Size s) {
-    final l = Paint()
-      ..color = const Color(0xFF9E9E9E)
-      ..strokeWidth = 2;
-    c.drawLine(Offset(s.width / 2, 0), Offset(0, s.height), l);
-    c.drawLine(Offset(s.width / 2, 0), Offset(s.width, s.height), l);
-    c.drawCircle(Offset(s.width / 2, 2), 4, Paint()..color = const Color(0xFFC9A227));
-  }
-
-  @override
-  bool shouldRepaint(_Alambre old) => false;
-}
 
 /// Fondo del museo: pared del color de la sala con molduras, focos del techo
 /// y piso de madera.
@@ -557,8 +704,8 @@ class DetallePersonajeScreenState extends State<DetallePersonajeScreen> {
     ];
     return Scaffold(
       body: Stack(fit: StackFit.expand, children: [
-        FondoMuseo(color: c),
-        Container(color: Colors.black.withValues(alpha: 0.35)),
+        FondoSalaMuseo(sala: p.sala),
+        Container(color: Colors.black.withValues(alpha: 0.45)),
         SafeArea(
           child: Column(children: [
             Padding(

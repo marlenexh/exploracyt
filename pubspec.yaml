@@ -26,6 +26,7 @@ flutter:
     - assets/icons/
     - assets/images/biology/
     - assets/images/museo/
+    - assets/images/museo/salas/
     - assets/videos/
   fonts:
     - family: LilitaOne
