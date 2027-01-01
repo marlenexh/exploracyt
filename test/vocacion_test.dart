@@ -16,6 +16,8 @@ import 'package:explora_ciencia/presentation/vocacion/mis_descubrimientos_screen
 import 'package:explora_ciencia/presentation/vocacion/personajes_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/personas_transforman_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/profesiones_datos.dart';
+import 'package:explora_ciencia/presentation/vocacion/recorrido_datos.dart';
+import 'package:explora_ciencia/presentation/vocacion/recorrido_profesion.dart';
 import 'package:explora_ciencia/presentation/vocacion/test_intereses_screen.dart';
 import 'package:explora_ciencia/presentation/vocacion/vocacion_screen.dart';
 
@@ -165,28 +167,152 @@ void main() {
     await cuadros(tester, 4);
     final pref = await SharedPreferences.getInstance();
     expect(pref.getStringList(ExploraProfesionesScreen.claveFavoritas), contains(astro.nombre));
-    // Detalle
+    // Recorrido de 4 estaciones
     await tester.tap(find.text(astro.nombre).first);
     await cuadros(tester, 12);
-    final d = tester.state<DetalleProfesionScreenState>(find.byType(DetalleProfesionScreen));
-    await tester.ensureVisible(find.byTooltip('Herramienta ${astro.herramientas[1].$2}'));
-    await tester.tap(find.byTooltip('Herramienta ${astro.herramientas[1].$2}'));
+    final r = tester.state<RecorridoProfesionScreenState>(find.byType(RecorridoProfesionScreen));
+    expect(r.siguiente, 0);
+    await tester.tap(find.byTooltip('Estación 2: Un día en su trabajo'));
     await cuadros(tester, 4);
-    expect(d.herramienta, 1);
-    d.vivirDia();
-    await cuadros(tester, 70, 100);
-    expect(d.momento, astro.dia.length - 1);
-    expect(d.viviendoDia, isFalse);
-    final (_, _, correcta, _) = astro.reto;
-    d.responder((correcta + 1) % 3);
-    await tester.pump();
-    expect(find.textContaining('Inténtalo otra vez'), findsOneWidget);
-    d.responder(correcta);
-    await tester.pump();
-    expect(find.textContaining('Reto superado'), findsOneWidget);
-    d.voltear();
-    await cuadros(tester, 8);
+    expect(find.textContaining('Primero termina la estación 1'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  Future<void> terminar(WidgetTester tester) async {
+    await tester.ensureVisible(find.text('¡Listo! Terminar estación'));
+    await tester.tap(find.text('¡Listo! Terminar estación'));
+    await cuadros(tester, 10);
+  }
+
+  testWidgets('Taller: recorrido de 4 estaciones con sus juegos y el premio', (tester) async {
+    final micro = profesiones.firstWhere((p) => p.nombre == 'Microbiología e Inmunología');
+    for (final s in const [Size(1280, 800), Size(390, 844)]) {
+      SharedPreferences.setMockInitialValues({});
+      pantalla(tester, s);
+      await tester.pumpWidget(MaterialApp(home: RecorridoProfesionScreen(profesion: micro, favorita: false, onFavorita: () {})));
+      await cuadros(tester, 10);
+      final r = tester.state<RecorridoProfesionScreenState>(find.byType(RecorridoProfesionScreen));
+      expect(tester.takeException(), isNull, reason: '$s');
+
+      // 1 · Equipa a Zati
+      await tester.tap(find.byTooltip('Estación 1: Equipa a Zati'));
+      await cuadros(tester, 10);
+      final e = tester.state<EquipaZatiScreenState>(find.byType(EquipaZatiScreen));
+      final ajena = e.mesa.firstWhere((h) => h.$3.isNotEmpty);
+      await tester.ensureVisible(find.byTooltip('Herramienta ${ajena.$2}'));
+      await tester.tap(find.byTooltip('Herramienta ${ajena.$2}'));
+      await cuadros(tester, 4);
+      expect(e.mensaje, contains('no es mía'));
+      for (final h in micro.herramientas) {
+        await tester.ensureVisible(find.byTooltip('Herramienta ${h.$2}'));
+        await tester.tap(find.byTooltip('Herramienta ${h.$2}'));
+        await cuadros(tester, 3);
+      }
+      expect(e.listo, isTrue);
+      expect(tester.takeException(), isNull, reason: 'equipa $s');
+      await terminar(tester);
+      expect(r.hechas, contains(0));
+
+      // 2 · Historieta
+      await tester.tap(find.byTooltip('Estación 2: Un día en su trabajo'));
+      await cuadros(tester, 10);
+      final h = tester.state<HistorietaProfesionScreenState>(find.byType(HistorietaProfesionScreen));
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.text('Siguiente viñeta ›'));
+        await cuadros(tester, 8);
+      }
+      expect(h.listo, isTrue);
+      expect(tester.takeException(), isNull, reason: 'historieta $s');
+      await terminar(tester);
+
+      // 3 · ¿Dónde trabajo?
+      await tester.ensureVisible(find.byTooltip('Estación 3: ¿Dónde trabajo?'));
+      await tester.tap(find.byTooltip('Estación 3: ¿Dónde trabajo?'));
+      await cuadros(tester, 10);
+      final d = tester.state<DondeTrabajoScreenState>(find.byType(DondeTrabajoScreen));
+      final otro = d.lugares.firstWhere((l) => !d.esPropio(l.$2));
+      d.tocar(otro.$2);
+      await tester.pump();
+      expect(d.vidas, 2);
+      for (final l in micro.dondeTrabaja) {
+        await tester.ensureVisible(find.byTooltip('Lugar ${l.$2}'));
+        await tester.tap(find.byTooltip('Lugar ${l.$2}'));
+        await cuadros(tester, 3);
+      }
+      expect(d.listo, isTrue);
+      expect(tester.takeException(), isNull, reason: 'lugares $s');
+      await terminar(tester);
+
+      // 4 · Prueba el trabajo
+      await tester.ensureVisible(find.byTooltip('Estación 4: Prueba el trabajo'));
+      await tester.tap(find.byTooltip('Estación 4: Prueba el trabajo'));
+      await cuadros(tester, 10);
+      final j = tester.state<PruebaTrabajoScreenState>(find.byType(PruebaTrabajoScreen));
+      await tester.ensureVisible(find.text('¡Empezar!'));
+      await tester.tap(find.text('¡Empezar!'));
+      await cuadros(tester, 3);
+      j.tocarObjeto(j.objetos.indexWhere((o) => !o.$2));
+      expect(j.vidas, 2);
+      for (var i = 0; i < j.objetos.length; i++) {
+        if (j.objetos[i].$2) j.tocarObjeto(i);
+      }
+      await cuadros(tester, 4);
+      expect(j.ganado, isTrue);
+      expect(tester.takeException(), isNull, reason: 'juego $s');
+      await terminar(tester);
+      expect(r.premioAbierto, isTrue);
+
+      // Premio
+      await tester.ensureVisible(find.byTooltip('Premio'));
+      await tester.tap(find.byTooltip('Premio'));
+      await cuadros(tester, 10);
+      expect(find.text('¡Ganaste una estrella!'), findsOneWidget);
+      await tester.tap(find.byTooltip('Voltear dato curioso'));
+      await cuadros(tester, 8);
+      expect(tester.takeException(), isNull, reason: 'premio $s');
+      final pref = await SharedPreferences.getInstance();
+      expect(pref.getStringList(RecorridoProfesionScreen.claveEstaciones), hasLength(4));
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('Taller: las estaciones de las 30 profesiones se ven bien y su juego se puede ganar', (tester) async {
+    for (final s in const [Size(1280, 800), Size(390, 844)]) {
+      pantalla(tester, s);
+      for (final p in profesiones) {
+        for (final w in [EquipaZatiScreen(profesion: p), HistorietaProfesionScreen(profesion: p), DondeTrabajoScreen(profesion: p)]) {
+          await tester.pumpWidget(MaterialApp(home: w));
+          await cuadros(tester, 3);
+          expect(tester.takeException(), isNull, reason: '${p.nombre} ${w.runtimeType} $s');
+        }
+        await tester.pumpWidget(MaterialApp(home: PruebaTrabajoScreen(profesion: p)));
+        await cuadros(tester, 3);
+        final j = tester.state<PruebaTrabajoScreenState>(find.byType(PruebaTrabajoScreen));
+        j.empezar();
+        for (var i = 0; i < j.meta + 20 && !j.ganado; i++) {
+          switch (j.juego.tipo) {
+            case TipoJuego.tocar:
+              j.tocarObjeto(j.objetos.indexWhere((o) => o.$2 && !j.tocados.contains(j.objetos.indexOf(o))));
+            case TipoJuego.unir:
+              j.tocarPunto(j.avance);
+            case TipoJuego.ordenar:
+              j.tocarPaso(j.avance);
+          }
+        }
+        await cuadros(tester, 3);
+        expect(j.ganado, isTrue, reason: p.nombre);
+        expect(j.vidas, 3, reason: p.nombre);
+        expect(tester.takeException(), isNull, reason: '${p.nombre} juego $s');
+        // Distractores: no repiten herramientas ni lugares propios
+        final e = distractoresHerramienta(p);
+        expect(e.map((x) => x.$2).toSet(), hasLength(2), reason: p.nombre);
+        expect(e.any((x) => p.herramientas.any((h) => h.$2 == x.$2)), isFalse, reason: p.nombre);
+        final l = distractoresLugar(p);
+        expect({...l.map((x) => x.$2)}, hasLength(3), reason: p.nombre);
+        expect(l.any((x) => p.dondeTrabaja.any((y) => y.$2 == x.$2)), isFalse, reason: p.nombre);
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('Museo: salas, visita con sello y ¿Quién soy?', (tester) async {

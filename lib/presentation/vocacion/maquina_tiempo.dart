@@ -117,7 +117,7 @@ class DetallePersonajeScreenState extends State<DetallePersonajeScreen> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => DetalleProfesionScreen(
+        builder: (_) => RecorridoProfesionScreen(
           profesion: pr,
           favorita: favs.contains(pr.nombre),
           onFavorita: () async {
