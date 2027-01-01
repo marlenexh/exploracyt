@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -18,6 +19,7 @@ const _ci4 = Color(0xFF8E24AA);
 
 final quiTema3 = TemaBio(
   numero: 3,
+  fuente: fuentesQui[3],
   mundo: 'qui',
   estilo: estiloQui(FondoQui.transforma),
   titulo: 'Todo se transforma',
@@ -40,7 +42,8 @@ final quiTema3 = TemaBio(
       subtitulo: 'Cambios temporales y de estado',
       emoji: '🧊',
       color: _c1,
-      intro: 'Algunos materiales cambian su forma y hasta sus propiedades, pero no su composición: pueden regresar a como estaban. ¡Experimenta!',
+      intro:
+          'La materia es todo lo que ocupa un lugar y tiene masa. Está hecha de partículas diminutas, los átomos, que se unen y forman moléculas. Algunos materiales cambian su forma, pero no su composición: pueden regresar a como estaban. ¡Experimenta!',
       mensajeFinal: '¡Reconoces los cambios temporales!',
       pasos: [
         PasoBio('¿Qué es un cambio temporal?', TipoPasoBio.explicacion, 'q3_m1_exp', (a) => ExplicaTemporal(actividad: a, color: _c1)),
@@ -88,7 +91,8 @@ final quiTema3 = TemaBio(
       subtitulo: 'Cambios permanentes',
       emoji: '🍳',
       color: _c2,
-      intro: 'En un cambio permanente cambian las propiedades y la composición: se forma un material diferente que ya no regresa.',
+      intro:
+          'En un cambio permanente cambian las propiedades y la composición: se forma un material diferente que ya no regresa, como al quemar papel o cocer un alimento. A ese cambio se le llama reacción química.',
       mensajeFinal: '¡Reconoces los cambios permanentes!',
       pasos: [
         PasoBio('Señales de un cambio permanente', TipoPasoBio.explicacion, 'q3_m2_senales', (a) => SenalesPermanente(actividad: a, color: _c2)),

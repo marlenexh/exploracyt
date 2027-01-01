@@ -102,7 +102,7 @@ class ComparaConservacionState extends State<ComparaConservacion> with TickerPro
         estrellas: 3,
         titulo: '¡Así se conservan!',
         mensaje:
-            'Conservar los alimentos es usar métodos (frío, calor, quitar el agua o el aire) para que tarden mucho más en descomponerse y sigan siendo seguros para comer.');
+            'Conservar los alimentos es usar métodos (frío, calor, sal, humo, quitar el agua o el aire) para frenar a los hongos, virus y bacterias. Así tardan mucho más en descomponerse y siguen siendo seguros para comer.');
   }
 
   @override

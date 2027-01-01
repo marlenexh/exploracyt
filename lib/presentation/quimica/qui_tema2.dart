@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -18,6 +19,7 @@ const _ci = Color(0xFF0277BD);
 
 final quiTema2 = TemaBio(
   numero: 2,
+  fuente: fuentesQui[2],
   mundo: 'qui',
   estilo: estiloQui(FondoQui.gases),
   titulo: 'Los gases y sus propiedades',
@@ -39,7 +41,8 @@ final quiTema2 = TemaBio(
       subtitulo: 'El aire es un gas',
       emoji: '🌬️',
       color: _c1,
-      intro: 'No lo vemos, pero nos rodea. ¿De qué color es el aire? ¿Se puede agarrar? ¡Usa tus sentidos!',
+      intro:
+          'No lo vemos, pero nos rodea. El aire es una mezcla de gases: casi todo es nitrógeno y oxígeno, el gas que respiramos. ¿De qué color es? ¿Se puede agarrar? ¡Usa tus sentidos!',
       mensajeFinal: '¡Comprobaste que el aire es un gas!',
       pasos: [
         PasoBio('¿Cómo es el aire?', TipoPasoBio.explicacion, 'q2_m1_exp', (a) => CaracteristicasAire(actividad: a, color: _c1)),
@@ -101,6 +104,7 @@ final quiTema2 = TemaBio(
                     'Cuando un gas se calienta, sus partículas se mueven más rápido, chocan con más fuerza y se separan: el gas ocupa más espacio. A esto se le llama expansión.',
                     'Cuando el gas se enfría, sus partículas se mueven más lento y se acercan: el gas ocupa menos espacio. Se contrae.',
                     '¡Ojo! Al expandirse NO aparece más gas: la cantidad de materia (las partículas y su masa) es la misma. Solo cambia el espacio que ocupa.',
+                    'La temperatura nos dice qué tan caliente o frío está algo. Se mide en grados Celsius (°C): el agua se congela a 0 °C y hierve a 100 °C.',
                   ],
                   izquierda: const [
                     Parte('expansion', 'Expansión', '(con calor)', '🎈', Color(0xFFFF7043), 'Las partículas se separan y el gas ocupa más espacio.'),

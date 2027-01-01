@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -19,6 +20,7 @@ const _ci = Color(0xFF6D4C41);
 
 final quiTema1 = TemaBio(
   numero: 1,
+  fuente: fuentesQui[1],
   mundo: 'qui',
   estilo: estiloQui(FondoQui.materiales),
   titulo: 'El mundo de los materiales',
@@ -41,7 +43,8 @@ final quiTema1 = TemaBio(
       subtitulo: 'Materiales y su dureza',
       emoji: '🪵',
       color: _c1,
-      intro: 'Mira a tu alrededor: cada objeto está hecho de materiales. ¿De dónde vienen? ¿Cuáles son más duros?',
+      intro:
+          'Mira a tu alrededor: cada objeto está hecho de materiales. Lo que puedes observar y medir de ellos, como su color, su brillo o su dureza, se llama propiedades físicas. ¿De dónde vienen? ¿Cuáles son más duros?',
       mensajeFinal: '¡Reconoces el origen de los materiales y su dureza!',
       pasos: [
         PasoBio('Materiales naturales', TipoPasoBio.explicacion, 'q1_m1_nat', (a) => OrigenMateriales(actividad: a, naturales: true, color: _c1)),
@@ -148,6 +151,7 @@ final quiTema1 = TemaBio(
                   textos: const [
                     'La flexibilidad es la capacidad de un material para doblarse sin romperse, como una cuerda o una manguera.',
                     'Lo contrario es la rigidez: un material rígido no se dobla, como una regla de madera o una piedra.',
+                    'La elasticidad es otra propiedad: un material elástico se estira y después regresa a su forma, como una liga.',
                     'Algunos materiales rígidos además son frágiles: si los doblas o golpeas, se rompen, como una galleta o el vidrio.',
                   ],
                   izquierda: const [

@@ -52,7 +52,7 @@ const caracteristicasAire = [
   CaracteristicaAire(
       'Color', '👀', '¿De qué color es el aire?', 'El aire es incoloro: no tiene color. Un frasco “vacío” está lleno de aire y lo vemos transparente.'),
   CaracteristicaAire('Olor', '👃', '¿A qué huele el aire?',
-      'El aire limpio es inodoro: no tiene olor. Si huele a perfume o a comida es porque lleva partículas de esas sustancias.'),
+      'El aire limpio es inodoro: no tiene olor. Si huele a perfume o a comida es porque esas partículas se mezclan y se extienden por el aire: a eso se le llama difusión.'),
   CaracteristicaAire('Sabor', '👅', '¿A qué sabe el aire?', 'El aire es insípido: no tiene sabor. Lo respiras todo el día y nunca lo saboreas.'),
   CaracteristicaAire('¿Se comprime?', '💉', '¿Se puede apretar el aire?',
       'Sí: si tapas una jeringa con aire y empujas el émbolo, el aire se aprieta y ocupa menos espacio. Eso es comprimir.'),
