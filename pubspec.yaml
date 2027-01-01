@@ -30,6 +30,7 @@ flutter:
     - assets/images/biology/
     - assets/images/museo/
     - assets/images/museo/salas/
+    - assets/images/taller/
     - assets/museo3d/
     - assets/videos/
   fonts:
