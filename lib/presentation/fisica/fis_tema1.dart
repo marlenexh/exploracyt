@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -16,6 +17,7 @@ const _ci = Color(0xFFC62828);
 
 final fisTema1 = TemaBio(
   numero: 1,
+  fuente: fuentesFis[1],
   mundo: 'fis',
   estilo: estiloFis(FondoFis.magnetismo),
   titulo: 'El magnetismo y sus misterios',
@@ -50,7 +52,7 @@ final fisTema1 = TemaBio(
                   color: _c1,
                   il: ilImanes,
                   textos: const [
-                    'El magnetismo es la fuerza con la que los imanes atraen algunos metales, como el hierro, sin tocarlos. Alrededor de un imán hay un campo magnético invisible.',
+                    'El magnetismo es la fuerza con la que los imanes atraen algunos metales, como el hierro y el níquel, sin tocarlos: es una fuerza a distancia. Alrededor de un imán hay un campo magnético invisible.',
                     'Los imanes sirven para cerrar puertas de refrigerador, en bocinas, motores, brújulas y hasta en trenes que flotan.',
                     'Todo imán tiene un polo norte (N) y un polo sur (S). Polos diferentes se atraen y polos iguales se repelen. Si partes un imán a la mitad, ¡cada pedazo tiene otra vez N y S!',
                   ],

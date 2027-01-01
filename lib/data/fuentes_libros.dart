@@ -31,3 +31,12 @@ const fuentesQui = <int, FuenteTema>{
   4: FuenteTema('SEP (2026), Nuestros saberes 5.º', [(libroQuinto, 'pp. 114–115')]),
   5: FuenteTema('SEP (2026), Nuestros saberes 6.º', [(libroSexto, 'pp. 112–115')]),
 };
+
+/// Física: libros de 5.º y 6.º de la SEP, por tema.
+const fuentesFis = <int, FuenteTema>{
+  1: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 118–120'), (libroSexto, 'p. 122')]),
+  2: FuenteTema('SEP (2026), Nuestros saberes 6.º', [(libroSexto, 'pp. 116–119')]),
+  3: FuenteTema('SEP (2026), Nuestros saberes 5.º', [(libroQuinto, 'pp. 115 y 122–123')]),
+  4: FuenteTema('SEP (2026), Nuestros saberes 6.º', [(libroSexto, 'pp. 120–123')]),
+  5: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 127–128'), (libroSexto, 'pp. 124–126')]),
+};

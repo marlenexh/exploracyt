@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -16,6 +17,7 @@ const _ci = Color(0xFFEF6C00);
 
 final fisTema3 = TemaBio(
   numero: 3,
+  fuente: fuentesFis[3],
   mundo: 'fis',
   estilo: estiloFis(FondoFis.calor),
   titulo: 'Calor y energía térmica',
