@@ -20,7 +20,7 @@ void main() {
   test('Química Tema 4: dos misiones y la integradora', () {
     expect(quiTema4.misiones.map((m) => m.subtitulo), quiTopics[4]!.missions);
     expect(quiTema4.misiones[0].pasos.map((p) => p.id), ['q4_m1_exp', 'q4_m1_lab', 'q4_m1_juego', 'q4_m1_mini']);
-    expect(quiTema4.misiones[1].pasos.map((p) => p.id), ['q4_m2_exp', 'q4_m3_lab', 'q4_m3_juego', 'q4_m2_mini']);
+    expect(quiTema4.misiones[1].pasos.map((p) => p.id), ['q4_m2_exp', 'q4_m2_manzana', 'q4_m3_lab', 'q4_m3_juego', 'q4_m2_mini']);
     expect(quiTema4.misiones[2].pasos.map((p) => p.id), ['q4_int_juego', 'q4_m3_video', 'q4_int_quiz']);
   });
 

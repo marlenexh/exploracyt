@@ -10,6 +10,7 @@ import 'q4_coccion.dart';
 import 'q4_conservacion.dart';
 import 'q4_conservacion_juegos.dart';
 import 'q4_descomposicion.dart';
+import 'q4_manzana.dart';
 
 /// Química · Tema 4: Cocción y descomposición de los alimentos.
 
@@ -91,6 +92,7 @@ final quiTema4 = TemaBio(
       mensajeFinal: '¡Sabes por qué se descomponen los alimentos y cómo conservarlos!',
       pasos: [
         PasoBio('¿Qué es la descomposición?', TipoPasoBio.explicacion, 'q4_m2_exp', (a) => MaquinaTiempo(actividad: a, color: _c2)),
+        PasoBio('La manzana que se oxida', TipoPasoBio.laboratorio, 'q4_m2_manzana', (a) => LabManzanaOxidada(actividad: a, color: _c2)),
         PasoBio('Las cámaras experimentales', TipoPasoBio.laboratorio, 'q4_m3_lab', (a) => labCamaras(a, color: _c3)),
         PasoBio('La fábrica de conservación', TipoPasoBio.juego, 'q4_m3_juego', (a) => juegoFabricaConservacion(a, color: _c3)),
         PasoBio(
