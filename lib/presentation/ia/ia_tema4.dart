@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -15,6 +16,7 @@ const _ci = Color(0xFF006064);
 
 final iaTema4 = TemaBio(
   numero: 4,
+  fuente: fuentesIa[4],
   mundo: 'ia',
   estilo: estiloIA(FondoIA.accion),
   titulo: 'Inteligencia en acción',

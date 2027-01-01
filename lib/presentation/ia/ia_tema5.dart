@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -16,6 +17,7 @@ const _ci = Color(0xFF0D47A1);
 
 final iaTema5 = TemaBio(
   numero: 5,
+  fuente: fuentesIa[5],
   mundo: 'ia',
   estilo: estiloIA(FondoIA.cuidado),
   titulo: 'Usa la IA con cuidado',
@@ -51,7 +53,7 @@ final iaTema5 = TemaBio(
                   color: _c1,
                   il: ilRiesgos,
                   textos: const [
-                    'La IA no piensa ni siente como una persona: solo encuentra patrones en sus datos. Por eso puede equivocarse, inventar respuestas o no entender bromas y emociones.',
+                    'La IA no piensa ni siente como una persona: solo encuentra patrones en sus datos. Por eso puede equivocarse, inventar respuestas o no entender bromas y emociones. Las personas somos mejores para percibir emociones y tomar decisiones justas. Además, cada IA de hoy solo sabe hacer una o pocas tareas.',
                     'Conocer sus límites nos ayuda a usarla mejor: revisar lo que responde, no creerle todo y decidir nosotros.',
                     'Si sus datos tienen errores o no son variados, la IA aprende cosas injustas: a eso se le llama sesgo. También puede usar mal nuestros datos personales o crear imágenes y noticias falsas.',
                   ],
