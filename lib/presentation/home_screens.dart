@@ -739,7 +739,8 @@ class Home extends StatelessWidget {
                           spacing: ancho ? 12 : 11,
                           runSpacing: ancho ? 10 : 6,
                           children: [
-                            Pulse(
+                            BotonRespira(
+                              etiqueta: '¡Empieza aquí!',
                               child: GameButton(
                                 'Descubre tu vocación',
                                 icon: Icons.explore,
@@ -2488,4 +2489,105 @@ class _IslaPainter extends CustomPainter {
   bool shouldRepaint(covariant _IslaPainter oldDelegate) {
     return oldDelegate.id != id || oldDelegate.color != color;
   }
+}
+
+/// Botón que «respira»: crece y se levanta un poco con un brillo dorado y una
+/// sombra que cambia, y arriba lleva una etiqueta que indica por dónde empezar.
+class BotonRespira extends StatefulWidget {
+  const BotonRespira({super.key, required this.child, required this.etiqueta});
+  final Widget child;
+  final String etiqueta;
+  @override
+  State<BotonRespira> createState() => _BotonRespiraState();
+}
+
+class _BotonRespiraState extends State<BotonRespira> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+
+  @override
+  void initState() {
+    super.initState();
+    if (!store.reducirAnim) _c.repeat();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (_, child) {
+          final r = (1 - math.cos(2 * math.pi * _c.value)) / 2; // 0 suelta el aire, 1 toma aire
+          return Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+            Transform.translate(
+              offset: Offset(0, -3 * r),
+              child: Transform.scale(
+                scale: 1 + .08 * r,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(40),
+                    boxShadow: [
+                      BoxShadow(color: Colors.black.withValues(alpha: .25 + .2 * r), blurRadius: 8 + 18 * r, offset: Offset(0, 4 + 10 * r)),
+                      BoxShadow(color: const Color(0xFFFFCD28).withValues(alpha: .35 + .5 * r), blurRadius: 6 + 22 * r, spreadRadius: 2 + 6 * r),
+                    ],
+                  ),
+                  child: child,
+                ),
+              ),
+            ),
+            Positioned(
+              top: -44 - 5 * r,
+              child: IgnorePointer(child: _EtiquetaEmpieza(texto: widget.etiqueta)),
+            ),
+          ]);
+        },
+        child: widget.child,
+      );
+}
+
+class _EtiquetaEmpieza extends StatelessWidget {
+  const _EtiquetaEmpieza({required this.texto});
+  final String texto;
+  @override
+  Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF8E6BFF), Color(0xFF6A3DF5)]),
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: Colors.white, width: 3),
+            boxShadow: const [
+              BoxShadow(color: Color(0xFF4A23C9), offset: Offset(0, 4)),
+              BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 6)),
+            ],
+          ),
+          child: Text(
+            texto,
+            style: const TextStyle(
+              fontFamily: 'LilitaOne',
+              color: Colors.white,
+              fontSize: 20,
+              shadows: [Shadow(color: Color(0xFF4A23C9), offset: Offset(0, 2))],
+            ),
+          ),
+        ),
+        CustomPaint(size: const Size(20, 12), painter: _PicoPainter()),
+      ]);
+}
+
+class _PicoPainter extends CustomPainter {
+  @override
+  void paint(Canvas c, Size s) => c.drawPath(
+        Path()
+          ..moveTo(0, 0)
+          ..lineTo(s.width, 0)
+          ..lineTo(s.width / 2, s.height)
+          ..close(),
+        Paint()..color = Colors.white,
+      );
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
