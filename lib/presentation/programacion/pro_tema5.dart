@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -107,6 +108,7 @@ const programasFeria = [
 
 final proTema5 = TemaBio(
   numero: 5,
+  fuente: fuentesPro[5],
   mundo: 'pro',
   estilo: estiloPro(FondoPro.bichos),
   titulo: 'Crea, comparte y mejora',

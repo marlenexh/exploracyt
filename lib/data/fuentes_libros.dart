@@ -66,3 +66,19 @@ const fuentesIa = <int, FuenteTema>{
   4: FuenteTema('ISTE (s. f.)', [(guiaIaIste, 'pp. 29–44')]),
   5: FuenteTema('ISTE (s. f.)', [(guiaIaIste, 'pp. 5–7 y 12–18')]),
 };
+
+const libroJoyanes = 'Joyanes Aguilar, L. (2008). Fundamentos de programación: Algoritmos, estructura de datos y objetos (4.ª ed.). McGraw-Hill.';
+const guiaMintic = 'Ministerio de Tecnologías de la Información y las Comunicaciones [MinTIC] y British Council. (2019). '
+    'Guía para la enseñanza y el aprendizaje del pensamiento computacional (Coding for Kids, v. 2.3).';
+const libroUnplugged = 'Bell, T., Witten, I. H. y Fellows, M. (2015). Computer Science Unplugged: An enrichment and extension programme '
+    'for primary-aged students (S. Jarman, rev.). csunplugged.org.';
+
+/// Programación: Joyanes, la guía del MinTIC y CS Unplugged.
+const fuentesPro = <int, FuenteTema>{
+  1: FuenteTema(
+      'MinTIC (2019), Joyanes (2008) y Bell et al. (2015)', [(guiaMintic, 'fichas 0 y 1'), (libroJoyanes, 'cap. 1'), (libroUnplugged, '«Marching Orders»')]),
+  2: FuenteTema('Joyanes (2008) y MinTIC (2019)', [(libroJoyanes, 'caps. 1 y 3'), (guiaMintic, 'fichas 3 y 4')]),
+  3: FuenteTema('MinTIC (2019) y Joyanes (2008)', [(guiaMintic, 'fichas 3 y 4'), (libroJoyanes, 'cap. 4')]),
+  4: FuenteTema('MinTIC (2019) y Joyanes (2008)', [(guiaMintic, 'ficha 2'), (libroJoyanes, 'cap. 5')]),
+  5: FuenteTema('MinTIC (2019)', [(guiaMintic, 'fichas 2, 3 y 5')]),
+};
