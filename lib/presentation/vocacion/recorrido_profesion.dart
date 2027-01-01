@@ -11,6 +11,7 @@ import 'escena_profesion.dart';
 import 'fondo_vocacion.dart';
 import 'profesiones_datos.dart';
 import 'recorrido_datos.dart';
+import 'taller_arte.dart';
 import 'test_intereses_screen.dart' show BotonRegresar;
 import 'zati_uniforme.dart';
 
@@ -155,28 +156,57 @@ class RecorridoProfesionScreenState extends State<RecorridoProfesionScreen> {
         child: Text(siguiente == 4 ? 'Abrir mi premio ⭐' : 'Ir a la estación ${siguiente + 1} ›'),
       );
 
+  static const _imagenes = ['herramientas', 'lectura', 'mapas', 'juego', 'premio'];
+
+  CuartoCasa cuarto(int i) {
+    final premio = i == 4;
+    final titulo = premio ? 'Dato curioso y estrella' : estacionesTaller[i].$2;
+    final estado = !premio && hechas.contains(i)
+        ? EstadoCuarto.hecho
+        : i == siguiente
+            ? EstadoCuarto.ahora
+            : EstadoCuarto.cerrado;
+    return CuartoCasa(
+      imagen: 'assets/images/taller/cuarto_${_imagenes[i]}.webp',
+      etiqueta: premio ? 'Premio' : 'Estación ${i + 1}',
+      titulo: titulo,
+      estado: estado,
+      tooltip: premio ? 'Premio' : 'Estación ${i + 1}: $titulo',
+      onTap: () => abrir(i),
+    );
+  }
+
+  CuartoCasa get vestidor => CuartoCasa(
+        imagen: 'assets/images/taller/cuarto_vestidor.webp',
+        etiqueta: 'Vestidor',
+        titulo: 'Aquí me pongo el uniforme',
+        estado: EstadoCuarto.adorno,
+        tooltip: 'Vestidor',
+        onTap: () => ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text('En el vestidor Zati se puso ${nombreUniforme(uniformeDe(p.escena))}.'))),
+      );
+
+  Widget get _zatiCuarto => ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color);
+
   Widget _cuerpoAncho(BoxConstraints c) {
+    const lugar = [(1, 0), (1, 1), (1, 2), (0, 2), (0, 1)];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 14),
+      padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
       child: Column(children: [
         Expanded(
-          child: LayoutBuilder(builder: (context, cc) {
-            final w = (cc.maxWidth - 4 * 18) / 5;
-            return Stack(children: [
-              Positioned.fill(child: CustomPaint(painter: _CaminoEstaciones(5))),
-              Positioned.fill(
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                for (var i = 0; i < 5; i++) ...[
-                  if (i > 0) const SizedBox(width: 18),
-                  Transform.translate(offset: Offset(0, i.isOdd ? 50 : -30), child: SizedBox(width: w, child: _tarjeta(i, false))),
-                ],
-              ])),
-            ]);
-          }),
+          child: CasaTaller(
+            filas: [
+              [vestidor, cuarto(4), cuarto(3)],
+              [cuarto(0), cuarto(1), cuarto(2)],
+            ],
+            zati: _zatiCuarto,
+            zatiEn: lugar[siguiente],
+            escaleras: const [(1, 2, true)],
+          ),
         ),
-        Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          SizedBox(height: 170, child: ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color)),
-          const SizedBox(width: 10),
+        const SizedBox(height: 10),
+        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           Expanded(child: GloboZati(texto: mensajeZati)),
           const SizedBox(width: 16),
           _boton(),
@@ -185,110 +215,25 @@ class RecorridoProfesionScreenState extends State<RecorridoProfesionScreen> {
     );
   }
 
-  Widget _cuerpoAngosto() => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+  Widget _cuerpoAngosto() => Padding(
+        padding: const EdgeInsets.fromLTRB(8, 6, 8, 10),
         child: Column(children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            SizedBox(height: 120, child: ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color)),
-            const SizedBox(width: 8),
-            Expanded(child: GloboZati(texto: mensajeZati, tamano: 14)),
-          ]),
-          const SizedBox(height: 10),
-          for (var i = 0; i < 5; i++)
-            Padding(
-              padding: EdgeInsets.only(bottom: 10, left: i.isOdd ? 44 : 0, right: i.isOdd ? 0 : 44),
-              child: _tarjeta(i, true),
+          Expanded(
+            child: CasaTaller(
+              filas: [
+                for (var i = 4; i >= 0; i--) [cuarto(i)]
+              ],
+              zati: _zatiCuarto,
+              zatiEn: (4 - siguiente, 0),
+              escaleras: const [(1, 0, false), (2, 0, true), (3, 0, false), (4, 0, true)],
             ),
-          const SizedBox(height: 4),
+          ),
+          const SizedBox(height: 8),
+          GloboZati(texto: mensajeZati, tamano: 14),
+          const SizedBox(height: 8),
           _boton(),
         ]),
       );
-
-  Widget _tarjeta(int i, bool fila) {
-    final premio = i == 4;
-    final (ico, titulo, sub) = premio ? ('⭐', 'Dato curioso', 'y estrella') : estacionesTaller[i];
-    final hecha = !premio && hechas.contains(i);
-    final actual = i == siguiente;
-    final cerrada = premio ? !premioAbierto : !abierta(i);
-    final sello = hecha
-        ? (_verde, Icons.check_rounded)
-        : cerrada
-            ? (const Color(0xFF90A4AE), Icons.lock_rounded)
-            : (const Color(0xFFFFB300), Icons.play_arrow_rounded);
-    final textos = [
-      Text(premio ? 'Premio' : 'Estación ${i + 1}', style: const TextStyle(fontFamily: 'LilitaOne', fontSize: 15, color: Color(0xFF7C4DFF))),
-      Text(titulo,
-          textAlign: fila ? TextAlign.start : TextAlign.center,
-          style: TextStyle(fontFamily: 'LilitaOne', fontSize: fila ? 18 : 20, color: _tinta, height: 1.05)),
-      Text(sub, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF5C6288))),
-    ];
-    final icono =
-        Reloj(builder: (_, t) => Transform.scale(scale: actual ? 1 + 0.08 * math.sin(t * 4) : 1, child: Text(ico, style: TextStyle(fontSize: fila ? 38 : 54))));
-    return Tooltip(
-      message: premio ? 'Premio' : 'Estación ${i + 1}: $titulo',
-      child: GestureDetector(
-        onTap: () => abrir(i),
-        child: Opacity(
-          opacity: cerrada ? 0.72 : 1,
-          child: Stack(clipBehavior: Clip.none, children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 14, vertical: fila ? 10 : 16),
-              decoration: BoxDecoration(
-                color: hecha ? const Color(0xFFE8F5E9) : (premio ? const Color(0xFFFFF8E1) : (cerrada ? const Color(0xFFECEFF1) : Colors.white)),
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: hecha ? const Color(0xFF66BB6A) : (actual ? _dorado : Colors.white), width: 4),
-                boxShadow: [
-                  if (actual) BoxShadow(color: _dorado.withValues(alpha: 0.6), blurRadius: 18, spreadRadius: 4),
-                  const BoxShadow(color: Colors.black26, offset: Offset(0, 6)),
-                ],
-              ),
-              child: fila
-                  ? Row(children: [icono, const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: textos))])
-                  : Column(mainAxisSize: MainAxisSize.min, children: [textos[0], icono, textos[1], textos[2]]),
-            ),
-            Positioned(
-              right: -8,
-              top: -8,
-              child: Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(color: sello.$1, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 3)),
-                child: Icon(sello.$2, color: Colors.white, size: 20),
-              ),
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-class _CaminoEstaciones extends CustomPainter {
-  _CaminoEstaciones(this.n);
-  final int n;
-  @override
-  void paint(Canvas canvas, Size s) {
-    final path = Path()..moveTo(s.width * .08, s.height * .5);
-    for (var i = 1; i < n; i++) {
-      final x0 = s.width * (i - .5) / n, x1 = s.width * (i + .5) / n;
-      path.cubicTo(x0 + s.width * .06, s.height * (i.isOdd ? .78 : .35), x1 - s.width * .06, s.height * (i.isOdd ? .78 : .35), x1, s.height * .5);
-    }
-    final pintura = Paint()
-      ..color = Colors.white.withValues(alpha: 0.85)
-      ..strokeWidth = 9
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    for (final m in path.computeMetrics()) {
-      for (var d = 0.0; d < m.length; d += 22) {
-        canvas.drawPath(m.extractPath(d, d + 3), pintura);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _CaminoEstaciones old) => false;
 }
 
 // ---------------------------------------------------------------- comunes
@@ -373,12 +318,37 @@ Widget botonTerminar(BuildContext context) => FilledButton.icon(
       label: const Text('¡Listo! Terminar estación'),
     );
 
-Widget _marco({required Widget hijo, List<Color> fondo = const [Color(0xFFE3F2FD), Color(0xFFBBDEFB)]}) => Scaffold(
+Widget _marco({required Widget hijo, List<Color> fondo = const [Color(0xFFE3F2FD), Color(0xFFBBDEFB)], String? imagen}) => Scaffold(
       body: DecoratedBox(
-        decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: fondo)),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: fondo),
+          image: imagen == null ? null : DecorationImage(image: AssetImage(imagen), fit: BoxFit.cover),
+        ),
         child: SafeArea(child: hijo),
       ),
     );
+
+/// Vetas de madera para la mesa de herramientas.
+class _VetasMadera extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size s) {
+    final r = math.Random(4);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    for (var y = 6.0; y < s.height; y += 9 + r.nextDouble() * 8) {
+      p.color = const Color(0xFF5D3A1C).withValues(alpha: 0.12 + r.nextDouble() * 0.18);
+      final path = Path()..moveTo(0, y);
+      for (var x = 0.0; x < s.width; x += 60) {
+        path.quadraticBezierTo(x + 30, y + (r.nextDouble() - .5) * 6, x + 60, y + (r.nextDouble() - .5) * 3);
+      }
+      canvas.drawPath(path, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
 
 // ---------------------------------------------------------------- estación 1
 
@@ -421,6 +391,7 @@ class EquipaZatiScreenState extends State<EquipaZatiScreen> {
   @override
   Widget build(BuildContext context) {
     return _marco(
+      imagen: 'assets/images/taller/fondo_lab.webp',
       hijo: LayoutBuilder(builder: (context, c) {
         final ancho = c.maxWidth > 760;
         final zati = DragTarget<(String, String, String)>(
@@ -445,26 +416,36 @@ class EquipaZatiScreenState extends State<EquipaZatiScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: _tinta, width: 3),
               ),
-              child: Text(i < puestas.length ? p.herramientas.firstWhere((h) => h.$2 == puestas[i]).$1 : '?',
-                  style: TextStyle(fontSize: i < puestas.length ? 30 : 22, fontFamily: 'LilitaOne', color: Colors.black38)),
+              child: i < puestas.length
+                  ? Padding(
+                      padding: const EdgeInsets.all(5),
+                      child: ArteHerramienta(emoji: p.herramientas.firstWhere((h) => h.$2 == puestas[i]).$1, nombre: puestas[i], tamano: ancho ? 52 : 42),
+                    )
+                  : const Text('?', style: TextStyle(fontSize: 22, fontFamily: 'LilitaOne', color: Colors.black38)),
             ),
         ]);
         final mesaW = Container(
-          padding: const EdgeInsets.all(14),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFA1887F), Color(0xFF8D6E63)]),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFF5D4037), width: 4),
-            boxShadow: const [BoxShadow(color: Color(0xFF4E342E), offset: Offset(0, 8))],
+            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFC08A52), Color(0xFF9A6434)]),
+            borderRadius: BorderRadius.circular(14),
+            border: const Border(bottom: BorderSide(color: Color(0xFF5D3A1C), width: 14)),
+            boxShadow: const [BoxShadow(color: Colors.black38, offset: Offset(0, 10), blurRadius: 14)],
           ),
-          child: GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: ancho ? 1.3 : 0.85,
-            children: [for (final h in mesa) _herramienta(h, ancho)],
+          child: CustomPaint(
+            painter: _VetasMadera(),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+              child: GridView.count(
+                crossAxisCount: 3,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: ancho ? 1.25 : 0.8,
+                children: [for (final h in mesa) _herramienta(h, ancho)],
+              ),
+            ),
           ),
         );
         final pie = listo ? botonTerminar(context) : const SizedBox.shrink();
@@ -521,24 +502,31 @@ class EquipaZatiScreenState extends State<EquipaZatiScreen> {
   Widget _herramienta((String, String, String) h, bool ancho) {
     final puesta = puestas.contains(h.$2);
     final mal = equivocada == h.$2;
-    final carta = AnimatedContainer(
+    final carta = AnimatedRotation(
       duration: const Duration(milliseconds: 250),
-      transform: Matrix4.rotationZ(mal ? -0.12 : 0),
-      decoration: BoxDecoration(
-        color: puesta ? Colors.white38 : Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: mal ? _rojo : (puesta ? Colors.white70 : _tinta), width: 3.5),
-        boxShadow: puesta ? null : const [BoxShadow(color: Colors.black26, offset: Offset(0, 4))],
-      ),
+      turns: mal ? -0.02 : 0,
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(h.$1, style: TextStyle(fontSize: ancho ? 40 : 34, color: puesta ? Colors.black26 : null)),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Text(h.$2,
+        Expanded(child: Center(child: ArteHerramienta(emoji: h.$1, nombre: h.$2, tamano: ancho ? 92 : 70, apagada: puesta))),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: puesta ? 0.5 : 0.95),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: mal ? _rojo : (puesta ? Colors.black26 : _tinta), width: 2),
+          ),
+          child: Text(puesta ? '${h.$2} ✓' : h.$2,
               textAlign: TextAlign.center,
               maxLines: 2,
-              style: TextStyle(fontFamily: 'LilitaOne', fontSize: ancho ? 14 : 12, color: puesta ? Colors.black38 : _tinta, height: 1.05)),
+              style: TextStyle(fontFamily: 'LilitaOne', fontSize: ancho ? 14 : 12, color: mal ? _rojo : (puesta ? Colors.black38 : _tinta), height: 1.05)),
         ),
+        if (mal)
+          Container(
+            margin: const EdgeInsets.only(top: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+            decoration: BoxDecoration(color: _rojo, borderRadius: BorderRadius.circular(8)),
+            child: const Text('¡No es mía!', style: TextStyle(fontFamily: 'LilitaOne', color: Colors.white, fontSize: 11)),
+          ),
       ]),
     );
     if (puesta) return carta;
@@ -863,10 +851,16 @@ class DondeTrabajoScreenState extends State<DondeTrabajoScreen> {
                 const BoxShadow(color: Colors.black26, offset: Offset(0, 5)),
               ],
             ),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(l.$1, style: const TextStyle(fontSize: 50)),
+            clipBehavior: Clip.antiAlias,
+            child: Column(children: [
+              Expanded(
+                child: switch (imagenLugar(l.$1, l.$2)) {
+                  final String img => Image.asset(img, width: double.infinity, fit: BoxFit.cover),
+                  null => Center(child: Text(l.$1, style: const TextStyle(fontSize: 50))),
+                },
+              ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
+                padding: const EdgeInsets.fromLTRB(6, 6, 6, 8),
                 child: Text(l.$2,
                     textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(fontFamily: 'LilitaOne', fontSize: 16, color: _tinta, height: 1.05)),
               ),
@@ -1128,7 +1122,7 @@ class PruebaTrabajoScreenState extends State<PruebaTrabajoScreen> {
             border: Border.all(color: const Color(0xFF37474F), width: 14)),
         _ => BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const RadialGradient(colors: [Color(0xFFF6FFF0), Color(0xFFD9F2C8), Color(0xFFB7DBA0)]),
+            gradient: const RadialGradient(colors: [Color(0xFFFFF9F4), Color(0xFFF7E7DF), Color(0xFFD9B9AD), Color(0xFF4A2A24)], stops: [0.0, 0.72, 0.9, 1.0]),
             border: Border.all(color: const Color(0xFF2B2F45), width: 14),
             boxShadow: const [BoxShadow(color: Color(0xFF8890B5), spreadRadius: 6)]),
       };
@@ -1154,7 +1148,10 @@ class PruebaTrabajoScreenState extends State<PruebaTrabajoScreen> {
                         child: Stack(alignment: Alignment.center, children: [
                           Opacity(
                             opacity: tocados.contains(i) ? 0.3 : 1,
-                            child: FittedBox(child: Text(objetos[i].$2 ? juego.bueno : juego.malo, style: const TextStyle(fontSize: 40))),
+                            child: juego.marco == 'micro'
+                                ? SizedBox.expand(
+                                    child: objetos[i].$2 ? const BacteriaMicro() : const Padding(padding: EdgeInsets.all(4), child: GloboRojoMicro()))
+                                : FittedBox(child: Text(objetos[i].$2 ? juego.bueno : juego.malo, style: const TextStyle(fontSize: 40))),
                           ),
                           if (tocados.contains(i))
                             Container(
