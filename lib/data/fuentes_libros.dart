@@ -53,3 +53,16 @@ const fuentesEle = <int, FuenteTema>{
   4: FuenteTema('I. E. José Antonio Galán (s. f.)', [(libroRobotica, 'guías 3 y 4')]),
   5: FuenteTema('I. E. José Antonio Galán (s. f.)', [(libroRobotica, 'guías 8, 10 y 11')]),
 };
+
+const libroIaGarcia = 'García Serrano, A. (2016). Inteligencia artificial: Fundamentos, práctica y aplicaciones (2.ª ed. revisada). RC Libros.';
+const guiaIaIste = 'Sociedad Internacional de Tecnología para la Educación [ISTE]. (s. f.). Proyectos prácticos de IA para el aula: '
+    'Una guía para maestros de primaria. ISTE.';
+
+/// Inteligencia artificial: libro de García Serrano y guía de proyectos de la ISTE.
+const fuentesIa = <int, FuenteTema>{
+  1: FuenteTema('García Serrano (2016) e ISTE (s. f.)', [(libroIaGarcia, 'cap. 1'), (guiaIaIste, 'pp. 5–7 y 46–47')]),
+  2: FuenteTema('ISTE (s. f.) y García Serrano (2016)', [(guiaIaIste, 'pp. 12–18'), (libroIaGarcia, 'cap. 7')]),
+  3: FuenteTema('García Serrano (2016) e ISTE (s. f.)', [(libroIaGarcia, 'cap. 7'), (guiaIaIste, 'pp. 20–28')]),
+  4: FuenteTema('ISTE (s. f.)', [(guiaIaIste, 'pp. 29–44')]),
+  5: FuenteTema('ISTE (s. f.)', [(guiaIaIste, 'pp. 5–7 y 12–18')]),
+};

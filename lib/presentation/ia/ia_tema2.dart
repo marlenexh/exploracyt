@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -15,6 +16,7 @@ const _ci = Color(0xFFEF6C00);
 
 final iaTema2 = TemaBio(
   numero: 2,
+  fuente: fuentesIa[2],
   mundo: 'ia',
   estilo: estiloIA(FondoIA.patrones),
   titulo: 'Encuentra el patrón',

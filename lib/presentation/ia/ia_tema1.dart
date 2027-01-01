@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -15,6 +16,7 @@ const _ci = Color(0xFF4527A0);
 
 final iaTema1 = TemaBio(
   numero: 1,
+  fuente: fuentesIa[1],
   mundo: 'ia',
   estilo: estiloIA(FondoIA.maquinas),
   titulo: 'Máquinas inteligentes',
@@ -51,7 +53,7 @@ final iaTema1 = TemaBio(
                   color: _c1,
                   il: ilQueEsIA,
                   textos: const [
-                    'La inteligencia artificial (IA) es la ciencia que crea programas y máquinas capaces de hacer tareas que necesitan inteligencia: entender lo que decimos, aprender de ejemplos, razonar y tomar decisiones.',
+                    'La inteligencia artificial (IA) es la ciencia que crea programas y máquinas capaces de hacer tareas que necesitan inteligencia: entender lo que decimos, aprender de ejemplos, razonar y tomar decisiones. El nombre lo inventó el científico John McCarthy.',
                     'La IA nos ayuda a resolver problemas difíciles: traducir idiomas, reconocer rostros en fotos, recomendar videos, detectar correos basura, ayudar a los médicos y guiar coches que se manejan solos.',
                     'Una máquina inteligente necesita varias capacidades: entender el lenguaje que hablamos, razonar para sacar conclusiones, aprender de ejemplos y guardar lo que sabe. Para moverse en el mundo, además necesita visión y brazos o ruedas (robótica).',
                   ],
@@ -198,7 +200,7 @@ final iaTema1 = TemaBio(
                   color: _c3,
                   il: ilAgente,
                   textos: const [
-                    'Un agente inteligente es un sistema que percibe su ambiente con sensores, interpreta y procesa esa información con su conocimiento, y actúa para lograr un objetivo.',
+                    'Un agente inteligente es un sistema que percibe su ambiente con sensores, interpreta y procesa esa información con su conocimiento, y actúa para lograr un objetivo. La puerta automática de una tienda tiene sensor, pero no es IA: solo sigue la regla «si alguien llega, ábrete». Un coche que se maneja solo sí decide por su cuenta.',
                     'Así funcionan una aspiradora robot que limpia sola, un videojuego con enemigos que te persiguen o un semáforo que cambia según el tráfico.',
                     'El ciclo es: 1) percibe con sensores (cámaras, micrófonos), 2) decide con su base de conocimiento, 3) actúa con actuadores (motores, bocinas, pantallas) y 4) vuelve a percibir los cambios.',
                   ],

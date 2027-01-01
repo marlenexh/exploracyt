@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -18,6 +19,7 @@ const _ci = Color(0xFF1B5E20);
 
 final iaTema3 = TemaBio(
   numero: 3,
+  fuente: fuentesIa[3],
   mundo: 'ia',
   estilo: estiloIA(FondoIA.ensena),
   titulo: 'Enseña a una máquina',
@@ -54,7 +56,7 @@ final iaTema3 = TemaBio(
                   color: _c1,
                   il: ilAprendizaje,
                   textos: const [
-                    'El aprendizaje automático es la parte de la IA en la que las máquinas aprenden de los datos, en lugar de que alguien les escriba todas las reglas.',
+                    'El aprendizaje automático es la parte de la IA en la que las máquinas aprenden de los datos, en lugar de que alguien les escriba todas las reglas. Los ejemplos con los que aprende se llaman datos de entrenamiento: si son pocos o poco variados, la máquina se equivoca más.',
                     'Si una máquina no puede aprender, difícilmente se adapta a cosas nuevas. Aprender le permite reconocer imágenes, entender la voz o recomendar canciones.',
                     'En el aprendizaje supervisado: 1) reunimos datos de ejemplo, 2) les ponemos etiqueta (por ejemplo “gato” o “perro”), 3) entrenamos a la IA para que encuentre el patrón y 4) el modelo predice la etiqueta de ejemplos nuevos que nunca vio.',
                   ],
