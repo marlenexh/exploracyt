@@ -22,3 +22,12 @@ const fuentesBio = <int, FuenteTema>{
   4: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'p. 85'), (libroSexto, 'pp. 85–86')]),
   5: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 90–101 y 104'), (libroSexto, 'pp. 87, 98–100 y 104–105')]),
 };
+
+/// Química: libros de 5.º y 6.º de la SEP, por tema.
+const fuentesQui = <int, FuenteTema>{
+  1: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 109 y 111'), (libroSexto, 'p. 108')]),
+  2: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 109–112'), (libroSexto, 'pp. 108–111')]),
+  3: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 111–114'), (libroSexto, 'pp. 112 y 115')]),
+  4: FuenteTema('SEP (2026), Nuestros saberes 5.º', [(libroQuinto, 'pp. 114–115')]),
+  5: FuenteTema('SEP (2026), Nuestros saberes 6.º', [(libroSexto, 'pp. 112–115')]),
+};

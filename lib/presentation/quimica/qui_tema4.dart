@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -19,6 +20,7 @@ const _ci = Color(0xFFE65100);
 
 final quiTema4 = TemaBio(
   numero: 4,
+  fuente: fuentesQui[4],
   mundo: 'qui',
   estilo: estiloQui(FondoQui.cocina),
   titulo: 'Cocción y descomposición de los alimentos',

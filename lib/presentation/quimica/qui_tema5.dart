@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -15,6 +16,7 @@ const _ci = Color(0xFFBF360C);
 
 final quiTema5 = TemaBio(
   numero: 5,
+  fuente: fuentesQui[5],
   mundo: 'qui',
   estilo: estiloQui(FondoQui.fuego),
   titulo: 'Combustión y oxidación',
@@ -51,7 +53,7 @@ final quiTema5 = TemaBio(
                   color: _c1,
                   il: ilCombustion,
                   textos: const [
-                    'La combustión es un cambio permanente rápido: un material (el combustible) reacciona con el oxígeno del aire y libera luz y calor. Para que ocurra se necesitan tres cosas: combustible, oxígeno y calor. Es el triángulo del fuego.',
+                    'La combustión es un cambio permanente rápido: un material (el combustible) reacciona con el oxígeno del aire y libera luz y calor. Para que ocurra se necesitan tres cosas: combustible (lo que se quema, como la leña o el gas), oxígeno (el comburente, que ayuda a quemar) y calor. Es el triángulo del fuego. La temperatura a la que algo empieza a arder se llama punto de ignición.',
                     'La usamos para cocinar, calentar el agua, mover los coches y producir electricidad.',
                     'Si quitas uno de los tres lados del triángulo, el fuego se apaga: los bomberos echan agua (quitan calor) o usan extintores que cubren el fuego (quitan oxígeno).',
                   ],
@@ -112,7 +114,7 @@ final quiTema5 = TemaBio(
                   color: _c2,
                   il: ilOxidacion,
                   textos: const [
-                    'La oxidación es un cambio permanente en el que un material reacciona con el oxígeno. Puede ser lenta, como el óxido del hierro, o rápida, como la combustión.',
+                    'La oxidación es un cambio permanente en el que un material se une con el oxígeno y forma una sustancia nueva, el óxido. Puede ser lenta, como el óxido del hierro, o rápida, como la combustión.',
                     'Conocerla nos ayuda a proteger herramientas, bicicletas y puentes, y a conservar los alimentos.',
                     'El hierro se oxida con oxígeno y humedad y forma una capa rojiza y quebradiza: el óxido. Una manzana partida se pone café porque su pulpa reacciona con el oxígeno del aire.',
                   ],
