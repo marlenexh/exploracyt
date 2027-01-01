@@ -48,4 +48,14 @@ void main() {
     expect(find.text('Insignias'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Inicio: los botones Vocación y Mundos reciben los toques en computadora y celular', (tester) async {
+    for (final s in const [Size(390, 844), Size(1280, 720), Size(1280, 800)]) {
+      pantalla(tester, s);
+      await tester.pumpWidget(MaterialApp(theme: buildTheme(), home: const Home()));
+      await cuadros(tester, 6);
+      expect(find.text('Descubre tu vocación').hitTestable(), findsOneWidget, reason: '$s');
+      expect(find.text('Explorar los mundos').hitTestable(), findsOneWidget, reason: '$s');
+    }
+  });
 }
