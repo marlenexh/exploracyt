@@ -992,21 +992,23 @@ class Home extends StatelessWidget {
                           ),
                         SizedBox(height: ancho ? 15 : 5),
                         if (ancho)
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 5,
-                                child: Transform.translate(
-                                  offset: const Offset(10, 30), //Zati de izquierda a derecha
-                                  child: personaje,
+                          // Se sube toda la fila (y no solo el panel) para que los botones
+                          // queden dentro de la zona que recibe los toques.
+                          Transform.translate(
+                            offset: const Offset(0, -90), //subir panel y botones
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  flex: 5,
+                                  child: Transform.translate(
+                                    offset: const Offset(10, 120), //Zati de izquierda a derecha
+                                    child: personaje,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 20), //espacio entre Zati y el panel
-                              Expanded(
-                                flex: 6,
-                                child: Transform.translate(
-                                  offset: const Offset(0, -90), //panel de izquierda a derecha
+                                const SizedBox(width: 20), //espacio entre Zati y el panel
+                                Expanded(
+                                  flex: 6,
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -1016,8 +1018,8 @@ class Home extends StatelessWidget {
                                     ],
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           )
                         else
                           Column(
