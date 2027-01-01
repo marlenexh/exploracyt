@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -19,6 +20,7 @@ const _ci = Color(0xFF3949AB);
 
 final eleTema2 = TemaBio(
   numero: 2,
+  fuente: fuentesEle[2],
   mundo: 'ele',
   estilo: estiloEle(FondoEle.ciudad),
   titulo: 'Conecta y enciende',

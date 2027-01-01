@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -102,6 +103,7 @@ final retoInvernadero = RetoProg(
 
 final eleTema5 = TemaBio(
   numero: 5,
+  fuente: fuentesEle[5],
   mundo: 'ele',
   estilo: estiloEle(FondoEle.planos),
   titulo: 'Crea tu invento',

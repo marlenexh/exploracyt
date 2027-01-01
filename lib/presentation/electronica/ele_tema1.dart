@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -57,11 +58,12 @@ bool abiertoYListo(EstadoCircuito e, String sw) => !e.piezas[sw]!.cerrado && e.v
 
 final eleTema1 = TemaBio(
   numero: 1,
+  fuente: fuentesEle[1],
   mundo: 'ele',
   estilo: estiloEle(FondoEle.taller),
   titulo: 'Conoce los componentes',
   saludo:
-      'El celular, la tele, los videojuegos y los robots funcionan gracias a la electrónica. ¡Vamos a descubrir qué es, a conocer sus piezas más importantes (el LED, la resistencia, la pila, el interruptor y más) a abrir aparatos para ver qué tienen por dentro y a armar circuitos en el taller!',
+      'El celular, la tele, los videojuegos y los robots funcionan gracias a la electrónica. ¡Vamos a conocer sus piezas, a ver qué tienen los aparatos por dentro y a armar circuitos en el taller!',
   misionDelTema:
       'El taller de Zati está lleno de piezas revueltas. Aprende a reconocer cada componente y para qué sirve para construir tu primer aparato: una linterna.',
   color: _ci,
@@ -100,7 +102,8 @@ final eleTema1 = TemaBio(
                   izquierda: const [
                     Parte('rayo', 'Electricidad', '(la energía)', '⚡', Color(0xFFFFB300),
                         'Es la energía que viaja por los cables y hace funcionar los aparatos.'),
-                    Parte('celular', 'Celular', '(electrónica)', '📱', Color(0xFF1E88E5), 'Tiene millones de componentes diminutos.'),
+                    Parte('celular', 'Celular', '(electrónica)', '📱', Color(0xFF1E88E5),
+                        'Tiene chips: pastillas diminutas, llamadas circuitos integrados, con millones de componentes.'),
                     Parte('robot', 'Robots', '(se mueven)', '🤖', Color(0xFF7E57C2), 'Usan motores, sensores y un programa.'),
                   ],
                   derecha: const [
@@ -166,7 +169,7 @@ final eleTema1 = TemaBio(
                         ilComponentes, const {'pila': 'Pila', 'led': 'LED', 'resistencia': 'Resistencia', 'interruptor': 'Interruptor', 'motor': 'Motor'},
                         color: _c1),
                     faseRelacionar(const [
-                      ('Pila', 'Da la energía al circuito.'),
+                      ('Pila', 'Guarda energía y se la da al circuito.'),
                       ('LED', 'Produce luz gastando poca energía.'),
                       ('Resistencia', 'Limita la corriente para proteger.'),
                       ('Interruptor', 'Abre y cierra el circuito.'),
@@ -203,7 +206,7 @@ final eleTema1 = TemaBio(
                   color: _c2,
                   il: ilLedResistencia,
                   textos: const [
-                    'LED significa “diodo emisor de luz”. Es una luz pequeña que gasta muy poca energía. Tiene dos patas y polaridad: importa cómo lo conectas.',
+                    'LED significa “diodo emisor de luz”. Un diodo deja pasar la corriente en un solo sentido, como una calle de una sola vía. El LED es una luz pequeña que gasta muy poca energía. Tiene dos patas y polaridad: importa cómo lo conectas.',
                     'La resistencia se opone al paso de la corriente. Se conecta junto al LED para que no le llegue demasiada corriente. ¡Es su guardaespaldas!',
                     'La corriente debe entrar por el ánodo (+, la pata larga; en nuestro taller es la pata doblada) y salir por el cátodo (−). Si lo volteas, no enciende. Sin resistencia, el LED se quema: en el taller aparece una pequeña explosión.',
                   ],

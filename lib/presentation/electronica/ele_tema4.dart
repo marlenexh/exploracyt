@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -18,6 +19,7 @@ const _ci = Color(0xFF546E7A);
 
 final eleTema4 = TemaBio(
   numero: 4,
+  fuente: fuentesEle[4],
   mundo: 'ele',
   estilo: estiloEle(FondoEle.fabrica),
   titulo: 'Máquinas en movimiento',
@@ -140,7 +142,8 @@ final eleTema4 = TemaBio(
       subtitulo: 'Máquinas, juguetes y robots',
       emoji: '🏠',
       color: _c3,
-      intro: 'Los motores y mecanismos están en tu casa y en la escuela. ¡Vamos a encontrarlos y a armar un ventilador!',
+      intro:
+          'Los motores y mecanismos están en tu casa y en la escuela. ¡Vamos a encontrarlos y a armar un ventilador! Con un motor, una pila y materiales reciclados, como cajas, tapas y botellas, también puedes construir tu propio robot.',
       mensajeFinal: '¡Reconoces las máquinas que te rodean!',
       pasos: [
         PasoBio(

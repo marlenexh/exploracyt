@@ -40,3 +40,16 @@ const fuentesFis = <int, FuenteTema>{
   4: FuenteTema('SEP (2026), Nuestros saberes 6.º', [(libroSexto, 'pp. 120–123')]),
   5: FuenteTema('SEP (2026), Nuestros saberes 5.º y 6.º', [(libroQuinto, 'pp. 127–128'), (libroSexto, 'pp. 124–126')]),
 };
+
+const manualElectronica = 'Instituto Técnico Superior de Electricidad. (2023). Electrónica básica [Manual].';
+const libroRobotica = 'Institución Educativa José Antonio Galán. (s. f.). Aprendiendo con la robótica, la electrónica y la creatividad: '
+    'Guías de robótica, electrónica y creatividad escolar para primaria. Manzanares, Caldas, Colombia.';
+
+/// Electrónica: manual de electrónica básica y guías de robótica para primaria.
+const fuentesEle = <int, FuenteTema>{
+  1: FuenteTema('ITC (2023) e I. E. José Antonio Galán (s. f.)', [(manualElectronica, 'pp. 1–4'), (libroRobotica, 'guía 1')]),
+  2: FuenteTema('I. E. José Antonio Galán (s. f.) e ITC (2023)', [(libroRobotica, 'guías 1, 2 y 5'), (manualElectronica, 'pp. 1–4')]),
+  3: FuenteTema('I. E. José Antonio Galán (s. f.) e ITC (2023)', [(libroRobotica, 'guías 7 y 9'), (manualElectronica, 'p. 3')]),
+  4: FuenteTema('I. E. José Antonio Galán (s. f.)', [(libroRobotica, 'guías 3 y 4')]),
+  5: FuenteTema('I. E. José Antonio Galán (s. f.)', [(libroRobotica, 'guías 8, 10 y 11')]),
+};
