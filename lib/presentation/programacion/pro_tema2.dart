@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -93,6 +94,7 @@ const programasCambios = [
 
 final proTema2 = TemaBio(
   numero: 2,
+  fuente: fuentesPro[2],
   mundo: 'pro',
   estilo: estiloPro(FondoPro.tablero),
   titulo: 'Guarda datos',
@@ -194,7 +196,7 @@ final proTema2 = TemaBio(
                   il: ilVariables,
                   textos: const [
                     'Los programas necesitan recordar cosas: tus puntos, tus vidas o tu nombre. Para eso usan variables.',
-                    'Una variable es como una caja con etiqueta: la etiqueta es su nombre y adentro se guarda un dato.',
+                    'Una variable es como una caja con etiqueta: la etiqueta es su nombre y adentro se guarda un dato. Su valor puede cambiar mientras el programa funciona, como la temperatura que mide un termómetro.',
                     'Puede guardar números, como vidas = 3, o palabras, como nombre = "Luna". Las palabras van entre comillas.',
                   ],
                   izquierda: const [

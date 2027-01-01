@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -34,6 +35,7 @@ const _ci = Color(0xFF5E35B1);
 
 final proTema1 = TemaBio(
   numero: 1,
+  fuente: fuentesPro[1],
   mundo: 'pro',
   estilo: estiloPro(FondoPro.castillo),
   titulo: 'Piensa como programador',
@@ -102,7 +104,7 @@ final proTema1 = TemaBio(
                   textos: const [
                     'Pensar como programador se llama pensamiento computacional. Sirve en la computadora… ¡y en la vida diaria!',
                     'Tiene 4 superpoderes. Descomponer: partir un problema grande en partes pequeñas (los programadores le dicen “divide y vencerás”). Patrones: encontrar lo que se repite.',
-                    'Abstraer: quedarte solo con lo importante. Algoritmo: escribir los pasos en orden.',
+                    'Abstraer: quedarte solo con lo importante. Algoritmo: escribir los pasos en orden, una secuencia lógica que tiene un inicio y un final.',
                   ],
                   izquierda: const [
                     Parte('descomposicion', 'Descomponer', '(partir el problema)', '🧩', Color(0xFF1E88E5),

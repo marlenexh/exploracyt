@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -77,6 +78,7 @@ const programasCamino = [
 
 final proTema3 = TemaBio(
   numero: 3,
+  fuente: fuentesPro[3],
   mundo: 'pro',
   estilo: estiloPro(FondoPro.bloques),
   titulo: 'Toma decisiones',
@@ -111,7 +113,7 @@ final proTema3 = TemaBio(
                   color: _c1,
                   il: ilDecision,
                   textos: const [
-                    'Un programa puede elegir qué hacer. Para eso revisa una condición: una pregunta que solo puede ser verdadera o falsa.',
+                    'Un programa puede elegir qué hacer. Para eso revisa una condición: una pregunta que solo puede ser verdadera o falsa. Una variable que solo guarda verdadero o falso se llama booleana.',
                     'Si la condición es verdadera, hace unas instrucciones. Si no, puede hacer otras.',
                     'Ejemplo: si tu calificación es 70 o más, el programa dice “Aprobado”; si no, dice “Reprobado”.',
                   ],

@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -18,6 +19,7 @@ const _ci = Color(0xFF00838F);
 
 final proTema4 = TemaBio(
   numero: 4,
+  fuente: fuentesPro[4],
   mundo: 'pro',
   estilo: estiloPro(FondoPro.bucles),
   titulo: 'Repite',
@@ -52,7 +54,7 @@ final proTema4 = TemaBio(
                   color: _c1,
                   il: ilCiclo,
                   textos: const [
-                    'Un ciclo (también se llama bucle) hace las mismas instrucciones varias veces.',
+                    'Un ciclo (también se llama bucle) hace las mismas instrucciones varias veces. Hay dos tipos: el que repite un número exacto de veces y el que repite mientras una condición sea verdadera.',
                     'Con “repetir 10 veces: saltar”, tu personaje salta 10 veces y tú solo escribiste dos bloques.',
                     'Cada vuelta se llama iteración. Antes de cada vuelta, el ciclo revisa si debe seguir; cuando termina, el programa continúa con lo que sigue. Si nunca termina, es un ciclo infinito.',
                   ],
