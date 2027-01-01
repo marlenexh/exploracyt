@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../biology/tema1/comunes.dart' show Reloj;
@@ -172,46 +173,51 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
           ),
         SafeArea(
           child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-              child: Row(children: [
-                IconButton.filled(
-                  tooltip: 'Volver',
-                  style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.arrow_back),
-                ),
-                const SizedBox(width: 8),
-                Expanded(child: Align(alignment: Alignment.centerLeft, child: _letrero(s, vistos, cuadros.length))),
-                if (museo3dDisponible()) ...[
-                  Tooltip(
-                    message: modo3d ? 'Ver el museo en fotos' : 'Caminar por el museo en 3D',
-                    child: IconButton.filled(
-                      style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
-                      onPressed: cambiarModo,
-                      icon: Icon(modo3d ? Icons.photo_library_rounded : Icons.view_in_ar_rounded),
-                    ),
+            // En la web el museo 3D es un iframe que se queda con los toques:
+            // PointerInterceptor deja que los botones de arriba los reciban.
+            PointerInterceptor(
+              intercepting: modo3d,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                child: Row(children: [
+                  IconButton.filled(
+                    tooltip: 'Volver',
+                    style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.arrow_back),
                   ),
                   const SizedBox(width: 8),
-                ],
-                _boleto(),
-                const SizedBox(width: 8),
-                Tooltip(
-                  message: 'Juego ¿Quién soy?',
-                  child: angosta
-                      ? IconButton.filled(
-                          style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFB300), foregroundColor: const Color(0xFF3E2723)),
-                          onPressed: jugar,
-                          icon: const Icon(Icons.casino_rounded),
-                        )
-                      : FilledButton.icon(
-                          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFFFB300), foregroundColor: const Color(0xFF3E2723)),
-                          onPressed: jugar,
-                          icon: const Icon(Icons.casino_rounded),
-                          label: const Text('¿Quién soy?', style: TextStyle(fontWeight: FontWeight.w900)),
-                        ),
-                ),
-              ]),
+                  Expanded(child: Align(alignment: Alignment.centerLeft, child: _letrero(s, vistos, cuadros.length))),
+                  if (museo3dDisponible()) ...[
+                    Tooltip(
+                      message: modo3d ? 'Ver el museo en fotos' : 'Caminar por el museo en 3D',
+                      child: IconButton.filled(
+                        style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
+                        onPressed: cambiarModo,
+                        icon: Icon(modo3d ? Icons.photo_library_rounded : Icons.view_in_ar_rounded),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                  _boleto(),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message: 'Juego ¿Quién soy?',
+                    child: angosta
+                        ? IconButton.filled(
+                            style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFB300), foregroundColor: const Color(0xFF3E2723)),
+                            onPressed: jugar,
+                            icon: const Icon(Icons.casino_rounded),
+                          )
+                        : FilledButton.icon(
+                            style: FilledButton.styleFrom(backgroundColor: const Color(0xFFFFB300), foregroundColor: const Color(0xFF3E2723)),
+                            onPressed: jugar,
+                            icon: const Icon(Icons.casino_rounded),
+                            label: const Text('¿Quién soy?', style: TextStyle(fontWeight: FontWeight.w900)),
+                          ),
+                  ),
+                ]),
+              ),
             ),
             const Spacer(),
             if (!modo3d)
