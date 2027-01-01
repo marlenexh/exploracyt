@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../biology/temas/fabrica.dart';
 import '../biology/temas/motor.dart';
 import '../ciencia/fabrica_ciencia.dart';
+import 'f4_cargas.dart';
 import 'fondos_fis.dart';
 import '../electronica/circuito.dart';
 import '../electronica/ele_tema1.dart' show abiertoYListo, pz, taller;
@@ -57,7 +58,7 @@ final fisTema4 = TemaBio(
                   color: _c1,
                   il: ilEnergia,
                   textos: const [
-                    'La electricidad es una forma de energía producida por el movimiento de cargas eléctricas. Viaja por cables, como el agua por una tubería. Cuando frotas un globo en tu cabello y se pega, ves la electricidad estática.',
+                    'La electricidad es una forma de energía producida por el movimiento de cargas eléctricas. Viaja por cables, como el agua por una tubería. Hay dos tipos de cargas: positiva (+) y negativa (−). Cuando frotas un globo en tu cabello y se pega, ves la electricidad estática.',
                     'Con ella encendemos focos, cargamos celulares, enfriamos la comida en el refrigerador y hacemos funcionar máquinas y hospitales.',
                     'Se produce en centrales eléctricas con agua, viento, sol, vapor o combustibles. Llega por cables en torres hasta tu casa. Para que funcione un aparato se necesita un circuito cerrado: un camino completo con una fuente de energía, cables, un interruptor y el aparato que la usa. Los metales dejan pasar la electricidad (son conductores) y el plástico no (es aislante).',
                   ],
@@ -76,6 +77,7 @@ final fisTema4 = TemaBio(
                   },
                   mensajeFinal: '¡Ahora arma tu propio circuito!',
                 )),
+        PasoBio('Cargas que se atraen y se repelen', TipoPasoBio.simulacion, 'f4_m1_cargas', (a) => CargasElectricas(actividad: a, color: _c1)),
         PasoBio(
             'Tu primer circuito',
             TipoPasoBio.simulacion,
