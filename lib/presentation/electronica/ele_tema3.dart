@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -17,6 +18,7 @@ const _ci = Color(0xFF00796B);
 
 final eleTema3 = TemaBio(
   numero: 3,
+  fuente: fuentesEle[3],
   mundo: 'ele',
   estilo: estiloEle(FondoEle.detective),
   titulo: 'Detectives electrónicos',
@@ -54,7 +56,7 @@ final eleTema3 = TemaBio(
                   textos: const [
                     'Un sensor es un componente que detecta algo del ambiente, como la luz, la temperatura, el movimiento o la distancia, y lo convierte en una señal eléctrica.',
                     'Los sensores son como los sentidos de los aparatos. Gracias a ellos, una máquina puede “darse cuenta” de lo que pasa y reaccionar.',
-                    'Muchos sensores cambian su resistencia o su voltaje según lo que detectan. Por ejemplo, la fotorresistencia deja pasar más corriente cuando hay más luz.',
+                    'Muchos sensores cambian su resistencia o su voltaje según lo que detectan. Por ejemplo, la fotorresistencia (también llamada fotocelda) deja pasar más corriente cuando hay más luz.',
                   ],
                   izquierda: const [
                     Parte('luz', 'Fotorresistencia', '(sensor de luz)', '☀️', Color(0xFFFF8F00), 'Cambia su resistencia con la luz.'),
