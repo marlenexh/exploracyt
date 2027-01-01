@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -19,6 +20,7 @@ const _ci = Color(0xFFF57F17);
 
 final fisTema4 = TemaBio(
   numero: 4,
+  fuente: fuentesFis[4],
   mundo: 'fis',
   estilo: estiloFis(FondoFis.energia),
   titulo: 'La energía que nos rodea',
@@ -55,9 +57,9 @@ final fisTema4 = TemaBio(
                   color: _c1,
                   il: ilEnergia,
                   textos: const [
-                    'La electricidad es una forma de energía producida por el movimiento de cargas eléctricas. Viaja por cables, como el agua por una tubería.',
+                    'La electricidad es una forma de energía producida por el movimiento de cargas eléctricas. Viaja por cables, como el agua por una tubería. Cuando frotas un globo en tu cabello y se pega, ves la electricidad estática.',
                     'Con ella encendemos focos, cargamos celulares, enfriamos la comida en el refrigerador y hacemos funcionar máquinas y hospitales.',
-                    'Se produce en centrales eléctricas con agua, viento, sol, vapor o combustibles. Llega por cables en torres hasta tu casa. Para que funcione un aparato se necesita un circuito cerrado: un camino completo.',
+                    'Se produce en centrales eléctricas con agua, viento, sol, vapor o combustibles. Llega por cables en torres hasta tu casa. Para que funcione un aparato se necesita un circuito cerrado: un camino completo con una fuente de energía, cables, un interruptor y el aparato que la usa. Los metales dejan pasar la electricidad (son conductores) y el plástico no (es aislante).',
                   ],
                   izquierda: const [
                     Parte('central', 'Central eléctrica', '(produce)', '🏭', Color(0xFF6D4C41), 'Ahí se produce la electricidad.'),

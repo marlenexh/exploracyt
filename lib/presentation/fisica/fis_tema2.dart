@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -16,6 +17,7 @@ const _ci = Color(0xFF2E7D32);
 
 final fisTema2 = TemaBio(
   numero: 2,
+  fuente: fuentesFis[2],
   mundo: 'fis',
   estilo: estiloFis(FondoFis.gravedad),
   titulo: 'La gravedad en acción',
@@ -52,7 +54,7 @@ final fisTema2 = TemaBio(
                   textos: const [
                     'La gravedad es la fuerza con la que la Tierra atrae a los objetos hacia su centro. Todos los objetos con masa se atraen, pero la de la Tierra es la que sentimos.',
                     'Gracias a la gravedad caen la lluvia y los objetos, los ríos bajan de las montañas, no salimos volando y la Luna gira alrededor de la Tierra.',
-                    'Jala hacia el centro del planeta, por eso las personas del otro lado del mundo no se caen. El peso es la fuerza con que la gravedad nos jala: en la Luna pesaríamos 6 veces menos.',
+                    'Jala hacia el centro del planeta, por eso las personas del otro lado del mundo no se caen. El peso es la fuerza con que la gravedad nos jala: en la Luna pesaríamos 6 veces menos. En cambio, la masa, que es la cantidad de materia de algo, es la misma en cualquier lugar.',
                   ],
                   izquierda: const [
                     Parte('manzana', 'La manzana', '(cae)', '🍎', Color(0xFFE53935), 'Cae porque la Tierra la atrae.'),

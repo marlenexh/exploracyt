@@ -1,3 +1,4 @@
+import '../../data/fuentes_libros.dart';
 import 'package:flutter/material.dart';
 
 import '../biology/temas/fabrica.dart';
@@ -15,6 +16,7 @@ const _ci = Color(0xFF283593);
 
 final fisTema5 = TemaBio(
   numero: 5,
+  fuente: fuentesFis[5],
   mundo: 'fis',
   estilo: estiloFis(FondoFis.espacio),
   titulo: 'Explorando el Sistema Solar',
@@ -50,8 +52,8 @@ final fisTema5 = TemaBio(
                   color: _c1,
                   il: ilSistemaSolarSenalado,
                   textos: const [
-                    'El Sistema Solar está formado por el Sol, ocho planetas con sus lunas, planetas enanos como Plutón, asteroides y cometas. El Sol es una estrella: una enorme esfera de gases muy calientes.',
-                    'El Sol nos da luz y calor; sin él no habría vida en la Tierra. Las plantas lo usan para fabricar su alimento.',
+                    'El Sistema Solar está en nuestra galaxia, la Vía Láctea. Lo forman el Sol, ocho planetas con sus lunas (satélites naturales), planetas enanos como Plutón, asteroides y cometas de roca y hielo. El Sol es una estrella: una enorme esfera de gases muy calientes que tiene luz propia.',
+                    'El Sol nos da luz y calor; sin él no habría vida en la Tierra. Los planetas no tienen luz propia: brillan porque reflejan la luz del Sol. Las «estrellas fugaces» son meteoros: pedacitos de roca que se calientan al entrar a la atmósfera.',
                     'La gravedad del Sol mantiene a los planetas girando a su alrededor en caminos llamados órbitas. En orden: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno.',
                   ],
                   izquierda: const [
