@@ -119,7 +119,7 @@ class _BienvenidaState extends State<Bienvenida> {
                                   ),
                                   const SizedBox(height: 6),
                                   const Text(
-                                    'Escribe tu nombre y las iniciales de tus apellidos.',
+                                    'Escribe tu nombre y las iniciales de tus apellidos, todo junto y sin puntos.',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(color: C.tinta, fontSize: 16, fontWeight: FontWeight.w600),
                                   ),
@@ -127,17 +127,17 @@ class _BienvenidaState extends State<Bienvenida> {
                                   TextField(
                                     controller: _n,
                                     maxLength: 30,
-                                    textCapitalization: TextCapitalization.words,
+                                    inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'[\s.]'))],
                                     style: const TextStyle(
                                       color: C.tinta,
                                       fontSize: 20,
                                     ),
                                     decoration: const InputDecoration(
                                       labelText: 'Tu nombre con iniciales',
-                                      hintText: 'Ejemplo: Ana G. L.',
+                                      hintText: 'Ejemplo: AnaGL',
                                       helperMaxLines: 2,
                                       counterText: '',
-                                      helperText: 'Ejemplo: Ana García López  →  Ana G. L.',
+                                      helperText: 'Ejemplo: Ana García López  →  AnaGL',
                                       helperStyle: TextStyle(color: Color(0xFF6A3DF5), fontSize: 14, fontWeight: FontWeight.w700),
                                       floatingLabelBehavior: FloatingLabelBehavior.always,
                                       border: OutlineInputBorder(),
@@ -470,9 +470,10 @@ class Home extends StatelessWidget {
                   TextField(
                     controller: n,
                     maxLength: 30,
+                    inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'[\s.]'))],
                     decoration: const InputDecoration(
                       labelText: 'Tu nombre con iniciales',
-                      hintText: 'Ejemplo: Ana G. L.',
+                      hintText: 'Ejemplo: AnaGL',
                       prefixIcon: Icon(Icons.person),
                     ),
                   ),
