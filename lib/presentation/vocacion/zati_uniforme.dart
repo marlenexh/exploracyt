@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'profesiones_datos.dart' show EscenaProfesion;
+import 'arte_profesion.dart';
+import 'profesiones_datos.dart' show EscenaProfesion, ProfesionInfo;
 
 /// Uniformes que Zati se pone en el taller de profesiones.
 enum Uniforme { bata, espacial, casco, campo, tecnologia }
@@ -155,3 +156,19 @@ class _PintorUniforme extends CustomPainter {
   @override
   bool shouldRepaint(_PintorUniforme old) => old.u != u || old.color != color;
 }
+
+/// Zati con el atuendo propio de una profesión (dibujo único por profesión).
+class ZatiProfesion extends StatelessWidget {
+  const ZatiProfesion({super.key, required this.profesion});
+  final ProfesionInfo profesion;
+
+  @override
+  Widget build(BuildContext context) {
+    final arte = arteDe(profesion.nombre);
+    if (arte == null) return ZatiUniforme(uniforme: uniformeDe(profesion.escena), color: profesion.color);
+    return Image.asset(arte.zati, fit: BoxFit.contain, filterQuality: FilterQuality.medium);
+  }
+}
+
+/// Texto de lo que Zati se puso para esa profesión.
+String atuendoDe(ProfesionInfo p) => arteDe(p.nombre)?.uniforme ?? nombreUniforme(uniformeDe(p.escena));

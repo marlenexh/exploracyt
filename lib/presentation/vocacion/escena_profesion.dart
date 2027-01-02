@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../biology/tema1/comunes.dart' show Reloj;
 import '../biology/temas/motor.dart' show dibujarEmoji;
+import 'arte_profesion.dart';
 import 'profesiones_datos.dart';
 import 'zati_uniforme.dart';
 
@@ -15,18 +16,24 @@ class EscenaAnimadaProfesion extends StatelessWidget {
   final double radio;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(radio),
-        child: Stack(fit: StackFit.expand, children: [
+  Widget build(BuildContext context) {
+    final arte = arteDe(profesion.nombre);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radio),
+      child: Stack(fit: StackFit.expand, children: [
+        if (arte != null)
+          Image.asset(arte.fondo, fit: BoxFit.cover, alignment: Alignment.centerRight)
+        else
           Reloj(builder: (_, t) => CustomPaint(size: Size.infinite, painter: PintorEscenaProfesion(profesion, t))),
-          // Zati con el uniforme de la profesión
-          FractionallySizedBox(
-            alignment: const Alignment(-0.92, 1.15),
-            heightFactor: 0.7,
-            child: ZatiUniforme(uniforme: uniformeDe(profesion.escena), color: profesion.color),
-          ),
-        ]),
-      );
+        // Zati con el uniforme de la profesión
+        FractionallySizedBox(
+          alignment: const Alignment(-0.92, 1.15),
+          heightFactor: 0.7,
+          child: ZatiProfesion(profesion: profesion),
+        ),
+      ]),
+    );
+  }
 }
 
 class PintorEscenaProfesion extends CustomPainter {
