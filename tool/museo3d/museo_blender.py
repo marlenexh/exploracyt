@@ -144,7 +144,6 @@ def cuadro(x, y, rotz, normal, archivo, nombre, colorm):
     bpy.ops.object.light_add(type='SPOT', location=lp); s = bpy.context.object
     s.data.energy = 110; s.data.spot_size = math.radians(50); s.data.spot_blend = 0.6; s.data.color = (1.0, 0.9, 0.76)
     s.rotation_euler = (Vector((x, y, 2.3)) - lp).to_track_quat('-Z', 'Y').to_euler()
-    cyl(lp, 0.07, 0.22, oscuro)
 
 def toro(loc, R, r, m, seg=48, rot=(R90, 0, 0)):
     bpy.ops.mesh.primitive_torus_add(location=loc, major_radius=R, minor_radius=r, major_segments=seg, minor_segments=12, rotation=rot)
@@ -292,6 +291,9 @@ def sala(idx, ox=0.0, oy=0.0, con_techo=True, pasillo=True, frente=True, fondo=T
         box((cx, cy, H - 0.18), (sx + 0.2, sy, 0.14), blanco)
     for sgn in (-1, 1):
         box((ox + sgn * 2.45, oy + D - 0.02, 0.4), (3.1, 0.06, 0.8), fuerte); box((ox + sgn * 2.45, oy + D - 0.02, 0.82), (3.1, 0.07, 0.04), oro)
+        if frente:   # también en el muro de la entrada (el que queda atrás al entrar)
+            box((ox + sgn * 2.45, oy + 0.03, 0.4), (3.1, 0.06, 0.8), fuerte); box((ox + sgn * 2.45, oy + 0.03, 0.82), (3.1, 0.07, 0.04), oro)
+            box((ox + sgn * 2.45, oy + 0.03, H - 0.18), (3.1, 0.2, 0.14), blanco)
     # techo con tragaluz
     if con_techo:
         a_techos(box((ox - 2.6, oy + D/2, H), (2.8, D + 0.4, 0.2), techo)); a_techos(box((ox + 2.6, oy + D/2, H), (2.8, D + 0.4, 0.2), techo))
@@ -310,13 +312,16 @@ def sala(idx, ox=0.0, oy=0.0, con_techo=True, pasillo=True, frente=True, fondo=T
         box((ox - 1.2, oy + D + 1.4, H/2), (0.2, 2.6, H), pintura); box((ox + 1.2, oy + D + 1.4, H/2), (0.2, 2.6, H), pintura)
         text('Siguiente: Sala ' + SALAS[(idx + 1) % len(SALAS)][0], (ox, oy + D + 2.48, 1.9), 0.16, tinta, (R90, 0, 0))
         bpy.ops.object.light_add(type='POINT', location=(ox, oy + D + 1.4, 3.2)); bpy.context.object.data.energy = 120
-    # distribución de cuadros: izquierda, derecha, fondo (a los lados del arco)
-    slots = [('L', 4.7), ('R', 4.7), ('L', 6.75), ('R', 6.75), ('B', -2.45), ('B', 2.45)]
-    orden = [0, 2, 4, 5, 3, 1]
-    for k, (arch, nom) in zip(orden, gente):
+    # distribución de cuadros repartida por el cuarto, en orden de fecha:
+    # muro de la entrada (izq.), mitad del muro izquierdo, junto a la puerta
+    # siguiente (izq.), junto a la puerta siguiente (der.), mitad del muro
+    # derecho y muro de la entrada (der.)
+    slots = [('F', -2.45), ('L', D / 2), ('B', -2.45), ('B', 2.45), ('R', D / 2), ('F', 2.45)]
+    for k, (arch, nom) in enumerate(gente):
         lado, v = slots[k]
         if lado == 'L': cuadro(ox - W/2 + 0.06, oy + v, R90, (1, 0, 0), arch, nom, fuerte)
         elif lado == 'R': cuadro(ox + W/2 - 0.06, oy + v, -R90, (-1, 0, 0), arch, nom, fuerte)
+        elif lado == 'F': cuadro(ox + v, oy + 0.06, math.pi, (0, 1, 0), arch, nom, fuerte)
         else: cuadro(ox + v, oy + D - 0.06, 0, (0, -1, 0), arch, nom, fuerte)
     if len(gente) == 3:   # el muro del fondo derecho lleva una vitrina de pared con texto
         box((ox + 2.45, oy + D - 0.1, 2.45), (1.5, 0.1, 1.8), cartel, 0.03)
