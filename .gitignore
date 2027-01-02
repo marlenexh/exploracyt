@@ -4,3 +4,4 @@ build/
 
 # Generado por Flutter al instalar plugins
 .flutter-plugins-dependencies
+tool/museo3d/node_modules/

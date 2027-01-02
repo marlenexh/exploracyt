@@ -37,7 +37,8 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
   /// 'entrada', 'vestibulo' o 'sala0'…'sala4'.
   late String vista = widget.vistaInicial;
 
-  /// Caminar por el museo en 3D (si el dispositivo puede) o recorrerlo con fotos.
+  /// Caminar por el museo en 3D. Las fotos solo se usan si el dispositivo no
+  /// puede mostrar el 3D o si el 3D no abre.
   late bool modo3d = museo3dDisponible();
 
   /// Nombre de la sala que se recorre (null en la entrada y el vestíbulo).
@@ -122,8 +123,6 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
     }
   }
 
-  void cambiarModo() => setState(() => modo3d = !modo3d);
-
   PersonajeInfo? _persona(String archivo) {
     for (final p in personajes) {
       if (archivoRetrato(p.nombre) == archivo) return p;
@@ -188,17 +187,6 @@ class PersonasTransformanScreenState extends State<PersonasTransformanScreen> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Align(alignment: Alignment.centerLeft, child: _letrero(s, vistos, cuadros.length))),
-                  if (museo3dDisponible()) ...[
-                    Tooltip(
-                      message: modo3d ? 'Ver el museo en fotos' : 'Caminar por el museo en 3D',
-                      child: IconButton.filled(
-                        style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFF8E1), foregroundColor: const Color(0xFF5D1A1A)),
-                        onPressed: cambiarModo,
-                        icon: Icon(modo3d ? Icons.photo_library_rounded : Icons.view_in_ar_rounded),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
                   _boleto(),
                   const SizedBox(width: 8),
                   Tooltip(
