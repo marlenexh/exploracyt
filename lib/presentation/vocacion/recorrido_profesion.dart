@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/worlds.dart' show mundos;
+import '../screens.dart' show RutaMundo;
 import '../biology/tema1/comunes.dart' show Reloj;
 import '../ciencia/barajar.dart';
 import 'escena_profesion.dart';
 import 'fondo_vocacion.dart';
+import 'arte_profesion.dart';
 import 'profesiones_datos.dart';
 import 'recorrido_datos.dart';
 import 'taller_arte.dart';
@@ -111,7 +113,7 @@ class RecorridoProfesionScreenState extends State<RecorridoProfesionScreen> {
     ..showSnackBar(SnackBar(content: Text('Primero termina la estación ${siguiente + 1}.')));
 
   String get mensajeZati => switch (siguiente) {
-        0 => '¡Me puse ${nombreUniforme(uniformeDe(p.escena))}! Empieza por la estación 1: ayúdame a juntar mis herramientas.',
+        0 => '¡Me puse ${atuendoDe(p)}! Empieza por la estación 1: ayúdame a juntar mis herramientas.',
         1 => '¡Ya tengo mis herramientas! Ahora mira cómo es un día en mi trabajo.',
         2 => '¿Sabes dónde trabajo? Descúbrelo en la estación 3.',
         3 => '¡Última estación! Prueba mi trabajo con un juego.',
@@ -129,7 +131,7 @@ class RecorridoProfesionScreenState extends State<RecorridoProfesionScreen> {
             return Column(children: [
               BarraEstacion(
                 titulo: p.nombre,
-                subtitulo: ancho ? 'Zati se puso: ${nombreUniforme(uniformeDe(p.escena))} · Recorre las 4 estaciones' : 'Recorre las 4 estaciones',
+                subtitulo: ancho ? 'Zati se puso: ${atuendoDe(p)} · Recorre las 4 estaciones' : 'Recorre las 4 estaciones',
                 profesion: p,
                 accion: IconButton.filled(
                   tooltip: favorita ? 'Sacar de mi caja' : 'Guardar en mi caja',
@@ -184,10 +186,10 @@ class RecorridoProfesionScreenState extends State<RecorridoProfesionScreen> {
         tooltip: 'Vestidor',
         onTap: () => ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text('En el vestidor Zati se puso ${nombreUniforme(uniformeDe(p.escena))}.'))),
+          ..showSnackBar(SnackBar(content: Text('En el vestidor Zati se puso ${atuendoDe(p)}.'))),
       );
 
-  Widget get _zatiCuarto => ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color);
+  Widget get _zatiCuarto => ZatiProfesion(profesion: p);
 
   Widget _cuerpoAncho(BoxConstraints c) {
     const lugar = [(1, 0), (1, 1), (1, 2), (0, 2), (0, 1)];
@@ -281,21 +283,26 @@ class GloboZati extends StatelessWidget {
   final double tamano;
   final Color color;
   @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        child: Container(
-          key: ValueKey(texto),
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: color, width: 3),
-            boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))],
-          ),
-          child: Text(texto, style: TextStyle(fontSize: tamano, fontWeight: FontWeight.w700, color: _tinta, height: 1.25)),
+  Widget build(BuildContext context) {
+    // Las indicaciones se leen grandes: en computadora y en celular.
+    final ancho = MediaQuery.sizeOf(context).width >= 760;
+    final letra = ancho ? math.max(tamano, 16) * 1.4 : math.max(tamano, 14) * 1.25;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      child: Container(
+        key: ValueKey(texto),
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: ancho ? 20 : 16, vertical: ancho ? 16 : 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: color, width: 3),
+          boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))],
         ),
-      );
+        child: Text(texto, style: TextStyle(fontSize: letra, fontWeight: FontWeight.w800, color: _tinta, height: 1.25)),
+      ),
+    );
+  }
 }
 
 /// Pastilla del marcador (tiempo, avance, corazones).
@@ -391,7 +398,7 @@ class EquipaZatiScreenState extends State<EquipaZatiScreen> {
   @override
   Widget build(BuildContext context) {
     return _marco(
-      imagen: 'assets/images/taller/fondo_lab.webp',
+      imagen: arteDe(p.nombre)?.fondo ?? 'assets/images/taller/fondo_lab.webp',
       hijo: LayoutBuilder(builder: (context, c) {
         final ancho = c.maxWidth > 760;
         final zati = DragTarget<(String, String, String)>(
@@ -402,7 +409,7 @@ class EquipaZatiScreenState extends State<EquipaZatiScreen> {
               shape: BoxShape.circle,
               gradient: RadialGradient(colors: [Colors.white.withValues(alpha: cand.isEmpty ? 0.6 : 0.95), Colors.transparent]),
             ),
-            child: ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color),
+            child: ZatiProfesion(profesion: p),
           ),
         );
         final ranuras = Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
@@ -465,10 +472,9 @@ class EquipaZatiScreenState extends State<EquipaZatiScreen> {
                 Expanded(
                   child: Column(children: [
                     GloboZati(texto: mensaje, color: equivocada != null ? _rojo : const Color(0xFF7C4DFF)),
+                    if (listo) ...[const SizedBox(height: 12), pie],
                     const SizedBox(height: 16),
                     mesaW,
-                    const SizedBox(height: 16),
-                    pie,
                   ]),
                 ),
               ])
@@ -693,20 +699,11 @@ class HistorietaProfesionScreenState extends State<HistorietaProfesionScreen> {
                   clipBehavior: Clip.antiAlias,
                   child: LayoutBuilder(builder: (_, c) {
                     return Stack(children: [
-                      Positioned.fill(child: EscenaAnimadaProfesion(profesion: p, radio: 0)),
-                      Positioned(
-                        right: c.maxWidth * 0.06,
-                        top: c.maxHeight * 0.22,
-                        child: Reloj(
-                          builder: (_, t) => Transform.translate(
-                            offset: Offset(0, 6 * math.sin(t * 3 + i)),
-                            child: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: _tinta, width: 3)),
-                              child: Text(emoji, style: TextStyle(fontSize: math.min(46, c.maxWidth * 0.17))),
-                            ),
-                          ),
-                        ),
+                      Positioned.fill(
+                        child: switch (arteDe(p.nombre)) {
+                          final ArteProfesion a => Image.asset(a.vineta(i), fit: BoxFit.cover),
+                          null => EscenaAnimadaProfesion(profesion: p, radio: 0),
+                        },
                       ),
                       numero,
                       Positioned(
@@ -802,17 +799,17 @@ class DondeTrabajoScreenState extends State<DondeTrabajoScreen> {
         final cuerpo = ancho
             ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 SizedBox(
-                  width: 270,
+                  width: 330,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     marcador,
                     const SizedBox(height: 14),
                     GloboZati(texto: mensaje, color: fallados.isNotEmpty && !listo ? _rojo : const Color(0xFF7C4DFF)),
                     const SizedBox(height: 10),
-                    SizedBox(height: 240, child: ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color)),
+                    if (listo) botonTerminar(context) else SizedBox(height: 240, child: ZatiProfesion(profesion: p)),
                   ]),
                 ),
                 const SizedBox(width: 24),
-                Expanded(child: Column(children: [rejilla, const SizedBox(height: 18), if (listo) botonTerminar(context)])),
+                Expanded(child: rejilla),
               ])
             : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 marcador,
@@ -1072,11 +1069,11 @@ class PruebaTrabajoScreenState extends State<PruebaTrabajoScreen> {
         final cuerpo = ancho
             ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 SizedBox(
-                  width: 260,
+                  width: 320,
                   child: Column(children: [
                     instruccion,
                     const SizedBox(height: 10),
-                    SizedBox(height: 220, child: ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color)),
+                    SizedBox(height: 220, child: ZatiProfesion(profesion: p)),
                   ]),
                 ),
                 const SizedBox(width: 20),
@@ -1345,11 +1342,26 @@ class PremioProfesionScreenState extends State<PremioProfesionScreen> {
     setState(() => favorita = !favorita);
   }
 
+  void irAlMundo(String nombre) {
+    final m = mundos.where((x) => x.nombre == nombre).firstOrNull;
+    if (m == null) return;
+    // Al regresar del mundo se vuelve aquí, al premio del taller.
+    Navigator.push(context, MaterialPageRoute(builder: (_) => RutaMundo(m)));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tam = MediaQuery.sizeOf(context);
+    final ancho = tam.width >= 760;
+    // En computadora todo se ve más grande, sin salirse de la pantalla.
+    final k = ancho ? ((tam.height - 400) / 250).clamp(1.0, 1.5) : 1.0;
     return Scaffold(
       body: Stack(fit: StackFit.expand, children: [
-        const FondoVocacion(velo: 0.35),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: RadialGradient(center: Alignment(0, -0.45), radius: 1.2, colors: [Color(0xFF6A5AE0), Color(0xFF2D1B69), Color(0xFF160B3A)]),
+          ),
+        ),
         SafeArea(
           child: Column(children: [
             BarraEstacion(titulo: '¡Terminaste el recorrido!', subtitulo: p.nombre, profesion: p),
@@ -1358,39 +1370,46 @@ class PremioProfesionScreenState extends State<PremioProfesionScreen> {
                 padding: const EdgeInsets.all(18),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 620),
+                    constraints: BoxConstraints(maxWidth: ancho ? 1100 : 620),
                     child: Column(children: [
                       TweenAnimationBuilder<double>(
                         tween: Tween(begin: 0.3, end: 1),
                         duration: const Duration(milliseconds: 700),
                         curve: Curves.elasticOut,
                         builder: (_, v, h) => Transform.scale(scale: v, child: h),
-                        child: const Text('⭐', style: TextStyle(fontSize: 90)),
+                        child: Text('⭐', style: TextStyle(fontSize: 76 * k)),
                       ),
-                      const Text('¡Ganaste una estrella!',
-                          style:
-                              TextStyle(fontFamily: 'LilitaOne', fontSize: 30, color: Colors.white, shadows: [Shadow(color: Colors.black45, blurRadius: 5)])),
-                      const SizedBox(height: 14),
-                      _dato(),
-                      const SizedBox(height: 16),
+                      Text('¡Ganaste una estrella!',
+                          style: TextStyle(
+                              fontFamily: 'LilitaOne', fontSize: 30 * k, color: Colors.white, shadows: const [Shadow(color: Colors.black45, blurRadius: 5)])),
+                      SizedBox(height: 14 * k),
+                      _dato(k),
+                      SizedBox(height: 16 * k),
                       FilledButton.icon(
                         style: FilledButton.styleFrom(
                             backgroundColor: favorita ? _verde : const Color(0xFFFF4081),
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                            textStyle: const TextStyle(fontFamily: 'LilitaOne', fontSize: 18)),
+                            padding: EdgeInsets.symmetric(horizontal: 20 * k, vertical: 14 * k),
+                            textStyle: TextStyle(fontFamily: 'LilitaOne', fontSize: 18 * k)),
                         onPressed: guardar,
-                        icon: Icon(favorita ? Icons.favorite_rounded : Icons.favorite_border_rounded),
+                        icon: Icon(favorita ? Icons.favorite_rounded : Icons.favorite_border_rounded, size: 24 * k),
                         label: Text(favorita ? 'Guardada en mi caja de herramientas' : 'Guardar en mi caja de herramientas'),
                       ),
-                      const SizedBox(height: 16),
-                      Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
+                      SizedBox(height: 18 * k),
+                      Wrap(spacing: 12, runSpacing: 10, alignment: WrapAlignment.center, children: [
                         for (final m in p.mundos)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                                color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: _colorMundo(m), width: 2)),
-                            child: Text('🗺️ Practícala en el mundo de $m',
-                                style: TextStyle(fontWeight: FontWeight.w900, color: Color.lerp(_colorMundo(m), Colors.black, 0.3))),
+                          Tooltip(
+                            message: 'Ir al mundo de $m',
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: Color.lerp(_colorMundo(m), Colors.black, 0.3),
+                                  side: BorderSide(color: _colorMundo(m), width: 3),
+                                  padding: EdgeInsets.symmetric(horizontal: 16 * k, vertical: 12 * k),
+                                  textStyle: TextStyle(fontWeight: FontWeight.w900, fontSize: 15 * k)),
+                              onPressed: () => irAlMundo(m),
+                              icon: Icon(Icons.map_rounded, size: 22 * k),
+                              label: Text('Practícala en el mundo de $m'),
+                            ),
                           ),
                       ]),
                     ]),
@@ -1404,7 +1423,7 @@ class PremioProfesionScreenState extends State<PremioProfesionScreen> {
     );
   }
 
-  Widget _dato() => Tooltip(
+  Widget _dato(double k) => Tooltip(
         message: 'Voltear dato curioso',
         child: GestureDetector(
           onTap: voltear,
@@ -1419,9 +1438,9 @@ class PremioProfesionScreenState extends State<PremioProfesionScreen> {
                   ..setEntry(3, 2, 0.001)
                   ..rotateY(a),
                 child: Container(
-                  height: 160,
+                  height: 160 * k,
                   width: double.infinity,
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(16 * k),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(colors: frente ? const [Color(0xFFFFCA28), Color(0xFFFF8F00)] : const [Color(0xFFFFF8E1), Color(0xFFFFECB3)]),
@@ -1433,12 +1452,12 @@ class PremioProfesionScreenState extends State<PremioProfesionScreen> {
                     alignment: Alignment.center,
                     transform: Matrix4.rotationY(frente ? 0 : math.pi),
                     child: frente
-                        ? const Text('💡 ¿Sabías que…?\nToca para descubrirlo',
+                        ? Text('💡 ¿Sabías que…?\nToca para descubrirlo',
                             textAlign: TextAlign.center,
-                            style:
-                                TextStyle(fontSize: 22, fontFamily: 'LilitaOne', color: Colors.white, shadows: [Shadow(color: Colors.black38, blurRadius: 3)]))
+                            style: TextStyle(
+                                fontSize: 22 * k, fontFamily: 'LilitaOne', color: Colors.white, shadows: const [Shadow(color: Colors.black38, blurRadius: 3)]))
                         : Text(p.dato,
-                            textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF5D4037))),
+                            textAlign: TextAlign.center, style: TextStyle(fontSize: 17 * k, fontWeight: FontWeight.w800, color: const Color(0xFF5D4037))),
                   ),
                 ),
               );

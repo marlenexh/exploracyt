@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:explora_ciencia/presentation/screens.dart' show RutaMundo;
 import 'package:explora_ciencia/presentation/vocacion/creditos_retratos.dart';
 import 'package:explora_ciencia/presentation/vocacion/maquina_tiempo_datos.dart';
 import 'package:explora_ciencia/presentation/vocacion/explora_profesiones_screen.dart';
@@ -270,6 +271,15 @@ void main() {
       await tester.tap(find.byTooltip('Voltear dato curioso'));
       await cuadros(tester, 8);
       expect(tester.takeException(), isNull, reason: 'premio $s');
+      // «Practícala en el mundo de…» abre ese mundo y al regresar vuelve al premio
+      final irMundo = find.byTooltip('Ir al mundo de ${micro.mundos.first}');
+      await tester.ensureVisible(irMundo);
+      await tester.tap(irMundo);
+      await cuadros(tester, 10);
+      expect(find.byType(RutaMundo), findsOneWidget, reason: 'mundo $s');
+      Navigator.of(tester.element(find.byType(RutaMundo))).pop();
+      await cuadros(tester, 10);
+      expect(find.text('¡Ganaste una estrella!'), findsOneWidget, reason: 'regreso del mundo $s');
       final pref = await SharedPreferences.getInstance();
       expect(pref.getStringList(RecorridoProfesionScreen.claveEstaciones), hasLength(4));
       await tester.pumpWidget(const SizedBox());

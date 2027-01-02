@@ -13,7 +13,7 @@ import 'personajes_datos.dart';
 import 'personas_transforman_screen.dart' show claveVisitadas;
 import 'postest_screen.dart' show PostestScreen, clavePostest;
 import 'profesiones_datos.dart';
-import 'zati_uniforme.dart' show ZatiUniforme, uniformeDe;
+import 'zati_uniforme.dart' show ZatiProfesion;
 import 'test_intereses_screen.dart' show BotonRegresar, Constelacion, areasIntereses, claveResultadoIntereses, colorInteres;
 
 /// Lo que el niño o la niña logró en el camino al futuro.
@@ -310,7 +310,7 @@ class MisDescubrimientosScreenState extends State<MisDescubrimientosScreen> {
                     border: Border.all(color: Colors.white, width: 2.5),
                   ),
                   child: Column(children: [
-                    Expanded(child: ZatiUniforme(uniforme: uniformeDe(p.escena), color: p.color)),
+                    Expanded(child: ZatiProfesion(profesion: p)),
                     const SizedBox(height: 4),
                     Text(p.nombre,
                         textAlign: TextAlign.center,

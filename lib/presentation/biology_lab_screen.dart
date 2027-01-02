@@ -808,13 +808,18 @@ class _BiologyLabScreenState extends State<BiologyLabScreen> {
                 size: isMobile ? 14 : 16,
               ),
               const SizedBox(width: 2),
-              Text(
-                '¡EXPLORAR!',
-                semanticsLabel: 'Explorar ${widget.mundo.temas[index].titulo}',
-                style: TextStyle(
-                  color: const Color(0xFF75451B),
-                  fontSize: isMobile ? 9 : 11,
-                  fontWeight: FontWeight.w900,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '¡EXPLORAR!',
+                    semanticsLabel: 'Explorar ${widget.mundo.temas[index].titulo}',
+                    style: TextStyle(
+                      color: const Color(0xFF75451B),
+                      fontSize: isMobile ? 9 : 11,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
                 ),
               ),
             ],
