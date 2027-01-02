@@ -738,6 +738,9 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tam = MediaQuery.sizeOf(context);
+    // En computadora los retratos ocupan todo el ancho y el alto disponibles.
+    final ancho = tam.width >= 760;
     return Scaffold(
       body: Stack(fit: StackFit.expand, children: [
         const FondoMuseo(),
@@ -747,7 +750,7 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
             padding: const EdgeInsets.all(14),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 900),
+                constraints: BoxConstraints(maxWidth: ancho ? 1500 : 900),
                 child: Column(children: [
                   Row(children: [
                     IconButton.filled(
@@ -767,7 +770,7 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
                     Text('★ $aciertos', style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900)),
                   ]),
                   const SizedBox(height: 14),
-                  if (terminado) _final() else ..._pregunta(),
+                  if (terminado) _final() else ..._pregunta(ancho ? tam : null),
                 ]),
               ),
             ),
@@ -777,8 +780,13 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
     );
   }
 
-  List<Widget> _pregunta() {
+  /// [pantalla] es el tamaño de la pantalla en computadora (null en celular).
+  List<Widget> _pregunta(Size? pantalla) {
     final q = preguntas[actual];
+    final n = q.opciones.length;
+    // computadora: una fila de retratos grandes que llena la pantalla
+    final anchoTarjeta = pantalla == null ? 170.0 : ((math.min(pantalla.width, 1500) - 28 - 16 * (n - 1)) / n).clamp(170.0, 400.0);
+    final altoRetrato = pantalla == null ? 130.0 : (pantalla.height - 330).clamp(180.0, 560.0);
     return [
       Text('Pregunta ${actual + 1} de ${preguntas.length}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
       const SizedBox(height: 8),
@@ -798,7 +806,7 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
         ),
       ),
       const SizedBox(height: 14),
-      Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 12, children: [
+      Wrap(alignment: WrapAlignment.center, spacing: pantalla == null ? 12 : 16, runSpacing: 12, children: [
         for (final p in q.opciones)
           Tooltip(
             message: 'Elegir ${p.nombre}',
@@ -806,7 +814,7 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
               onTap: () => elegir(p),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
-                width: 170,
+                width: anchoTarjeta,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(colors: [Color(0xFFFFE082), Color(0xFFB8860B)]),
@@ -820,13 +828,15 @@ class QuienSoyScreenState extends State<QuienSoyScreen> {
                 ),
                 child: Column(children: [
                   Container(
-                    height: 130,
+                    height: altoRetrato,
                     width: double.infinity,
                     color: Color.lerp(colorSala(p.sala), Colors.white, 0.5),
                     child: RetratoPersonaje(personaje: p, tamEmoji: 64),
                   ),
                   const SizedBox(height: 6),
-                  Text(p.nombre, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF3E2723))),
+                  Text(p.nombre,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontWeight: FontWeight.w900, fontSize: pantalla == null ? 14 : 19, color: const Color(0xFF3E2723))),
                 ]),
               ),
             ),
