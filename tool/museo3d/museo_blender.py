@@ -121,6 +121,10 @@ def objeto(idx, o):
             r = math.radians(a); box((x + 0.09 * math.cos(r), y + 0.09 * math.sin(r), z + 0.12), (0.04, 0.04, 0.16), mat('rojo2', (0.85, 0.1, 0.1), 0.3))
         esfera((x, y - 0.075, z + 0.38), 0.03, mat('vent', (0.3, 0.7, 1), 0.1))
 
+# objetos realistas del centro de cada sala (microscopio, mesa de química, telescopio,
+# foco de Edison y computadora antigua)
+exec(open('/home/user/exploracyt/tool/museo3d/objetos_reales.py').read())
+
 def cuadro(x, y, rotz, normal, archivo, nombre, colorm):
     fw, fh = 1.25, 1.56
     if abs(normal[0]):
@@ -331,7 +335,7 @@ def sala(idx, ox=0.0, oy=0.0, con_techo=True, pasillo=True, frente=True, fondo=T
     c = (ox, oy + D/2 - 0.6)
     box((c[0], c[1], 0.5), (0.85, 0.85, 1.0), blanco, 0.03); box((c[0], c[1], 1.02), (0.88, 0.88, 0.04), oro)
     box((c[0], c[1], 1.45), (0.76, 0.76, 0.8), vidrio)
-    objeto(idx, c)
+    objeto_real(idx, c)
     bpy.ops.object.light_add(type='POINT', location=(c[0], c[1], 1.75)); bpy.context.object.data.energy = 12
     # tapete del color de la sala
     box((c[0], c[1], 0.005), (2.6, 2.6, 0.01), fuerte)
