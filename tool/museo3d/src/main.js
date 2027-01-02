@@ -18,8 +18,11 @@ window.museoVisitados = (lista) => { lista.forEach((id) => visitados.add(id)); m
 window.addEventListener('message', (e) => { if (e.data && e.data.museoVisitados) window.museoVisitados(e.data.museoVisitados); });
 
 // ---------- escena ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+// En celulares y tabletas se dibuja con menos resolución y sin suavizado de
+// bordes: así el museo no se traba.
+const tactil = matchMedia('(pointer: coarse)').matches || qs.get('tactil') === '1';
+const renderer = new THREE.WebGLRenderer({ antialias: !tactil, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tactil ? 1 : 1.25));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
@@ -28,14 +31,16 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9d6ff);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.75;
 const camara = new THREE.PerspectiveCamera(innerWidth < innerHeight ? 88 : 70, innerWidth / innerHeight, 0.05, 120);
 camara.rotation.order = 'YXZ';
-scene.add(new THREE.HemisphereLight(0xfff7ea, 0x8a6a4a, 0.85));
-const sol = new THREE.DirectionalLight(0xffffff, 1.2); sol.position.set(-6, 20, 8); scene.add(sol);
-// una luz cálida en el techo de cada cuarto
-const cuartos = [{ z: -3.1 }, ...INFO.salas.map((s) => ({ z: (s.y0 + s.y1) / 2 }))];
-cuartos.forEach((c) => { const l = new THREE.PointLight(0xffe9cc, 6, 12, 1.3); l.position.set(0, 3.9, c.z); scene.add(l); });
+// Sin luces en cada cuarto (eran 6 y se calculaban en cada cuadro): una luz
+// de cielo cálida y una del sol bastan.
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x8a6a4a, 1.35));
+const sol = new THREE.DirectionalLight(0xfff4e6, 1.1); sol.position.set(-6, 20, 8); scene.add(sol);
+// solo se vuelve a dibujar cuando algo cambia
+let sucio = true;
+const redibujar = () => { sucio = true; };
 
 function texturaPiso() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
@@ -61,7 +66,7 @@ function etiqueta(texto, fondo, colorTexto, ancho = 512, alto = 96, tam = 46) {
 }
 const texVisto = etiqueta('✔ VISITADO', '#2e7d32', '#ffffff', 384, 96, 44);
 function marcarVisitados() {
-  grupoMarcas.clear();
+  grupoMarcas.clear(); redibujar();
   for (const q of cuadros) {
     if (!visitados.has(q.info.id)) continue;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.155), new THREE.MeshBasicMaterial({ map: texVisto, transparent: true }));
@@ -113,11 +118,21 @@ loader.parse(bin, '', (gltf) => {
       } else if (n.startsWith('ret_')) {
         mt.emissive = new THREE.Color(0xffffff); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.35; mt.roughness = 0.75;
       } else if (n === 'oro' || n === 'oroP') { mt.roughness = 0.3; }
+      // en celular, un material más sencillo de calcular
+      if (tactil && mt.isMeshStandardMaterial && !n.startsWith('vidrio')) {
+        const l = new THREE.MeshLambertMaterial({
+          color: mt.color, map: mt.map, emissive: mt.emissive, emissiveMap: mt.emissiveMap, emissiveIntensity: mt.emissiveIntensity,
+          transparent: mt.transparent, opacity: mt.opacity, side: mt.side, alphaTest: mt.alphaTest,
+        });
+        l.name = n;
+        if (Array.isArray(o.material)) o.material[i] = l; else o.material = l;
+      }
     });
   }
   scene.add(gltf.scene);
   document.getElementById('cargando').remove();
   marcarVisitados();
+  redibujar();
   enviar({ tipo: 'listo' });
 }, (e) => { document.getElementById('cargando').textContent = 'No se pudo cargar el museo 3D'; enviar({ tipo: 'error', detalle: String(e) }); });
 
@@ -127,7 +142,7 @@ const inicio = qs.get('sala');
 if (inicio !== null && inicio !== '') {
   const s = INFO.salas[+inicio]; if (s) { jugador.pos.set(0, ALTURA, s.y0 - 0.8); }
 }
-window.museoIrASala = (i) => { const s = INFO.salas[i]; if (s) { jugador.pos.set(0, ALTURA, s.y0 - 0.8); jugador.yaw = 0; jugador.pitch = -0.02; } };
+window.museoIrASala = (i) => { const s = INFO.salas[i]; if (s) { jugador.pos.set(0, ALTURA, s.y0 - 0.8); jugador.yaw = 0; jugador.pitch = -0.02; redibujar(); } };
 const teclas = {};
 addEventListener('keydown', (e) => { teclas[e.code] = true; if (e.code === 'Enter' || e.code === 'Space') accion(); });
 addEventListener('keyup', (e) => { teclas[e.code] = false; });
@@ -145,7 +160,7 @@ lienzo.addEventListener('pointerdown', (e) => {
 lienzo.addEventListener('pointermove', (e) => {
   const t = toques.get(e.pointerId); if (!t) return;
   const k = e.pointerType === 'mouse' ? 0.0042 : 0.006;
-  jugador.yaw -= (e.clientX - t.x) * k; jugador.pitch -= (e.clientY - t.y) * k;
+  jugador.yaw -= (e.clientX - t.x) * k; jugador.pitch -= (e.clientY - t.y) * k; redibujar();
   jugador.pitch = Math.max(-0.75, Math.min(0.75, jugador.pitch));
   t.x = e.clientX; t.y = e.clientY;
 });
@@ -187,7 +202,7 @@ function aviso(t) { const a = document.getElementById('aviso'); a.textContent = 
 
 // ---------- bucle ----------
 let antes = performance.now(), salaActual = -2;
-const fwd = new THREE.Vector3(), der = new THREE.Vector3();
+const fwd = new THREE.Vector3(), der = new THREE.Vector3(), haciaCuadro = new THREE.Vector3();
 function cuadro() {
   const ahora = performance.now(); const dt = Math.min(0.1, (ahora - antes) / 1000); antes = ahora;
   let f = 0, s = 0, giro = 0;
@@ -195,14 +210,17 @@ function cuadro() {
   if (teclas.KeyD) s += 1; if (teclas.KeyA) s -= 1;
   if (teclas.ArrowLeft) giro += 1; if (teclas.ArrowRight) giro -= 1;
   f -= joy.dy; s += joy.dx;
-  jugador.yaw += giro * 1.9 * dt;
+  if (giro) { jugador.yaw += giro * 1.9 * dt; sucio = true; }
   fwd.set(-Math.sin(jugador.yaw), 0, -Math.cos(jugador.yaw)); der.set(-fwd.z, 0, fwd.x);
   const L = Math.hypot(f, s);
   if (L > 0.05) {
     const k = VEL * dt / Math.max(1, L);
     jugador.pos.addScaledVector(fwd, f * k).addScaledVector(der, s * k);
     resolver(jugador.pos);
+    sucio = true;
   }
+  if (!sucio) { requestAnimationFrame(cuadro); return; }
+  sucio = false;
   camara.position.copy(jugador.pos); camara.rotation.set(jugador.pitch, jugador.yaw, 0);
   // ¿en qué sala está?
   let sala = jugador.pos.z > 0 ? -2 : -1;
@@ -212,7 +230,7 @@ function cuadro() {
   let mejor = null, md = 3.2;
   for (const q of cuadros) {
     const d = q.centro.distanceTo(jugador.pos); if (d > md) continue;
-    const a = q.centro.clone().sub(jugador.pos).setY(0).normalize();
+    const a = haciaCuadro.copy(q.centro).sub(jugador.pos).setY(0).normalize();
     if (a.dot(fwd) < 0.55 || q.normal.dot(a) > -0.2) continue;
     md = d; mejor = q;
   }
@@ -225,8 +243,9 @@ function cuadro() {
   requestAnimationFrame(cuadro);
 }
 requestAnimationFrame(cuadro);
-addEventListener('resize', () => { camara.aspect = innerWidth / innerHeight; camara.fov = innerWidth < innerHeight ? 88 : 70; camara.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-const tactil = matchMedia('(pointer: coarse)').matches || qs.get('tactil') === '1';
+addEventListener('resize', () => { camara.aspect = innerWidth / innerHeight; camara.fov = innerWidth < innerHeight ? 88 : 70; camara.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); redibujar(); });
+// al volver a la pestaña o a la app, dibujar otra vez
+document.addEventListener('visibilitychange', redibujar);
 document.body.classList.add(tactil ? 'tactil' : 'raton');
 if (tactil) {
   const a = document.getElementById('ayuda');
